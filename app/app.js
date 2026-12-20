@@ -273,7 +273,7 @@ function startAnsicht() {
      <span class="bild" style="background-image:url('${esc(bildUrl(b, 300))}')"></span>
      <span class="txt"><h3><span aria-hidden="true">${esc(z.flagge || "")}</span>${esc(z.name)}</h3><p>${esc(z.untertitel || "")}</p>
      <span class="zahlen"><span>${z.orte.length} Orte</span><span>${z.orte.filter(o => o.geheim).length} Geheimtipps</span>${z.hotelAnzahl ? `<span>${z.hotelAnzahl} Hotels</span>` : ""}</span></span></a>`; }).join("")}</div>
-   <p class="neu-ziel">Bald mehr: Weitere Reiseziele wie Kanada werden laufend ergänzt. ${tip("Neue Reiseziele pflegt der Betreiber der Seite ein. Eigene Orte kannst du jederzeit in deinen Reisen anlegen.")}</p>
+   <p class="neu-ziel">Bald mehr: Weitere Reiseziele werden laufend ergänzt. ${tip("Neue Reiseziele pflegt der Betreiber der Seite ein. Eigene Orte kannst du jederzeit in deinen Reisen anlegen.")}</p>
    <div class="abschnitt">Meine Reisen ${tip("Eine Reise ist deine eigene Sammlung von Orten, auch aus mehreren Reisezielen. Sie bleibt in diesem Browser gespeichert und lässt sich teilen und als PDF sichern.", "rechts")}<a class="rechts btn klein sek" href="#/reisen">Alle</a></div>
    <div class="reisen">${reisen.length ? reisen.map(reiseZeile).join("") : `<p class="leer" style="padding:0 0 4px">Noch keine Reise. Öffne ein Reiseziel und tippe auf ☆, oder leg direkt los.</p>`}
     <button class="btn" id="neueReise">+ Neue Reise</button></div>
