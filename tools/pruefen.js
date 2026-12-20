@@ -1,0 +1,28 @@
+// Prüft alle Reiseziele: node tools/pruefen.js
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const wurzel = path.join(__dirname, "..");
+const ctx = {window: {}, console}; const Z = {}, H = {};
+ctx.DMH = {ziel: z => Z[z.id] = z, hotels: (id, l) => H[id] = l}; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(wurzel, "ziele/ziele.js"), "utf8"), ctx);
+let fehler = 0; const f = m => { fehler++; console.log("FEHLER", m); };
+for (const id of ctx.window.DMH_ZIELE) {
+  const d = path.join(wurzel, "ziele", id);
+  vm.runInContext(fs.readFileSync(path.join(d, "ziel.js"), "utf8"), ctx);
+  if (fs.existsSync(path.join(d, "hotels.js"))) vm.runInContext(fs.readFileSync(path.join(d, "hotels.js"), "utf8"), ctx);
+  const z = Z[id]; if (!z) { f(`${id}: ziel.js ruft DMH.ziel nicht mit id "${id}" auf`); continue; }
+  const ids = new Set();
+  for (const o of z.orte) {
+    for (const k of ["id", "name", "lat", "lng", "kat", "region", "text"]) if (o[k] == null || o[k] === "") f(`${id}/${o.id}: ${k} fehlt`);
+    if (ids.has(o.id)) f(`${id}: doppelte id ${o.id}`); ids.add(o.id);
+    if (!(Math.abs(o.lat) <= 90 && Math.abs(o.lng) <= 180)) f(`${id}/${o.id}: Koordinaten ungültig`);
+    if (!z.kategorien[o.kat]) f(`${id}/${o.id}: Kategorie ${o.kat} nicht definiert`);
+    if (z.regionen && !z.regionen.includes(o.region)) f(`${id}/${o.id}: Region ${o.region} fehlt in regionen`);
+    if (o.prio && ![1, 2, 3].includes(o.prio)) f(`${id}/${o.id}: prio muss 1, 2 oder 3 sein`);
+  }
+  if (z.orte.filter(o => o.prio).length > 99) f(`${id}: mehr als 99 Planer-Orte`);
+  const hs = H[id] || [];
+  const hids = new Set(); for (const h of hs) { if (hids.has(h.id)) f(`${id}: doppelte Hotel-id ${h.id}`); hids.add(h.id); if (![1, 2, 3, 4].includes(h.k)) f(`${id}/${h.id}: k fehlt`); }
+  console.log(`${id}: ${z.orte.length} Orte (${z.orte.filter(o => o.prio).length} im Planer, ${z.orte.filter(o => o.bild).length} mit Foto), ${hs.length} Hotels`);
+}
+console.log(fehler ? `${fehler} Fehler` : "Alles in Ordnung.");
+process.exit(fehler ? 1 : 0);

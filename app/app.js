@@ -1,0 +1,844 @@
+// Da mal hin – Reiseführer-App
+// Reine Browser-App ohne Server: Reiseziele kommen aus ziele/<id>/ziel.js, eigene Reisen liegen im localStorage.
+(() => {
+"use strict";
+
+// ================= Hilfsfunktionen =================
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const norm = s => String(s).toLowerCase().replace(/þ/g, "th").replace(/ð/g, "d").replace(/æ/g, "ae").replace(/ø/g, "o").replace(/å/g, "a").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobil = () => matchMedia("(max-width:800px)").matches;
+const tip = (text, cls = "") => `<span class="tip ${cls}" tabindex="0" role="note" aria-label="Hilfe: ${esc(text)}"><span>${esc(text)}</span></span>`;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const kmZw = (a, b) => { const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r; const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+const ladeSkript = src => new Promise((ok, fehler) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => fehler(new Error(src)); document.head.appendChild(s); });
+const sichereUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+const BILDBASIS = "https://commons.wikimedia.org/wiki/Special:FilePath/";
+const bildUrl = (b, w) => b ? (/^https?:/.test(b[0]) ? b[0] : BILDBASIS + encodeURIComponent(b[0]) + "?width=" + w) : "";
+const bildSeite = b => /^https?:/.test(b[0]) ? b[0] : "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(b[0]);
+const credit = b => b ? `${b[3] ? esc(b[3]) + " · " : ""}Foto: <a href="${esc(bildSeite(b))}" target="_blank" rel="noopener">${esc(b[1])}</a>, ${esc(b[2])}` : "";
+
+// ================= Einstellungen =================
+const EKEY = "dmh-einstellungen";
+const E = Object.assign({theme: "system", karte: "strasse", karteDunkel: true, einheit: "km", hilfe: true}, (() => { try { return JSON.parse(localStorage.getItem(EKEY)) || {}; } catch (e) { return {}; } })());
+const einstSpeichern = () => { try { localStorage.setItem(EKEY, JSON.stringify(E)); } catch (e) {} };
+const dunkel = () => E.theme === "dark" || (E.theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+const fmtZahl = n => n < 10 ? n.toFixed(1).replace(".", ",") : Math.round(n).toLocaleString("de-DE");
+const fmtD = km => E.einheit === "mi" ? `${fmtZahl(km * 0.621371)} mi` : `${fmtZahl(km)} km`;
+const stdFmt = h => { const m = Math.round(h * 4) / 4; const g = Math.floor(m), r = Math.round((m - g) * 60); return g ? `${g}${r ? ":" + String(r).padStart(2, "0") : ""} Std.` : `${r} Min.`; };
+
+// ================= Reiseziele =================
+const ZIELE = {}, HOTELS = {}, ORTREF = {};
+window.DMH = {
+  ziel(z) {
+    z.byId = {};
+    for (const o of z.orte) { o.ziel = z; o.ref = z.id + ":" + o.id; z.byId[o.id] = o; ORTREF[o.ref] = o; }
+    z.regionen = z.regionen || [...new Set(z.orte.map(o => o.region))];
+    z.kategorien = z.kategorien || {};
+    ZIELE[z.id] = z;
+  },
+  hotels(id, liste) { HOTELS[id] = liste; }
+};
+const zielListe = () => (window.DMH_ZIELE || []).map(id => ZIELE[id]).filter(Boolean);
+const katFarbe = o => (o.ziel && o.ziel.kategorien[o.kat] || {}).c || "#246451";
+const katName = o => (o.ziel && o.ziel.kategorien[o.kat] || {}).name || "";
+const titelBild = z => { const o = z.byId[z.titelbild] || z.orte.find(x => x.bild); return o && o.bild; };
+async function hotelsLaden(z) {
+  if (HOTELS[z.id] || z.ohneHotels) return HOTELS[z.id] || [];
+  try { await ladeSkript(`ziele/${z.id}/hotels.js`); } catch (e) { z.ohneHotels = true; }
+  return HOTELS[z.id] || [];
+}
+const geld = (z, n) => new Intl.NumberFormat("de-DE", {style: "currency", currency: z.waehrung || "EUR", maximumFractionDigits: 0}).format(n);
+
+// ================= Eigene Reisen =================
+const RKEY = "dmh-reisen-v1";
+let R = {reisen: [], aktiv: null};
+try { const s = JSON.parse(localStorage.getItem(RKEY)); if (s && Array.isArray(s.reisen)) R = s; } catch (e) {}
+const rSpeichern = () => { try { localStorage.setItem(RKEY, JSON.stringify(R)); } catch (e) {} $("reisenZahl").textContent = R.reisen.length || ""; };
+const reiseById = id => R.reisen.find(r => r.id === id);
+function neueReise(name, stopps = [], extra = {}) {
+  const r = Object.assign({id: uid(), name: name || "Neue Reise", notiz: "", stopps, erstellt: Date.now(), geaendert: Date.now()}, extra);
+  R.reisen.unshift(r); R.aktiv = r.id; rSpeichern(); return r;
+}
+const aktiveReise = () => reiseById(R.aktiv) || null;
+const inReise = (r, ref) => !!r && r.stopps.some(s => s.ref === ref);
+// Stopp in eine einheitliche Form bringen (Ort aus einem Reiseziel oder eigener Ort)
+function stoppInfo(s) {
+  if (s.ref) {
+    const o = ORTREF[s.ref]; if (!o) return null;
+    return {name: o.name, lat: o.lat, lng: o.lng, text: o.text, tipp: o.tipp, bild: o.bild, farbe: katFarbe(o), meta: `${katName(o)} · ${o.region}`, ziel: o.ziel.name, ort: o, eigen: false};
+  }
+  if (s.eigen) return {name: s.eigen.name, lat: s.eigen.lat, lng: s.eigen.lng, text: s.eigen.text || "", farbe: "#F4A55C", meta: "Eigener Ort" + (s.eigen.adresse ? " · " + s.eigen.adresse : ""), eigen: true};
+  return null;
+}
+function umschalten(ref, r) {
+  r = r || aktiveReise();
+  if (!r) { const o = ORTREF[ref]; r = neueReise(`Meine ${o ? o.ziel.name : ""}-Reise`.replace(" -", " ")); }
+  const i = r.stopps.findIndex(s => s.ref === ref);
+  if (i >= 0) r.stopps.splice(i, 1); else r.stopps.push({ref});
+  r.geaendert = Date.now(); rSpeichern();
+  const o = ORTREF[ref];
+  toast(i >= 0 ? `„${o.name}“ aus „${r.name}“ entfernt.` : `„${o.name}“ zu „${r.name}“ hinzugefügt.`);
+  return i < 0;
+}
+
+// ================= Hinweis-Leiste (Toast) =================
+let toastEl, toastT;
+function toast(t, ms = 3200) {
+  if (!toastEl) { toastEl = document.createElement("div"); toastEl.setAttribute("role", "status"); toastEl.style.cssText = "position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3000;background:var(--dh-text);color:var(--dh-bg);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;box-shadow:var(--schatten);max-width:calc(100vw - 32px);transition:opacity .2s"; document.body.appendChild(toastEl); }
+  toastEl.textContent = t; toastEl.style.opacity = 1; toastEl.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { toastEl.style.opacity = 0; setTimeout(() => toastEl.hidden = true, 200); }, ms);
+}
+async function kopieren(text, ok) {
+  try { await navigator.clipboard.writeText(text); toast(ok); }
+  catch (e) { prompt("Diesen Link kopieren:", text); }
+}
+function teilenOderKopieren(titel, url) {
+  if (navigator.share && mobil()) return navigator.share({title: titel, url}).catch(() => {});
+  return kopieren(url, "Link kopiert. Wer ihn öffnet, sieht genau das.");
+}
+// Zweistufiges Bestätigen ohne Dialog
+function bestaetigen(btn, frage, aktion) {
+  if (btn.dataset.bereit) { clearTimeout(+btn.dataset.t); delete btn.dataset.bereit; btn.textContent = btn.dataset.alt; return aktion(); }
+  btn.dataset.alt = btn.textContent; btn.dataset.bereit = 1; btn.textContent = frage;
+  btn.dataset.t = setTimeout(() => { delete btn.dataset.bereit; btn.textContent = btn.dataset.alt; }, 4000);
+}
+function herunterladen(name, inhalt, typ) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([inhalt], {type: typ})); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const dateiname = s => (s || "reise").replace(/[^\wäöüÄÖÜß -]+/g, "").trim().replace(/\s+/g, "-").toLowerCase() || "reise";
+
+// ================= Karte =================
+const map = L.map("karte", {zoomControl: false, worldCopyJump: true, zoomSnap: .5}).setView([45, -30], 3);
+L.control.zoom({position: "topright", zoomInTitle: "Hineinzoomen", zoomOutTitle: "Herauszoomen"}).addTo(map);
+const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende';
+const KACHELN = {
+  strasse: L.tileLayer("https://tile.openstreetmap.de/{z}/{x}/{y}.png", {maxZoom: 19, attribution: osm + ', Kacheln: <a href="https://www.openstreetmap.de">openstreetmap.de</a>'}),
+  topo: L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {subdomains: "abc", maxZoom: 17, attribution: osm + ', <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'})
+};
+let basis = null, massstab = null;
+function karteStil() {
+  const neu = KACHELN[E.karte] || KACHELN.strasse;
+  if (basis !== neu) { if (basis) basis.remove(); basis = neu.addTo(map); }
+  if (massstab) massstab.remove();
+  massstab = L.control.scale({imperial: E.einheit === "mi", metric: E.einheit !== "mi", position: "bottomright"}).addTo(map);
+}
+const ebene = L.layerGroup().addTo(map);     // alles, was die aktuelle Ansicht zeigt
+const ebene2 = L.layerGroup().addTo(map);    // Zusatz (Hotels, Linien)
+let ansichtGrenzen = null;
+const allesKnopf = L.control({position: "topright"});
+allesKnopf.onAdd = () => { const b = L.DomUtil.create("button", "karte-knopf"); b.type = "button"; b.textContent = "Alles zeigen"; b.title = "Karte auf alle angezeigten Orte zoomen"; L.DomEvent.disableClickPropagation(b); b.onclick = () => grenzenZeigen(); return b; };
+allesKnopf.addTo(map);
+const legende = L.control({position: "bottomleft"});
+legende.onAdd = () => { const d = L.DomUtil.create("div", "legende"); d.id = "legende"; return d; };
+legende.addTo(map);
+const setLegende = html => { $("legende").innerHTML = html; };
+function grenzenZeigen(pts, max = 12) {
+  if (pts) ansichtGrenzen = pts.length ? L.latLngBounds(pts.map(p => [p.lat, p.lng])) : null;
+  if (!ansichtGrenzen) return;
+  map.invalidateSize();
+  map.fitBounds(ansichtGrenzen, {padding: [36, 36], maxZoom: max, animate: !reduce});
+}
+const popOpt = {maxWidth: 300, autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [10, 30]};
+const pinIcon = (o, an) => L.divIcon({className: "", iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -10], html: `<div class="pin${o.geheim ? " g" : ""}${an ? " an" : ""}" style="--c:${katFarbe(o)}"></div>`});
+const nrIcon = (n, eigen, an) => L.divIcon({className: "", iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -13], html: `<div class="npin${eigen ? " e" : ""}${an ? " an" : ""}">${n}</div>`});
+const hIcon = (h, an) => L.divIcon({className: "", iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -10], html: `<div class="hpin k${h.k}${an ? " an" : ""}"></div>`});
+const linie = (pts, opt = {}) => L.polyline(pts.map(p => [p.lat, p.lng]), Object.assign({color: "#F4A55C", weight: 4, opacity: .9, dashArray: "6 8"}, opt));
+
+// Ort-Popup
+function ortPopup(o) {
+  const r = aktiveReise(), an = inReise(r, o.ref), ll = `${o.lat},${o.lng}`;
+  return `<div class="pop">${o.bild ? `<figure><img src="${bildUrl(o.bild, 640)}" alt="${esc(o.name)}"><figcaption>${credit(o.bild)}</figcaption></figure>` : ""}
+  <h3>${esc(o.name)}</h3>
+  <div class="k">${esc(katName(o))} · ${esc(o.region)}${o.geheim ? " · <b>Geheimtipp</b>" : ""}${o.eigen && o.ziel.eigenLabel ? " · " + esc(o.ziel.eigenLabel) : ""}</div>
+  <p>${esc(o.text)}</p>${o.tipp ? `<p class="tipp">${esc(o.tipp)}</p>` : ""}
+  <div class="links">
+   <button data-fav="${esc(o.ref)}" aria-pressed="${an}">${an ? "★ In der Reise" : "☆ Zur Reise"}</button>
+   <a class="haupt" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">Route</a>
+   <a href="https://maps.apple.com/?daddr=${ll}" target="_blank" rel="noopener">Apple Karten</a>
+   <button data-link="${esc(o.ref)}" title="Link zu diesem Ort kopieren">Link</button>
+  </div></div>`;
+}
+$("karte").addEventListener("click", e => {
+  const f = e.target.closest("[data-fav]");
+  if (f) { const neu = umschalten(f.dataset.fav); f.setAttribute("aria-pressed", neu); f.textContent = neu ? "★ In der Reise" : "☆ Zur Reise"; nachSammeln(); return; }
+  const l = e.target.closest("[data-link]");
+  if (l) { const [z, o] = l.dataset.link.split(":"); kopieren(basisUrl() + `#/ziel/${z}/ort/${o}`, "Link zum Ort kopiert."); }
+});
+let nachSammeln = () => {};
+const basisUrl = () => location.href.split("#")[0];
+
+// ================= Router =================
+const panel = $("panel");
+let aufraeumen = null, aktuelleAnsicht = "";
+function pfad(teile) {
+  $("pfad").innerHTML = teile.map((t, i) => i === teile.length - 1 ? `<b>${esc(t[0])}</b>` : `<a href="${t[1]}">${esc(t[0])}</a><i>›</i>`).join("");
+  document.title = teile.length ? `${teile[teile.length - 1][0]} – Da mal hin` : "Da mal hin – besondere Orte, geteilte Entdeckungen";
+}
+function zuruecksetzen() {
+  if (aufraeumen) { aufraeumen(); aufraeumen = null; }
+  map.closePopup(); ebene.clearLayers(); ebene2.clearLayers(); setLegende(""); ansichtGrenzen = null;
+  document.documentElement.classList.remove("klickmodus");
+  nachSammeln = () => {};
+}
+async function route() {
+  const roh = location.hash.replace(/^#\/?/, "");
+  const [pfadTeil, query = ""] = roh.split("?");
+  const t = pfadTeil.split("/").filter(Boolean).map(decodeURIComponent);
+  const q = new URLSearchParams(query);
+  const schluessel = t.slice(0, 3).join("/");
+  const gleicheAnsicht = schluessel === aktuelleAnsicht;
+  if (!gleicheAnsicht) { zuruecksetzen(); panel.scrollTop = 0; if (mobil()) document.querySelector("main").scrollTop = 0; }
+  aktuelleAnsicht = schluessel;
+  if (t[0] === "ziel" && ZIELE[t[1]]) return zielAnsicht(ZIELE[t[1]], t[2] || "orte", t, q, gleicheAnsicht);
+  if (t[0] === "reise" && reiseById(t[1])) return reiseAnsicht(reiseById(t[1]));
+  if (t[0] === "reisen") return reisenAnsicht();
+  if (t[0] === "teilen" && t[1]) return teilenAnsicht(t[1]);
+  // Alte Island-Links (#tour=… / #ortname) weiterleiten
+  return startAnsicht();
+}
+
+// ================= Startseite =================
+function startAnsicht() {
+  pfad([]);
+  const ziele = zielListe();
+  const reisen = R.reisen.slice(0, 4);
+  panel.innerHTML = `
+   <div class="titel"><h1>Wohin geht's?</h1><p>Besondere Orte. Geteilte Entdeckungen. Wähle ein Reiseziel, sammle deine Lieblingsorte und plane daraus deine eigene Reise.</p></div>
+   <div class="abschnitt">Reiseziele ${tip("Jedes Reiseziel hat eigene Orte, Geheimtipps, Hotels und einen Reiseplaner. Du kannst es einzeln öffnen.", "rechts")}</div>
+   <div class="ziele">${ziele.map(z => { const b = titelBild(z); return `<a class="zielkarte" href="#/ziel/${esc(z.id)}">
+     <span class="bild" style="background-image:url('${esc(bildUrl(b, 300))}')"></span>
+     <span class="txt"><h3><span aria-hidden="true">${esc(z.flagge || "")}</span>${esc(z.name)}</h3><p>${esc(z.untertitel || "")}</p>
+     <span class="zahlen"><span>${z.orte.length} Orte</span><span>${z.orte.filter(o => o.geheim).length} Geheimtipps</span>${z.hotelAnzahl ? `<span>${z.hotelAnzahl} Hotels</span>` : ""}</span></span></a>`; }).join("")}</div>
+   <p class="neu-ziel">Bald mehr: Weitere Reiseziele wie Kanada oder Norwegen werden laufend ergänzt. ${tip("Neue Reiseziele pflegt der Betreiber der Seite ein. Eigene Orte kannst du jederzeit in deinen Reisen anlegen.")}</p>
+   <div class="abschnitt">Meine Reisen ${tip("Eine Reise ist deine eigene Sammlung von Orten, auch aus mehreren Reisezielen. Sie bleibt in diesem Browser gespeichert und lässt sich teilen und als PDF sichern.", "rechts")}<a class="rechts btn klein sek" href="#/reisen">Alle</a></div>
+   <div class="reisen">${reisen.length ? reisen.map(reiseZeile).join("") : `<p class="leer" style="padding:0 0 4px">Noch keine Reise. Öffne ein Reiseziel und tippe auf ☆, oder leg direkt los.</p>`}
+    <button class="btn" id="neueReise">+ Neue Reise</button></div>
+   <p class="klein block" style="margin-top:16px">Karten © OpenStreetMap-Mitwirkende · Fotos: Wikimedia Commons</p>`;
+  $("neueReise").onclick = () => { const r = neueReise("Neue Reise"); location.hash = `#/reise/${r.id}`; };
+  // Karte: Reiseziele als Marker
+  const pts = [];
+  for (const z of ziele) {
+    const c = z.zentrum ? {lat: z.zentrum[0], lng: z.zentrum[1]} : {lat: z.orte.reduce((s, o) => s + o.lat, 0) / z.orte.length, lng: z.orte.reduce((s, o) => s + o.lng, 0) / z.orte.length};
+    pts.push(c);
+    L.marker([c.lat, c.lng], {title: z.name, icon: L.divIcon({className: "zpin", iconSize: [44, 44], iconAnchor: [22, 42], html: `<img src="markers/pin-${dunkel() ? "dark" : "light"}.svg" alt=""><span>${esc(z.name)}</span>`})})
+      .on("click", () => location.hash = `#/ziel/${z.id}`).addTo(ebene);
+    // dezente Vorschau der Orte
+    for (const o of z.orte) L.circleMarker([o.lat, o.lng], {radius: 3, weight: 0, fillColor: katFarbe(o), fillOpacity: .7, interactive: false}).addTo(ebene);
+  }
+  if (pts.length) grenzenZeigen(pts.length === 1 ? [{lat: pts[0].lat - 8, lng: pts[0].lng - 15}, {lat: pts[0].lat + 8, lng: pts[0].lng + 15}] : pts, 5);
+}
+function reiseZeile(r) {
+  const n = r.stopps.length, ziele = [...new Set(r.stopps.map(s => s.ref && ORTREF[s.ref] && ORTREF[s.ref].ziel.name).filter(Boolean))];
+  const flagge = [...new Set(r.stopps.map(s => s.ref && ORTREF[s.ref] && ORTREF[s.ref].ziel.flagge).filter(Boolean))].join("") || "🧭";
+  return `<a class="reise${r.id === R.aktiv ? " aktiv" : ""}" href="#/reise/${esc(r.id)}"><span class="ico" aria-hidden="true">${esc(flagge)}</span>
+   <span><b>${esc(r.name)}</b><span>${n} ${n === 1 ? "Ort" : "Orte"}${ziele.length ? " · " + esc(ziele.join(", ")) : ""}${r.id === R.aktiv ? " · sammelt gerade" : ""}</span></span><span aria-hidden="true">›</span></a>`;
+}
+
+// ================= Alle Reisen =================
+function reisenAnsicht() {
+  pfad([["Start", "#/"], ["Meine Reisen"]]);
+  panel.innerHTML = `
+   <div class="titel"><h1>Meine Reisen</h1><p>Deine eigenen Projekte aus den Orten der Reiseziele und eigenen Orten. ${tip("Die Reise mit dem orangen Rand ist die, in die ☆ gerade sammelt. Das kannst du in jedem Reiseziel oben umstellen.")}</p></div>
+   <div class="reisen">${R.reisen.length ? R.reisen.map(reiseZeile).join("") : `<p class="leer" style="padding:0">Noch keine Reise angelegt.</p>`}
+    <div class="knoepfe"><button class="btn" id="neueReise">+ Neue Reise</button><label class="btn sek">Reise-Datei laden<input type="file" id="reiseDatei" accept=".json,application/json" hidden></label> ${tip("Lädt eine Reise, die jemand mit „Als Datei sichern“ exportiert hat.")}</div></div>`;
+  $("neueReise").onclick = () => { const r = neueReise("Neue Reise"); location.hash = `#/reise/${r.id}`; };
+  $("reiseDatei").onchange = async e => {
+    try { const j = JSON.parse(await e.target.files[0].text()); const liste = j.reisen || [j]; let n = 0;
+      for (const r of liste) if (r && Array.isArray(r.stopps)) { neueReise(r.name, r.stopps, {notiz: r.notiz || ""}); n++; }
+      toast(n ? `${n} ${n === 1 ? "Reise" : "Reisen"} geladen.` : "In der Datei war keine Reise."); reisenAnsicht();
+    } catch (err) { toast("Die Datei konnte nicht gelesen werden."); }
+  };
+  const pts = [];
+  R.reisen.forEach(r => r.stopps.map(stoppInfo).filter(Boolean).forEach(s => { pts.push(s); L.circleMarker([s.lat, s.lng], {radius: 5, weight: 2, color: "#fff", fillColor: s.eigen ? "#F4A55C" : "#246451", fillOpacity: 1}).bindTooltip(`${esc(s.name)} · ${esc(r.name)}`).on("click", () => location.hash = `#/reise/${r.id}`).addTo(ebene); }));
+  grenzenZeigen(pts.length ? pts : zielListe().flatMap(z => z.orte), 9);
+}
+
+// ================= Reiseziel =================
+const zStatus = {};   // Filter je Reiseziel merken
+function zielAnsicht(z, tab, t, q, gleich) {
+  pfad([["Start", "#/"], [z.name]]);
+  const st = zStatus[z.id] = zStatus[z.id] || {kat: new Set(Object.keys(z.kategorien)), geheim: false, eigen: false, fav: false, suche: "", hk: new Set([1, 2, 3, 4]), hregion: "", hsort: "preis", hsuche: "", tage: z.planer ? z.planer.standardTage || 7 : 7, tempo: 8, start: 0};
+  if (!["orte", "hotels", "planer", "ort"].includes(tab)) tab = "orte";
+  const ortId = tab === "ort" ? t[3] : null;
+  if (tab === "ort") tab = "orte";
+  if (!gleich || panel.dataset.tab !== tab || panel.dataset.ziel !== z.id) {
+    zuruecksetzen();
+    const b = titelBild(z);
+    panel.dataset.tab = tab; panel.dataset.ziel = z.id;
+    panel.innerHTML = `
+     <div class="zielkopf" style="background-image:url('${esc(bildUrl(b, 800))}')">${b ? `<span class="credit">${credit(b)}</span>` : ""}<h1>${esc(z.flagge || "")} ${esc(z.name)}</h1><p>${esc(z.untertitel || "")}</p></div>
+     <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="${tab === "orte"}" data-tab="orte">Orte <small>${z.orte.length}</small></button>
+      <button role="tab" aria-selected="${tab === "hotels"}" data-tab="hotels">Hotels</button>
+      ${z.planer ? `<button role="tab" aria-selected="${tab === "planer"}" data-tab="planer">Planer</button>` : ""}
+     </div>
+     <div id="tabinhalt"></div>`;
+    panel.querySelector(".tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) location.hash = `#/ziel/${z.id}${b.dataset.tab === "orte" ? "" : "/" + b.dataset.tab}`; };
+    if (tab === "orte") zielOrte(z, st);
+    else if (tab === "hotels") zielHotels(z, st);
+    else zielPlaner(z, st, q);
+  }
+  if (ortId && z.byId[ortId]) setTimeout(() => ortWaehlen(z.byId[ortId]), 50);
+}
+
+// ---------- Orte eines Reiseziels ----------
+let ortMarker = {}, ortAktuell = null;
+function ortWaehlen(o, fliegen = true) {
+  const alt = ortAktuell; ortAktuell = o.ref;
+  if (alt && ortMarker[alt]) ortMarker[alt].setIcon(pinIcon(ORTREF[alt]));
+  const m = ortMarker[o.ref]; if (!m) return;
+  if (!ebene.hasLayer(m)) m.addTo(ebene);
+  m.setIcon(pinIcon(o, true));
+  document.querySelectorAll(".ort").forEach(x => x.classList.toggle("an", x.dataset.ref === o.ref));
+  if (fliegen) {
+    map.flyTo([o.lat, o.lng], Math.max(map.getZoom(), 10), {duration: reduce ? 0 : .8});
+    map.once("moveend", () => m.openPopup());
+    if (mobil()) document.querySelector("main").scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"});
+  } else m.openPopup();
+}
+function sammelLeiste(z) {
+  return `<div class="sammeln"><label for="sammelIn">☆ sammelt in</label>
+   <select id="sammelIn">${R.reisen.map(r => `<option value="${esc(r.id)}"${r.id === R.aktiv ? " selected" : ""}>${esc(r.name)} (${r.stopps.length})</option>`).join("")}<option value="__neu">+ Neue Reise …</option></select>
+   ${tip("Mit ☆ landet ein Ort in dieser Reise. Du kannst jederzeit eine andere Reise wählen oder eine neue anlegen.", "links unten")}</div>`;
+}
+function sammelLeisteBinden(z, neuZeichnen) {
+  const s = $("sammelIn"); if (!s) return;
+  if (!R.reisen.length) s.value = "__neu";
+  s.onchange = () => {
+    if (s.value === "__neu") { const n = prompt("Name der neuen Reise:", `Meine ${z.name}-Reise`); if (n) neueReise(n.trim() || "Neue Reise"); }
+    else { R.aktiv = s.value; rSpeichern(); }
+    neuZeichnen();
+  };
+}
+function zielOrte(z, st) {
+  const ziel = $("tabinhalt");
+  const eigeneZahl = z.orte.filter(o => o.eigen).length;
+  ziel.innerHTML = `${sammelLeiste(z)}
+   <div class="block" style="padding-bottom:0"><div class="suche"><input id="osuche" class="feld" type="search" placeholder="Ort, Region oder Stichwort …" aria-label="Orte durchsuchen" autocomplete="off" value="${esc(st.suche)}"></div></div>
+   <div class="chips" role="group" aria-label="Filter">
+    <button class="chip flag" data-f="geheim" aria-pressed="${st.geheim}">Geheimtipps <small>${z.orte.filter(o => o.geheim).length}</small></button>
+    ${eigeneZahl ? `<button class="chip flag" data-f="eigen" aria-pressed="${st.eigen}">${esc(z.eigenLabel || "Eigene")} <small>${eigeneZahl}</small></button>` : ""}
+    <button class="chip flag" data-f="fav" aria-pressed="${st.fav}">★ In meiner Reise</button>
+    ${Object.entries(z.kategorien).filter(([k]) => z.orte.some(o => o.kat === k)).map(([k, v]) => `<button class="chip" data-k="${esc(k)}" aria-pressed="${st.kat.has(k)}" style="--c:${esc(v.c)}"><i></i>${esc(v.name)} <small>${z.orte.filter(o => o.kat === k).length}</small></button>`).join("")}
+   </div>
+   <div id="oliste"></div>
+   <p class="klein block">${esc(z.quellen || "")}</p>`;
+  ortMarker = {}; ortAktuell = null;
+  for (const o of z.orte) ortMarker[o.ref] = L.marker([o.lat, o.lng], {icon: pinIcon(o), title: o.name}).bindPopup(() => ortPopup(o), popOpt).on("click", () => ortWaehlen(o, false));
+  const sichtbar = o => st.kat.has(o.kat) && (!st.geheim || o.geheim) && (!st.eigen || o.eigen) && (!st.fav || inReise(aktiveReise(), o.ref)) && (!st.suche || norm(o.name + " " + o.region + " " + o.text + " " + katName(o)).includes(st.suche));
+  const zeichnen = () => {
+    const r = aktiveReise(), sicht = z.orte.filter(sichtbar);
+    $("oliste").innerHTML = sicht.length ? z.regionen.map(reg => {
+      const os = sicht.filter(o => o.region === reg); if (!os.length) return "";
+      return `<div class="gruppe">${esc(reg)} · ${os.length}</div>` + os.map(o => { const an = inReise(r, o.ref); return `<div class="ort${o.ref === ortAktuell ? " an" : ""}" data-ref="${esc(o.ref)}">
+        <button class="wahl" data-ref="${esc(o.ref)}"><span class="thumb">${o.bild ? `<img src="${bildUrl(o.bild, 120)}" alt="" loading="lazy" decoding="async">` : ""}<i style="--c:${katFarbe(o)}"></i></span>
+        <span><b>${esc(o.name)}</b>${o.geheim ? `<span class="badge">Geheimtipp</span>` : ""}${o.eigen ? `<span class="badge p">${esc(z.eigenLabel || "Eigen")}</span>` : ""}<span class="t">${esc(o.text)}</span></span></button>
+        <button class="stern" data-stern="${esc(o.ref)}" aria-pressed="${an}" aria-label="${esc(o.name)}: ${an ? "aus der Reise entfernen" : "zur Reise hinzufügen"}" title="${an ? "Aus der Reise entfernen" : "Zur Reise hinzufügen"}">${an ? "★" : "☆"}</button></div>`; }).join("");
+    }).join("") : `<p class="leer">Keine Orte für diese Filter.</p>`;
+    for (const o of z.orte) sichtbar(o) ? ortMarker[o.ref].addTo(ebene) : ortMarker[o.ref].remove();
+    ansichtGrenzen = sicht.length ? L.latLngBounds(sicht.map(o => [o.lat, o.lng])) : ansichtGrenzen;
+  };
+  nachSammeln = () => { zeichnen(); const s = $("sammelIn"); if (s) s.outerHTML = sammelLeiste(z).match(/<select[\s\S]*<\/select>/)[0]; sammelLeisteBinden(z, nachSammeln); };
+  sammelLeisteBinden(z, nachSammeln);
+  ziel.querySelector(".chips").onclick = e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    if (b.dataset.f) { st[b.dataset.f] = !st[b.dataset.f]; b.setAttribute("aria-pressed", st[b.dataset.f]); }
+    else {
+      const k = b.dataset.k, alle = Object.keys(z.kategorien);
+      if (st.kat.size === alle.length) { st.kat.clear(); st.kat.add(k); }   // erster Klick: nur diese Kategorie
+      else if (st.kat.has(k)) { st.kat.delete(k); if (!st.kat.size) alle.forEach(x => st.kat.add(x)); }
+      else st.kat.add(k);
+      ziel.querySelectorAll(".chip[data-k]").forEach(c => c.setAttribute("aria-pressed", st.kat.has(c.dataset.k)));
+    }
+    zeichnen();
+  };
+  $("osuche").oninput = e => { st.suche = norm(e.target.value.trim()); zeichnen(); };
+  $("oliste").onclick = e => {
+    const s = e.target.closest("[data-stern]"); if (s) { umschalten(s.dataset.stern); return nachSammeln(); }
+    const b = e.target.closest(".wahl"); if (b) ortWaehlen(ORTREF[b.dataset.ref]);
+  };
+  zeichnen();
+  setLegende(`<span><i style="border:3px solid var(--gold);width:12px;height:12px"></i>Geheimtipp</span><span>Farbe = Kategorie</span>`);
+  grenzenZeigen(z.orte, 9);
+}
+
+// ---------- Hotels ----------
+const KLASSE = {1: "€", 2: "€€", 3: "€€€", 4: "€€€€"}, KLNAME = {1: "Einfach", 2: "Mittelklasse", 3: "Gehoben", 4: "Luxus"};
+const hPreis = (z, h) => h.k === 4 ? `ab ${geld(z, h.von)}` : `ca. ${geld(z, h.preis)}`;
+function hotelPopup(z, h) {
+  const ll = `${h.lat},${h.lng}`, booking = "https://www.booking.com/searchresults.de.html?ss=" + encodeURIComponent(h.name + ", " + (h.ort || z.land || z.name));
+  const web = sichereUrl(h.web);
+  return `<div class="pop"><h3>${esc(h.name)}</h3>
+   <div class="k">${esc(h.typ || "Unterkunft")}${h.sterne ? " · " + "★".repeat(Math.floor(h.sterne)) : ""} · ${esc(h.ort || h.region || "")}</div>
+   <p class="preiszeile"><b>${hPreis(z, h)}</b> pro Nacht · ${KLASSE[h.k]} ${KLNAME[h.k]}</p>
+   <p class="klein">Geschätzter Richtwert${h.von && h.bis && h.k !== 4 ? ` (typisch ${geld(z, h.von)}–${geld(z, h.bis)})` : ""}. Der echte Preis hängt von Datum und Verfügbarkeit ab.</p>
+   <div class="links"><a class="haupt" href="${booking}" target="_blank" rel="noopener">Preise prüfen</a>${web ? `<a href="${esc(web)}" target="_blank" rel="noopener">Website</a>` : ""}
+   <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + " " + ll)}" target="_blank" rel="noopener">Google Maps</a></div></div>`;
+}
+async function zielHotels(z, st) {
+  const ziel = $("tabinhalt");
+  ziel.innerHTML = `<p class="leer">Hotels werden geladen …</p>`;
+  const hotels = await hotelsLaden(z);
+  if (panel.dataset.tab !== "hotels" || panel.dataset.ziel !== z.id) return;
+  if (!hotels.length) { ziel.innerHTML = `<p class="leer">Für ${esc(z.name)} sind noch keine Hotels eingetragen.</p>`; return; }
+  const regionen = [...new Set([...z.regionen, ...hotels.map(h => h.region)])].filter(r => hotels.some(h => h.region === r));
+  ziel.innerHTML = `<div class="block" style="display:grid;gap:10px">
+    <div class="suche"><input id="hsuche" class="feld" type="search" placeholder="Hotel oder Ort suchen …" aria-label="Hotels durchsuchen" autocomplete="off" value="${esc(st.hsuche)}"></div>
+    <div class="felder"><label class="feldname">Sortieren<select id="hsort"><option value="preis">Preis aufsteigend</option><option value="preis-ab">Preis absteigend</option><option value="region">Nach Region</option><option value="name">Name A–Z</option></select></label>
+     <label class="feldname">Region<select id="hregion"><option value="">Alle Regionen</option>${regionen.map(r => `<option>${esc(r)}</option>`).join("")}</select></label></div>
+    <div class="klassen" role="group" aria-label="Preisklassen">${[1, 2, 3, 4].map(k => `<button class="kl k${k}" data-k="${k}" aria-pressed="${st.hk.has(k)}">${KLASSE[k]} ${KLNAME[k]} <small>${hotels.filter(h => h.k === k).length}</small></button>`).join("")}
+     ${tip("Preisklassen nach geschätztem Preis pro Nacht im Doppelzimmer. Ein Klick zeigt nur diese Klasse, weitere Klicks kombinieren.", "links")}</div>
+    <div class="klein" id="hsumme"></div>
+    <p class="hinweis">${esc((z.planer && z.planer.hotelHinweis) || "Preise sind geschätzte Richtwerte pro Nacht, keine Live-Preise.")} Aktuelle Preise zeigt „Preise prüfen“. Hotelliste: OpenStreetMap.</p>
+   </div><div id="hliste"></div>`;
+  $("hsort").value = st.hsort; $("hregion").value = st.hregion;
+  const hm = {}; let hAkt = null;
+  for (const h of hotels) hm[h.id] = L.marker([h.lat, h.lng], {icon: hIcon(h), title: h.name}).bindPopup(() => hotelPopup(z, h), popOpt).on("click", () => waehle(h, false));
+  const sichtbar = h => st.hk.has(h.k) && (!st.hregion || h.region === st.hregion) && (!st.hsuche || norm(h.name + " " + (h.ort || "") + " " + h.region + " " + (h.typ || "")).includes(st.hsuche));
+  function waehle(h, fliegen = true) {
+    if (hAkt && hm[hAkt]) hm[hAkt].setIcon(hIcon(hotels.find(x => x.id === hAkt)));
+    hAkt = h.id; hm[h.id].setIcon(hIcon(h, true));
+    document.querySelectorAll(".hotel").forEach(b => b.classList.toggle("an", b.dataset.h === h.id));
+    if (fliegen) { map.flyTo([h.lat, h.lng], Math.max(map.getZoom(), 12), {duration: reduce ? 0 : .8}); map.once("moveend", () => hm[h.id].openPopup()); if (mobil()) document.querySelector("main").scrollTo({top: 0, behavior: "smooth"}); }
+    else hm[h.id].openPopup();
+  }
+  const zeile = h => `<button class="hotel${h.id === hAkt ? " an" : ""}" data-h="${esc(h.id)}"><span class="preis k${h.k}"><strong>${KLASSE[h.k]}</strong>${hPreis(z, h)}</span><span><b>${esc(h.name)}</b><span>${esc(h.typ || "")}${h.sterne ? " " + "★".repeat(Math.floor(h.sterne)) : ""} · ${esc(h.ort || h.region || "")}</span></span></button>`;
+  const zeichnen = (zoom) => {
+    const sicht = hotels.filter(sichtbar), reg = r => regionen.indexOf(r);
+    const sorten = {preis: (a, b) => a.preis - b.preis, "preis-ab": (a, b) => b.preis - a.preis, name: (a, b) => a.name.localeCompare(b.name, "de"), region: (a, b) => reg(a.region) - reg(b.region) || a.preis - b.preis};
+    sicht.sort(sorten[st.hsort]);
+    $("hsumme").textContent = `${sicht.length} von ${hotels.length} Unterkünften`;
+    $("hliste").innerHTML = !sicht.length ? `<p class="leer">Keine Hotels für diese Filter.</p>` : st.hsort === "region"
+      ? regionen.map(r => { const hs = sicht.filter(h => h.region === r); return hs.length ? `<div class="gruppe" style="top:0">${esc(r)} · ${hs.length}</div>` + hs.map(zeile).join("") : ""; }).join("")
+      : sicht.slice(0, 400).map(zeile).join("");
+    const ids = new Set(sicht.map(h => h.id));
+    for (const h of hotels) ids.has(h.id) ? hm[h.id].addTo(ebene) : hm[h.id].remove();
+    if (sicht.length) { ansichtGrenzen = L.latLngBounds(sicht.map(h => [h.lat, h.lng])); if (zoom) grenzenZeigen(); }
+  };
+  ziel.querySelector(".klassen").onclick = e => {
+    const b = e.target.closest(".kl"); if (!b) return; const k = +b.dataset.k;
+    if (st.hk.size === 4) { st.hk.clear(); st.hk.add(k); } else if (st.hk.has(k)) { st.hk.delete(k); if (!st.hk.size) [1, 2, 3, 4].forEach(x => st.hk.add(x)); } else st.hk.add(k);
+    ziel.querySelectorAll(".kl").forEach(c => c.setAttribute("aria-pressed", st.hk.has(+c.dataset.k))); zeichnen(true);
+  };
+  $("hsort").onchange = e => { st.hsort = e.target.value; zeichnen(); };
+  $("hregion").onchange = e => { st.hregion = e.target.value; zeichnen(true); };
+  $("hsuche").oninput = e => { st.hsuche = norm(e.target.value.trim()); zeichnen(); };
+  $("hliste").onclick = e => { const b = e.target.closest("[data-h]"); if (b) waehle(hotels.find(h => h.id === b.dataset.h)); };
+  setLegende([1, 2, 3, 4].map(k => `<span><i class="hpin k${k}" style="border-radius:2px;width:10px;height:10px"></i>${KLASSE[k]}</span>`).join(""));
+  zeichnen(true);
+}
+
+// ---------- Reiseplaner ----------
+// Allgemeiner Planer: Rundreise ab einem Startpunkt. Orte mit prio (1 Muss, 2 lohnt sich, 3 wenn Zeit ist) und std (Stunden vor Ort).
+// Entfernungen kommen vom OpenStreetMap-Routing (OSRM), bis dahin geschätzt aus der Luftlinie.
+const OSRM = "https://router.project-osrm.org";
+const MAXFAHRT = {6: 4, 8: 5.5, 10: 7};
+const strassenCache = {};
+function planerDaten(z, start) {
+  const P = z.planer, kand = z.orte.filter(o => o.prio).sort((a, b) => a.prio - b.prio).slice(0, 99);
+  const punkte = [start, ...kand], IX = new Map(punkte.map((p, i) => [p, i]));
+  const key = `dmh-strassen-${z.id}-${start.id || start.name}-${punkte.length}`;
+  let s = strassenCache[key];
+  if (!s) try { s = JSON.parse(localStorage.getItem(key)); if (s && s.n === punkte.length) strassenCache[key] = s; else s = null; } catch (e) { s = null; }
+  const faktor = P.umwegFaktor || 1.3, kmh = P.kmh || 70;
+  const d = (a, b) => s && IX.has(a) && IX.has(b) ? s.d[IX.get(a)][IX.get(b)] : kmZw(a, b) * faktor;
+  const t = (a, b) => s && IX.has(a) && IX.has(b) ? s.t[IX.get(a)][IX.get(b)] / 60 * 1.1 : kmZw(a, b) * faktor / kmh;
+  return {kand, punkte, key, geladen: !!s, d, t};
+}
+async function strassenLaden(pd) {
+  if (pd.geladen || strassenCache[pd.key + "-fehler"]) return false;
+  try {
+    const r = await fetch(`${OSRM}/table/v1/driving/${pd.punkte.map(p => p.lng.toFixed(5) + "," + p.lat.toFixed(5)).join(";")}?annotations=distance,duration`);
+    const j = await r.json(); if (j.code !== "Ok") throw new Error(j.code);
+    const n = pd.punkte.length, d = [], t = [];
+    for (let i = 0; i < n; i++) { d.push([]); t.push([]); for (let k = 0; k < n; k++) {
+      const dd = [j.distances[i][k], j.distances[k][i]].filter(x => x != null), tt = [j.durations[i][k], j.durations[k][i]].filter(x => x != null);
+      d[i].push(dd.length ? Math.round(dd.reduce((a, b) => a + b) / dd.length / 100) / 10 : kmZw(pd.punkte[i], pd.punkte[k]) * 1.3);
+      t[i].push(tt.length ? Math.round(tt.reduce((a, b) => a + b) / tt.length / 60) : kmZw(pd.punkte[i], pd.punkte[k]) * 1.3 / 70 * 60);
+    } }
+    const s = {n, d, t}; strassenCache[pd.key] = s;
+    try { localStorage.setItem(pd.key, JSON.stringify(s)); } catch (e) {}
+    return true;
+  } catch (e) { strassenCache[pd.key + "-fehler"] = true; return false; }
+}
+function tageAufteilen(route, start, H, pd) {
+  const F = MAXFAHRT[H] || H * .65;
+  const tage = []; let tag = {stopps: [], std: 0, km: 0, fahrt: 0}, prev = start, cap = H * .55;
+  const neu = () => { tage.push(tag); tag = {stopps: [], std: 0, km: 0, fahrt: 0}; cap = H; };
+  for (const o of route) {
+    const f = pd.t(prev, o), d = pd.d(prev, o);
+    if (tag.stopps.length && (tag.std + f + o.std > cap || tag.fahrt + f > F)) neu();
+    tag.stopps.push(o); tag.std += f + o.std; tag.fahrt += f; tag.km += d; prev = o;
+  }
+  const f = pd.t(prev, start), d = pd.d(prev, start);
+  if (tag.stopps.length && (tag.std + f > Math.min(cap, H * .65) || tag.fahrt + f > F)) neu();
+  tag.std += f; tag.fahrt += f; tag.km += d; tag.zurueck = true; tage.push(tag);
+  return tage;
+}
+function planen(z, start, D, H, pd) {
+  // Billigste Einfügung: erst Muss-Orte, dann die anderen, jeweils der mit dem kleinsten Umweg, solange die Tage reichen.
+  let route = [];
+  const passt = r => tageAufteilen(r, start, H, pd).length <= D;
+  const kosten = (r, o) => { let best = Infinity, pos = 0; const pts = [start, ...r, start];
+    for (let i = 0; i < pts.length - 1; i++) { const c = pd.t(pts[i], o) + pd.t(o, pts[i + 1]) - pd.t(pts[i], pts[i + 1]); if (c < best) { best = c; pos = i; } }
+    return {c: best + o.std, pos}; };
+  for (const prio of [1, 2, 3]) {
+    const kand = pd.kand.filter(o => o.prio === prio);
+    while (kand.length) {
+      const bew = kand.map(o => ({o, ...kosten(route, o)})).sort((a, b) => a.c - b.c);
+      let genommen = false;
+      for (const b of bew.slice(0, 12)) {
+        const neu = route.slice(); neu.splice(b.pos, 0, b.o);
+        if (passt(neu)) { route = neu; kand.splice(kand.indexOf(b.o), 1); genommen = true; break; }
+      }
+      if (!genommen) break;
+    }
+  }
+  // 2-opt auf der Rundreise
+  const len = r => { let s = 0, p = start; for (const o of r) { s += pd.t(p, o); p = o; } return s + pd.t(p, start); };
+  for (let besser = true, n = 0; besser && n < 40; n++) {
+    besser = false;
+    for (let i = 0; i < route.length - 1; i++) for (let j = i + 1; j < route.length; j++) {
+      const neu = [...route.slice(0, i), ...route.slice(i, j + 1).reverse(), ...route.slice(j + 1)];
+      if (len(neu) < len(route) - 1e-6 && passt(neu)) { route = neu; besser = true; }
+    }
+  }
+  return {route, tage: tageAufteilen(route, start, H, pd), D, H};
+}
+async function zielPlaner(z, st, q) {
+  const P = z.planer, ziel = $("tabinhalt");
+  const hotels = await hotelsLaden(z);
+  if (panel.dataset.tab !== "planer" || panel.dataset.ziel !== z.id) return;
+  if (q.get("tage")) st.tage = Math.min(P.maxTage || 21, Math.max(P.minTage || 2, +q.get("tage") || st.tage));
+  if ([6, 8, 10].includes(+q.get("tempo"))) st.tempo = +q.get("tempo");
+  if (q.get("start")) { const i = P.starts.findIndex(s => s.id === q.get("start")); if (i >= 0) st.start = i; }
+  ziel.innerHTML = `<div class="block" style="display:grid;gap:12px">
+    ${P.starts.length > 1 ? `<label class="feldname">Start und Ziel ${tip("Die Rundreise beginnt und endet hier, zum Beispiel am Flughafen.")}<select id="pstart">${P.starts.map((s, i) => `<option value="${i}">${esc(s.name)}</option>`).join("")}</select></label>` : `<p class="hinweis"><b>Start und Ziel:</b> ${esc(P.starts[0].name)}</p>`}
+    <div class="regler"><label for="ptage">Reisedauer: <b id="ptageW"></b> ${tip("Der Planer wählt so viele Orte, wie in diese Zeit passen. Die wichtigsten Highlights kommen zuerst.")}</label>
+     <input type="range" id="ptage" min="${P.minTage || 3}" max="${P.maxTage || 21}" value="${st.tage}"><div class="skala"><span>${P.minTage || 3}</span><span>${P.maxTage || 21} Tage</span></div></div>
+    <div><div class="feldname zeile" style="margin-bottom:6px">Tempo ${tip("Entspannt: ca. 6 Stunden pro Tag für Fahren und Besichtigen. Normal: ca. 8. Sportlich: ca. 10.")}</div>
+     <div class="seg" id="ptempo" role="group" aria-label="Tempo"><button data-t="6">Entspannt</button><button data-t="8">Normal</button><button data-t="10">Sportlich</button></div></div>
+    <div class="zusammen" id="psumme"></div>
+    <div class="knoepfe"><button class="btn" id="pspeichern">Als Reise speichern</button><button class="btn akzent" id="ppdf">PDF</button><button class="btn sek" id="pteilen">Link teilen</button></div>
+    <p class="hinweis">${esc(P.hinweis || "")} Kilometer und Fahrzeiten kommen aus dem OpenStreetMap-Routing (OSRM), mit 10 % Puffer.</p>
+   </div><div id="ptageListe"></div>`;
+  if ($("pstart")) { $("pstart").value = st.start; $("pstart").onchange = e => { st.start = +e.target.value; neu(true); }; }
+  let plan, pd, linienNr = 0;
+  const start = () => P.starts[st.start] || P.starts[0];
+  const naechste = (pt, n = 3) => hotels.map(h => ({h, d: kmZw(pt, h)})).filter(x => x.d < 40).sort((a, b) => a.d - b.d).slice(0, n);
+  function neu(zoom) {
+    const s = start(); pd = planerDaten(z, s);
+    $("ptageW").textContent = st.tage + " Tage";
+    document.querySelectorAll("#ptempo button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.t === st.tempo));
+    plan = planen(z, s, st.tage, st.tempo, pd);
+    const kmSum = plan.tage.reduce((a, t) => a + t.km, 0), fSum = plan.tage.reduce((a, t) => a + t.fahrt, 0), frei = st.tage - plan.tage.length;
+    $("psumme").innerHTML = `<b>${plan.route.length} Orte in ${plan.tage.length} Tagen</b><br>ca. ${fmtD(kmSum)} · ca. ${Math.round(fSum)} Std. reine Fahrzeit${pd.geladen ? "" : " (vorläufig geschätzt, Straßendaten laden …)"}${frei > 0 ? `<br>${frei} ${frei === 1 ? "Tag" : "Tage"} Puffer für Wetter oder Ausflüge` : ""}`;
+    const ende = plan.tage.length - 1;
+    plan.naechte = [];
+    $("ptageListe").innerHTML = plan.tage.map((t, i) => {
+      const letzter = t.stopps[t.stopps.length - 1], von = i === 0 ? s.name : plan.tage[i - 1].stopps.at(-1)?.name || s.name;
+      let nacht = "";
+      if (i < ende && letzter) {
+        const hs = naechste(letzter); plan.naechte[i] = hs.map(x => x.h);
+        nacht = `<div class="nacht"><b>Übernachten bei ${esc(letzter.name)}</b>${hs.length ? hs.map(x => `<button data-h="${esc(x.h.id)}" class="k${x.h.k}"><i>${KLASSE[x.h.k]}</i> ${esc(x.h.name)} · ${hPreis(z, x.h)} · ${fmtD(x.d)}</button>`).join("") : "Kein Hotel ganz in der Nähe eingetragen, siehe Tab Hotels."}</div>`;
+      }
+      return `<section class="tag"><h3>Tag ${i + 1}<small>${esc(von)} → ${esc(t.zurueck ? s.name : letzter ? letzter.name : s.name)} · ca. ${fmtD(t.km)} · ${stdFmt(t.fahrt)} Fahrt</small></h3>
+       ${t.stopps.length ? "" : `<p class="hinweis">Rückreisetag.</p>`}<ol>${t.stopps.map(o => `<li><button class="wahl" data-ref="${esc(o.ref)}"><span class="thumb">${o.bild ? `<img src="${bildUrl(o.bild, 80)}" alt="" loading="lazy">` : ""}<i style="--c:${katFarbe(o)}"></i></span><span><b>${esc(o.name)}</b><span class="t">${esc(o.region)} · ca. ${stdFmt(o.std)} vor Ort${o.prio === 1 ? " · Highlight" : ""}</span></span></button></li>`).join("")}</ol>
+       ${t.zurueck ? `<p class="hinweis">Zurück nach ${esc(s.name)}.</p>` : ""}${nacht}</section>`;
+    }).join("");
+    karte(zoom);
+  }
+  function karte(zoom) {
+    ebene.clearLayers(); ebene2.clearLayers();
+    const s = start();
+    L.marker([s.lat, s.lng], {title: s.name, icon: L.divIcon({className: "", iconSize: [26, 26], iconAnchor: [13, 13], html: `<div class="npin e">★</div>`})}).bindTooltip(esc(s.name)).addTo(ebene);
+    plan.tage.forEach((t, ti) => t.stopps.forEach(o => L.marker([o.lat, o.lng], {title: o.name, icon: nrIcon(ti + 1)}).bindPopup(() => ortPopup(o), popOpt).addTo(ebene)));
+    (plan.naechte || []).flat().forEach(h => L.marker([h.lat, h.lng], {icon: hIcon(h), title: h.name, zIndexOffset: -100}).bindPopup(() => hotelPopup(z, h), popOpt).addTo(ebene));
+    const pts = [s, ...plan.route, s];
+    const nr = ++linienNr;
+    const ersatz = linie(pts, {color: "#246451", opacity: .6}).addTo(ebene2);
+    if (pts.length > 2) fetch(`${OSRM}/route/v1/driving/${pts.map(p => p.lng.toFixed(5) + "," + p.lat.toFixed(5)).join(";")}?overview=full&geometries=geojson&continue_straight=false`)
+      .then(r => r.json()).then(j => { if (nr !== linienNr || j.code !== "Ok") return; ersatz.remove(); L.polyline(j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]), {color: "#246451", weight: 4, opacity: .85}).addTo(ebene2); }).catch(() => {});
+    ansichtGrenzen = L.latLngBounds(pts.map(p => [p.lat, p.lng]));
+    if (zoom) grenzenZeigen();
+    setLegende(`<span><i class="npin" style="display:inline-grid;width:16px;height:16px;font-size:9px;border-width:1px">3</i>Zahl = Reisetag</span><span><i class="hpin k2" style="border-radius:2px;width:9px;height:9px"></i>Hotel-Vorschlag</span>`);
+  }
+  let tz; $("ptage").oninput = e => { st.tage = +e.target.value; $("ptageW").textContent = st.tage + " Tage"; clearTimeout(tz); tz = setTimeout(() => neu(true), 120); };
+  $("ptempo").onclick = e => { const b = e.target.closest("button"); if (b) { st.tempo = +b.dataset.t; neu(true); } };
+  $("ptageListe").onclick = e => {
+    const h = e.target.closest("[data-h]"); if (h) { const ho = hotels.find(x => x.id === h.dataset.h); map.flyTo([ho.lat, ho.lng], 13, {duration: reduce ? 0 : .8}); map.once("moveend", () => L.popup(popOpt).setLatLng([ho.lat, ho.lng]).setContent(hotelPopup(z, ho)).openOn(map)); return; }
+    const b = e.target.closest("[data-ref]"); if (!b) return; const o = ORTREF[b.dataset.ref];
+    map.flyTo([o.lat, o.lng], Math.max(map.getZoom(), 10), {duration: reduce ? 0 : .8});
+    map.once("moveend", () => L.popup(popOpt).setLatLng([o.lat, o.lng]).setContent(ortPopup(o)).openOn(map));
+    if (mobil()) document.querySelector("main").scrollTo({top: 0, behavior: "smooth"});
+  };
+  $("pspeichern").onclick = () => {
+    const stopps = []; plan.tage.forEach((t, i) => t.stopps.forEach(o => stopps.push({ref: o.ref, tag: i + 1})));
+    const r = neueReise(`${z.name} in ${st.tage} Tagen`, stopps, {start: {name: start().name, lat: start().lat, lng: start().lng}});
+    toast(`Als „${r.name}“ gespeichert.`); location.hash = `#/reise/${r.id}`;
+  };
+  $("pteilen").onclick = () => teilenOderKopieren(`${z.name}: Reiseplan`, basisUrl() + `#/ziel/${z.id}/planer?tage=${st.tage}&tempo=${st.tempo}&start=${encodeURIComponent(start().id || "")}`);
+  $("ppdf").onclick = () => {
+    const s = start();
+    druck(`${z.name} in ${st.tage} Tagen`, `Rundreise ab ${s.name} · ${plan.route.length} Orte · ca. ${fmtD(plan.tage.reduce((a, t) => a + t.km, 0))}`,
+      plan.tage.map((t, i) => ({titel: `Tag ${i + 1} · ca. ${fmtD(t.km)}, ${stdFmt(t.fahrt)} Fahrt`, stopps: t.stopps.map(o => ({info: stoppInfo({ref: o.ref})})), nacht: (plan.naechte[i] || []).map(h => `${h.name} (${hPreis(z, h)})`)})), [s, ...plan.route]);
+  };
+  neu(true);
+  if (await strassenLaden(pd)) { if (panel.dataset.tab === "planer" && panel.dataset.ziel === z.id) neu(false); }
+}
+
+// ================= Eine Reise =================
+function reiseAnsicht(r) {
+  pfad([["Start", "#/"], ["Meine Reisen", "#/reisen"], [r.name]]);
+  const speichern = () => { r.geaendert = Date.now(); rSpeichern(); };
+  const ziele = zielListe();
+  panel.innerHTML = `
+   <div class="reisekopf">
+    <input class="name" id="rname" value="${esc(r.name)}" maxlength="80" aria-label="Name der Reise">
+    <div class="klein" id="rsumme"></div>
+    <div class="knoepfe">
+     <button class="btn akzent" id="rpdf">PDF exportieren</button>
+     <button class="btn" id="rteilen">Mit Freunden teilen</button>
+     ${tip("Der Link enthält die ganze Reise. Wer ihn öffnet, sieht sie und kann sie in die eigenen Reisen übernehmen.", "links")}
+    </div>
+    <div class="knoepfe">
+     <button class="btn sek klein" id="roptim">Reihenfolge optimieren</button>${tip("Sortiert die Orte nach kürzester Strecke. Der erste Ort bleibt der Start.")}
+     <button class="btn sek klein" id="rgmaps">Google Maps</button>
+     <button class="btn sek klein" id="rgpx">GPX</button>${tip("GPX-Datei für Navi-Apps wie OsmAnd, Komoot oder Garmin.")}
+     <button class="btn sek klein" id="rjson">Als Datei sichern</button>
+    </div>
+    <label class="schalter"><input type="checkbox" id="raktiv" ${R.aktiv === r.id ? "checked" : ""}> In diese Reise sammeln (☆ in den Reisezielen) ${tip("Ist der Haken gesetzt, landen Orte, die du in einem Reiseziel mit ☆ markierst, in dieser Reise.")}</label>
+    <textarea id="rnotiz" placeholder="Notizen zur Reise, z. B. Flüge, Mietwagen, Packliste …" aria-label="Notizen zur Reise">${esc(r.notiz || "")}</textarea>
+   </div>
+   <div class="abschnitt">Orte hinzufügen ${tip("Orte aus den Reisezielen sammelst du dort mit ☆. Eigene Orte findest du über die Suche oder per Tipp auf die Karte.", "rechts")}</div>
+   <div class="block" style="display:grid;gap:8px;padding-top:0">
+    <div class="knoepfe">${ziele.map(z => `<a class="btn sek klein" href="#/ziel/${esc(z.id)}" data-sammeln>${esc(z.flagge || "")} ${esc(z.name)} durchstöbern</a>`).join("")}</div>
+    <form id="rsucheForm" class="suche" role="search"><input id="rsuche" class="feld" type="search" placeholder="Eigenen Ort suchen, z. B. Hotel oder Adresse" aria-label="Eigenen Ort suchen" autocomplete="off"></form>
+    <div class="treffer" id="rtreffer"></div>
+    <button class="btn sek klein" id="rklick" type="button">Ort auf der Karte antippen</button>
+   </div>
+   <div class="abschnitt">Stationen <span id="ranz"></span></div>
+   <div id="rstopps"></div>
+   <div class="block"><button class="btn warn klein" id="rdup">Reise duplizieren</button> <button class="btn warn klein" id="rloeschen">Reise löschen</button></div>`;
+  const nach = s => s.ref ? stoppInfo(s) : stoppInfo(s);
+  let nr = 0, linienNr = 0;
+  function zeichnen(zoom) {
+    const liste = r.stopps.map(s => ({s, i: nach(s)})).filter(x => x.i);
+    let summe = 0; const mitTagen = r.stopps.some(s => s.tag);
+    let letzterTag = null; nr = 0;
+    $("rstopps").innerHTML = liste.length ? liste.map((x, k) => {
+      const n = liste[k + 1], d = n ? kmZw(x.i, n.i) : 0; summe += d; const idx = r.stopps.indexOf(x.s);
+      let kopf = "";
+      if (mitTagen && x.s.tag !== letzterTag) { letzterTag = x.s.tag; kopf = `<div class="taglabel">${x.s.tag ? "Tag " + x.s.tag : "Ohne Tag"}</div>`; }
+      return kopf + `<div class="stopp"><span class="nr${x.i.eigen ? " e" : ""}">${k + 1}</span>
+        <span class="thumb">${x.i.bild ? `<img src="${bildUrl(x.i.bild, 100)}" alt="" loading="lazy">` : ""}<i style="--c:${x.i.farbe}"></i></span>
+        <button class="wahl" data-zeige="${k}"><b>${esc(x.i.name)}</b><span class="m">${esc(x.i.meta)}</span></button>
+        <span class="ctl"><button data-hoch="${idx}" ${idx ? "" : "disabled"} aria-label="nach oben" title="Nach oben">↑</button><button data-runter="${idx}" ${idx < r.stopps.length - 1 ? "" : "disabled"} aria-label="nach unten" title="Nach unten">↓</button><button data-weg="${idx}" aria-label="entfernen" title="Entfernen">✕</button></span>
+        <input class="feld notiz" data-notiz="${idx}" value="${esc(x.s.notiz || "")}" placeholder="Notiz …" aria-label="Notiz zu ${esc(x.i.name)}"></div>` + (d ? `<div class="weg">↓ ca. ${fmtD(d)} Luftlinie</div>` : "");
+    }).join("") : `<p class="leer">Noch keine Stationen. Öffne ein Reiseziel und tippe auf ☆, oder füge oben einen eigenen Ort hinzu.</p>`;
+    $("ranz").textContent = liste.length ? `· ${liste.length}` : "";
+    $("rsumme").textContent = liste.length ? `${liste.length} ${liste.length === 1 ? "Ort" : "Orte"} · ca. ${fmtD(summe)} Luftlinie (auf der Straße meist mehr)` : "Noch leer";
+    ["rpdf", "rteilen", "rgmaps", "rgpx"].forEach(b => $(b).disabled = !liste.length);
+    $("roptim").disabled = liste.length < 3;
+    // Karte
+    ebene.clearLayers(); ebene2.clearLayers();
+    liste.forEach((x, k) => {
+      const m = L.marker([x.i.lat, x.i.lng], {title: x.i.name, icon: nrIcon(k + 1, x.i.eigen)});
+      m.bindPopup(() => x.i.ort ? ortPopup(x.i.ort) : `<div class="pop"><h3>${esc(x.i.name)}</h3><div class="k">${esc(x.i.meta)}</div>${x.i.text ? `<p>${esc(x.i.text)}</p>` : ""}<div class="links"><a class="haupt" href="https://www.google.com/maps/dir/?api=1&destination=${x.i.lat},${x.i.lng}" target="_blank" rel="noopener">Route</a></div></div>`, popOpt);
+      m.addTo(ebene); x.m = m;
+    });
+    zeichnen.liste = liste;
+    const pts = liste.map(x => x.i);
+    if (pts.length > 1) {
+      const ersatz = linie(pts).addTo(ebene2), n = ++linienNr;
+      const weit = pts.some((p, i) => i && kmZw(p, pts[i - 1]) > 1500);
+      if (!weit && pts.length <= 60) {
+        clearTimeout(zeichnen.t);
+        zeichnen.t = setTimeout(() => fetch(`${OSRM}/route/v1/driving/${pts.map(p => p.lng.toFixed(5) + "," + p.lat.toFixed(5)).join(";")}?overview=full&geometries=geojson&continue_straight=false`)
+          .then(x => x.json()).then(j => { if (n !== linienNr || j.code !== "Ok") return; ersatz.remove(); L.polyline(j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]), {color: "#F4A55C", weight: 4, opacity: .9}).addTo(ebene2); }).catch(() => {}), 400);
+      }
+    }
+    ansichtGrenzen = pts.length ? L.latLngBounds(pts.map(p => [p.lat, p.lng])) : null;
+    if (zoom) { if (pts.length) grenzenZeigen(null, 11); else grenzenZeigen(zielListe().flatMap(z => z.orte), 5); }
+    setLegende(pts.length ? `<span><i style="background:#246451"></i>Ort aus Reiseziel</span><span><i style="background:#F4A55C"></i>Eigener Ort</span>` : "");
+  }
+  $("rname").oninput = e => { r.name = e.target.value || "Reise"; speichern(); pfad([["Start", "#/"], ["Meine Reisen", "#/reisen"], [r.name]]); };
+  $("rnotiz").oninput = e => { r.notiz = e.target.value; speichern(); };
+  $("raktiv").onchange = e => { R.aktiv = e.target.checked ? r.id : null; rSpeichern(); };
+  panel.querySelectorAll("[data-sammeln]").forEach(a => a.onclick = () => { R.aktiv = r.id; rSpeichern(); });
+  $("rstopps").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.hoch) { const i = +b.dataset.hoch; [r.stopps[i - 1], r.stopps[i]] = [r.stopps[i], r.stopps[i - 1]]; }
+    else if (b.dataset.runter) { const i = +b.dataset.runter; [r.stopps[i + 1], r.stopps[i]] = [r.stopps[i], r.stopps[i + 1]]; }
+    else if (b.dataset.weg) { const [s] = r.stopps.splice(+b.dataset.weg, 1); const i = stoppInfo(s); toast(`„${i ? i.name : "Ort"}“ entfernt.`); }
+    else if (b.dataset.zeige) { const x = zeichnen.liste[+b.dataset.zeige]; map.flyTo([x.i.lat, x.i.lng], Math.max(map.getZoom(), 11), {duration: reduce ? 0 : .8}); map.once("moveend", () => x.m.openPopup()); if (mobil()) document.querySelector("main").scrollTo({top: 0, behavior: "smooth"}); return; }
+    else return;
+    speichern(); zeichnen();
+  };
+  $("rstopps").oninput = e => { const n = e.target.dataset.notiz; if (n != null) { r.stopps[+n].notiz = e.target.value; speichern(); } };
+  $("roptim").onclick = () => {
+    const ok = r.stopps.filter(s => stoppInfo(s)); if (ok.length < 3) return;
+    const ki = s => stoppInfo(s);
+    let p = [ok[0]], rest = ok.slice(1);
+    while (rest.length) { const l = ki(p[p.length - 1]); rest.sort((a, b) => kmZw(l, ki(a)) - kmZw(l, ki(b))); p.push(rest.shift()); }
+    for (let besser = true, n = 0; besser && n < 50; n++) { besser = false;
+      for (let i = 1; i < p.length - 1; i++) for (let j = i + 1; j < p.length; j++) {
+        const vor = kmZw(ki(p[i - 1]), ki(p[i])) + (j < p.length - 1 ? kmZw(ki(p[j]), ki(p[j + 1])) : 0);
+        const nachher = kmZw(ki(p[i - 1]), ki(p[j])) + (j < p.length - 1 ? kmZw(ki(p[i]), ki(p[j + 1])) : 0);
+        if (nachher < vor - 1e-9) { p = [...p.slice(0, i), ...p.slice(i, j + 1).reverse(), ...p.slice(j + 1)]; besser = true; } } }
+    p.forEach(s => delete s.tag);
+    r.stopps = p; speichern(); zeichnen(); toast("Nach kürzester Strecke sortiert. Tage-Einteilung wurde aufgehoben.");
+  };
+  $("rgmaps").onclick = () => { const pts = zeichnen.liste.map(x => x.i).slice(0, 10); window.open("https://www.google.com/maps/dir/" + pts.map(p => `${p.lat},${p.lng}`).join("/"), "_blank", "noopener"); if (zeichnen.liste.length > 10) toast("Google Maps nimmt nur die ersten 10 Orte."); };
+  $("rgpx").onclick = () => {
+    const pts = zeichnen.liste.map(x => x.i), x = s => esc(s);
+    const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Da mal hin" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${x(r.name)}</name></metadata>\n` +
+      pts.map(p => `<wpt lat="${p.lat}" lon="${p.lng}"><name>${x(p.name)}</name><desc>${x(p.text || "")}</desc></wpt>`).join("\n") +
+      `\n<rte><name>${x(r.name)}</name>\n` + pts.map(p => `<rtept lat="${p.lat}" lon="${p.lng}"><name>${x(p.name)}</name></rtept>`).join("\n") + `\n</rte>\n</gpx>\n`;
+    herunterladen(dateiname(r.name) + ".gpx", gpx, "application/gpx+xml");
+  };
+  $("rjson").onclick = () => herunterladen(dateiname(r.name) + ".json", JSON.stringify({app: "damalhin", version: 1, name: r.name, notiz: r.notiz, stopps: r.stopps}, null, 1), "application/json");
+  $("rteilen").onclick = async () => teilenOderKopieren(r.name, basisUrl() + "#/teilen/" + await kodieren(r));
+  $("rpdf").onclick = () => {
+    const liste = zeichnen.liste, mitTagen = r.stopps.some(s => s.tag), gruppen = [];
+    for (const x of liste) { const t = mitTagen ? (x.s.tag ? "Tag " + x.s.tag : "Ohne Tag") : ""; if (!gruppen.length || gruppen.at(-1).titel !== t) gruppen.push({titel: t, stopps: []}); gruppen.at(-1).stopps.push({info: x.i, notiz: x.s.notiz}); }
+    druck(r.name, `${liste.length} Orte`, gruppen, liste.map(x => x.i), r.notiz);
+  };
+  $("rdup").onclick = () => { const k = neueReise(r.name + " (Kopie)", JSON.parse(JSON.stringify(r.stopps)), {notiz: r.notiz}); location.hash = `#/reise/${k.id}`; };
+  $("rloeschen").onclick = e => bestaetigen(e.target, "Wirklich löschen?", () => { R.reisen = R.reisen.filter(x => x !== r); if (R.aktiv === r.id) R.aktiv = R.reisen[0] ? R.reisen[0].id : null; rSpeichern(); toast(`„${r.name}“ gelöscht.`); location.hash = "#/reisen"; });
+  // Eigene Orte: Suche über OpenStreetMap (Nominatim)
+  $("rsucheForm").onsubmit = async e => {
+    e.preventDefault(); const q = $("rsuche").value.trim(); if (!q) return;
+    $("rtreffer").innerHTML = `<p class="klein">Suche …</p>`;
+    try {
+      const j = await (await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=de&q=${encodeURIComponent(q)}`)).json();
+      $("rtreffer").innerHTML = j.length ? j.map((t, i) => `<button type="button" data-t="${i}"><b>${esc(t.name || t.display_name.split(",")[0])}</b><small>${esc(t.display_name)}</small></button>`).join("") : `<p class="klein">Nichts gefunden. Tipp: Ort auf der Karte antippen.</p>`;
+      $("rtreffer").onclick = ev => { const b = ev.target.closest("[data-t]"); if (!b) return; const t = j[+b.dataset.t];
+        eigenHinzu({name: t.name || t.display_name.split(",")[0], lat: +(+t.lat).toFixed(5), lng: +(+t.lon).toFixed(5), adresse: t.display_name.split(",").slice(1, 3).join(",").trim()}); $("rtreffer").innerHTML = ""; $("rsuche").value = ""; };
+    } catch (err) { $("rtreffer").innerHTML = `<p class="klein">Die Suche ist gerade nicht erreichbar. Tipp: Ort auf der Karte antippen.</p>`; }
+  };
+  function eigenHinzu(e) { r.stopps.push({eigen: Object.assign({id: uid(), text: ""}, e)}); speichern(); zeichnen(true); toast(`„${e.name}“ hinzugefügt.`); }
+  let klickAn = false;
+  const klick = ev => {
+    if (!klickAn) return; klickAn = false; document.documentElement.classList.remove("klickmodus"); $("rklick").textContent = "Ort auf der Karte antippen";
+    const ll = ev.latlng.wrap();
+    const pop = L.popup(popOpt).setLatLng(ll).setContent(`<form class="pop" id="eigenForm"><h3>Eigener Ort</h3><div class="eingabe"><input class="feld" name="n" placeholder="Name" required maxlength="80" aria-label="Name"><textarea name="t" placeholder="Beschreibung (optional)" aria-label="Beschreibung"></textarea></div><div class="links"><button class="haupt" type="submit">Hinzufügen</button></div></form>`).openOn(map);
+    setTimeout(() => { const f = $("eigenForm"); if (!f) return; f.n.focus(); f.onsubmit = x => { x.preventDefault(); eigenHinzu({name: f.n.value.trim() || "Eigener Ort", text: f.t.value.trim(), lat: +ll.lat.toFixed(5), lng: +ll.lng.toFixed(5)}); map.closePopup(pop); }; }, 30);
+  };
+  map.on("click", klick);
+  aufraeumen = () => map.off("click", klick);
+  $("rklick").onclick = () => { klickAn = !klickAn; document.documentElement.classList.toggle("klickmodus", klickAn); $("rklick").textContent = klickAn ? "Jetzt auf die Karte tippen … (abbrechen)" : "Ort auf der Karte antippen"; if (klickAn && mobil()) document.querySelector("main").scrollTo({top: 0, behavior: "smooth"}); };
+  zeichnen(true);
+}
+
+// ================= Teilen per Link =================
+const b64 = {
+  aus: bytes => { let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); },
+  ein: str => { const s = atob(str.replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(s, c => c.charCodeAt(0)); }
+};
+async function kodieren(r) {
+  const daten = {n: r.name, no: r.notiz || undefined, s: r.stopps.map(s => s.ref ? (s.notiz || s.tag ? [s.ref, s.notiz || "", s.tag || 0] : s.ref) : {e: [s.eigen.name, s.eigen.lat, s.eigen.lng, s.eigen.text || "", s.eigen.adresse || ""], no: s.notiz || undefined, t: s.tag || undefined})};
+  const roh = new TextEncoder().encode(JSON.stringify(daten));
+  if (window.CompressionStream) try {
+    const z = await new Response(new Blob([roh]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer();
+    return "z" + b64.aus(new Uint8Array(z));
+  } catch (e) {}
+  return "j" + b64.aus(roh);
+}
+async function dekodieren(code) {
+  let bytes = b64.ein(code.slice(1));
+  if (code[0] === "z") bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  const d = JSON.parse(new TextDecoder().decode(bytes));
+  return {name: String(d.n || "Geteilte Reise").slice(0, 80), notiz: String(d.no || "").slice(0, 5000), stopps: (d.s || []).map(s => {
+    if (typeof s === "string") return {ref: s};
+    if (Array.isArray(s)) return {ref: String(s[0]), notiz: String(s[1] || ""), tag: +s[2] || undefined};
+    if (s && Array.isArray(s.e) && isFinite(s.e[1]) && isFinite(s.e[2])) return {eigen: {id: uid(), name: String(s.e[0] || "Ort").slice(0, 80), lat: +s.e[1], lng: +s.e[2], text: String(s.e[3] || "").slice(0, 2000), adresse: String(s.e[4] || "").slice(0, 200)}, notiz: String(s.no || ""), tag: +s.t || undefined};
+    return null;
+  }).filter(s => s && stoppInfo(s))};
+}
+async function teilenAnsicht(code) {
+  pfad([["Start", "#/"], ["Geteilte Reise"]]);
+  let r;
+  try { r = await dekodieren(code); } catch (e) { panel.innerHTML = `<div class="titel"><h1>Link ungültig</h1><p>Dieser Reise-Link ist beschädigt oder unvollständig. Bitte den Link noch einmal kopieren.</p></div>`; return; }
+  const liste = r.stopps.map(stoppInfo);
+  panel.innerHTML = `<div class="titel"><h1>${esc(r.name)}</h1><p>Jemand hat diese Reise mit dir geteilt: ${liste.length} Orte. ${tip("Übernimm die Reise in deine eigenen Reisen, um sie zu bearbeiten, als PDF zu sichern oder weiterzuteilen.")}</p></div>
+   <div class="block knoepfe"><button class="btn" id="tuebernehmen">In meine Reisen übernehmen</button></div>
+   ${r.notiz ? `<div class="block"><div class="zusammen">${esc(r.notiz).replace(/\n/g, "<br>")}</div></div>` : ""}
+   <div>${liste.map((i, k) => `<div class="stopp"><span class="nr${i.eigen ? " e" : ""}">${k + 1}</span><span class="thumb">${i.bild ? `<img src="${bildUrl(i.bild, 100)}" alt="" loading="lazy">` : ""}<i style="--c:${i.farbe}"></i></span><span class="wahl"><b>${esc(i.name)}</b><span class="m">${esc(i.meta)}</span></span><span></span>${r.stopps[k].notiz ? `<span class="klein" style="grid-column:3/5">${esc(r.stopps[k].notiz)}</span>` : ""}</div>`).join("")}</div>`;
+  $("tuebernehmen").onclick = () => { const n = neueReise(r.name, r.stopps, {notiz: r.notiz}); toast("Reise übernommen."); location.hash = `#/reise/${n.id}`; };
+  liste.forEach((i, k) => L.marker([i.lat, i.lng], {icon: nrIcon(k + 1, i.eigen), title: i.name}).bindPopup(() => i.ort ? ortPopup(i.ort) : `<div class="pop"><h3>${esc(i.name)}</h3><p>${esc(i.text)}</p></div>`, popOpt).addTo(ebene));
+  if (liste.length > 1) linie(liste).addTo(ebene2);
+  grenzenZeigen(liste, 11);
+}
+
+// ================= PDF-Export (Druckdialog → „Als PDF sichern“) =================
+let vorDruck = null;
+function druck(titel, unter, gruppen, punkte, notiz) {
+  map.closePopup();
+  const heute = new Date().toLocaleDateString("de-DE", {day: "numeric", month: "long", year: "numeric"});
+  let n = 0; const fotos = [];
+  $("druckkopf").innerHTML = `<div class="dk"><img src="brand/logo-light.svg" alt="damalhin"><div><h1>${esc(titel)}</h1><p>${esc(unter)} · erstellt am ${heute}</p></div></div>`;
+  $("druck").innerHTML = `${notiz ? `<p class="notiz">${esc(notiz).replace(/\n/g, "<br>")}</p>` : ""}` +
+   gruppen.map(g => `${g.titel ? `<h2>${esc(g.titel)}</h2>` : ""}<ol>${g.stopps.map(s => { const i = s.info; n++; if (i.bild) fotos.push(i.bild);
+     return `<li><span class="nr${i.eigen ? " e" : ""}">${n}</span><div><h3>${esc(i.name)}</h3><p class="m">${esc(i.meta)}${i.ziel ? " · " + esc(i.ziel) : ""} · GPS ${i.lat.toFixed(5)}, ${i.lng.toFixed(5)}</p>${i.text ? `<p>${esc(i.text)}</p>` : ""}${i.tipp ? `<p><b>Tipp:</b> ${esc(i.tipp)}</p>` : ""}${s.notiz ? `<p class="notiz">${esc(s.notiz)}</p>` : ""}</div>${i.bild ? `<img src="${bildUrl(i.bild, 400)}" alt="">` : "<span></span>"}</li>`; }).join("")}</ol>${g.nacht && g.nacht.length ? `<p class="m">Übernachten, Vorschläge: ${g.nacht.map(esc).join(" · ")}</p>` : ""}`).join("") +
+   `<p class="q">Erstellt mit Da mal hin. Karte © OpenStreetMap-Mitwirkende. Fotos: Wikimedia Commons – ${[...new Set(fotos.map(b => `${b[1]} (${b[2]})`))].map(esc).join(", ")}.</p>`;
+  const el = $("karte"); vorDruck = el.style.cssText;
+  el.style.cssText = "height:110mm;width:182mm";
+  map.invalidateSize();
+  if (punkte.length) map.fitBounds(L.latLngBounds(punkte.map(p => [p.lat, p.lng])), {padding: [24, 24], maxZoom: 12, animate: false});
+  let fertig = false;
+  const los = () => { if (fertig) return; fertig = true; window.print(); };
+  const bilder = [...$("druck").querySelectorAll("img")].map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r; })).filter(Boolean);
+  Promise.all([new Promise(r => basis.once("load", () => setTimeout(r, 300))), ...bilder]).then(los);
+  setTimeout(los, 5000);
+  toast("Im Druckdialog „Als PDF sichern“ wählen.", 5000);
+}
+addEventListener("afterprint", () => { if (vorDruck === null) return; $("karte").style.cssText = vorDruck; vorDruck = null; setTimeout(() => { map.invalidateSize(); grenzenZeigen(); }, 60); });
+
+// ================= Einstellungen-Dialog =================
+function einstAnwenden() {
+  const h = document.documentElement;
+  if (E.theme === "system") delete h.dataset.theme; else h.dataset.theme = E.theme;
+  h.classList.toggle("ohne-hilfe", !E.hilfe);
+  if (E.karteDunkel) h.dataset.karteDunkel = ""; else delete h.dataset.karteDunkel;
+  karteStil();
+}
+const dlg = $("einstellungen"), form = dlg.querySelector("form");
+$("einstKnopf").onclick = () => {
+  form.theme.value = E.theme; form.karte.value = E.karte; form.einheit.value = E.einheit; form.hilfe.checked = E.hilfe; form.karteDunkel.checked = E.karteDunkel;
+  $("einstMeldung").textContent = ""; dlg.showModal();
+};
+form.addEventListener("change", e => {
+  const n = e.target.name; if (!n) return;
+  E[n] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+  einstSpeichern(); einstAnwenden();
+  if (n === "einheit") { aktuelleAnsicht = ""; route(); }
+});
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+$("themaKnopf").onclick = () => { E.theme = dunkel() ? "light" : "dark"; einstSpeichern(); einstAnwenden(); toast(E.theme === "dark" ? "Dunkler Modus" : "Heller Modus", 1500); };
+$("sichern").onclick = () => herunterladen(`damalhin-sicherung-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({app: "damalhin", version: 1, ...R}, null, 1), "application/json");
+$("laden").onchange = async e => {
+  try { const j = JSON.parse(await e.target.files[0].text()); const liste = (j.reisen || [j]).filter(r => r && Array.isArray(r.stopps));
+    const vorhanden = new Set(R.reisen.map(r => r.id));
+    for (const r of liste) { if (!r.id || vorhanden.has(r.id)) r.id = uid(); r.name = String(r.name || "Reise"); R.reisen.push(r); }
+    rSpeichern(); $("einstMeldung").textContent = `${liste.length} ${liste.length === 1 ? "Reise" : "Reisen"} geladen.`; aktuelleAnsicht = ""; route();
+  } catch (err) { $("einstMeldung").textContent = "Die Datei konnte nicht gelesen werden."; }
+  e.target.value = "";
+};
+$("allesLoeschen").onclick = e => bestaetigen(e.target, "Wirklich alle löschen?", () => { R = {reisen: [], aktiv: null}; rSpeichern(); $("einstMeldung").textContent = "Alle Reisen gelöscht."; aktuelleAnsicht = ""; route(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (E.theme === "system" && aktuelleAnsicht === "") route(); });
+
+// ================= Start =================
+einstAnwenden();
+rSpeichern();
+(async () => {
+  try { await ladeSkript("ziele/ziele.js"); } catch (e) {}
+  await Promise.all((window.DMH_ZIELE || []).map(id => ladeSkript(`ziele/${id}/ziel.js`).catch(() => console.warn("Reiseziel fehlt:", id))));
+  addEventListener("hashchange", route);
+  route();
+})();
+})();

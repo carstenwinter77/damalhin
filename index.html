@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Da mal hin – besondere Orte, geteilte Entdeckungen</title>
+<meta name="description" content="Da mal hin: Reiseführer für Island, Florida und mehr. Orte und Geheimtipps auf interaktiven OpenStreetMap-Karten, Hotels, Reiseplaner, eigene Reisen anlegen, mit Freunden teilen und als PDF sichern.">
+<meta property="og:title" content="Da mal hin">
+<meta property="og:description" content="Besondere Orte. Geteilte Entdeckungen.">
+<meta property="og:image" content="social/share-light.png">
+<script>
+// Theme vor dem ersten Zeichnen setzen, damit nichts aufblitzt
+try { const t = JSON.parse(localStorage.getItem("dmh-einstellungen") || "{}").theme; if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="icon" type="image/svg+xml" href="icons/favicon-light.svg" data-dh-favicon data-light="icons/favicon-light.svg" data-dark="icons/favicon-dark.svg">
+<link rel="alternate icon" href="icons/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FAF9F4" data-dh-theme-color>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="brand/theme.css">
+<link rel="stylesheet" href="app/app.css">
+</head>
+<body>
+<header class="kopf">
+ <a href="#/" class="marke" aria-label="Da mal hin – Startseite">
+  <img src="brand/logo-light.svg" alt="damalhin" class="logo" data-dh-logo data-light="brand/logo-light.svg" data-dark="brand/logo-dark.svg">
+  <img src="brand/symbol-light.svg" alt="" class="symbol" data-dh-logo data-light="brand/symbol-light.svg" data-dark="brand/symbol-dark.svg">
+ </a>
+ <nav class="pfad" id="pfad" aria-label="Brotkrumen"></nav>
+ <div class="kopf-rechts">
+  <a class="knopf-icon" href="#/reisen" title="Meine Reisen" aria-label="Meine Reisen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg><span class="zahl" id="reisenZahl"></span></a>
+  <button class="knopf-icon" id="themaKnopf" title="Hell / Dunkel umschalten" aria-label="Hell oder dunkel umschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A8.5 8.5 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5Z"/></svg></button>
+  <button class="knopf-icon" id="einstKnopf" title="Einstellungen" aria-label="Einstellungen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+ </div>
+</header>
+<section id="druckkopf" aria-hidden="true"></section>
+<main id="haupt">
+ <aside id="panel" aria-live="polite"></aside>
+ <div id="karte" role="region" aria-label="Interaktive Karte"></div>
+</main>
+<section id="druck" aria-hidden="true"></section>
+
+<dialog id="einstellungen" aria-labelledby="einstTitel">
+ <form method="dialog" class="dlg">
+  <div class="dlg-kopf"><h2 id="einstTitel">Einstellungen</h2><button class="knopf-icon" value="zu" aria-label="Schließen">✕</button></div>
+  <fieldset>
+   <legend>Darstellung <span class="tip" tabindex="0" role="note" aria-label="Hilfe"><span>Hell, Dunkel oder automatisch wie dein Gerät. Die Einstellung gilt nur in diesem Browser.</span></span></legend>
+   <div class="seg" role="radiogroup" aria-label="Darstellung">
+    <label><input type="radio" name="theme" value="system"> Automatisch</label>
+    <label><input type="radio" name="theme" value="light"> Hell</label>
+    <label><input type="radio" name="theme" value="dark"> Dunkel</label>
+   </div>
+  </fieldset>
+  <fieldset>
+   <legend>Karte <span class="tip" tabindex="0" role="note" aria-label="Hilfe"><span>Straßenkarte und topografische Karte kommen von OpenStreetMap. Mit Mausrad, zwei Fingern oder den Knöpfen + und − zoomst du.</span></span></legend>
+   <div class="seg" role="radiogroup" aria-label="Kartenstil">
+    <label><input type="radio" name="karte" value="strasse"> Straßenkarte</label>
+    <label><input type="radio" name="karte" value="topo"> Topografisch</label>
+   </div>
+   <label class="schalter"><input type="checkbox" name="karteDunkel"> Karte im Dunkelmodus abdunkeln</label>
+  </fieldset>
+  <fieldset>
+   <legend>Entfernungen <span class="tip" tabindex="0" role="note" aria-label="Hilfe"><span>Für die USA sind Meilen oft praktischer. 1 Meile sind etwa 1,6 Kilometer.</span></span></legend>
+   <div class="seg" role="radiogroup" aria-label="Einheit">
+    <label><input type="radio" name="einheit" value="km"> Kilometer</label>
+    <label><input type="radio" name="einheit" value="mi"> Meilen</label>
+   </div>
+  </fieldset>
+  <fieldset>
+   <legend>Hilfe</legend>
+   <label class="schalter"><input type="checkbox" name="hilfe"> Fragezeichen-Hilfen anzeigen</label>
+  </fieldset>
+  <fieldset>
+   <legend>Meine Daten <span class="tip" tabindex="0" role="note" aria-label="Hilfe"><span>Deine Reisen liegen nur in diesem Browser. Mit einer Sicherung nimmst du sie auf ein anderes Gerät mit.</span></span></legend>
+   <div class="knoepfe">
+    <button type="button" class="btn sek" id="sichern">Sicherung herunterladen</button>
+    <label class="btn sek">Sicherung laden<input type="file" id="laden" accept="application/json,.json" hidden></label>
+    <button type="button" class="btn warn" id="allesLoeschen">Alle Reisen löschen</button>
+   </div>
+   <p class="meldung" id="einstMeldung" role="status"></p>
+  </fieldset>
+  <p class="klein">Da mal hin · Karten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende · Fotos: Wikimedia Commons · Routen: OSRM</p>
+ </form>
+</dialog>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="brand/theme-assets.js" type="module"></script>
+<script src="app/app.js"></script>
+</body>
+</html>

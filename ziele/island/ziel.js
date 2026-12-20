@@ -1,0 +1,1888 @@
+// Reiseziel Island für Da mal hin. Format siehe CLAUDE.md.
+DMH.ziel({
+ "id": "island",
+ "name": "Island",
+ "land": "Island",
+ "flagge": "🇮🇸",
+ "untertitel": "Wasserfälle, Hot Pots, Gletscher und Geheimtipps rund um die Ringstraße",
+ "hotelAnzahl": 302,
+ "zentrum": [
+  64.9,
+  -18.6
+ ],
+ "zoom": 6,
+ "waehrung": "EUR",
+ "einheit": "km",
+ "titelbild": "skogafoss",
+ "eigenLabel": "Unsere Liste 2018",
+ "kategorien": {
+  "wasserfall": {
+   "name": "Wasserfälle",
+   "c": "#2e6fdb"
+  },
+  "baden": {
+   "name": "Baden & Hot Pots",
+   "c": "#d6336c"
+  },
+  "natur": {
+   "name": "Natur & Landschaft",
+   "c": "#1b998b"
+  },
+  "gletscher": {
+   "name": "Gletscher & Eis",
+   "c": "#3bb3d6"
+  },
+  "geothermie": {
+   "name": "Geothermie",
+   "c": "#e8890c"
+  },
+  "vulkan": {
+   "name": "Vulkane & Lava",
+   "c": "#8f3a1c"
+  },
+  "tiere": {
+   "name": "Tiere",
+   "c": "#5c940d"
+  },
+  "kultur": {
+   "name": "Orte & Kultur",
+   "c": "#a61e4d"
+  },
+  "schlafen": {
+   "name": "Übernachten",
+   "c": "#7048e8"
+  },
+  "versorgung": {
+   "name": "Einkaufen & Tanken",
+   "c": "#868e96"
+  },
+  "anreise": {
+   "name": "Anreise",
+   "c": "#343a40"
+  }
+ },
+ "regionen": [
+  "Reykjavík & Südwesten",
+  "Reykjanes & Ankunft",
+  "Golden Circle",
+  "Þjórsárdalur & Hochland",
+  "Südküste",
+  "Vík & Umgebung",
+  "Skaftafell",
+  "Jökulsárlón & Höfn",
+  "Ostfjorde",
+  "Mývatn & Nordosten",
+  "Norden",
+  "Westfjorde",
+  "Westen & Snæfellsnes"
+ ],
+ "planer": {
+  "starts": [
+   {
+    "id": "kef",
+    "name": "Flughafen Keflavík",
+    "lat": 63.985,
+    "lng": -22.605
+   }
+  ],
+  "minTage": 3,
+  "maxTage": 21,
+  "standardTage": 7,
+  "kmh": 70,
+  "umwegFaktor": 1.3,
+  "hinweis": "Rundreise ab Flughafen Keflavík mit Mietwagen. Hochlandziele mit F-Straßen plant der Planer nicht ein.",
+  "hotelHinweis": "Geschätzte Richtwerte pro Nacht im Doppelzimmer in der Hochsaison (Juni bis August). Im Winter oft 30–40 % günstiger."
+ },
+ "quellen": "Orte: eigene Google-Maps-Liste „2018 – Islandroute“ plus ergänzte Highlights. Hotels: © OpenStreetMap-Mitwirkende (ODbL), Stand Dezember 2026. Fotos: Wikimedia Commons.",
+ "orte": [
+  {
+   "id": "hallgrimskirkja",
+   "name": "Hallgrímskirkja",
+   "lat": 64.1418,
+   "lng": -21.92671,
+   "kat": "kultur",
+   "region": "Reykjavík & Südwesten",
+   "text": "Die markante Kirche über Reykjavík. Vom Turm (mit Aufzug) blickt man über die bunten Dächer der Stadt.",
+   "prio": 1,
+   "std": 1,
+   "bild": [
+    "Hallgrímskirkja,_Reykjavík,_Iceland,_20230506_1701_5380.jpg",
+    "Jakub Hałun",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "harpa",
+   "name": "Harpa",
+   "lat": 64.15043,
+   "lng": -21.93285,
+   "kat": "kultur",
+   "region": "Reykjavík & Südwesten",
+   "text": "Konzerthaus am Hafen mit Glasfassade aus Waben. Drinnen frei zugänglich, schön bei Abendlicht.",
+   "prio": 2,
+   "std": 0.5,
+   "bild": [
+    "View_of_Reykjavik_with_Harpa_from_ferry_to_Viðey_island_2.jpg",
+    "Slawojar",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "sky-lagoon",
+   "name": "Sky Lagoon",
+   "lat": 64.11647,
+   "lng": -21.94644,
+   "kat": "baden",
+   "region": "Reykjavík & Südwesten",
+   "text": "Infinity-Lagune am Meer in Kópavogur, mit siebenstufigem Sauna-Ritual. Vorher buchen.",
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Sky_Lagoon_Exterior.jpg",
+    "Laurenmcl",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "hvammsvik",
+   "name": "Hvammsvík Hot Springs",
+   "lat": 64.37008,
+   "lng": -21.57329,
+   "kat": "baden",
+   "region": "Reykjavík & Südwesten",
+   "text": "Heiße Becken direkt am Fjordufer im Hvalfjörður, mit Ebbe und Flut. Ruhiger als die großen Lagunen. Buchung nötig.",
+   "geheim": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Hvalfjörður_II.jpg",
+    "Sonja Pieper",
+    "CC BY-SA 2.0",
+    "Hvalfjörður"
+   ]
+  },
+  {
+   "id": "glymur",
+   "name": "Glymur",
+   "lat": 64.39081,
+   "lng": -21.25146,
+   "kat": "wasserfall",
+   "region": "Reykjavík & Südwesten",
+   "text": "Einer der höchsten Wasserfälle Islands. Rundweg rund 3 bis 4 Stunden, mit Flussdurchquerung auf einem Baumstamm (nur im Sommer).",
+   "geheim": true,
+   "prio": 3,
+   "std": 4,
+   "bild": [
+    "Glymur_waterfall-pjt.jpg",
+    "Pjt56",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "keflavik",
+   "name": "Flughafen Keflavík",
+   "lat": 63.98149,
+   "lng": -22.62819,
+   "kat": "anreise",
+   "region": "Reykjanes & Ankunft",
+   "text": "Ankunft und Abflug. Mietwagen- und Camper-Verleiher sitzen meist ein paar Minuten entfernt und holen per Shuttle ab.",
+   "eigen": true,
+   "bild": [
+    "Keflavík_International_Airport_terminal_viewed_from_tarmac.jpg",
+    "APK",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "base-hotel",
+   "name": "Base Hotel",
+   "lat": 63.97525,
+   "lng": -22.57606,
+   "kat": "schlafen",
+   "region": "Reykjanes & Ankunft",
+   "text": "Einfaches Hotel auf dem früheren US-Stützpunkt Ásbrú, wenige Minuten vom Flughafen. Praktisch bei später Ankunft oder frühem Rückflug.",
+   "eigen": true,
+   "bild": [
+    "Ásbrú.jpg",
+    "Steinninn",
+    "CC BY 4.0",
+    "Ásbrú"
+   ]
+  },
+  {
+   "id": "happy-campers",
+   "name": "Happy Campers",
+   "lat": 63.97042,
+   "lng": -22.50996,
+   "kat": "anreise",
+   "region": "Reykjanes & Ankunft",
+   "text": "Camper-Vermietung in Reykjanesbær, nahe am Flughafen.",
+   "eigen": true,
+   "bild": [
+    "201708_Keflavík_01.jpg",
+    "Ziko van Dijk",
+    "CC BY-SA 4.0",
+    "Keflavík"
+   ]
+  },
+  {
+   "id": "bonus",
+   "name": "Bónus",
+   "lat": 63.97264,
+   "lng": -22.54353,
+   "kat": "versorgung",
+   "region": "Reykjanes & Ankunft",
+   "text": "Discount-Supermarkt mit dem Schweinchen-Logo. Gut, um vor der Tour die Vorräte aufzufüllen.",
+   "eigen": true,
+   "bild": [
+    "17-08-05-Supermarkt-Bonus-Keflavik-RalfR-DSC_2603.jpg",
+    "Ralf Roletschek",
+    "GFDL 1.2",
+    "Bónus in Keflavík"
+   ]
+  },
+  {
+   "id": "orkan",
+   "name": "Orkan",
+   "lat": 63.97263,
+   "lng": -22.54275,
+   "kat": "versorgung",
+   "region": "Reykjanes & Ankunft",
+   "text": "Günstige Tankstelle direkt neben Bónus.",
+   "eigen": true,
+   "bild": [
+    "Reykjanesbær_2023_(175814).jpg",
+    "Eysteinn Guðni Guðnason",
+    "CC BY-SA 4.0",
+    "Reykjanesbær"
+   ]
+  },
+  {
+   "id": "bruecke",
+   "name": "Brücke zwischen den Kontinenten",
+   "lat": 63.86832,
+   "lng": -22.67552,
+   "kat": "natur",
+   "region": "Reykjanes & Ankunft",
+   "text": "Kleine Fußgängerbrücke über eine Spalte zwischen der nordamerikanischen und der eurasischen Platte. Kurzer Stopp auf der Halbinsel Reykjanes.",
+   "eigen": true,
+   "prio": 3,
+   "std": 0.3,
+   "bild": [
+    "Bridge_Between_Continents_Iceland_Travel_Photography_(132467725).jpeg",
+    "Giuseppe Milo",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "krysuvik",
+   "name": "Krýsuvík",
+   "lat": 63.89575,
+   "lng": -22.05236,
+   "kat": "geothermie",
+   "region": "Reykjanes & Ankunft",
+   "text": "Geothermalgebiet mit brodelnden Schlammtöpfen und dampfenden Hängen (Seltún), auf Holzstegen begehbar. Riecht kräftig nach Schwefel.",
+   "eigen": true,
+   "prio": 2,
+   "std": 1,
+   "bild": [
+    "Krýsuvík-Seltún_geothermal_field_on_2019-07-08_photo_6.jpg",
+    "Alexander Grebenkov",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "engjahver",
+   "name": "Engjahver",
+   "lat": 63.88944,
+   "lng": -22.03222,
+   "kat": "geothermie",
+   "region": "Reykjanes & Ankunft",
+   "text": "Heiße Quelle im Gebiet von Krýsuvík.",
+   "geheim": true,
+   "eigen": true,
+   "prio": 3,
+   "std": 0.3,
+   "bild": [
+    "Krýsuvík-Seltún_geothermal_field_on_2019-07-08_photo_8.jpg",
+    "Alexander Grebenkov",
+    "CC BY 3.0",
+    "Geothermalfeld Krýsuvík-Seltún"
+   ]
+  },
+  {
+   "id": "gigvatnsvatn",
+   "name": "Gígvatnsvatn",
+   "lat": 63.88456,
+   "lng": -22.05483,
+   "kat": "vulkan",
+   "region": "Reykjanes & Ankunft",
+   "text": "Kleiner Kratersee bei Krýsuvík.",
+   "geheim": true,
+   "eigen": true,
+   "prio": 3,
+   "std": 0.3,
+   "bild": [
+    "Grænavatn,_Krýsuvík,_Iceland,_20230506_1029_5313.jpg",
+    "Jakub Hałun",
+    "CC BY-SA 4.0",
+    "Grænavatn bei Krýsuvík"
+   ]
+  },
+  {
+   "id": "arnarvatn",
+   "name": "Arnarvatn",
+   "lat": 63.90279,
+   "lng": -22.06884,
+   "kat": "natur",
+   "region": "Reykjanes & Ankunft",
+   "text": "Kleiner See im Geothermalgebiet von Krýsuvík.",
+   "geheim": true,
+   "eigen": true,
+   "prio": 3,
+   "std": 0.3,
+   "bild": [
+    "Lake_Kleifarvatn,_Iceland_(41495264840).jpg",
+    "Joe deSousa",
+    "CC0",
+    "Kleifarvatn, in der Nähe"
+   ]
+  },
+  {
+   "id": "blue-lagoon",
+   "name": "Blaue Lagune",
+   "lat": 63.88005,
+   "lng": -22.44935,
+   "kat": "baden",
+   "region": "Reykjanes & Ankunft",
+   "text": "Das bekannteste Thermalbad Islands im Lavafeld, nah am Flughafen. Teuer und voll, aber gut für den ersten oder letzten Tag. Nur mit Buchung.",
+   "prio": 2,
+   "std": 2.5,
+   "bild": [
+    "Blue_Lagoon_with_Þorbjörn,_Iceland,_20230430_1626_3692.jpg",
+    "Jakub Hałun",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "gunnuhver",
+   "name": "Gunnuhver",
+   "lat": 63.81944,
+   "lng": -22.68418,
+   "kat": "geothermie",
+   "region": "Reykjanes & Ankunft",
+   "text": "Größter Schlammpott Islands, dampft kräftig. Holzstege, kostenlos.",
+   "prio": 3,
+   "std": 0.5,
+   "bild": [
+    "Gunnuhver_Geothermal_Area,_Iceland,_20230430_1336_3611.jpg",
+    "Jakub Hałun",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "brimketill",
+   "name": "Brimketill",
+   "lat": 63.81915,
+   "lng": -22.60601,
+   "kat": "natur",
+   "region": "Reykjanes & Ankunft",
+   "text": "Natürliches Becken in der Lavaküste, in das die Brandung schlägt. Bei Sturm spektakulär, baden nicht möglich.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.3,
+   "bild": [
+    "Brimketill,_Iceland,_20230506_1112_5330.jpg",
+    "Jakub Hałun",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "reykjadalur",
+   "name": "Reykjadalur",
+   "lat": 64.0244,
+   "lng": -21.2116,
+   "kat": "baden",
+   "region": "Golden Circle",
+   "text": "Warmer Fluss zum Baden im Tal oberhalb von Hveragerði. Etwa eine Stunde Wanderung pro Richtung, Holzstege und Sichtschutz am Bach.",
+   "prio": 3,
+   "std": 3,
+   "bild": [
+    "Bathing_in_hot_mountain_river_Ölfusdalur_(14602797348).jpg",
+    "VillageHero from Ulm, Germany",
+    "CC BY-SA 2.0",
+    "Baden im warmen Fluss"
+   ]
+  },
+  {
+   "id": "thingvellir",
+   "name": "Þingvellir",
+   "lat": 64.2591,
+   "lng": -21.12125,
+   "kat": "natur",
+   "region": "Golden Circle",
+   "text": "Nationalpark in der Grabenzone zwischen den Kontinentalplatten und Ort des ersten Parlaments (930). Spaziergang durch die Almannagjá-Schlucht.",
+   "prio": 1,
+   "std": 1.5,
+   "bild": [
+    "Almannagjá_gorge_at_Þingvellir_National_Park.jpg",
+    "Olga Ernst",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "silfra",
+   "name": "Silfra",
+   "lat": 64.25519,
+   "lng": -21.11694,
+   "kat": "natur",
+   "region": "Golden Circle",
+   "text": "Glasklare Spalte zwischen den Kontinenten zum Schnorcheln oder Tauchen im Trockenanzug. Nur mit Anbieter.",
+   "prio": 3,
+   "std": 0.5,
+   "bild": [
+    "Silfra_waters.jpg",
+    "Delahanty",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "geysir",
+   "name": "Geysir & Strokkur",
+   "lat": 64.3127,
+   "lng": -20.30077,
+   "kat": "geothermie",
+   "region": "Golden Circle",
+   "text": "Strokkur bricht etwa alle 5 bis 10 Minuten aus. Der namensgebende Große Geysir daneben ist meist ruhig.",
+   "prio": 1,
+   "std": 1,
+   "bild": [
+    "Strokkur_geyser_eruption,_close-up_view.jpg",
+    "Andreas Tille",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "gullfoss",
+   "name": "Gullfoss",
+   "lat": 64.32661,
+   "lng": -20.12168,
+   "kat": "wasserfall",
+   "region": "Golden Circle",
+   "text": "Zweistufiger Wasserfall, der in eine enge Schlucht stürzt. Obere und untere Aussichtspunkte.",
+   "prio": 1,
+   "std": 1,
+   "bild": [
+    "Gullfoss,_Suðurland,_Islandia,_2014-08-16,_DD_119.JPG",
+    "Diego Delso",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "kerid",
+   "name": "Kerið",
+   "lat": 64.04096,
+   "lng": -20.88461,
+   "kat": "natur",
+   "region": "Golden Circle",
+   "text": "Kratersee mit roten Wänden und türkisem Wasser. Rundweg um den Rand, kleiner Eintritt.",
+   "prio": 2,
+   "std": 0.5,
+   "bild": [
+    "At_the_shore_of_Kerið_crater_lake.jpg",
+    "Alexander Grebenkov",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "bruarfoss",
+   "name": "Brúarfoss",
+   "lat": 64.26424,
+   "lng": -20.51587,
+   "kat": "wasserfall",
+   "region": "Golden Circle",
+   "text": "Kleiner Wasserfall in leuchtendem Blau. Vom offiziellen Parkplatz rund 30 bis 40 Minuten zu Fuß.",
+   "geheim": true,
+   "prio": 2,
+   "std": 1,
+   "bild": [
+    "Brúarfoss,_2026_06.jpg",
+    "Syrio",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "secret-lagoon",
+   "name": "Secret Lagoon (Gamla laugin)",
+   "lat": 64.13719,
+   "lng": -20.30902,
+   "kat": "baden",
+   "region": "Golden Circle",
+   "text": "Ältestes Schwimmbad Islands in Flúðir, natürlich warm, mit kleinem Geysir nebenan. Entspannter als die großen Bäder.",
+   "prio": 2,
+   "std": 1.5,
+   "bild": [
+    "Flúðir_01b.jpg",
+    "Christian Bickel (fingalo), bearbeitet von Bff",
+    "CC BY-SA 2.0 de",
+    "Flúðir"
+   ]
+  },
+  {
+   "id": "hrunalaug",
+   "name": "Hrunalaug",
+   "lat": 64.13281,
+   "lng": -20.25514,
+   "kat": "baden",
+   "region": "Golden Circle",
+   "text": "Kleine, rustikale heiße Quelle mit Grashütte auf Privatgrund nahe Flúðir. Kleiner Eintritt, gegen Abend am ruhigsten.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.5,
+   "bild": [
+    "Flúðir_01.jpg",
+    "Christian Bickel (fingalo)",
+    "CC BY-SA 2.0 de",
+    "Flúðir, in der Nähe"
+   ]
+  },
+  {
+   "id": "fontana",
+   "name": "Laugarvatn Fontana",
+   "lat": 64.2146,
+   "lng": -20.73021,
+   "kat": "baden",
+   "region": "Golden Circle",
+   "text": "Thermalbad am See Laugarvatn mit Dampfbädern über heißen Quellen. Es gibt ein Brot, das im heißen Boden gebacken wird.",
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Die_Lava_Bäckerei_in_Laugarvatn_Fontana._02.jpg",
+    "Holger Uwe Schmitt",
+    "CC BY-SA 4.0",
+    "Brot backen im heißen Sand"
+   ]
+  },
+  {
+   "id": "faxi",
+   "name": "Faxi",
+   "lat": 64.22511,
+   "lng": -20.3365,
+   "kat": "wasserfall",
+   "region": "Golden Circle",
+   "text": "Breiter, niedriger Wasserfall mit Lachstreppe, kurz von der Straße. Fast immer wenig los.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.3,
+   "bild": [
+    "Faxifoss-Waterfall-Iceland.jpg",
+    "Acediscovery",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "hjalparfoss",
+   "name": "Hjálparfoss",
+   "lat": 64.11587,
+   "lng": -19.84978,
+   "kat": "wasserfall",
+   "region": "Þjórsárdalur & Hochland",
+   "text": "Doppelwasserfall zwischen Basaltsäulen im Þjórsárdalur, Parkplatz direkt davor.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.5,
+   "bild": [
+    "Hjálparfoss,_Iceland,_20230501_1148_3883.jpg",
+    "Jakub Hałun",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "gjain",
+   "name": "Gjáin",
+   "lat": 64.15018,
+   "lng": -19.73626,
+   "kat": "natur",
+   "region": "Þjórsárdalur & Hochland",
+   "text": "Grüne Schlucht mit kleinen Wasserfällen und Lavaformationen, wie aus einem Märchen. Über eine Schotterpiste erreichbar.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.75,
+   "bild": [
+    "Valle_di_Gjáin_-_Fiume_Rauðá_02.jpg",
+    "Syrio",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "haifoss",
+   "name": "Háifoss",
+   "lat": 64.20792,
+   "lng": -19.68699,
+   "kat": "wasserfall",
+   "region": "Þjórsárdalur & Hochland",
+   "text": "Über 100 Meter hoher Wasserfall neben dem Granni. Zufahrt über eine holprige Piste, besser mit Allrad.",
+   "prio": 3,
+   "std": 1,
+   "bild": [
+    "Háifoss_03.jpg",
+    "Syrio",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "landmannalaugar",
+   "name": "Landmannalaugar",
+   "lat": 63.99051,
+   "lng": -19.06049,
+   "kat": "baden",
+   "region": "Þjórsárdalur & Hochland",
+   "text": "Bunte Rhyolithberge, Lavafelder und ein natürlicher warmer Bach zum Baden. Nur im Sommer, über F-Straßen mit Allrad oder per Bus.",
+   "bild": [
+    "Landmannalaugar_in_summer_2009_(13).jpg",
+    "Chmee2/Valtameri",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "thorsmork",
+   "name": "Þórsmörk",
+   "lat": 63.68668,
+   "lng": -19.521,
+   "kat": "natur",
+   "region": "Þjórsárdalur & Hochland",
+   "text": "Grünes Tal zwischen drei Gletschern. Mehrere Furten, daher nur mit Hochlandbus oder Super-Jeep.",
+   "bild": [
+    "Þórsmörk.jpeg",
+    "Andreas Tille",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "hveravellir",
+   "name": "Hveravellir",
+   "lat": 64.86676,
+   "lng": -19.55327,
+   "kat": "baden",
+   "region": "Þjórsárdalur & Hochland",
+   "text": "Geothermalgebiet mitten im Hochland an der Kjölur-Route (F35), mit natürlichem Badebecken an der Hütte. Nur im Sommer.",
+   "geheim": true,
+   "bild": [
+    "Hveravellir_02.jpg",
+    "Christian Bickel (fingalo)",
+    "CC BY-SA 2.0 de"
+   ]
+  },
+  {
+   "id": "kerlingarfjoll",
+   "name": "Kerlingarfjöll",
+   "lat": 64.62757,
+   "lng": -19.29554,
+   "kat": "geothermie",
+   "region": "Þjórsárdalur & Hochland",
+   "text": "Bunte, dampfende Berge im Hochland, z. B. das Tal Hveradalir. Über die F35, nur im Sommer.",
+   "geheim": true,
+   "bild": [
+    "Hveradalir_10.jpg",
+    "Syrio",
+    "CC BY-SA 4.0",
+    "Hveradalir in den Kerlingarfjöll"
+   ]
+  },
+  {
+   "id": "stokkseyri",
+   "name": "Stokkseyri Camping",
+   "lat": 63.83633,
+   "lng": -21.0544,
+   "kat": "schlafen",
+   "region": "Südküste",
+   "text": "Campingplatz im Küstenort Stokkseyri.",
+   "eigen": true,
+   "bild": [
+    "Stokkseyri.jpg",
+    "Hans Birger Nilsen",
+    "CC BY-SA 2.0"
+   ]
+  },
+  {
+   "id": "urridafoss",
+   "name": "Urriðafoss",
+   "lat": 63.92461,
+   "lng": -20.67219,
+   "kat": "wasserfall",
+   "region": "Südküste",
+   "text": "Breiter Wasserfall der Þjórsá, nur ein kurzer Abstecher von der Ringstraße und meist kaum besucht.",
+   "geheim": true,
+   "eigen": true,
+   "prio": 3,
+   "std": 0.3,
+   "bild": [
+    "Urriðafoss_waterfall_08.jpg",
+    "Netha Hussain",
+    "CC0"
+   ]
+  },
+  {
+   "id": "seljalandsfoss",
+   "name": "Seljalandsfoss",
+   "lat": 63.61562,
+   "lng": -19.98857,
+   "kat": "wasserfall",
+   "region": "Südküste",
+   "text": "Man kann hinter dem Wasserfall entlanggehen. Regenjacke mitnehmen. Ein paar Minuten weiter liegt der versteckte Gljúfrabúi in einer Felsspalte.",
+   "eigen": true,
+   "prio": 1,
+   "std": 1,
+   "bild": [
+    "Seljalandsfoss_Waterfall,_Iceland,_20240720_1500_3096.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "eyjafjallajokull",
+   "name": "Eyjafjallajökull Erupts",
+   "lat": 63.54289,
+   "lng": -19.66778,
+   "kat": "vulkan",
+   "region": "Südküste",
+   "text": "Besucherzentrum am Hof Þorvaldseyri mit Film über den Ausbruch 2010, direkt unter dem Vulkan.",
+   "eigen": true,
+   "prio": 3,
+   "std": 0.75,
+   "bild": [
+    "Eyjafjallajökull,2008.JPG",
+    "Bromr",
+    "CC BY-SA 3.0",
+    "Eyjafjallajökull"
+   ]
+  },
+  {
+   "id": "seljavellir",
+   "name": "Seljavallalaug",
+   "lat": 63.56616,
+   "lng": -19.60641,
+   "kat": "baden",
+   "region": "Südküste",
+   "text": "Altes, in den Hang gebautes Freibad mit warmem Quellwasser. Vom Parkplatz rund 20 Minuten zu Fuß. Keine Aufsicht, einfache Umkleide.",
+   "geheim": true,
+   "eigen": true,
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Seljavallalaug.JPG",
+    "Óðinn",
+    "CC BY-SA 2.5 ca"
+   ]
+  },
+  {
+   "id": "skogafoss",
+   "name": "Skógafoss",
+   "lat": 63.53202,
+   "lng": -19.51128,
+   "kat": "wasserfall",
+   "region": "Südküste",
+   "text": "Rund 60 Meter hoher Wasserfall. Eine Treppe führt nach oben zum Aussichtspunkt und zum Wanderweg entlang der Skógá.",
+   "eigen": true,
+   "prio": 1,
+   "std": 1,
+   "bild": [
+    "Skógafoss_Waterfall,_Iceland,_20240720_1330_2993.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "gljufrabui",
+   "name": "Gljúfrabúi",
+   "lat": 63.62076,
+   "lng": -19.98634,
+   "kat": "wasserfall",
+   "region": "Südküste",
+   "text": "Versteckt in einer Felsspalte neben Seljalandsfoss. Man watet durch den Bach hinein, wasserfeste Schuhe helfen.",
+   "geheim": true,
+   "prio": 2,
+   "std": 0.5,
+   "bild": [
+    "Gljúfrabúi-pjt1.jpg",
+    "Pjt56",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "nauthusagil",
+   "name": "Nauthúsagil",
+   "lat": 63.6496,
+   "lng": -19.7955,
+   "kat": "natur",
+   "region": "Südküste",
+   "text": "Enge, moosige Schlucht mit Wasserfall am Ende. Man klettert über Steine und Seile durch den Bach.",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "bild": [
+    "Nauthúsagil_10.jpg",
+    "Syrio",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "kvernufoss",
+   "name": "Kvernufoss",
+   "lat": 63.52869,
+   "lng": -19.48051,
+   "kat": "wasserfall",
+   "region": "Südküste",
+   "text": "Wenige Minuten von Skógafoss entfernt, aber kaum besucht. Man kann hinter den Wasserfall gehen.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.75,
+   "bild": [
+    "Kvernufoss_02.jpg",
+    "Syrio",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "solheimajokull",
+   "name": "Sólheimajökull",
+   "lat": 63.5306,
+   "lng": -19.3698,
+   "kat": "gletscher",
+   "region": "Südküste",
+   "text": "Gletscherzunge, die man vom Parkplatz in 20 Minuten erreicht. Aufs Eis nur mit geführter Tour.",
+   "prio": 2,
+   "std": 1,
+   "bild": [
+    "Sólheimajökull_-_DSC_0413.jpg",
+    "Tadeusz Hare",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "flugzeugwrack",
+   "name": "Flugzeugwrack Sólheimasandur",
+   "lat": 63.4591,
+   "lng": -19.3647,
+   "kat": "natur",
+   "region": "Südküste",
+   "text": "Wrack einer US-Navy-Maschine von 1973 im schwarzen Sand. Rund 45 Minuten zu Fuß pro Richtung, es gibt auch einen Shuttle.",
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Sólheimasandur_Plane_Wreck,_South_Iceland_(37872346766).jpg",
+    "sikeri",
+    "CC BY 2.0"
+   ]
+  },
+  {
+   "id": "reynisfjara",
+   "name": "Reynisfjara",
+   "lat": 63.40574,
+   "lng": -19.07162,
+   "kat": "natur",
+   "region": "Vík & Umgebung",
+   "text": "Schwarzer Sandstrand mit Basaltsäulen und den Felsnadeln Reynisdrangar. Achtung: unberechenbare Wellen, Abstand zum Wasser halten.",
+   "eigen": true,
+   "prio": 1,
+   "std": 1,
+   "bild": [
+    "Reynisfjara_and_Reynisdrangar,_Iceland.jpg",
+    "Martin Falbisoner",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "vik-camping",
+   "name": "Vík Camping",
+   "lat": 63.41929,
+   "lng": -18.99554,
+   "kat": "schlafen",
+   "region": "Vík & Umgebung",
+   "text": "Campingplatz am Ortsrand von Vík, unter den grünen Hängen.",
+   "eigen": true,
+   "bild": [
+    "Church_in_Vík_í_Mýrdal.jpg",
+    "Kevstan",
+    "CC BY-SA 4.0",
+    "Kirche von Vík"
+   ]
+  },
+  {
+   "id": "kjarval",
+   "name": "Kjarval",
+   "lat": 63.41752,
+   "lng": -18.99994,
+   "kat": "versorgung",
+   "region": "Vík & Umgebung",
+   "text": "Supermarkt in Vík.",
+   "eigen": true,
+   "bild": [
+    "Vík_í_Mýrdal_campsite_and_Víkurkirkja_at_night,_July_2019.jpg",
+    "Alexander Grebenkov",
+    "CC BY 3.0",
+    "Vík bei Nacht"
+   ]
+  },
+  {
+   "id": "thakgil",
+   "name": "Þakgil",
+   "lat": 63.53094,
+   "lng": -18.88874,
+   "kat": "schlafen",
+   "region": "Vík & Umgebung",
+   "text": "Campingplatz in einem Tal nördlich von Vík, über eine Schotterpiste erreichbar. Gegessen wird in einer Höhle. Wanderwege mit Blick auf den Mýrdalsjökull.",
+   "geheim": true,
+   "eigen": true,
+   "bild": [
+    "Þakgil_Canyon_Campsite,_Iceland_-_Eric_Marchese.jpg",
+    "Eric Marchese",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "eldhraun",
+   "name": "Eldhraun (Moos-Lavafeld)",
+   "lat": 63.74581,
+   "lng": -18.15959,
+   "kat": "natur",
+   "region": "Vík & Umgebung",
+   "text": "Riesiges, dick mit Moos bewachsenes Lavafeld an der Ringstraße. Am Rastplatz gibt es einen kurzen Weg. Bitte nicht aufs Moos treten, es wächst Jahrzehnte.",
+   "geheim": true,
+   "eigen": true,
+   "prio": 3,
+   "std": 0.3,
+   "bild": [
+    "Fascinating_moss_ground_-_Iceland_-_panoramio.jpg",
+    "diego_cue",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "dyrholaey",
+   "name": "Dyrhólaey",
+   "lat": 63.40296,
+   "lng": -19.12716,
+   "kat": "tiere",
+   "region": "Vík & Umgebung",
+   "text": "Felsbogen und Leuchtturm über dem Meer. Im Sommer brüten hier Papageitaucher. Bester Blick auf Reynisfjara.",
+   "prio": 1,
+   "std": 1,
+   "bild": [
+    "Dyrhólaey_Peninsula,_Iceland,_20240720_1019_2885.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "fjadrargljufur",
+   "name": "Fjaðrárgljúfur",
+   "lat": 63.7712,
+   "lng": -18.17144,
+   "kat": "natur",
+   "region": "Vík & Umgebung",
+   "text": "Moosgrüne, gewundene Schlucht mit Pfad am oberen Rand. Wird bei Nässe zum Schutz manchmal gesperrt.",
+   "prio": 1,
+   "std": 1,
+   "bild": [
+    "Fjaðrárgljúfur_01.jpg",
+    "Syrio",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "skaftafell-camping",
+   "name": "Skaftafell Camping",
+   "lat": 64.01553,
+   "lng": -16.97162,
+   "kat": "schlafen",
+   "region": "Skaftafell",
+   "text": "Großer Campingplatz am Besucherzentrum des Vatnajökull-Nationalparks. Ausgangspunkt für die Wanderungen.",
+   "eigen": true,
+   "bild": [
+    "View_from_Skaftafell_National_Park_July_2014_-4.jpg",
+    "Martin Falbisoner",
+    "CC BY-SA 4.0",
+    "Blick über Skaftafell"
+   ]
+  },
+  {
+   "id": "svartifoss",
+   "name": "Svartifoss",
+   "lat": 64.02753,
+   "lng": -16.97531,
+   "kat": "wasserfall",
+   "region": "Skaftafell",
+   "text": "Wasserfall vor schwarzen Basaltsäulen. Vom Besucherzentrum etwa 45 Minuten zu Fuß bergauf.",
+   "eigen": true,
+   "prio": 1,
+   "std": 2,
+   "bild": [
+    "038_Svartifoss_waterfall_(Iceland)_Photo_by_Giles_Laurent.jpg",
+    "Giles Laurent",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "pin-svartifoss",
+   "name": "Pin am Wanderweg bei Svartifoss",
+   "lat": 64.02782,
+   "lng": -16.98228,
+   "kat": "natur",
+   "region": "Skaftafell",
+   "text": "Eigener Pin ohne Namen, westlich von Svartifoss.",
+   "eigen": true,
+   "bild": [
+    "Svartifoss_July_2014.JPG",
+    "Martin Falbisoner",
+    "CC BY-SA 4.0",
+    "Svartifoss, gleich nebenan"
+   ]
+  },
+  {
+   "id": "pin-skaftafell-ost",
+   "name": "Pin östlich von Skaftafell",
+   "lat": 64.03069,
+   "lng": -16.93816,
+   "kat": "natur",
+   "region": "Skaftafell",
+   "text": "Eigener Pin ohne Namen, Richtung Gletscherzunge Skaftafellsjökull.",
+   "eigen": true,
+   "bild": [
+    "Skaftafellsjökull_panorama.jpg",
+    "Óðinn",
+    "CC BY-SA 2.5 ca",
+    "Skaftafellsjökull"
+   ]
+  },
+  {
+   "id": "svinafellsjokull",
+   "name": "Svínafellsjökull",
+   "lat": 64.008,
+   "lng": -16.8738,
+   "kat": "gletscher",
+   "region": "Skaftafell",
+   "text": "Gletscherzunge mit zerklüftetem Eis, nah an der Ringstraße. Kurzer Weg zum Aussichtspunkt.",
+   "geheim": true,
+   "prio": 2,
+   "std": 0.75,
+   "bild": [
+    "Svínafellsjökull_01.jpg",
+    "Syrio",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "jokulsarlon",
+   "name": "Jökulsárlón",
+   "lat": 64.07845,
+   "lng": -16.23055,
+   "kat": "gletscher",
+   "region": "Jökulsárlón & Höfn",
+   "text": "Gletscherlagune mit treibenden Eisbergen, oft mit Robben. Bootstouren starten direkt am Parkplatz.",
+   "eigen": true,
+   "prio": 1,
+   "std": 1.5,
+   "bild": [
+    "Jökulsárlón,_Iceland,_20240719_1143_2545.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "diamond-beach",
+   "name": "Diamond Beach",
+   "lat": 64.04217,
+   "lng": -16.18118,
+   "kat": "natur",
+   "region": "Jökulsárlón & Höfn",
+   "text": "Gegenüber der Lagune: Eisbrocken liegen glitzernd auf dem schwarzen Strand. Schön im Morgen- oder Abendlicht.",
+   "eigen": true,
+   "prio": 1,
+   "std": 0.75,
+   "bild": [
+    "Diamond_beach_iceland_.jpg",
+    "Ashleyatnyu",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "haukafell",
+   "name": "Haukafell Campground",
+   "lat": 64.34542,
+   "lng": -15.5027,
+   "kat": "schlafen",
+   "region": "Jökulsárlón & Höfn",
+   "text": "Kleiner, ruhiger Platz im Wald am Fuß des Vatnajökull, mit Wegen Richtung Gletscherzunge Fláajökull.",
+   "geheim": true,
+   "eigen": true,
+   "bild": [
+    "Blick_von_der_Ringstraße_auf_den_Fláajökull_2011.jpg",
+    "JøMa",
+    "CC BY-SA 3.0",
+    "Gletscher Fláajökull"
+   ]
+  },
+  {
+   "id": "hoffell",
+   "name": "Hoffell Hot Tubs",
+   "lat": 64.39688,
+   "lng": -15.34398,
+   "kat": "baden",
+   "region": "Jökulsárlón & Höfn",
+   "text": "Einfache heiße Wannen mit Blick Richtung Gletscher Hoffellsjökull, nördlich von Höfn.",
+   "geheim": true,
+   "eigen": true,
+   "prio": 3,
+   "std": 1,
+   "bild": [
+    "HOF-Hoffellsjokull-GO.JPG",
+    "Gummao",
+    "CC BY-SA 3.0",
+    "Gletscher Hoffellsjökull"
+   ]
+  },
+  {
+   "id": "olis-hofn",
+   "name": "Olís Hornafjörður",
+   "lat": 64.25554,
+   "lng": -15.20891,
+   "kat": "versorgung",
+   "region": "Jökulsárlón & Höfn",
+   "text": "Tankstelle in Höfn.",
+   "eigen": true,
+   "bild": [
+    "Hofn_-_harbour_and_mountains.jpg",
+    "Bernard McManus",
+    "CC BY 2.0",
+    "Hafen von Höfn"
+   ]
+  },
+  {
+   "id": "netto-hofn",
+   "name": "Nettó",
+   "lat": 64.25256,
+   "lng": -15.21273,
+   "kat": "versorgung",
+   "region": "Jökulsárlón & Höfn",
+   "text": "Supermarkt in Höfn. Letzte größere Einkaufsmöglichkeit vor den Ostfjorden.",
+   "eigen": true,
+   "bild": [
+    "Höfn_Iceland.jpg",
+    "Diego Cupolo",
+    "CC BY 2.0",
+    "Höfn"
+   ]
+  },
+  {
+   "id": "fjallsarlon",
+   "name": "Fjallsárlón",
+   "lat": 64.0153,
+   "lng": -16.3797,
+   "kat": "gletscher",
+   "region": "Jökulsárlón & Höfn",
+   "text": "Kleinere Gletscherlagune kurz vor Jökulsárlón, mit Eis direkt vor der Gletscherwand. Deutlich ruhiger.",
+   "geheim": true,
+   "prio": 2,
+   "std": 0.75,
+   "bild": [
+    "Fjallsárlón_glacier_lake,_Iceland,_20240719_1720_2774.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "mulagljufur",
+   "name": "Múlagljúfur",
+   "lat": 63.98918,
+   "lng": -16.46942,
+   "kat": "natur",
+   "region": "Jökulsárlón & Höfn",
+   "text": "Tiefe Schlucht mit zwei Wasserfällen und Blick bis zum Gletscher. Ungeschilderter Pfad, rund 1,5 Stunden pro Richtung.",
+   "geheim": true,
+   "prio": 3,
+   "std": 2.5,
+   "bild": [
+    "Múlagljúfur_03.jpg",
+    "Syrio",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "stokksnes",
+   "name": "Stokksnes & Vestrahorn",
+   "lat": 64.2477,
+   "lng": -14.9787,
+   "kat": "natur",
+   "region": "Jökulsárlón & Höfn",
+   "text": "Zackiger Berg über schwarzen Dünen, eines der bekanntesten Fotomotive. Kleiner Eintritt am Café Viking.",
+   "prio": 2,
+   "std": 1.5,
+   "bild": [
+    "Vestrahorn_and_Stokksnes_beach_in_Iceland.jpg",
+    "Daniel Oberhaus",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "hengifoss",
+   "name": "Hengifoss",
+   "lat": 65.09518,
+   "lng": -14.88955,
+   "kat": "wasserfall",
+   "region": "Ostfjorde",
+   "text": "Wasserfall vor rot gestreiften Felswänden. Aufstieg etwa eine Stunde, unterwegs der Basaltfall Litlanesfoss.",
+   "prio": 2,
+   "std": 2,
+   "bild": [
+    "Hengifoss_2009_close_gg.jpg",
+    "Gunnar Gunnarsson",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "studlagil",
+   "name": "Stuðlagil",
+   "lat": 65.16356,
+   "lng": -15.30906,
+   "kat": "natur",
+   "region": "Ostfjorde",
+   "text": "Canyon mit riesigen Basaltsäulen und türkisem Fluss. Der schönste Blick von der Ostseite nach etwa 45 Minuten Wanderung.",
+   "prio": 1,
+   "std": 2,
+   "bild": [
+    "Stuðlagil_Canyon_2.jpg",
+    "Maxim Bilovitskiy",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "seydisfjordur",
+   "name": "Seyðisfjörður",
+   "lat": 65.25985,
+   "lng": -14.0049,
+   "kat": "kultur",
+   "region": "Ostfjorde",
+   "text": "Bunte Holzhäuser und die Regenbogenstraße zur blauen Kirche. Fährhafen der Norröna.",
+   "prio": 2,
+   "std": 1.5,
+   "bild": [
+    "Seyðisfjörður_church_1.jpg",
+    "Saifunny",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "vok",
+   "name": "Vök Baths",
+   "lat": 65.324,
+   "lng": -14.428,
+   "kat": "baden",
+   "region": "Ostfjorde",
+   "text": "Schwimmende Becken im See Urriðavatn bei Egilsstaðir. Das Thermalwasser ist so rein, dass man es trinken kann.",
+   "geheim": true,
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Urriðavatn.jpg",
+    "Steinninn",
+    "CC BY 4.0",
+    "See Urriðavatn"
+   ]
+  },
+  {
+   "id": "hafnarholmi",
+   "name": "Hafnarhólmi",
+   "lat": 65.54247,
+   "lng": -13.75678,
+   "kat": "tiere",
+   "region": "Ostfjorde",
+   "text": "Kleine Insel am Hafen von Borgarfjörður eystri. Von Stegen aus sieht man Papageitaucher aus nächster Nähe (etwa Mitte April bis August).",
+   "geheim": true,
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Fratercula_arctica,_Borgarfjörður_eystri,_Iceland,_20240717_1152_1838.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0",
+    "Papageitaucher in Borgarfjörður eystri"
+   ]
+  },
+  {
+   "id": "dettifoss",
+   "name": "Dettifoss",
+   "lat": 65.81435,
+   "lng": -16.38449,
+   "kat": "wasserfall",
+   "region": "Mývatn & Nordosten",
+   "text": "Wasserreichster Wasserfall Europas, grau und gewaltig. Die Westseite hat die bessere Straße, die Ostseite den besseren Blick.",
+   "prio": 1,
+   "std": 1.5,
+   "bild": [
+    "Dettifoss,_Iceland,_20240716_1500_1531.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "asbyrgi",
+   "name": "Ásbyrgi",
+   "lat": 66.00159,
+   "lng": -16.51223,
+   "kat": "natur",
+   "region": "Mývatn & Nordosten",
+   "text": "Hufeisenförmige Schlucht mit Birkenwald und Teich. Laut Sage der Hufabdruck von Odins Pferd Sleipnir.",
+   "prio": 2,
+   "std": 1.5,
+   "bild": [
+    "Ásbyrgi_6318.JPG",
+    "Hedwig Storch",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "hljodaklettar",
+   "name": "Hljóðaklettar",
+   "lat": 65.94441,
+   "lng": -16.53302,
+   "kat": "natur",
+   "region": "Mývatn & Nordosten",
+   "text": "Bizarre Basaltformationen, deren Säulen in alle Richtungen verlaufen. Rundweg etwa eine Stunde.",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "bild": [
+    "Hljóðaklettar_01.jpg",
+    "Spike",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "husavik",
+   "name": "Húsavík",
+   "lat": 66.04332,
+   "lng": -17.34104,
+   "kat": "tiere",
+   "region": "Mývatn & Nordosten",
+   "text": "Hauptstadt der Walbeobachtung. Touren fahren ab dem Hafen, oft mit Buckelwalen.",
+   "prio": 2,
+   "std": 3,
+   "bild": [
+    "Husavik_Iceland_2005_1.JPG",
+    "Chris 73",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "geosea",
+   "name": "GeoSea",
+   "lat": 66.05262,
+   "lng": -17.36129,
+   "kat": "baden",
+   "region": "Mývatn & Nordosten",
+   "text": "Meerwasserbad auf der Klippe über der Skjálfandi-Bucht, mit Blick auf Berge und manchmal Wale.",
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Lundey_Island_off_Húsavík,_Iceland.jpg",
+    "Theodoreesquires",
+    "CC BY-SA 4.0",
+    "Skjálfandi-Bucht vor Húsavík"
+   ]
+  },
+  {
+   "id": "hverir",
+   "name": "Hverir",
+   "lat": 65.64114,
+   "lng": -16.80918,
+   "kat": "geothermie",
+   "region": "Mývatn & Nordosten",
+   "text": "Marsartige Landschaft mit Fumarolen und blubbernden Schlammtöpfen. Nur auf den Wegen bleiben.",
+   "prio": 1,
+   "std": 0.75,
+   "bild": [
+    "Hverir_Geothermal_Area_Viewed_from_Námafjall_-_2013.08_-_panoramio.jpg",
+    "rheins",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "viti",
+   "name": "Krafla & Víti",
+   "lat": 65.71722,
+   "lng": -16.75403,
+   "kat": "vulkan",
+   "region": "Mývatn & Nordosten",
+   "text": "Explosionskrater mit türkisem See im Vulkangebiet Krafla. Nebenan das Lavafeld Leirhnjúkur mit noch warmem Boden.",
+   "prio": 3,
+   "std": 0.5,
+   "bild": [
+    "Víti_(Krafla).jpg",
+    "Areuland",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "myvatn-baths",
+   "name": "Mývatn Nature Baths",
+   "lat": 65.63046,
+   "lng": -16.8476,
+   "kat": "baden",
+   "region": "Mývatn & Nordosten",
+   "text": "Die nördliche Antwort auf die Blaue Lagune: ruhiger, günstiger, mit Blick über den See.",
+   "prio": 2,
+   "std": 2,
+   "bild": [
+    "Myvatn_Nature_Baths_by_Bruce_McAdam.jpg",
+    "Bruce McAdam",
+    "CC BY-SA 2.0"
+   ]
+  },
+  {
+   "id": "grjotagja",
+   "name": "Grjótagjá",
+   "lat": 65.62641,
+   "lng": -16.88297,
+   "kat": "geothermie",
+   "region": "Mývatn & Nordosten",
+   "text": "Kleine Lavahöhle mit heißem, blauem Wasser, bekannt aus „Game of Thrones“. Baden ist verboten, zu heiß.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.3,
+   "bild": [
+    "Grjótagjá_caves_in_summer_2009_(2).jpg",
+    "Chmee2",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "hverfjall",
+   "name": "Hverfjall",
+   "lat": 65.60518,
+   "lng": -16.87252,
+   "kat": "vulkan",
+   "region": "Mývatn & Nordosten",
+   "text": "Großer Aschekrater, in 20 Minuten bestiegen. Oben ein Rundweg mit Blick über den Mývatn.",
+   "prio": 2,
+   "std": 1,
+   "bild": [
+    "Hverfjall_July_2014.JPG",
+    "Martin Falbisoner",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "dimmuborgir",
+   "name": "Dimmuborgir",
+   "lat": 65.59166,
+   "lng": -16.91274,
+   "kat": "vulkan",
+   "region": "Mývatn & Nordosten",
+   "text": "Labyrinth aus Lavatürmen und Höhlen. Mehrere markierte Rundwege, von 15 Minuten bis 2 Stunden.",
+   "prio": 2,
+   "std": 1,
+   "bild": [
+    "Dimmuborgir,_Iceland,_20240716_1305_1437.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "skutustadagigar",
+   "name": "Skútustaðagígar",
+   "lat": 65.56748,
+   "lng": -17.03513,
+   "kat": "vulkan",
+   "region": "Mývatn & Nordosten",
+   "text": "Pseudokrater am Südufer des Mývatn, mit kurzem Rundweg. Viele Vögel am See.",
+   "prio": 3,
+   "std": 0.5,
+   "bild": [
+    "North_Iceland_Skútustaðagígar.jpg",
+    "JRodSilva",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "godafoss",
+   "name": "Goðafoss",
+   "lat": 65.68282,
+   "lng": -17.55062,
+   "kat": "wasserfall",
+   "region": "Mývatn & Nordosten",
+   "text": "Halbrunder Wasserfall direkt an der Ringstraße. Wege auf beiden Seiten, unten am Ufer am schönsten.",
+   "prio": 1,
+   "std": 0.75,
+   "bild": [
+    "Goðafoss_Waterfall,_Iceland,_20240716_0921_1217.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "aldeyjarfoss",
+   "name": "Aldeyjarfoss",
+   "lat": 65.3664,
+   "lng": -17.337,
+   "kat": "wasserfall",
+   "region": "Mývatn & Nordosten",
+   "text": "Wasserfall zwischen spektakulären Basaltsäulen am Rand des Hochlands. Schotterpiste, im Sommer meist mit normalem Auto machbar.",
+   "geheim": true,
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Aldeyjarfoss.jpg",
+    "Andreas Tille",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "hvitserkur",
+   "name": "Hvítserkur",
+   "lat": 65.60642,
+   "lng": -20.63523,
+   "kat": "natur",
+   "region": "Norden",
+   "text": "Felsen im Meer, der wie ein trinkendes Tier aussieht. Kurzer Abstieg zum Strand, oft Robben in der Nähe.",
+   "geheim": true,
+   "prio": 2,
+   "std": 1,
+   "bild": [
+    "Hvítserkur,_a_basalt_stack_in_northwest_Iceland,_20240715_1124_0834.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "kolugljufur",
+   "name": "Kolugljúfur",
+   "lat": 65.33278,
+   "lng": -20.5701,
+   "kat": "wasserfall",
+   "region": "Norden",
+   "text": "Schlucht mit mehreren Wasserfällen, wenige Minuten von der Straße und meist menschenleer.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.5,
+   "bild": [
+    "Kolugljúfur_(6797788091).jpg",
+    "Arian Zwegers",
+    "CC BY 2.0"
+   ]
+  },
+  {
+   "id": "glaumbaer",
+   "name": "Glaumbær",
+   "lat": 65.61103,
+   "lng": -19.5047,
+   "kat": "kultur",
+   "region": "Norden",
+   "text": "Gut erhaltener Torfhof aus dem 18. und 19. Jahrhundert, heute Freilichtmuseum.",
+   "prio": 3,
+   "std": 1,
+   "bild": [
+    "Turf_houses_in_Glaumbær_open-air_museum,_Iceland,_20240715_1439_0952.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "grettislaug",
+   "name": "Grettislaug",
+   "lat": 65.88223,
+   "lng": -19.73654,
+   "kat": "baden",
+   "region": "Norden",
+   "text": "Zwei heiße Becken direkt am Meer am Ende einer Schotterstraße, mit Blick auf die Insel Drangey.",
+   "geheim": true,
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Grettislaug.JPG",
+    "Bromr",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "dynjandi",
+   "name": "Dynjandi",
+   "lat": 65.73251,
+   "lng": -23.19856,
+   "kat": "wasserfall",
+   "region": "Westfjorde",
+   "text": "Schleierförmiger Wasserfall über mehrere Stufen, das Wahrzeichen der Westfjorde. Weg vorbei an fünf kleineren Fällen.",
+   "prio": 1,
+   "std": 1,
+   "bild": [
+    "Cascada_Dynjandi,_Vestfirðir,_Islandia,_2014-08-14,_DD_133-135_HDR.JPG",
+    "Diego Delso",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "latrabjarg",
+   "name": "Látrabjarg",
+   "lat": 65.50242,
+   "lng": -24.53104,
+   "kat": "tiere",
+   "region": "Westfjorde",
+   "text": "Europas westlichster Punkt und riesige Vogelklippe. Im Sommer sitzen Papageitaucher oft nur Meter entfernt.",
+   "prio": 1,
+   "std": 1.5,
+   "bild": [
+    "Puffin_Latrabjarg_Iceland.jpg",
+    "Boaworm",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "raudasandur",
+   "name": "Rauðasandur",
+   "lat": 65.44563,
+   "lng": -23.96905,
+   "kat": "natur",
+   "region": "Westfjorde",
+   "text": "Kilometerlanger, rötlich-goldener Sandstrand am Ende einer steilen Schotterstraße.",
+   "geheim": true,
+   "prio": 2,
+   "std": 1.5,
+   "bild": [
+    "Rauðasandur,_longest_beach_in_WestFjords_-_panoramio.jpg",
+    "Evgeniy Metyolkin",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "hellulaug",
+   "name": "Hellulaug",
+   "lat": 65.57719,
+   "lng": -23.15954,
+   "kat": "baden",
+   "region": "Westfjorde",
+   "text": "Kleiner Naturpool direkt unterhalb der Straße am Fjord bei Flókalundur. Kostenlos, kaum Infrastruktur.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.75,
+   "bild": [
+    "Hellulaug_20150823_141102.jpg",
+    "Schoschi",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "pollurinn",
+   "name": "Pollurinn",
+   "lat": 65.6352,
+   "lng": -23.8106,
+   "kat": "baden",
+   "region": "Westfjorde",
+   "text": "Drei kleine Hot Pots am Hang über dem Tálknafjörður, mit Umkleide. Kostenlos, Spende erwünscht.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.75,
+   "bild": [
+    "Tálknafjörður_(0910).jpg",
+    "Steinninn",
+    "CC BY 4.0",
+    "Tálknafjörður"
+   ]
+  },
+  {
+   "id": "drangsnes",
+   "name": "Hot Pots Drangsnes",
+   "lat": 65.68863,
+   "lng": -21.44294,
+   "kat": "baden",
+   "region": "Westfjorde",
+   "text": "Drei Becken direkt an der Dorfstraße und am Meer, frei zugänglich. Duschen gegenüber.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.75,
+   "bild": [
+    "Hottubs-Drangsnes.JPG",
+    "Bromr",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "krossneslaug",
+   "name": "Krossneslaug",
+   "lat": 66.05584,
+   "lng": -21.507,
+   "kat": "baden",
+   "region": "Westfjorde",
+   "text": "Freibad am Kieselstrand fast am Ende der Welt in den Strandir. Man schwimmt mit Blick aufs offene Meer.",
+   "geheim": true,
+   "bild": [
+    "Krossneslaug.jpg",
+    "Jóna Þórunn",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "hraunfossar",
+   "name": "Hraunfossar & Barnafoss",
+   "lat": 64.70229,
+   "lng": -20.97917,
+   "kat": "wasserfall",
+   "region": "Westen & Snæfellsnes",
+   "text": "Hunderte kleiner Quellen sprudeln unter einem Lavafeld hervor in den türkisen Fluss. Gleich daneben der wilde Barnafoss.",
+   "prio": 1,
+   "std": 0.75,
+   "bild": [
+    "Hraunfossar,_Iceland,_20240715_0857_0784.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "deildartunguhver",
+   "name": "Deildartunguhver",
+   "lat": 64.66363,
+   "lng": -21.41057,
+   "kat": "geothermie",
+   "region": "Westen & Snæfellsnes",
+   "text": "Wasserreichste heiße Quelle Europas. Daneben liegt das Bad Krauma.",
+   "prio": 2,
+   "std": 0.5,
+   "bild": [
+    "Deildartunguhver_boiling_water.jpg",
+    "Alexander Grebenkov",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "gerduberg",
+   "name": "Gerðuberg",
+   "lat": 64.86063,
+   "lng": -22.36326,
+   "kat": "natur",
+   "region": "Westen & Snæfellsnes",
+   "text": "Lange Wand aus perfekt geformten Basaltsäulen, kurzer Abstecher von der Straße 54.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.5,
+   "bild": [
+    "The_basalt_columns_of_Gerðuberg_on_the_southern_side_of_the_Snæfellsnes_Peninsula,_Iceland.jpg",
+    "The icelandist",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "landbrotalaug",
+   "name": "Landbrotalaug",
+   "lat": 64.8322,
+   "lng": -22.31853,
+   "kat": "baden",
+   "region": "Westen & Snæfellsnes",
+   "text": "Winziger natürlicher Hot Pot für zwei bis drei Personen in einer Wiese. Keinerlei Einrichtungen, bitte nichts hinterlassen.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.75,
+   "bild": [
+    "Basaltformation_Gerðuberg_2011.jpg",
+    "JøMa",
+    "CC BY-SA 3.0",
+    "Gerðuberg, in der Nähe"
+   ]
+  },
+  {
+   "id": "ytri-tunga",
+   "name": "Ytri Tunga",
+   "lat": 64.80697,
+   "lng": -23.07516,
+   "kat": "tiere",
+   "region": "Westen & Snæfellsnes",
+   "text": "Strand, an dem sich oft Seehunde auf den Felsen sonnen. Am besten bei Ebbe.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.5,
+   "bild": [
+    "Harbor_seals,_Ytri_Tunga_Beach,_Iceland,_20240714_1218_1015.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "budakirkja",
+   "name": "Búðakirkja",
+   "lat": 64.82166,
+   "lng": -23.38402,
+   "kat": "kultur",
+   "region": "Westen & Snæfellsnes",
+   "text": "Kleine schwarze Holzkirche allein im Lavafeld Búðahraun.",
+   "prio": 2,
+   "std": 0.5,
+   "bild": [
+    "Búðakirkja,_Iceland,_20230505_1030_5034.jpg",
+    "Jakub Hałun",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "raudfeldsgja",
+   "name": "Rauðfeldsgjá",
+   "lat": 64.79911,
+   "lng": -23.64801,
+   "kat": "natur",
+   "region": "Westen & Snæfellsnes",
+   "text": "Schmale Felsspalte, in die man über Steine im Bach hineinklettern kann.",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.75,
+   "bild": [
+    "Raudfelgljukur_-_Iceland_-_panoramio.jpg",
+    "diego_cue",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "arnarstapi",
+   "name": "Arnarstapi",
+   "lat": 64.76673,
+   "lng": -23.62808,
+   "kat": "natur",
+   "region": "Westen & Snæfellsnes",
+   "text": "Küstenweg mit Basaltbögen und Vogelfelsen nach Hellnar, etwa eine Stunde pro Richtung.",
+   "prio": 1,
+   "std": 1,
+   "bild": [
+    "Arnarstapi,_Iceland,_20240714_1339_1064.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "djupalonssandur",
+   "name": "Djúpalónssandur",
+   "lat": 64.7521,
+   "lng": -23.90322,
+   "kat": "natur",
+   "region": "Westen & Snæfellsnes",
+   "text": "Schwarzer Kieselstrand mit Schiffswrackresten und alten Hebesteinen der Fischer.",
+   "prio": 1,
+   "std": 1,
+   "bild": [
+    "Djúpalónssandur_(14453228065).jpg",
+    "Rob Oo",
+    "CC BY 2.0"
+   ]
+  },
+  {
+   "id": "kirkjufell",
+   "name": "Kirkjufell & Kirkjufellsfoss",
+   "lat": 64.92616,
+   "lng": -23.31236,
+   "kat": "wasserfall",
+   "region": "Westen & Snæfellsnes",
+   "text": "Der wohl meistfotografierte Berg Islands, mit kleinem Wasserfall im Vordergrund.",
+   "prio": 1,
+   "std": 0.75,
+   "bild": [
+    "Kirkjufellsfoss_Kirkjufell_Snæfellsnes_-_panoramio.jpg",
+    "Jon Gretarsson",
+    "CC BY-SA 3.0"
+   ]
+  }
+ ]
+});

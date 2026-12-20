@@ -1,0 +1,5 @@
+/* damalhin: design tokens */
+:root { color-scheme: light; --dh-bg: #FAF9F4; --dh-surface: #FFFFFF; --dh-text: #183D35; --dh-muted: #4F665D; --dh-border: #DCE4DD; --dh-primary: #246451; --dh-on-primary: #FFF7E9; --dh-accent: #F4A55C; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --dh-bg: #111D1A; --dh-surface: #1B2B26; --dh-text: #F1F7F1; --dh-muted: #A5BDB1; --dh-border: #354740; --dh-primary: #80C9AD; --dh-on-primary: #17372D; --dh-accent: #F4A55C; } }
+:root[data-theme="dark"] { color-scheme: dark; --dh-bg: #111D1A; --dh-surface: #1B2B26; --dh-text: #F1F7F1; --dh-muted: #A5BDB1; --dh-border: #354740; --dh-primary: #80C9AD; --dh-on-primary: #17372D; --dh-accent: #F4A55C; }
+:root[data-theme="light"] { color-scheme: light; --dh-bg: #FAF9F4; --dh-surface: #FFFFFF; --dh-text: #183D35; --dh-muted: #4F665D; --dh-border: #DCE4DD; --dh-primary: #246451; --dh-on-primary: #FFF7E9; --dh-accent: #F4A55C; }
