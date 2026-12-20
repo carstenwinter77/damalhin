@@ -1,8 +1,8 @@
 // Da mal hin – Service Worker für die Offline-Nutzung.
-// App-Dateien und Reiseziele: aus dem Speicher, im Hintergrund aktualisiert (beim nächsten Öffnen neu).
+// App-Dateien und Reiseziele: Netz zuerst, nach 3 Sekunden oder offline aus dem Speicher.
 // Kartenkacheln und Fotos: einmal geladen, danach aus dem Speicher. Wetter: Netz zuerst, offline der letzte Stand.
 // Nach Änderungen an App-Dateien VERSION erhöhen.
-const VERSION = "2026-12-20-2";
+const VERSION = "2026-12-20-3";
 const KERN = "dmh-kern-" + VERSION, KACHELN = "dmh-kacheln", BILDER = "dmh-bilder", EXTRA = "dmh-extra";
 const MAX_KACHELN = 6000, MAX_BILDER = 1500;
 const DATEIEN = [
@@ -52,13 +52,17 @@ async function speicherZuerst(req, name, max) {
   return res;
 }
 
-// Sofort aus dem Speicher, im Hintergrund aktualisieren
-async function speicherUndAktualisieren(e, name) {
-  const c = await caches.open(name), hit = await c.match(e.request, {ignoreSearch: e.request.mode === "navigate"});
-  const netz = fetch(e.request).then(res => { if (res.ok) c.put(e.request, res.clone()); return res; });
-  if (hit) { e.waitUntil(netz.catch(() => {})); return hit; }
-  try { return await netz; }
-  catch (err) { if (e.request.mode === "navigate") { const idx = await c.match("index.html"); if (idx) return idx; } throw err; }
+// Netz zuerst (damit neue Reiseziele und Updates sofort da sind). Antwortet das Netz nicht
+// innerhalb von 3 Sekunden oder gar nicht, kommt der gespeicherte Stand; das Netz aktualisiert ihn im Hintergrund.
+async function netzMitZeitlimit(e, name) {
+  const c = await caches.open(name), p = new URL(e.request.url).pathname, nav = e.request.mode === "navigate" && (p.endsWith("/") || p.endsWith("/index.html"));
+  const netz = fetch(e.request).then(res => { if (res.ok) c.put(nav ? "index.html" : e.request, res.clone()); return res; });
+  e.waitUntil(netz.catch(() => {}));
+  const ausSpeicher = async () => (await c.match(e.request, {ignoreSearch: nav})) || (nav ? await c.match("index.html") : undefined);
+  const zeit = new Promise(ok => setTimeout(ok, 3000)).then(ausSpeicher);
+  try { const r = await Promise.race([netz, zeit.then(r => r || netz)]); if (r) return r; } catch (err) {}
+  const r = await ausSpeicher(); if (r) return r;
+  return netz;
 }
 
 // Netz zuerst, offline der letzte Stand
@@ -71,7 +75,7 @@ async function netzZuerst(req, name) {
 self.addEventListener("fetch", e => {
   const req = e.request; if (req.method !== "GET") return;
   const u = new URL(req.url);
-  if (u.origin === location.origin) return e.respondWith(speicherUndAktualisieren(e, KERN));
+  if (u.origin === location.origin) return e.respondWith(netzMitZeitlimit(e, KERN));
   if (/(^|\.)tile\.openstreetmap\.de$|(^|\.)tile\.opentopomap\.org$/.test(u.hostname)) return e.respondWith(speicherZuerst(req, KACHELN, MAX_KACHELN));
   if (u.hostname === "commons.wikimedia.org" && u.pathname.startsWith("/wiki/Special:FilePath/") || u.hostname === "upload.wikimedia.org") return e.respondWith(speicherZuerst(req, BILDER, MAX_BILDER));
   if (u.hostname === "fonts.googleapis.com" || u.hostname === "fonts.gstatic.com") return e.respondWith(speicherZuerst(req, EXTRA, 200));
