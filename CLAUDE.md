@@ -23,12 +23,19 @@ DMH.ziel({
     kmh: 80, umwegFaktor: 1.3,               // Schätzung, bis OSRM-Daten geladen sind
     hinweis: "Text unter dem Planer", hotelHinweis: "Text zu den Hotelpreisen"
   },
+  reisezeit: {                               // beste Reisezeit fürs ganze Ziel (Tab „Reiseinfo“)
+    monate: [6, 7, 8],                       // beste Monate 1 bis 12
+    text: "Ein, zwei Sätze zur besten Reisezeit",
+    hinweise: {"1": "Polarnacht, Nordlichter", "7": "Mitternachtssonne"}   // optional, Schlüssel = Monat
+  },
+  strassen: [{name: "Vegvesen – Verkehrsinfo", url: "https://www.vegvesen.no/trafikk"}],   // offizielle Seiten zu Straßenzustand und Warnungen
   quellen: "Woher die Daten stammen",
   orte: [
     {id: "moraine-lake", name: "Moraine Lake", lat: 51.3217, lng: -116.1860, kat: "natur", region: "Region A",
      text: "Kurzinfo, 1 bis 3 Sätze.", tipp: "optional, eigener Tipp",
      geheim: true,                           // optional: Geheimtipp
      eigen: true,                            // optional: aus der eigenen Liste
+     reisezeit: {monate: [6, 7, 8, 9], text: "F-Straße nur im Sommer offen"},   // optional: wann der Ort gut ist; ohne = ganzjährig
      prio: 1, std: 1.5,                      // für den Planer: 1 Muss, 2 lohnt sich, 3 wenn Zeit ist; Stunden vor Ort
      bild: ["Datei.jpg", "Urheber", "CC BY-SA 4.0", "optionale Bildunterschrift"]}   // Wikimedia-Commons-Dateiname
   ]
@@ -46,10 +53,14 @@ DMH.hotels("kanada", [
 
 4. id in `ziele/ziele.js` eintragen (Reihenfolge = Startseite).
 5. Prüfen: `node tools/pruefen.js` (Pflichtfelder, doppelte ids, Koordinaten, Kategorien, Regionen).
-6. Koordinaten immer mit OpenStreetMap (Nominatim) abgleichen, Fotos nur von Wikimedia Commons mit Urheber und Lizenz.
+6. Wetter braucht keine Daten: die App holt es per Koordinaten von Open-Meteo.
+7. Koordinaten immer mit OpenStreetMap (Nominatim) abgleichen, Fotos nur von Wikimedia Commons mit Urheber und Lizenz.
 
 ## Regeln
 
+- Neue Orte an ein bestehendes Ziel hängen: `node tools/orte-ergaenzen.js <ziel-id> neue-orte.json`.
+- Veröffentlichen: Push auf `main`. Falls Cloudflare den Push nicht baut (Git-Verbindung getrennt), den Bereitstellungs-Hook `claude-update` im Cloudflare-Dashboard auslösen.
+- Offline: `sw.js` speichert App und Daten zwischen. Nach Änderungen an App-Dateien `VERSION` in `sw.js` erhöhen.
 - Ort-ids nie ändern: geteilte Links und gespeicherte Reisen verweisen auf `<ziel-id>:<ort-id>`.
 - Texte kurz und konkret, Deutsch, ohne Werbesprache.
 - Planer-Orte (`prio`) höchstens 200 pro Reiseziel (der Planer fragt OSRM in Gruppen zu 45 Punkten ab, mehr Orte = mehr Anfragen).
