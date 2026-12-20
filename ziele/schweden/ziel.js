@@ -1236,8 +1236,8 @@ DMH.ziel({
   {
    "id": "kosterhavet",
    "name": "Nationalpark Kosterhavet",
-   "lat": 58.8806,
-   "lng": 11.02696,
+   "lat": 58.87138,
+   "lng": 11.1208,
    "kat": "kueste",
    "region": "Göteborg & Westküste",
    "text": "Erster Meeresnationalpark Schwedens rund um die Kosterinseln.",
@@ -1318,7 +1318,12 @@ DMH.ziel({
      8
     ],
     "text": "Juni bis August"
-   }
+   },
+   "bild": [
+    "Sysselbæk,_Klarälven_-_panoramio.jpg",
+    "Carsten Wiehe",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "glaskogen",
@@ -2041,29 +2046,44 @@ DMH.ziel({
   {
    "id": "flughafen-arn",
    "name": "Flughafen Stockholm-Arlanda",
-   "lat": 59.6519,
-   "lng": 17.9186,
+   "lat": 59.64679,
+   "lng": 17.93704,
    "kat": "anreise",
    "region": "Uppland & Mälartal",
-   "text": "Größter Flughafen Schwedens, Arlanda Express in 20 Minuten ins Zentrum."
+   "text": "Größter Flughafen Schwedens, Arlanda Express in 20 Minuten ins Zentrum.",
+   "bild": [
+    "ARNterm2.jpg",
+    "Stefan Sjögren",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "flughafen-got",
    "name": "Flughafen Göteborg-Landvetter",
-   "lat": 57.6688,
-   "lng": 12.2923,
+   "lat": 57.68869,
+   "lng": 12.21902,
    "kat": "anreise",
    "region": "Göteborg & Westküste",
-   "text": "Flughafen 20 km östlich von Göteborg."
+   "text": "Flughafen 20 km östlich von Göteborg.",
+   "bild": [
+    "Landvetter_Air_View.jpg",
+    "Kontrastfoto",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "faehre-trelleborg",
    "name": "Fährhafen Trelleborg",
-   "lat": 55.368,
-   "lng": 13.158,
+   "lat": 55.37592,
+   "lng": 13.14615,
    "kat": "anreise",
    "region": "Skåne",
-   "text": "Fähren aus Rostock, Travemünde und Swinemünde."
+   "text": "Fähren aus Rostock, Travemünde und Swinemünde.",
+   "bild": [
+    "Trelleborg_ferry_terminal_JvmKEAE01911.jpg",
+    "unbekannt",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "flughafen-kiruna",
@@ -2072,13 +2092,18 @@ DMH.ziel({
    "lng": 20.3368,
    "kat": "anreise",
    "region": "Lappland & Norrbotten",
-   "text": "Ausgangspunkt für Lappland, Abisko und das Icehotel."
+   "text": "Ausgangspunkt für Lappland, Abisko und das Icehotel.",
+   "bild": [
+    "Kiruna_flygplats.jpg",
+    "Stahlkocher",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "falsterbo",
    "name": "Falsterbo",
-   "lat": 55.385,
-   "lng": 12.82,
+   "lat": 55.39609,
+   "lng": 12.83717,
    "region": "Skåne",
    "text": "Südwestspitze Schwedens und einer der besten Orte Europas für Greifvogelzug. An guten Tagen im September ziehen tausende Greifvögel über die Landzunge.",
    "tipp": "Bei Nordwestwind sind die Zahlen am höchsten. Die Zählstation am Nabben ist morgens besetzt.",
@@ -2095,13 +2120,18 @@ DMH.ziel({
    },
    "prio": 2,
    "std": 3,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Falsterbo_Flommen_Luftaufnahme_(2021).jpg",
+    "HaSe",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "hornborgasjon",
    "name": "Hornborgasjön",
-   "lat": 58.32,
-   "lng": 13.55,
+   "lat": 58.31677,
+   "lng": 13.55301,
    "region": "Göteborg & Westküste",
    "text": "See in Västergötland, an dem im April bis zu 25 000 Kraniche rasten und tanzen.",
    "vogel": {
@@ -2128,8 +2158,8 @@ DMH.ziel({
   {
    "id": "takern",
    "name": "Tåkern",
-   "lat": 58.36,
-   "lng": 14.82,
+   "lat": 58.35093,
+   "lng": 14.81151,
    "region": "Östergötland & Småland",
    "text": "Flacher Schilfsee am Fuß des Omberg, eines der wichtigsten Vogelseen Nordeuropas. Naturum und mehrere Türme.",
    "vogel": {
@@ -2146,7 +2176,12 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Taakern_mod_nordvest_537.jpg",
+    "Nico-dk",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "kristianstad-vattenrike",
@@ -2251,7 +2286,12 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Hjälstaviken_1.jpg",
+    "Hanserfaust",
+    "Public domain"
+   ]
   },
   {
    "id": "toro-stenstrand",

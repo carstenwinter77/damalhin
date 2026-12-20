@@ -2657,7 +2657,12 @@ DMH.ziel({
      10
     ],
     "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
-   }
+   },
+   "bild": [
+    "Fosslaug2016.jpg",
+    "Bromr",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "kalfshamarsvik",
@@ -2714,7 +2719,12 @@ DMH.ziel({
      6,
      7
     ]
-   }
+   },
+   "bild": [
+    "1_hellissandur_aerial_pano_2017.jpg",
+    "Chensiyuan",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "berserkjahraun",
@@ -2737,8 +2747,8 @@ DMH.ziel({
   {
    "id": "vogelmuseum-myvatn",
    "name": "Vogelmuseum Sigurgeir am Mývatn",
-   "lat": 65.6366,
-   "lng": -16.9733,
+   "lat": 65.62882,
+   "lng": -16.995,
    "region": "Mývatn & Nordosten",
    "text": "Museum mit fast allen Brutvögeln Islands und einem Beobachtungsraum direkt am See. Der Mývatn ist Europas bestes Gebiet für Kragenenten und Spatelenten.",
    "tipp": "Das Museum leiht ein Boot und hat ein Tarnversteck am Ufer; vorher fragen.",
@@ -2801,7 +2811,12 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2.5,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Snæfellsjökull_from_Breiðafjörður_2012-07.JPG",
+    "Zinneke",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "reykholar",
@@ -2826,13 +2841,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 1.5,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Iceland-Reykholar.JPG",
+    "Brad Weber",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "ingolfshofdi",
    "name": "Ingólfshöfði",
-   "lat": 63.806,
-   "lng": -16.64,
+   "lat": 63.80065,
+   "lng": -16.64723,
    "region": "Skaftafell",
    "text": "Felskap vor der Südküste, erreichbar nur mit einem Traktoranhänger über den Sand. Oben brüten Papageitaucher und Skuas.",
    "vogel": {
@@ -2858,13 +2878,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 3,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Ingolfshöfdi.jpg",
+    "Guillaume Baviere",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "vestmannaeyjar",
    "name": "Vestmannaeyjar",
-   "lat": 63.44,
-   "lng": -20.27,
+   "lat": 63.4401,
+   "lng": -20.27859,
    "region": "Südküste",
    "text": "Inselgruppe mit der größten Papageitaucher-Kolonie der Welt. Fähre ab Landeyjahöfn, 35 Minuten.",
    "vogel": {
@@ -2881,7 +2906,12 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 5,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Vestmannaeyjar_Vulkanasche_1.jpg",
+    "Christian Bickel fingalo",
+    "CC BY-SA 2.0 de"
+   ]
   },
   {
    "id": "skoruvikurbjarg",
@@ -2932,8 +2962,8 @@ DMH.ziel({
   {
    "id": "thorlakshofn-surf",
    "name": "Þorlákshöfn – Surfspot",
-   "lat": 63.853,
-   "lng": -21.37,
+   "lat": 63.85616,
+   "lng": -21.38663,
    "kat": "baden",
    "region": "Reykjavík & Südwesten",
    "text": "Bekanntester Surfspot Islands an der Hafenmole von Þorlákshöfn. Die Nordatlantik-Dünung bricht hier über Lava, im Winter mit Schnee am Strand.",
@@ -2950,7 +2980,12 @@ DMH.ziel({
      4
     ]
    },
-   "geheim": true
+   "geheim": true,
+   "bild": [
+    "Þorlákshöfn_0572.jpg",
+    "Steinninn",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "eishoehlen-vatnajokull",
@@ -2981,13 +3016,18 @@ DMH.ziel({
     "text": "Nur im Winter sicher begehbar"
    },
    "prio": 2,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Ice_Cave_Explorer_-_Iceland.jpg",
+    "Eric Kilby",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "reykjanes-vulkane",
    "name": "Vulkangebiet Sundhnúkur",
-   "lat": 63.87,
-   "lng": -22.41,
+   "lat": 63.87369,
+   "lng": -22.39717,
    "kat": "vulkan",
    "region": "Reykjanes & Ankunft",
    "text": "Seit 2021 brechen auf der Halbinsel Reykjanes immer wieder Spalten auf, zuletzt mehrfach nördlich von Grindavík. Frische Lavafelder liegen neben der Straße zur Blauen Lagune.",
@@ -2995,7 +3035,12 @@ DMH.ziel({
     "text": "Während eines Ausbruchs leuchten Lavafontänen nachts orange. Ob und wo man hin darf, steht tagesaktuell bei safetravel.is und vedur.is."
    },
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "August_2024_Sundhnúkur_eruption,_seen_from_flybus_11.jpg",
+    "Hornstrandir1",
+    "CC BY-SA 4.0"
+   ]
   }
  ]
 });

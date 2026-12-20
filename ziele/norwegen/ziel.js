@@ -335,7 +335,12 @@ DMH.ziel({
      9
     ],
     "text": "Schiffsverkehr Mitte Mai bis Mitte September"
-   }
+   },
+   "bild": [
+    "Vrangfoss_kraftverk.jpg",
+    "Morten Nærbøe",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "gaustatoppen",
@@ -552,7 +557,12 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Månafossen_with_rainbow_by_Nevestv_20170429_P4.jpg",
+    "O. Nevestveit",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "svandalsfossen",
@@ -942,14 +952,19 @@ DMH.ziel({
   {
    "id": "undredal",
    "name": "Undredal",
-   "lat": 60.9531,
-   "lng": 7.1011,
+   "lat": 60.95091,
+   "lng": 7.10474,
    "kat": "kultur",
    "region": "Sognefjord & Jostedal",
    "text": "Winziges Dorf am Aurlandsfjord mit kleinster Stabkirche Skandinaviens und Ziegenkäse-Hofladen.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Village_on_the_fjord_2.jpg",
+    "Sonia Marotta",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "flamsbana",
@@ -1792,7 +1807,12 @@ DMH.ziel({
      6,
      7
     ]
-   }
+   },
+   "bild": [
+    "Muskox_(Ovibos_moschatus)_male_Dovrefjell_1.jpg",
+    "Charles J. Sharp",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "roros",
@@ -2148,7 +2168,12 @@ DMH.ziel({
      9
     ],
     "text": "Treppe meist Juni bis September schneefrei"
-   }
+   },
+   "bild": [
+    "Reine_i_Lofoten_LC0148.jpg",
+    "Jörg Hempel",
+    "CC BY-SA 2.0 de"
+   ]
   },
   {
    "id": "hamnoy",
@@ -2844,29 +2869,44 @@ DMH.ziel({
   {
    "id": "flughafen-bgo",
    "name": "Flughafen Bergen",
-   "lat": 60.2934,
-   "lng": 5.2181,
+   "lat": 60.28804,
+   "lng": 5.23231,
    "kat": "anreise",
    "region": "Hardanger & Bergen",
-   "text": "Tor zu den Fjorden, Stadtbahn ins Zentrum in 45 Minuten."
+   "text": "Tor zu den Fjorden, Stadtbahn ins Zentrum in 45 Minuten.",
+   "bild": [
+    "New_Bergen_Airport_Flesland_with_old_terminal_in_the_background.jpg",
+    "Varde / Avinor",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "flughafen-tos",
    "name": "Flughafen Tromsø",
-   "lat": 69.6833,
-   "lng": 18.9189,
+   "lat": 69.67982,
+   "lng": 18.90741,
    "kat": "anreise",
    "region": "Senja & Tromsø",
-   "text": "Wichtigster Flughafen Nordnorwegens, guter Start für Lofoten, Senja und Nordkap."
+   "text": "Wichtigster Flughafen Nordnorwegens, guter Start für Lofoten, Senja und Nordkap.",
+   "bild": [
+    "Tromsø_airport,_Norway.jpg",
+    "Jeroen Komen",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "faehre-oslo",
    "name": "Fähre Kiel–Oslo",
-   "lat": 59.9033,
-   "lng": 10.7186,
+   "lat": 59.90885,
+   "lng": 10.70983,
    "kat": "anreise",
    "region": "Oslo & Südosten",
-   "text": "Color Line fährt täglich über Nacht von Kiel nach Oslo, rund 20 Stunden."
+   "text": "Color Line fährt täglich über Nacht von Kiel nach Oslo, rund 20 Stunden.",
+   "bild": [
+    "Color_Magic_(ship,_2007)_in_Oslo.jpg",
+    "Yair-haklai",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "flatanger",
@@ -2930,8 +2970,8 @@ DMH.ziel({
   {
    "id": "fokstumyra",
    "name": "Fokstumyra",
-   "lat": 62.12,
-   "lng": 9.28,
+   "lat": 62.13663,
+   "lng": 9.28272,
    "region": "Jotunheimen & Fjell",
    "text": "Ältestes Vogelschutzgebiet Norwegens, ein Moor im Dovrefjell bei Dombås mit 7 km Rundweg und Turm.",
    "vogel": {
@@ -2947,7 +2987,12 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 3,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "N,_Oppland,_Dovre,_Fokstumyra_25,_Saxifraga-Jan_van_der_Straaten.jpg",
+    "Stichting Saxifraga",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "hornoya",
@@ -2981,7 +3026,12 @@ DMH.ziel({
    },
    "prio": 2,
    "std": 4,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "The_island_of_Hornøya_seen_from_Hasselneset_in_Vardø.JPG",
+    "Hans Olav Lien",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "batsfjord",
@@ -3014,13 +3064,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 4,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Batsfjord-1.jpg",
+    "Rufus46",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "ekkeroy",
    "name": "Ekkerøy",
-   "lat": 70.07,
-   "lng": 30.13,
+   "lat": 70.07626,
+   "lng": 30.10224,
    "region": "Finnmark & Nordkap",
    "text": "Halbinsel am Varangerfjord mit einer Klippe voller Dreizehenmöwen und einem Wanderweg über die Insel.",
    "geheim": true,
@@ -3037,7 +3092,12 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Ekkerøy.jpg",
+    "magnethy",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "pasvik",
@@ -3089,8 +3149,8 @@ DMH.ziel({
   {
    "id": "moskstraumen",
    "name": "Moskstraumen",
-   "lat": 67.8,
-   "lng": 12.82,
+   "lat": 67.81119,
+   "lng": 12.79856,
    "kat": "fjord",
    "region": "Lofoten & Vesterålen",
    "text": "Gezeitenstrudel zwischen der Lofotenspitze und der Insel Mosken, berühmt seit Edgar Allan Poe und Jules Verne.",
@@ -3099,7 +3159,12 @@ DMH.ziel({
     "text": "Bei starken Gezeiten entstehen Wirbel und stehende Wellen. Vom Ende des Wanderwegs hinter Å sichtbar, mit RIB-Booten näher heran."
    },
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Moskstraumen.jpg",
+    "Hopfenpflücker",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "hoddevik",
@@ -3119,13 +3184,18 @@ DMH.ziel({
     ]
    },
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Hoddevik-surfing-tunliweb.jpg",
+    "Svein Magne Tunli",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "borestranden",
    "name": "Borestranden auf Jæren",
-   "lat": 58.79,
-   "lng": 5.55,
+   "lat": 58.79807,
+   "lng": 5.54863,
    "kat": "fjord",
    "region": "Stavanger & Ryfylke",
    "text": "Langer Sandstrand südlich von Stavanger mit Dünen. Bei Westwind einer der besten Surfspots Südnorwegens.",
@@ -3142,7 +3212,12 @@ DMH.ziel({
     ]
    },
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Bore_Beach_-_panoramio.jpg",
+    "thohagland",
+    "CC BY 3.0"
+   ]
   }
  ]
 });

@@ -726,8 +726,8 @@ DMH.ziel({
   {
    "id": "hermitage",
    "name": "The Hermitage (Dunkeld)",
-   "lat": 56.5555,
-   "lng": -3.6189,
+   "lat": 56.55761,
+   "lng": -3.61282,
    "kat": "natur",
    "region": "Stirling, Fife & Perthshire",
    "text": "Waldweg mit riesigen Douglasien zum Wasserfall Black Linn und einem Pavillon darüber.",
@@ -1523,13 +1523,18 @@ DMH.ziel({
   {
    "id": "culloden",
    "name": "Culloden Battlefield",
-   "lat": 57.4775,
-   "lng": -4.0927,
+   "lat": 57.47654,
+   "lng": -4.10012,
    "kat": "kultur",
    "region": "Inverness & Loch Ness",
    "text": "Schlachtfeld von 1746, wo die Jakobiten endgültig verloren. Besucherzentrum mit Rundumfilm.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Battle_of_Culloden_battlefield_2009-10.jpg",
+    "Mike Peel",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "clava-cairns",
@@ -1567,8 +1572,8 @@ DMH.ziel({
   {
    "id": "foyers",
    "name": "Falls of Foyers",
-   "lat": 57.2524,
-   "lng": -4.4991,
+   "lat": 57.24886,
+   "lng": -4.4914,
    "kat": "natur",
    "region": "Inverness & Loch Ness",
    "text": "Wasserfall in einer Waldschlucht am stillen Ostufer des Loch Ness.",
@@ -2488,8 +2493,8 @@ DMH.ziel({
   {
    "id": "flughafen-edi",
    "name": "Flughafen Edinburgh",
-   "lat": 55.95,
-   "lng": -3.3725,
+   "lat": 55.95026,
+   "lng": -3.35939,
    "kat": "anreise",
    "region": "Edinburgh & Lothians",
    "text": "Größter Flughafen Schottlands, Tram ins Zentrum in 30 Minuten."
@@ -2510,13 +2515,18 @@ DMH.ziel({
    "lng": -4.0475,
    "kat": "anreise",
    "region": "Inverness & Loch Ness",
-   "text": "Kleiner Flughafen im Norden, gut für Skye, Nordküste und Orkney."
+   "text": "Kleiner Flughafen im Norden, gut für Skye, Nordküste und Orkney.",
+   "bild": [
+    "Inverness_Airport_2019.jpg",
+    "Braveheart",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "mull-seeadler",
    "name": "Seeadler-Boot ab Ulva Ferry",
-   "lat": 56.48,
-   "lng": -6.15,
+   "lat": 56.484,
+   "lng": -6.14238,
    "region": "Argyll & Inseln",
    "text": "Mull ist das bekannteste Seeadler-Gebiet Großbritanniens. Kleine Fotoboote fahren vom Anleger Ulva Ferry in den Loch na Keal.",
    "vogel": {
@@ -2536,13 +2546,18 @@ DMH.ziel({
    },
    "prio": 2,
    "std": 3,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "White-tailed_eagle_(Haliaeetus_albicilla)_in_flight_3.jpg",
+    "Charles J. Sharp",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "north-harris-eagle",
    "name": "North Harris Eagle Observatory",
-   "lat": 57.95,
-   "lng": -6.88,
+   "lat": 57.94688,
+   "lng": -6.90977,
    "region": "Äußere Hebriden",
    "text": "Holzhütte am Ende eines kurzen Pfads im Glen Meavaig mit Blick auf die Hänge, an denen Steinadler und Seeadler leben.",
    "geheim": true,
@@ -2563,13 +2578,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "North_Harris_Eagle_Observatory,_Gleann_Mhiabhaig_-_geograph.org.uk_-_3566754.jpg",
+    "AlastairG",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "loch-garten",
    "name": "Loch Garten",
-   "lat": 57.243,
-   "lng": -3.693,
+   "lat": 57.24178,
+   "lng": -3.70259,
    "region": "Cairngorms & Nordosten",
    "text": "RSPB-Reservat im Kiefernwald von Abernethy. Bekannt geworden als erstes Brutgebiet der zurückgekehrten Fischadler.",
    "vogel": {
@@ -2587,13 +2607,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 1.5,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Loch_Garten_2.jpg",
+    "Twosugars47040",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "rothiemurchus-fischadler",
    "name": "Fischadler-Verstecke Rothiemurchus",
-   "lat": 57.17,
-   "lng": -3.83,
+   "lat": 57.17649,
+   "lng": -3.81837,
    "region": "Cairngorms & Nordosten",
    "text": "Eine Fischzucht bei Aviemore vermietet Verstecke am Teich, an dem Fischadler im Sommer jagen.",
    "vogel": {
@@ -2621,13 +2646,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 4,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "RothiemurchusForest.jpg",
+    "ML5",
+    "Public domain"
+   ]
   },
   {
    "id": "loch-of-the-lowes",
    "name": "Loch of the Lowes",
-   "lat": 56.583,
-   "lng": -3.55,
+   "lat": 56.57783,
+   "lng": -3.54624,
    "region": "Stirling, Fife & Perthshire",
    "text": "Kleiner See bei Dunkeld mit Beobachtungshaus, von dem man auf ein seit Jahrzehnten besetztes Fischadlernest blickt.",
    "vogel": {
@@ -2650,8 +2680,8 @@ DMH.ziel({
   {
    "id": "argaty-red-kites",
    "name": "Argaty Red Kites",
-   "lat": 56.2,
-   "lng": -4.08,
+   "lat": 56.21069,
+   "lng": -4.03698,
    "region": "Stirling, Fife & Perthshire",
    "text": "Bauernhof bei Doune, auf dem täglich Rotmilane gefüttert werden. Bis zu 50 Vögel kreisen über dem Versteck.",
    "vogel": {
@@ -2708,7 +2738,12 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 1.5,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Milvus_milvus_-Laurieston,_Dumfries_and_Galloway,_Scotland_-feeding_station-8.jpg",
+    "Mark Medcalf",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "isle-of-may",
@@ -2741,13 +2776,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 4,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Isle_of_May_panorama.jpg",
+    "SeanDLangton",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "handa-island",
    "name": "Handa Island",
-   "lat": 58.38,
-   "lng": -5.18,
+   "lat": 58.38092,
+   "lng": -5.18861,
    "region": "Wester Ross & Norden",
    "text": "Unbewohnte Insel vor Tarbet, Überfahrt mit kleinem Boot. Rundweg zu einer großen Seevogelklippe und einem freistehenden Felsturm.",
    "geheim": true,
@@ -2776,13 +2816,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 3,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Klippen_von_Handa_Island.JPG",
+    "Elrond",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "cottascarth",
    "name": "Cottascarth & Rendall Moss",
-   "lat": 59.04,
-   "lng": -3.13,
+   "lat": 59.06182,
+   "lng": -3.10807,
    "region": "Orkney & Shetland",
    "text": "RSPB-Gebiet auf Orkney Mainland mit einem Versteck über einem Tal, in dem Kornweihen brüten.",
    "geheim": true,
@@ -2800,13 +2845,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Access_to_Upper_Cottascarth_-_geograph.org.uk_-_8028962.jpg",
+    "Alan Reid",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "noss",
    "name": "Noss",
-   "lat": 60.14,
-   "lng": -1.02,
+   "lat": 60.14316,
+   "lng": -1.01894,
    "region": "Orkney & Shetland",
    "text": "Insel vor Lerwick mit 180 m hohen Klippen. Bootsfahrten unter die Klippen, im Sommer auch Fähre zur Insel.",
    "vogel": {
@@ -2828,8 +2878,8 @@ DMH.ziel({
   {
    "id": "fowlsheugh",
    "name": "Fowlsheugh",
-   "lat": 56.918,
-   "lng": -2.2,
+   "lat": 56.91519,
+   "lng": -2.19775,
    "region": "Cairngorms & Nordosten",
    "text": "Seevogelklippe südlich von Stonehaven, frei zugänglich über einen kurzen Klippenpfad.",
    "geheim": true,
@@ -2846,7 +2896,12 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 1.5,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Fowlsheugh_Cliff_Viewpoint.jpg",
+    "Frey Liu",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "corryvreckan",
@@ -2860,7 +2915,12 @@ DMH.ziel({
     "text": "Bei Springflut und Westwind bilden sich Wirbel und stehende Wellen bis über 4 m; das Rauschen hört man kilometerweit."
    },
    "prio": 3,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Gulf_of_Corryvreckan_-_geograph.org.uk_-_5468188.jpg",
+    "Andrew Curtis",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "thurso-east",
@@ -2888,8 +2948,8 @@ DMH.ziel({
   {
    "id": "tiree",
    "name": "Tiree",
-   "lat": 56.5,
-   "lng": -6.88,
+   "lat": 56.49836,
+   "lng": -6.89449,
    "kat": "kueste",
    "region": "Argyll & Inseln",
    "text": "Flache, sonnige Hebrideninsel mit weißen Stränden, erreichbar mit der Fähre ab Oban. Im Oktober findet der Wellenreit- und Windsurf-Wettbewerb Tiree Wave Classic statt.",
@@ -2903,7 +2963,12 @@ DMH.ziel({
     ]
    },
    "prio": 3,
-   "std": 6
+   "std": 6,
+   "bild": [
+    "Machair,_Tiree_-_geograph.org.uk_-_6347569.jpg",
+    "Richard Webb",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "falls-of-shin",
@@ -2923,7 +2988,12 @@ DMH.ziel({
     ]
    },
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "2011_Schotland_Falls_of_Shin_pan_1-6-2011_18-05-59.jpg",
+    "Paul Hermans",
+    "CC BY-SA 3.0"
+   ]
   }
  ]
 });

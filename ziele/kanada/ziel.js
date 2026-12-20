@@ -10,7 +10,7 @@ DMH.ziel({
   -95
  ],
  "zoom": 4,
- "hotelAnzahl": 177,
+ "hotelAnzahl": 209,
  "waehrung": "EUR",
  "einheit": "km",
  "titelbild": "moraine-lake",
@@ -899,7 +899,12 @@ DMH.ziel({
    "region": "Banff, Yoho & Kootenay",
    "text": "Heiße Quellen in einer Felsschlucht im Kootenay-Nationalpark.",
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Radium_Hot_Springs_and_gateway.jpg",
+    "Byron Harmon",
+    "Public domain"
+   ]
   },
   {
    "id": "bow-lake",
@@ -2554,29 +2559,44 @@ DMH.ziel({
   {
    "id": "flughafen-yvr",
    "name": "Flughafen Vancouver",
-   "lat": 49.1947,
-   "lng": -123.1792,
+   "lat": 49.19283,
+   "lng": -123.18291,
    "kat": "anreise",
    "region": "Vancouver & Sea to Sky",
-   "text": "Größter Flughafen im Westen, Skytrain in 25 Minuten ins Zentrum."
+   "text": "Größter Flughafen im Westen, Skytrain in 25 Minuten ins Zentrum.",
+   "bild": [
+    "Vancouver_International_Airport_2006.jpg",
+    "Sikander Iqbal",
+    "Public domain"
+   ]
   },
   {
    "id": "flughafen-yyc",
    "name": "Flughafen Calgary",
-   "lat": 51.1315,
-   "lng": -114.0106,
+   "lat": 51.12226,
+   "lng": -114.01354,
    "kat": "anreise",
    "region": "Calgary & Alberta",
-   "text": "Nächster großer Flughafen zu Banff (rund 1,5 Stunden)."
+   "text": "Nächster großer Flughafen zu Banff (rund 1,5 Stunden).",
+   "bild": [
+    "YYC_airport_+_runways.jpg",
+    "Thomas Woodtli",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "flughafen-yyz",
    "name": "Flughafen Toronto",
-   "lat": 43.6777,
-   "lng": -79.6248,
+   "lat": 43.67822,
+   "lng": -79.6288,
    "kat": "anreise",
    "region": "Toronto & Niagara",
-   "text": "Größter Flughafen Kanadas, UP Express in 25 Minuten ins Zentrum."
+   "text": "Größter Flughafen Kanadas, UP Express in 25 Minuten ins Zentrum.",
+   "bild": [
+    "Interior_of_Toronto_Pearson_International_Airport_Terminal_1_wider_view.jpg",
+    "Daniel Case",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "flughafen-yul",
@@ -2594,7 +2614,12 @@ DMH.ziel({
    "lng": -63.5086,
    "kat": "anreise",
    "text": "Start für die Atlantikprovinzen.",
-   "region": "Halifax & Südküste"
+   "region": "Halifax & Südküste",
+   "bild": [
+    "Halifax_Stanfield_International_Airport_terminal.jpg",
+    "Quintin Soloviev",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "halifax-citadel",
@@ -2606,7 +2631,12 @@ DMH.ziel({
    "text": "Sternförmige Festung auf dem Hügel über der Innenstadt. Im Sommer Wachablösung in Highlander-Uniform, täglich Mittagsschuss aus der Kanone.",
    "tipp": "Vom Wall aus der beste Blick auf Hafen und Uhrturm.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Halifax_Citadel_3566.jpg",
+    "Dionysos1970",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "pier-21",
@@ -2618,7 +2648,12 @@ DMH.ziel({
    "text": "Museum für Einwanderung im alten Ankunftsgebäude am Hafen. Fast eine Million Menschen kamen hier zwischen 1928 und 1971 an.",
    "tipp": "Die Datenbank nach eigenen Vorfahren durchsuchen, die nach Kanada ausgewandert sind.",
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Pier_21_2010_1.JPG",
+    "Skeezix1000",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "crystal-crescent",
@@ -2639,24 +2674,34 @@ DMH.ziel({
     "text": "Wasser auch im August kühl"
    },
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "2016_Crystal_Crescent_Beach_2.jpg",
+    "Ben MacLeod",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "mahone-bay",
    "name": "Mahone Bay",
-   "lat": 44.4472,
-   "lng": -64.3812,
+   "lat": 44.44889,
+   "lng": -64.38717,
    "kat": "kultur",
    "region": "Halifax & Südküste",
    "text": "Kleiner Ort mit drei Kirchen nebeneinander am Wasser, das bekannteste Fotomotiv der Südküste. Kunsthandwerk, Cafés und Kajakverleih.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "The_Churches_of_Mahone_Bay,_NS.jpg",
+    "Shawn M. Kent",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "blue-rocks",
    "name": "Blue Rocks",
-   "lat": 44.3667,
-   "lng": -64.2667,
+   "lat": 44.35822,
+   "lng": -64.2556,
    "kat": "kueste",
    "region": "Halifax & Südküste",
    "text": "Fischerdorf auf blaugrauem Schiefer, fünf Minuten von Lunenburg. Bunte Schuppen, Hummerkörbe, kaum Touristen.",
@@ -2685,13 +2730,18 @@ DMH.ziel({
     "text": "Kanuverleih und Führungen nur im Sommer"
    },
    "prio": 2,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Kejimkujik_NP_Nova_Scotia_3.jpg",
+    "Aconcagua",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "kejimkujik-seaside",
    "name": "Kejimkujik Seaside",
-   "lat": 43.83,
-   "lng": -64.84,
+   "lat": 43.85283,
+   "lng": -64.83058,
    "kat": "kueste",
    "region": "Halifax & Südküste",
    "text": "Abgelegener Küstenteil des Nationalparks mit weißen Stränden, Lagunen und Robben auf den Felsen. Nur zu Fuß erreichbar, rund 9 km hin und zurück.",
@@ -2708,24 +2758,34 @@ DMH.ziel({
     "text": "Strandabschnitte im Frühsommer wegen brütender Regenpfeifer gesperrt"
    },
    "prio": 3,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Kejimkujik_Seaside_National_Park_Scene.jpg",
+    "Mr Moss",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "cape-forchu",
    "name": "Cape Forchu",
-   "lat": 43.7944,
-   "lng": -66.155,
+   "lat": 43.80699,
+   "lng": -66.15858,
    "kat": "kueste",
    "region": "Halifax & Südküste",
    "text": "Leuchtturm in Apfelkernform auf Felsen vor Yarmouth, am Südwestende der Provinz. Kleines Museum und Wege über die Klippen.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Lighthouse_NS-01678_-_Cape_Forchu_Lighthouse_(28547880840).jpg",
+    "Dennis G. Jarvis",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "martinique-beach",
    "name": "Martinique Beach",
-   "lat": 44.695,
-   "lng": -63.145,
+   "lat": 44.69006,
+   "lng": -63.10669,
    "kat": "kueste",
    "region": "Halifax & Südküste",
    "text": "Längster Sandstrand der Provinz, fast 5 km, an der Eastern Shore östlich von Halifax. Gute Wellen zum Surfen, dahinter ein Vogelschutzgebiet.",
@@ -2743,8 +2803,8 @@ DMH.ziel({
   {
    "id": "sherbrooke-village",
    "name": "Sherbrooke Village",
-   "lat": 45.1414,
-   "lng": -61.9875,
+   "lat": 45.13829,
+   "lng": -61.98401,
    "kat": "kultur",
    "region": "Halifax & Südküste",
    "text": "Freilichtmuseum mit über 25 Häusern aus dem 19. Jahrhundert, Schmiede, Druckerei und Laden, in denen kostümierte Leute arbeiten.",
@@ -2758,7 +2818,12 @@ DMH.ziel({
     "text": "Nur im Sommer geöffnet"
    },
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Nova_Scotia_DGJ_8039_-_Sherbrooke_Village_Blacksmith_Shop_(4901566526).jpg",
+    "Dennis G. Jarvis",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "annapolis-royal",
@@ -2775,8 +2840,8 @@ DMH.ziel({
   {
    "id": "balancing-rock",
    "name": "Balancing Rock",
-   "lat": 44.3982,
-   "lng": -66.2131,
+   "lat": 44.36308,
+   "lng": -66.2242,
    "kat": "natur",
    "region": "Annapolis Valley & Fundy",
    "text": "Eine Basaltsäule steht scheinbar schwerelos auf einer Felskante über der Fundy-Bucht. Ein Waldweg mit 235 Stufen führt hin.",
@@ -2787,8 +2852,8 @@ DMH.ziel({
   {
    "id": "brier-island",
    "name": "Brier Island",
-   "lat": 44.27,
-   "lng": -66.35,
+   "lat": 44.25901,
+   "lng": -66.36497,
    "kat": "tiere",
    "region": "Annapolis Valley & Fundy",
    "text": "Insel am Ende des Digby Neck, erreichbar mit zwei kurzen Fähren. Eine der besten Stellen Kanadas für Buckelwale und Finnwale.",
@@ -2817,31 +2882,46 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Brier_island_pier.jpg",
+    "Miki James",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "grand-pre",
    "name": "Grand-Pré",
-   "lat": 45.1087,
-   "lng": -64.3071,
+   "lat": 45.10453,
+   "lng": -64.30639,
    "kat": "kultur",
    "region": "Annapolis Valley & Fundy",
    "text": "UNESCO-Welterbe: Deichland der Akadier und Gedenkstätte an ihre Vertreibung 1755. Rundherum Weingüter des Annapolis Valley.",
    "tipp": "Vom Aussichtspunkt in Wolfville über das Deichland zur Fundy-Bucht schauen.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Landscape_of_Grand_Pré_2.jpg",
+    "Mykola Swarnyk",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "cape-split",
    "name": "Cape Split",
-   "lat": 45.3333,
-   "lng": -64.4914,
+   "lat": 45.33458,
+   "lng": -64.49679,
    "kat": "natur",
    "region": "Annapolis Valley & Fundy",
    "text": "Wanderung durch Wald zu einer Klippe, die weit in die Fundy-Bucht ragt. Unten rauscht bei Gezeitenwechsel das Wasser mit großer Kraft vorbei.",
    "tipp": "Hin und zurück rund 13 km, etwa 4 Stunden.",
    "prio": 2,
-   "std": 4
+   "std": 4,
+   "bild": [
+    "Cape_Split_2018.jpg",
+    "Mykola Swarnyk",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "halls-harbour",
@@ -2854,13 +2934,18 @@ DMH.ziel({
    "geheim": true,
    "tipp": "Zur Ebbe und sechs Stunden später zur Flut kommen.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Hall's_Harbour,_Nova_Scotia.jpg",
+    "Madereugeneandrew",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "joggins",
    "name": "Joggins Fossil Cliffs",
-   "lat": 45.7089,
-   "lng": -64.4467,
+   "lat": 45.69468,
+   "lng": -64.45046,
    "kat": "natur",
    "region": "Annapolis Valley & Fundy",
    "text": "UNESCO-Welterbe: Klippen mit versteinerten Bäumen und Spuren aus dem Karbon, über 300 Millionen Jahre alt. Bei Ebbe am Strand Fossilien suchen.",
@@ -2876,7 +2961,12 @@ DMH.ziel({
     "text": "Besucherzentrum nur Mai bis Oktober"
    },
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Joggins_mcr1.jpg",
+    "Michael C. Rygel",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "five-islands",
@@ -2888,7 +2978,12 @@ DMH.ziel({
    "text": "Provinzpark mit roten Klippen und fünf Inseln im Minas Basin. Bei Ebbe zieht sich das Meer kilometerweit zurück.",
    "geheim": true,
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Long_Island,_one_of_the_Five_Islands_of_Nova_Scotia's_Economy_Shore.jpg",
+    "Verne Equinox",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "tidal-bore",
@@ -2912,13 +3007,18 @@ DMH.ziel({
    "std": 3,
    "schauspiel": {
     "text": "Die Flutwelle läuft gegen die Strömung den Fluss hinauf und baut Stromschnellen bis 3 m auf."
-   }
+   },
+   "bild": [
+    "Fundy_Tidal_Interpretive_Centre.jpg",
+    "Shawn M. Kent",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "meat-cove",
    "name": "Meat Cove",
-   "lat": 47.0242,
-   "lng": -60.5578,
+   "lat": 46.96948,
+   "lng": -60.62832,
    "kat": "kueste",
    "region": "Cape Breton",
    "text": "Nördlichster Ort Nova Scotias am Ende einer Schotterstraße. Steile grüne Klippen, eine kleine Bucht und oft Wale vor der Küste.",
@@ -2934,24 +3034,34 @@ DMH.ziel({
     "text": "Schotterstraße im Winter schwierig"
    },
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Meatcovefromroadabove.jpg",
+    "Josephbrophy",
+    "Public domain"
+   ]
   },
   {
    "id": "ingonish",
    "name": "Middle Head bei Ingonish",
-   "lat": 46.65,
-   "lng": -60.34,
+   "lat": 46.65655,
+   "lng": -60.3608,
    "kat": "natur",
    "region": "Cape Breton",
    "text": "Schmale Halbinsel zwischen zwei Buchten an der Ostseite des Cabot Trail. Wanderweg bis zur Spitze, nebenan der Strand von Ingonish.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Middle_Head_(37268071765).jpg",
+    "jockrutherford",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "louisbourg",
    "name": "Festung Louisbourg",
-   "lat": 45.8906,
-   "lng": -59.9864,
+   "lat": 45.89191,
+   "lng": -59.98278,
    "kat": "kultur",
    "region": "Cape Breton",
    "text": "Rekonstruierte französische Festungsstadt von 1744, die größte ihrer Art in Nordamerika. Darsteller in Kostümen, Bäckerei und Kanonenschießen.",
@@ -2965,13 +3075,18 @@ DMH.ziel({
     "text": "Volles Programm nur im Sommer"
    },
    "prio": 2,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Fortress_of_Louisbourg_01.jpg",
+    "Lukester878",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "baddeck",
    "name": "Baddeck",
-   "lat": 46.1036,
-   "lng": -60.7461,
+   "lat": 46.09968,
+   "lng": -60.75355,
    "kat": "kultur",
    "region": "Cape Breton",
    "text": "Ort am Bras d'Or Lake und Ausgangspunkt des Cabot Trail. Hier lebte Alexander Graham Bell, ein Museum zeigt seine Erfindungen.",
@@ -2995,8 +3110,8 @@ DMH.ziel({
   {
    "id": "inverness-beach",
    "name": "Inverness Beach",
-   "lat": 46.2333,
-   "lng": -61.3083,
+   "lat": 46.23788,
+   "lng": -61.30738,
    "kat": "kueste",
    "region": "Cape Breton",
    "text": "Langer Sandstrand an der Westküste von Cape Breton mit dem wärmsten Wasser der Region. Am Abend Sonnenuntergang über dem Meer.",
@@ -3014,19 +3129,24 @@ DMH.ziel({
   {
    "id": "cheticamp",
    "name": "Chéticamp",
-   "lat": 46.6378,
-   "lng": -60.9478,
+   "lat": 46.62586,
+   "lng": -61.01574,
    "kat": "kultur",
    "region": "Cape Breton",
    "text": "Akadischer Fischerort am Westeingang des Nationalparks, bekannt für Teppiche aus Haken-Knüpferei und Musik in den Pubs.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Cows_on_Chéticamp_island.jpg",
+    "Quintin Soloviev",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "pleasant-bay",
    "name": "Pleasant Bay",
-   "lat": 46.8306,
-   "lng": -60.7989,
+   "lat": 46.82308,
+   "lng": -60.79985,
    "kat": "tiere",
    "region": "Cape Breton",
    "text": "Kleiner Hafen am Cabot Trail mit Walbeobachtung. Grindwale kommen oft bis dicht an die Boote.",
@@ -3047,7 +3167,7 @@ DMH.ziel({
   {
    "id": "brackendale",
    "name": "Brackendale – Weißkopfseeadler",
-   "lat": 49.78,
+   "lat": 49.76667,
    "lng": -123.15,
    "region": "Vancouver & Sea to Sky",
    "text": "Am Squamish River sammeln sich im Winter hunderte bis über tausend Weißkopfseeadler, um Lachse zu fressen.",
@@ -3077,8 +3197,8 @@ DMH.ziel({
   {
    "id": "harrison-mills",
    "name": "Harrison Mills",
-   "lat": 49.24,
-   "lng": -121.95,
+   "lat": 49.25342,
+   "lng": -121.95592,
    "region": "Vancouver & Sea to Sky",
    "text": "Flussmündung im Fraser Valley mit einem der größten Adlertreffen der Welt im Spätherbst. Im November findet das Bald Eagle Festival statt.",
    "geheim": true,
@@ -3094,7 +3214,12 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Chehalis_Flats,_Harrison_Mills,_B.C.jpg",
+    "Kissmykumbaya",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "boundary-bay",
@@ -3118,13 +3243,18 @@ DMH.ziel({
    },
    "prio": 2,
    "std": 3,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Boundary_Bay_Regional_Park_in_Tsawwassen.jpg",
+    "GoToVan",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "reifel",
    "name": "Reifel Bird Sanctuary",
-   "lat": 49.1,
-   "lng": -123.18,
+   "lat": 49.1029,
+   "lng": -123.18981,
    "region": "Vancouver & Sea to Sky",
    "text": "Vogelschutzgebiet auf Westham Island im Fraser-Delta mit Wegen und Türmen.",
    "vogel": {
@@ -3143,13 +3273,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "George_C._Reifel_Migratory_Bird_Sanctuary_(4553308670).jpg",
+    "GoToVan",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "amherst-island",
    "name": "Amherst Island",
-   "lat": 44.13,
-   "lng": -76.7,
+   "lat": 44.14669,
+   "lng": -76.72398,
    "region": "Ontario: Parks & Seen",
    "text": "Ländliche Insel bei Kingston, Fähre ab Millhaven. Im Winter eines der bekanntesten Eulengebiete Nordamerikas.",
    "geheim": true,
@@ -3167,13 +3302,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 4,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Panorama_of_Amherst_Island_-a.jpg",
+    "Mike Gifford",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "hawk-cliff",
    "name": "Hawk Cliff",
-   "lat": 42.66,
-   "lng": -81.18,
+   "lat": 42.66371,
+   "lng": -81.17025,
    "region": "Toronto & Niagara",
    "text": "Steilufer am Lake Erie bei Port Stanley. Greifvögel sammeln sich hier, bevor sie den See umfliegen.",
    "vogel": {
@@ -3209,13 +3349,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 4,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Marsh_Boardwalk,_Point_Pelee_National_Park,_Leamington,_Ontario,_2026-10-24_09.jpg",
+    "Chris Woodrich",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "cap-tourmente",
    "name": "Cap Tourmente",
-   "lat": 47.07,
-   "lng": -70.78,
+   "lat": 47.09775,
+   "lng": -70.75452,
    "region": "Québec & Charlevoix",
    "text": "Schutzgebiet am Sankt-Lorenz-Strom östlich von Québec. Im Frühjahr und Herbst rasten hier zehntausende Schneegänse.",
    "vogel": {
@@ -3231,13 +3376,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Cap_Tourmente_Friponne.jpg",
+    "Cephas",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "sheffield-mills",
    "name": "Sheffield Mills – Eagle Watch",
-   "lat": 45.14,
-   "lng": -64.48,
+   "lat": 45.15105,
+   "lng": -64.47639,
    "region": "Annapolis Valley & Fundy",
    "text": "Kleiner Ort im Annapolis Valley, in dem sich im Winter hunderte Weißkopfseeadler an den Geflügelfarmen sammeln. Ende Januar und Anfang Februar findet das Eagle Watch statt.",
    "geheim": true,
@@ -3265,8 +3415,8 @@ DMH.ziel({
   {
    "id": "cape-st-marys",
    "name": "Cape St. Mary's",
-   "lat": 46.82,
-   "lng": -54.18,
+   "lat": 46.82159,
+   "lng": -54.19733,
    "region": "Neufundland",
    "text": "Ökoreservat auf der Avalon-Halbinsel. Ein 1 km langer Pfad führt zu einem Felsen mit rund 24 000 Basstölpeln, nur durch eine Schlucht vom Festland getrennt.",
    "vogel": {
@@ -3283,7 +3433,12 @@ DMH.ziel({
    },
    "prio": 2,
    "std": 3,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "CapeStMarysLight.jpg",
+    "Magicpiano",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "marys-point",
@@ -3305,13 +3460,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Mary's_Point_new_Brunswick_(33490339991).JPG",
+    "James Mann",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "cox-bay",
    "name": "Cox Bay",
-   "lat": 49.1,
-   "lng": -125.875,
+   "lat": 49.10378,
+   "lng": -125.88291,
    "kat": "kueste",
    "region": "Vancouver Island",
    "text": "Halbmondförmige Bucht südlich von Tofino und einer der beständigsten Surfstrände Kanadas.",
@@ -3327,13 +3487,18 @@ DMH.ziel({
     ]
    },
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Cox_Bay_Surfing_6991.jpg",
+    "ImagePerson",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "lawrencetown-beach",
    "name": "Lawrencetown Beach",
-   "lat": 44.64,
-   "lng": -63.34,
+   "lat": 44.64406,
+   "lng": -63.33525,
    "kat": "kueste",
    "region": "Halifax & Südküste",
    "text": "Surfstrand 25 Minuten östlich von Halifax, das Zentrum der Surfszene Nova Scotias.",
@@ -3351,7 +3516,12 @@ DMH.ziel({
     ]
    },
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Lawrencetown_Beach,_Halifax,_NS,_Canada_-_panoramio.jpg",
+    "Larry LaRose",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "reversing-falls",
@@ -3365,13 +3535,18 @@ DMH.ziel({
     "text": "Zweimal am Tag wechseln Strudel und Stromschnellen die Richtung. Zeiten nach der Gezeitentabelle wählen."
    },
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Reversing_falls_and_bridge_2022.jpg",
+    "Sajith T S",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "abraham-lake",
    "name": "Abraham Lake",
-   "lat": 52.25,
-   "lng": -116.43,
+   "lat": 52.20639,
+   "lng": -116.45259,
    "kat": "winter",
    "region": "Banff, Yoho & Kootenay",
    "text": "Stausee am David Thompson Highway östlich des Icefields Parkway.",
@@ -3392,7 +3567,12 @@ DMH.ziel({
     "text": "Eisblasen nur im Hochwinter"
    },
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Abraham_Lake_(Kootenay_Plains).jpg",
+    "Elaine R. Wilson",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "adams-river",

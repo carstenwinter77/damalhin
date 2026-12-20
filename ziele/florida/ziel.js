@@ -750,14 +750,19 @@ DMH.ziel({
   {
    "id": "ochopee",
    "name": "Kleinstes Postamt der USA",
-   "lat": 25.901,
-   "lng": -81.3063,
+   "lat": 25.90129,
+   "lng": -81.29728,
    "kat": "kultur",
    "region": "Everglades",
    "text": "Ein ehemaliger Geräteschuppen in Ochopee, in dem bis heute Post abgestempelt wird. Kurzer Fotostopp, Postkarte von hier verschicken.",
    "geheim": true,
    "prio": 3,
-   "std": 0.2
+   "std": 0.2,
+   "bild": [
+    "Ochopee_Post_Office.JPG",
+    "Paddy1111",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "fakahatchee",
@@ -795,7 +800,12 @@ DMH.ziel({
    "region": "Everglades",
    "text": "Fischerdorf am Rand der Ten Thousand Islands. Bootstouren zu Delfinen und Seekühen durch das Mangrovenlabyrinth, frische Stone Crabs im Winter.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Everglades_City_FL_old_crths01.jpg",
+    "Ebyabe",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "smallwood",
@@ -807,7 +817,12 @@ DMH.ziel({
    "text": "Original erhaltener Handelsposten von 1906 auf Stelzen, in dem Seminolen Felle tauschten. Wirkt, als wäre die Zeit stehen geblieben.",
    "geheim": true,
    "prio": 3,
-   "std": 0.75
+   "std": 0.75,
+   "bild": [
+    "Chokoloskee_FL_Smallwood_Store01.jpg",
+    "Ebyabe",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "tigertail",
@@ -903,14 +918,19 @@ DMH.ziel({
   {
    "id": "koreshan",
    "name": "Koreshan State Park",
-   "lat": 26.4333,
-   "lng": -81.8163,
+   "lat": 26.43606,
+   "lng": -81.81627,
    "kat": "kultur",
    "region": "Golfküste Süd",
    "text": "Siedlung einer Sekte aus dem 19. Jahrhundert, die glaubte, die Erde sei innen hohl und wir lebten darin. Schöne Gärten am Estero River.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Koreshan_SHS_ranger_station01.jpg",
+    "Ebyabe",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "lovers-key",
@@ -992,7 +1012,12 @@ DMH.ziel({
    "region": "Golfküste Süd",
    "text": "Winterhäuser und Labor von Thomas Edison und Henry Ford in Fort Myers, mit riesigem Banyanbaum.",
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Edison_^_Ford_Winter_Estates_2012_-_panoramio_(5).jpg",
+    "巫迪文",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "cayo-costa",
@@ -1513,8 +1538,8 @@ DMH.ziel({
   {
    "id": "st-joseph",
    "name": "St. Joseph Peninsula State Park",
-   "lat": 29.836,
-   "lng": -85.4013,
+   "lat": 29.81223,
+   "lng": -85.41245,
    "kat": "strand",
    "region": "Panhandle",
    "text": "Schmale Halbinsel mit bis zu 18 m hohen Dünen und Sternenhimmel. Kaum Bebauung, im Herbst ziehen Monarchfalter durch.",
@@ -1530,7 +1555,12 @@ DMH.ziel({
      10
     ],
     "text": "Im Winter kühl, im Hochsommer voll"
-   }
+   },
+   "bild": [
+    "St_Joseph_Peninsula_FL_SP_beach_north01.jpg",
+    "Ebyabe",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "seaside",
@@ -2811,7 +2841,12 @@ DMH.ziel({
    "prio": 3,
    "std": 3,
    "text": "Naturbelassene Insel bei Dunedin mit Muschelstränden, einem Pinienwald voller Fischadlernester und Wanderweg zur Nordspitze.",
-   "tipp": "Hier legt auch die Fähre nach Caladesi Island ab. Beste Zeit Februar bis Mai."
+   "tipp": "Hier legt auch die Fähre nach Caladesi Island ab. Beste Zeit Februar bis Mai.",
+   "bild": [
+    "Honeymoon_Island_State_Park_(Image_2).jpg",
+    "Christopher Hollis",
+    "Public domain"
+   ]
   },
   {
    "id": "cortez",
@@ -2924,7 +2959,12 @@ DMH.ziel({
    "prio": 3,
    "std": 1,
    "text": "Alter Friedhof in der Altstadt mit oberirdischen Gräbern und berühmten Grabsprüchen wie „I told you I was sick“.",
-   "tipp": "Morgens hingehen, mittags gibt es kaum Schatten."
+   "tipp": "Morgens hingehen, mittags gibt es kaum Schatten.",
+   "bild": [
+    "Key_West_cemetery.jpg",
+    "Daniel Schwen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "loggerhead-center",
@@ -3102,8 +3142,8 @@ DMH.ziel({
   {
    "id": "fanning-springs",
    "name": "Fanning Springs",
-   "lat": 29.5881,
-   "lng": -82.9326,
+   "lat": 29.59079,
+   "lng": -82.92929,
    "kat": "baden",
    "region": "Nature Coast & Quellen",
    "geheim": true,
@@ -3199,13 +3239,18 @@ DMH.ziel({
    },
    "prio": 2,
    "std": 2,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Burrowing_owl,_cape_coral_(24462742516).jpg",
+    "Russ",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "brian-piccolo",
    "name": "Brian Piccolo Park",
-   "lat": 26.0464,
-   "lng": -80.2895,
+   "lat": 26.034,
+   "lng": -80.27227,
    "region": "Palm Beach & Fort Lauderdale",
    "text": "Sportpark in Cooper City, in dem Kaninchenkäuze zwischen den Feldern brüten. Bekannt bei Fotografen aus ganz Südflorida.",
    "geheim": true,
@@ -3228,8 +3273,8 @@ DMH.ziel({
   {
    "id": "lake-apopka",
    "name": "Lake Apopka Wildlife Drive",
-   "lat": 28.6625,
-   "lng": -81.6265,
+   "lat": 28.66918,
+   "lng": -81.56108,
    "region": "Orlando & Zentralflorida",
    "text": "18 km lange Einbahnstraße durch renaturierte Feuchtgebiete nördlich von Orlando, nur Freitag bis Sonntag offen. Über 370 Vogelarten nachgewiesen.",
    "vogel": {
@@ -3247,13 +3292,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 3,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Fulvous_whistling-ducks_at_Lust_Road_Gate_Area.jpg",
+    "The Bushranger",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "viera-wetlands",
    "name": "Viera Wetlands",
-   "lat": 28.2275,
-   "lng": -80.7369,
+   "lat": 28.22681,
+   "lng": -80.76565,
    "region": "Space Coast & Treasure Coast",
    "text": "Klärteiche mit Dammwegen, auf denen man langsam fahren darf. Einer der besten Orte Floridas für Vogelfotografie aus kurzer Distanz.",
    "vogel": {
@@ -3271,13 +3321,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Viera_Wetlands,_Viera_Florida_(8678671958).jpg",
+    "Rusty Clark",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "circle-b",
    "name": "Circle B Bar Reserve",
-   "lat": 27.9894,
-   "lng": -81.8567,
+   "lat": 27.9918,
+   "lng": -81.86616,
    "region": "Orlando & Zentralflorida",
    "text": "Naturschutzgebiet am Lake Hancock bei Lakeland mit Wegen unter Eichen und entlang der Marsch.",
    "geheim": true,
@@ -3296,13 +3351,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2.5,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Common_Gallinule_(Circle_B_Bar_Reserve).jpg",
+    "mmmavocado",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "joe-overstreet",
    "name": "Joe Overstreet Road",
-   "lat": 27.935,
-   "lng": -81.225,
+   "lat": 27.95658,
+   "lng": -81.19525,
    "region": "Orlando & Zentralflorida",
    "text": "Schotterstraße durch Weideland bei Kenansville bis zum Lake Kissimmee. Ein Klassiker unter Vogelfotografen in Zentralflorida.",
    "geheim": true,
@@ -3345,13 +3405,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Lake_Tohopekaliga,_Florida.jpg",
+    "Clément Bardot",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "wakodahatchee",
    "name": "Wakodahatchee Wetlands",
-   "lat": 26.4789,
-   "lng": -80.1453,
+   "lat": 26.48006,
+   "lng": -80.14243,
    "region": "Palm Beach & Fort Lauderdale",
    "text": "Kleines Feuchtgebiet in Delray Beach mit 1,2 km Holzsteg. Vögel brüten in Armlänge vom Weg.",
    "vogel": {
@@ -3374,8 +3439,8 @@ DMH.ziel({
   {
    "id": "venice-rookery",
    "name": "Venice Area Audubon Rookery",
-   "lat": 27.064,
-   "lng": -82.395,
+   "lat": 27.04672,
+   "lng": -82.39981,
    "region": "Tampa Bay & Sarasota",
    "text": "Kleiner Teich mit einer Insel voller brütender Reiher, direkt neben einem Parkplatz.",
    "geheim": true,
@@ -3419,13 +3484,18 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 3,
-   "kat": "voegel"
+   "kat": "voegel",
+   "bild": [
+    "Fisheating_Creek_swimming_hole.jpg",
+    "B A Bowen Photography",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "new-smyrna-inlet",
    "name": "New Smyrna Beach Inlet",
-   "lat": 29.07,
-   "lng": -80.91,
+   "lat": 29.06548,
+   "lng": -80.91691,
    "kat": "strand",
    "region": "Nordosten",
    "text": "Eine der beständigsten Surfwellen Floridas an der Mole des Ponce Inlet. Viele Surfer, viele Schulen.",
@@ -3442,7 +3512,12 @@ DMH.ziel({
     ]
    },
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "New_Smyrna_Beach_Inlet_FL_2016.jpg",
+    "Niranjan Arminius",
+    "CC BY-SA 4.0"
+   ]
   }
  ]
 });
