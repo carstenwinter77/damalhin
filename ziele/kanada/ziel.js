@@ -10,7 +10,7 @@ DMH.ziel({
   -95
  ],
  "zoom": 4,
- "hotelAnzahl": 0,
+ "hotelAnzahl": 177,
  "waehrung": "EUR",
  "einheit": "km",
  "titelbild": "moraine-lake",
@@ -160,14 +160,19 @@ DMH.ziel({
   {
    "id": "stanley-park",
    "name": "Stanley Park",
-   "lat": 49.3043,
-   "lng": -123.1443,
+   "lat": 49.30207,
+   "lng": -123.14133,
    "kat": "natur",
    "region": "Vancouver & Sea to Sky",
    "text": "Großer Stadtpark auf einer Halbinsel mit Regenwald, Totempfählen und der 9 km langen Seawall.",
    "tipp": "Mit dem Leihrad einmal um die Seawall, gegen den Uhrzeigersinn.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Vancouver_(BC,_Canada),_Stanley_Park_--_2022_--_1981.jpg",
+    "Dietmar Rabich",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "granville-island",
@@ -178,18 +183,28 @@ DMH.ziel({
    "region": "Vancouver & Sea to Sky",
    "text": "Ehemalige Industrieinsel mit Markthalle, Werkstätten und kleinen Fähren über den False Creek.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Granville_Island_Vancouver_04.JPG",
+    "Xicotencatl",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "gastown",
    "name": "Gastown",
-   "lat": 49.2844,
-   "lng": -123.1089,
+   "lat": 49.28366,
+   "lng": -123.10624,
    "kat": "kultur",
    "region": "Vancouver & Sea to Sky",
    "text": "Ältestes Viertel Vancouvers mit Kopfsteinpflaster und dampfbetriebener Uhr.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Gastown-8.JPG",
+    "Xicotencatl",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "capilano",
@@ -200,19 +215,29 @@ DMH.ziel({
    "region": "Vancouver & Sea to Sky",
    "text": "137 Meter lange Hängebrücke über einen Canyon im Regenwald, mit Baumwipfelpfad.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Capilano_Suspension_Bridge,_Vancouver,_Canada_(July_2016)_1.jpg",
+    "Markus Säynevirta",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lynn-canyon",
    "name": "Lynn Canyon",
-   "lat": 49.3438,
-   "lng": -123.0185,
+   "lat": 49.3439,
+   "lng": -123.01807,
    "kat": "natur",
    "region": "Vancouver & Sea to Sky",
    "text": "Kleinere Hängebrücke ohne Eintritt, darunter Badegumpen im Fluss.",
    "geheim": true,
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Lynn_Canyon_Suspension_Bridge_2016.jpg",
+    "kallerna",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "quarry-rock",
@@ -225,7 +250,12 @@ DMH.ziel({
    "tipp": "Danach Donuts bei Honey's in Deep Cove.",
    "geheim": true,
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Quarry_Rock_@_Baden_Powell_Trail_Lynn_Valley_to_Deep_Cove_(5825057804).jpg",
+    "Guilhem Vellut",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "shannon-falls",
@@ -236,7 +266,12 @@ DMH.ziel({
    "region": "Vancouver & Sea to Sky",
    "text": "335 Meter hoher Wasserfall direkt am Sea-to-Sky Highway.",
    "prio": 2,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Shannon_Falls_Provincial_Park_06.jpg",
+    "Natulive Canada",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "sea-to-sky-gondola",
@@ -247,7 +282,12 @@ DMH.ziel({
    "region": "Vancouver & Sea to Sky",
    "text": "Gondel bei Squamish mit Hängebrücke und Blick über den Howe Sound.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Sea_to_Sky_Gondola_05.jpg",
+    "DarkNight0917",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "steveston",
@@ -259,7 +299,12 @@ DMH.ziel({
    "text": "Altes Fischerdorf an der Fraser-Mündung, Fisch direkt vom Boot.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "East_side_of_Steveston_Harbor.jpg",
+    "Ymblanter",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "victoria",
@@ -270,7 +315,12 @@ DMH.ziel({
    "region": "Vancouver Island",
    "text": "Hafen der Provinzhauptstadt mit Parlament und Empress Hotel, Wasserflugzeuge und Walboote.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "The_Empress_and_Inner_Harbour,_Victoria,_southwest_view_20240827_1.jpg",
+    "DXR",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "butchart-gardens",
@@ -292,7 +342,12 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Butchart_gardens.JPG",
+    "Marcus",
+    "CC BY-SA 1.0"
+   ]
   },
   {
    "id": "botanical-beach",
@@ -305,7 +360,12 @@ DMH.ziel({
    "tipp": "Gezeitentabelle prüfen.",
    "geheim": true,
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Botanical_Beach_Provincial_Park_(27539516787).jpg",
+    "Mike",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "cathedral-grove",
@@ -316,18 +376,28 @@ DMH.ziel({
    "region": "Vancouver Island",
    "text": "Uralte Douglasien, bis zu 800 Jahre alt, direkt am Highway nach Tofino.",
    "prio": 2,
-   "std": 0.75
+   "std": 0.75,
+   "bild": [
+    "MacMillan_Provincial_Park_(April_2024).jpg",
+    "Qwexcxewq",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "tofino",
    "name": "Tofino",
-   "lat": 49.153,
-   "lng": -125.9066,
+   "lat": 49.15285,
+   "lng": -125.90483,
    "kat": "kueste",
    "region": "Vancouver Island",
    "text": "Surfort am Ende der Straße, Ausgangspunkt für Walbeobachtung, Bären und heiße Quellen per Boot.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Tofino_harbor.jpg",
+    "গীতাশ্ৰী গগৈ আপ্তে",
+    "CC0"
+   ]
   },
   {
    "id": "long-beach",
@@ -338,7 +408,12 @@ DMH.ziel({
    "region": "Vancouver Island",
    "text": "16 km Sandstrand mit Treibholz und Regenwald, Teil des Pacific Rim Nationalparks.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Long_Beach_Panorama_-_Pacific_Rim_National_Park_-_Vancouver_Island_BC_-_Canada_-_02.jpg",
+    "Adam Jones, Ph.D.",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "telegraph-cove",
@@ -359,7 +434,12 @@ DMH.ziel({
      10
     ],
     "text": "Orcas Juni bis Oktober"
-   }
+   },
+   "bild": [
+    "Telegraph_Cove.jpg",
+    "David Stanley",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "whistler",
@@ -370,7 +450,12 @@ DMH.ziel({
    "region": "Whistler & British Columbia",
    "text": "Großes Skigebiet und autofreies Dorf, im Sommer Bike-Park und Wanderwege.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Whistler_Village_(6345863077).jpg",
+    "CK Golf",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "peak-2-peak",
@@ -381,7 +466,12 @@ DMH.ziel({
    "region": "Whistler & British Columbia",
    "text": "Gondel zwischen Whistler und Blackcomb, 436 Meter über dem Tal.",
    "prio": 2,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Good_morning,_Peak_2_Peak_(15718320103).jpg",
+    "Ruth Hartnup",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "brandywine-falls",
@@ -392,7 +482,12 @@ DMH.ziel({
    "region": "Whistler & British Columbia",
    "text": "70 Meter hoher Fall in eine Basaltschlucht, kurzer Weg ab dem Parkplatz.",
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Brandywine_Falls_(37927279572).jpg",
+    "Erik Drost",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "joffre-lakes",
@@ -414,7 +509,12 @@ DMH.ziel({
      10
     ],
     "text": "Wanderweg meist Juni bis Oktober"
-   }
+   },
+   "bild": [
+    "Joffre_Lakes.jpg",
+    "Madhumanti Mandal",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "helmcken-falls",
@@ -435,7 +535,12 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Helmcken_Falls_Soft_(189128621).jpeg",
+    "William Redmond",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "kelowna",
@@ -456,7 +561,12 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Okanagan_Lake,_Kelowna,_BC,_Canada4.jpg",
+    "Joli Rumi",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "spotted-lake",
@@ -476,7 +586,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Spotted_Lake_Osoyoos.JPG",
+    "Mykola Swarnyk",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "moraine-lake",
@@ -498,7 +613,12 @@ DMH.ziel({
      10
     ],
     "text": "Straße Juni bis Mitte Oktober"
-   }
+   },
+   "bild": [
+    "Moraine_Lake-Banff_NP.JPG",
+    "Tobias Alt",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lake-louise",
@@ -509,7 +629,12 @@ DMH.ziel({
    "region": "Banff, Yoho & Kootenay",
    "text": "Smaragdgrüner See vor dem Victoria-Gletscher mit dem Château am Ufer, im Winter Eislaufen.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "1_lake_louise_pano_2019.jpg",
+    "Chensiyuan",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "plain-of-six-glaciers",
@@ -528,7 +653,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Plain_of_the_Six_Glaciers.jpg",
+    "Florian Fuchs",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "banff",
@@ -539,7 +669,12 @@ DMH.ziel({
    "region": "Banff, Yoho & Kootenay",
    "text": "Bergstädtchen im Nationalpark mit heißen Quellen und Hauptstraße vor dem Cascade Mountain.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Cascade_Mountain_Banff_Avenue.jpg",
+    "Adam Bishop",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "sulphur-mountain",
@@ -550,7 +685,12 @@ DMH.ziel({
    "region": "Banff, Yoho & Kootenay",
    "text": "Gondel auf 2.281 m mit Holzsteg zum Gipfel und Blick über sechs Bergketten.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Banff_Sulphur_Mountain_Gondola_IMG_4259.JPG",
+    "Deror_avi",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "johnston-canyon",
@@ -561,7 +701,12 @@ DMH.ziel({
    "region": "Banff, Yoho & Kootenay",
    "text": "Stege an der Felswand führen durch eine Schlucht zu zwei Wasserfällen, im Winter gefroren.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Johnston_Canyon-Lower_Falls.jpg",
+    "Florian Fuchs",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "vermilion-lakes",
@@ -573,7 +718,12 @@ DMH.ziel({
    "text": "Seen am Rand von Banff mit Spiegelung des Mount Rundle, schön bei Sonnenaufgang.",
    "geheim": true,
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Vermilion_Lakes_2_-_Banff.jpg",
+    "Jakub Fryš",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "morants-curve",
@@ -585,7 +735,12 @@ DMH.ziel({
    "text": "Aussichtspunkt am Bow Valley Parkway, wo Güterzüge vor Bergen um die Kurve fahren.",
    "geheim": true,
    "prio": 3,
-   "std": 0.3
+   "std": 0.3,
+   "bild": [
+    "1_morants_curve_2019.jpg",
+    "Chensiyuan",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "emerald-lake",
@@ -605,7 +760,12 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Emerald_Lake_-_Yoho_National_Park,_BC,_Canada.jpg",
+    "BarbEagen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "takakkaw-falls",
@@ -626,7 +786,12 @@ DMH.ziel({
      10
     ],
     "text": "Straße meist Ende Juni bis Oktober"
-   }
+   },
+   "bild": [
+    "Takakkaw_Falls,_west_view_20240825_3.jpg",
+    "DXR",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lake-ohara",
@@ -648,7 +813,12 @@ DMH.ziel({
      10
     ],
     "text": "Bus Mitte Juni bis Anfang Oktober"
-   }
+   },
+   "bild": [
+    "Lake_O_Hara_from_Yukness_Ledge_Alpine_Route.jpg",
+    "John Johnston",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "marble-canyon",
@@ -660,7 +830,12 @@ DMH.ziel({
    "text": "Enge Kalksteinschlucht mit Brücken über tosendem Gletscherwasser.",
    "geheim": true,
    "prio": 3,
-   "std": 0.75
+   "std": 0.75,
+   "bild": [
+    "Shale_formation,_Marble_Canyon,_Kootenay_National_Park,_British_Columbia,_2025-07-11.jpg",
+    "Chris Woodrich",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "radium",
@@ -676,8 +851,8 @@ DMH.ziel({
   {
    "id": "bow-lake",
    "name": "Bow Lake",
-   "lat": 51.672,
-   "lng": -116.465,
+   "lat": 51.66455,
+   "lng": -116.44942,
    "kat": "see",
    "region": "Jasper & Icefields Parkway",
    "text": "Großer Bergsee am Anfang des Icefields Parkway mit rotem Lodge-Dach am Ufer.",
@@ -691,13 +866,18 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Bow_Lake_beim_Icefields_Parkway.jpg",
+    "Florian Fuchs",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "peyto-lake",
    "name": "Peyto Lake",
-   "lat": 51.718,
-   "lng": -116.511,
+   "lat": 51.72519,
+   "lng": -116.5223,
    "kat": "see",
    "region": "Jasper & Icefields Parkway",
    "text": "Wolfskopfförmiger, milchig-blauer See unter dem Bow Summit.",
@@ -711,7 +891,12 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Peyto_Lake-Banff_NP-Canada.jpg",
+    "Tobias Alt",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "athabasca-glacier",
@@ -733,7 +918,12 @@ DMH.ziel({
      10
     ],
     "text": "Touren Mai bis Oktober"
-   }
+   },
+   "bild": [
+    "Athabasca_Glacier_from_the_valley_floor,_Jasper_National_Park,_Alberta,_Canada.jpg",
+    "Ethan Sahagun",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "sunwapta-falls",
@@ -744,7 +934,12 @@ DMH.ziel({
    "region": "Jasper & Icefields Parkway",
    "text": "Wasserfall in eine Kalksteinschlucht nahe dem Parkway.",
    "prio": 3,
-   "std": 0.3
+   "std": 0.3,
+   "bild": [
+    "Sunwapta_Falls_Jasper_National_Park_Canada.jpg",
+    "Bitan Banerjee",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "athabasca-falls",
@@ -755,7 +950,12 @@ DMH.ziel({
    "region": "Jasper & Icefields Parkway",
    "text": "Wuchtiger Fall des Athabasca River durch eine enge Schlucht.",
    "prio": 1,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Free_falling_Athabasca_Falls.jpg",
+    "Migueldalugdugan",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "maligne-lake",
@@ -776,7 +976,12 @@ DMH.ziel({
      10
     ],
     "text": "Boote Juni bis Oktober"
-   }
+   },
+   "bild": [
+    "Spirit_Island_on_Maligne_Lake.jpg",
+    "Serge Cousineau",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "maligne-canyon",
@@ -787,7 +992,12 @@ DMH.ziel({
    "region": "Jasper & Icefields Parkway",
    "text": "50 Meter tiefe Schlucht mit sechs Brücken. Im Winter Eiswanderungen am Grund.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "By_ovedc_-_Maligne_Canyon_-_19.jpg",
+    "Ovedc",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "pyramid-lake",
@@ -799,13 +1009,18 @@ DMH.ziel({
    "text": "Ruhiger See mit kleiner Insel und Steg, zehn Minuten von Jasper.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Pyramid_Mountain_and_Lake_at_dawn.jpg",
+    "Florian Fuchs",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "jasper-skytram",
    "name": "Jasper SkyTram",
-   "lat": 52.8019,
-   "lng": -118.1013,
+   "lat": 52.85149,
+   "lng": -118.12367,
    "kat": "natur",
    "region": "Jasper & Icefields Parkway",
    "text": "Seilbahn auf den Whistlers mit Blick über das Athabasca-Tal.",
@@ -821,7 +1036,12 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Jasper_sky_tram.jpg",
+    "Cheflaryen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "mount-robson",
@@ -832,7 +1052,12 @@ DMH.ziel({
    "region": "Jasper & Icefields Parkway",
    "text": "Höchster Berg der kanadischen Rockies (3.954 m), vom Besucherzentrum aus zu sehen.",
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Mount_Robson_Park-British_Columbia-Canada.JPG",
+    "Tobias Alt",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "calgary-stampede",
@@ -849,7 +1074,12 @@ DMH.ziel({
      7
     ],
     "text": "Erste Julihälfte"
-   }
+   },
+   "bild": [
+    "Calgary_Stampede_Rodeo_final_day_19_-_2011.jpg",
+    "Gnosis",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "royal-tyrrell",
@@ -860,18 +1090,28 @@ DMH.ziel({
    "region": "Calgary & Alberta",
    "text": "Eines der größten Dinosauriermuseen der Welt in den Badlands bei Drumheller.",
    "prio": 2,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Badlands_outside_Royal_Tyrrell_Museum,_Drumheller,_Alberta,_2025-07-13.jpg",
+    "Chris Woodrich",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "hoodoos",
    "name": "Hoodoos (Drumheller)",
-   "lat": 51.444,
-   "lng": -112.596,
+   "lat": 51.38028,
+   "lng": -112.53559,
    "kat": "natur",
    "region": "Calgary & Alberta",
    "text": "Pilzförmige Sandsteinsäulen in den Badlands.",
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Hoodoos,_Drumheller,_Alberta.jpg",
+    "Kevin Philipson",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "dinosaur-park",
@@ -883,18 +1123,28 @@ DMH.ziel({
    "text": "UNESCO-Welterbe mit Badlands, in denen ständig neue Fossilien gefunden werden.",
    "geheim": true,
    "prio": 3,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "DinosaurProvincialParkHoodoo.jpg",
+    "Joanne Merriam",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "head-smashed-in",
    "name": "Head-Smashed-In Buffalo Jump",
-   "lat": 49.748,
-   "lng": -113.625,
+   "lat": 49.70566,
+   "lng": -113.65354,
    "kat": "kultur",
    "region": "Calgary & Alberta",
    "text": "Klippe, über die Ureinwohner 6.000 Jahre lang Bisonherden trieben.",
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Head-Smashed-In_Buffalo_Jump.jpg",
+    "Thomas Fuhrmann",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "waterton",
@@ -906,7 +1156,12 @@ DMH.ziel({
    "text": "Nationalpark, wo Prärie direkt auf Berge trifft, mit dem Prince of Wales Hotel über dem See.",
    "geheim": true,
    "prio": 3,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Prince_of_Wales_Hotel_-_Waterton_Lakes_National_Park.jpg",
+    "Victor Bustamante",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "elk-island",
@@ -918,7 +1173,12 @@ DMH.ziel({
    "text": "Nationalpark bei Edmonton mit frei lebenden Bisons.",
    "geheim": true,
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    ".Bison_in_Elk_Island_National_Park_03.jpg",
+    "Khoshhat",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "whitehorse",
@@ -929,18 +1189,28 @@ DMH.ziel({
    "region": "Yukon",
    "text": "Hauptstadt des Yukon mit dem Raddampfer SS Klondike am Ufer.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Whitehorse,_Yukon_in_2019.jpg",
+    "Louis White",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "miles-canyon",
    "name": "Miles Canyon",
-   "lat": 60.662,
-   "lng": -135.027,
+   "lat": 60.66179,
+   "lng": -135.02866,
    "kat": "natur",
    "region": "Yukon",
    "text": "Basaltschlucht des Yukon River mit Hängebrücke am Stadtrand.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Cañón_Miles,_Yukón,_Canadá,_2017-08-26,_DD_161.jpg",
+    "Diego Delso",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "takhini",
@@ -964,19 +1234,29 @@ DMH.ziel({
      4
     ],
     "text": "Nordlichter Ende August bis April"
-   }
+   },
+   "bild": [
+    "Aurora_Borealis_(Yukon).jpg",
+    "Elaine R. Wilson",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "emerald-lake-yukon",
    "name": "Emerald Lake (Yukon)",
-   "lat": 60.07,
-   "lng": -134.83,
+   "lat": 60.26687,
+   "lng": -134.75046,
    "kat": "see",
    "region": "Yukon",
    "text": "Grün leuchtender See am Klondike Highway.",
    "geheim": true,
    "prio": 3,
-   "std": 0.3
+   "std": 0.3,
+   "bild": [
+    "Emerald_Lake,_Yukon,_Aug_2016.jpg",
+    "Sunnya343",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "carcross-desert",
@@ -988,7 +1268,12 @@ DMH.ziel({
    "text": "Kleine Sanddünen inmitten des Yukon.",
    "geheim": true,
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Carcross_Desert_and_Nares_Lake.jpg",
+    "Jakub Fryš",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "dawson-city",
@@ -1008,7 +1293,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Quinta_Avenida,_Dawson_City,_Yukón,_Canadá,_2017-08-27,_DD_30.jpg",
+    "Diego Delso",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "tombstone",
@@ -1028,7 +1318,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Tombstone_Territorial_Park_2023-06-12.jpg",
+    "Atomic7732",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "kluane",
@@ -1047,7 +1342,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Evening_on_Kathleen_Lake.jpg",
+    "Jakub Fryš",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "churchill",
@@ -1067,7 +1367,12 @@ DMH.ziel({
      11
     ],
     "text": "Belugas Juli und August, Eisbären Oktober und November"
-   }
+   },
+   "bild": [
+    "Polar_Bear_-_Churchill,_Manitoba_(41299228071).jpg",
+    "TravelingOtter",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "cn-tower",
@@ -1078,7 +1383,12 @@ DMH.ziel({
    "region": "Toronto & Niagara",
    "text": "553 Meter hoher Fernsehturm mit Glasboden und Blick über den Ontariosee.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "CN_Tower,_Toronto,_Canada_(Unsplash_DJ_kOgH5u0o).jpg",
+    "Scott Webb",
+    "CC0"
+   ]
   },
   {
    "id": "distillery-district",
@@ -1089,13 +1399,18 @@ DMH.ziel({
    "region": "Toronto & Niagara",
    "text": "Viktorianische Backsteinbrennerei, heute Fußgängerviertel mit Galerien und Cafés.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Distillery_District,_looking_northeast_2026.jpg",
+    "Chicken4War",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "toronto-islands",
    "name": "Toronto Islands",
-   "lat": 43.62,
-   "lng": -79.378,
+   "lat": 43.62288,
+   "lng": -79.3943,
    "kat": "kultur",
    "region": "Toronto & Niagara",
    "text": "Autofreie Inseln mit Stränden und dem besten Skyline-Blick, zehn Minuten mit der Fähre.",
@@ -1109,7 +1424,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Toronto_Islands_Yacht_Club_and_Skyline.jpg",
+    "Jchmrt",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "kensington-market",
@@ -1121,7 +1441,12 @@ DMH.ziel({
    "text": "Buntes Viertel mit Second-Hand-Läden und Essen aus aller Welt.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Kensington_Market_Toronto_August_2017_01.jpg",
+    "Arild Vågen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "scarborough-bluffs",
@@ -1133,7 +1458,12 @@ DMH.ziel({
    "text": "Weiße Steilküste am Ontariosee mit Strand, wenig bekannt bei Touristen.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Scarborough_Bluffs_panorama.jpg",
+    "Óðinn",
+    "CC BY-SA 2.5 ca"
+   ]
   },
   {
    "id": "niagara-falls",
@@ -1145,7 +1475,12 @@ DMH.ziel({
    "text": "Die Horseshoe Falls von der kanadischen Seite, mit dem Boot bis in die Gischt.",
    "tipp": "Boote Mai bis Oktober, im Winter teils vereist.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Maid_of_the_Mist_VII_approaching_the_Horseshoe_Falls,_West_view_20170418_1.jpg",
+    "DXR",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "niagara-on-the-lake",
@@ -1156,7 +1491,12 @@ DMH.ziel({
    "region": "Toronto & Niagara",
    "text": "Hübsches Städtchen mit Weingütern, bekannt für Eiswein.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Niagara-on-the-Lake.JPG",
+    "Pierre André",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "algonquin",
@@ -1179,7 +1519,12 @@ DMH.ziel({
      10
     ],
     "text": "Indian Summer Ende September bis Anfang Oktober"
-   }
+   },
+   "bild": [
+    "A_view_from_the_Centennial_Ridges_Trail_in_Algonquin_Provincial_Park_(Ontario,_Canada).jpg",
+    "Maksim Sokolov",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "bruce-grotto",
@@ -1200,7 +1545,12 @@ DMH.ziel({
      9
     ],
     "text": "Juni bis September"
-   }
+   },
+   "bild": [
+    "Bruce_Peninsula_National_Park_–_The_Grotto–Ontario_(1).jpg",
+    "Mhsheikholeslami",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "flowerpot-island",
@@ -1220,7 +1570,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Flowerpot_Island_12.jpg",
+    "MBi",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "killarney",
@@ -1232,7 +1587,12 @@ DMH.ziel({
    "text": "Weiße Quarzitberge und klare Seen, von Malern der Group of Seven verewigt.",
    "geheim": true,
    "prio": 3,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Killarney_George_Lake.jpg",
+    "Sergey Pesterev",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "thousand-islands",
@@ -1253,13 +1613,18 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Thousand_Islands_at_Gananoque.jpg",
+    "Sharonannajacob",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "sandbanks",
    "name": "Sandbanks",
-   "lat": 43.91,
-   "lng": -77.26,
+   "lat": 43.907,
+   "lng": -77.23922,
    "kat": "kueste",
    "region": "Ontario: Parks & Seen",
    "text": "Größte Süßwasserdünen der Welt an einem Badestrand im Prince Edward County.",
@@ -1272,7 +1637,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Sunset_at_Sandbanks_(8383512809).jpg",
+    "Ian Kirk",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "parliament-hill",
@@ -1283,7 +1653,12 @@ DMH.ziel({
    "region": "Ottawa & Montréal",
    "text": "Neugotisches Parlament über dem Ottawa River, im Sommer täglich Wachablösung.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Centre_Block_-_Parliament_Hill.jpg",
+    "Saffron Blaze",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "rideau-canal",
@@ -1294,7 +1669,12 @@ DMH.ziel({
    "region": "Ottawa & Montréal",
    "text": "UNESCO-Kanal mitten in Ottawa, im Winter die längste Eislaufbahn der Welt.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Rideau_Canal,_Ottawa,_ON,_Canada.jpg",
+    "Salwa Farwaneh",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "vieux-montreal",
@@ -1305,7 +1685,12 @@ DMH.ziel({
    "region": "Ottawa & Montréal",
    "text": "Altstadt mit Kopfsteinpflaster und Hafen, französisches Flair.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Vieux-Montréal.jpg",
+    "Joanne Lévesque",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "notre-dame-montreal",
@@ -1316,7 +1701,12 @@ DMH.ziel({
    "region": "Ottawa & Montréal",
    "text": "Kirche mit tiefblauem, goldbesterntem Innenraum.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Basílica_de_Notre-Dame,_Montreal,_Canadá,_2017-08-12,_DD_22-24_HDR.jpg",
+    "Diego Delso",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "mont-royal",
@@ -1327,7 +1717,12 @@ DMH.ziel({
    "region": "Ottawa & Montréal",
    "text": "Stadtberg mit Park von Olmsted und Aussicht vom Kondiaronk Belvedere.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "View_from_top_of_Mont-Royal_(275140029).jpg",
+    "Andrea Schaffer",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "jean-talon",
@@ -1339,7 +1734,12 @@ DMH.ziel({
    "text": "Größter offener Markt Nordamerikas im Viertel Little Italy.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Marché_Jean-Talon_4.jpg",
+    "Great11",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "mont-tremblant",
@@ -1350,7 +1750,12 @@ DMH.ziel({
    "region": "Ottawa & Montréal",
    "text": "Bunte Skistation in den Laurentiden, im Herbst Seilbahn durch das Laub.",
    "prio": 2,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Mont-Tremblant_Village.JPG",
+    "P199",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "vieux-quebec",
@@ -1361,7 +1766,12 @@ DMH.ziel({
    "region": "Québec & Charlevoix",
    "text": "Einzige ummauerte Stadt nördlich von Mexiko, mit dem Château Frontenac über dem Strom.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Chateau_Frontenac_at_dusk_in_Quebec_City.jpg",
+    "Wilfredo Rodríguez",
+    "CC0"
+   ]
   },
   {
    "id": "petit-champlain",
@@ -1372,7 +1782,12 @@ DMH.ziel({
    "region": "Québec & Charlevoix",
    "text": "Enge Gassen der Unterstadt mit Läden und Wandbild, über eine Standseilbahn erreichbar.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Quartier_Petit_Champlain_001.jpg",
+    "Wilfredo Rodríguez",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "montmorency",
@@ -1383,7 +1798,12 @@ DMH.ziel({
    "region": "Québec & Charlevoix",
    "text": "83 Meter hoher Wasserfall, höher als Niagara, mit Hängebrücke über die Kante.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Montmorency_waterfall,_Québec,_Québec.jpg",
+    "Wilfredo Rodríguez",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "ile-orleans",
@@ -1404,7 +1824,12 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Lavender_field_at_La_Seigneurie_de_l'Île_d'Orléans_2.jpg",
+    "Wilfredo Rodríguez",
+    "CC0"
+   ]
   },
   {
    "id": "baie-saint-paul",
@@ -1415,7 +1840,12 @@ DMH.ziel({
    "region": "Québec & Charlevoix",
    "text": "Künstlerdorf in Charlevoix mit Galerien und Käsereien.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Baie_St-Paul_(Charlevoix-QC)-Vue_de_la_baie_à_partir_du_belvédaire_Est-2014-07-21.jpg",
+    "Veillg1",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "hautes-gorges",
@@ -1436,7 +1866,12 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Parc_National_des_Hautes-Gorges-de-la-Rivière-Malbaie_The_Malbaie_River_seen_from_Sentier_Le_Belvédère.jpg",
+    "Ymblanter",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "tadoussac",
@@ -1457,7 +1892,12 @@ DMH.ziel({
      10
     ],
     "text": "Wale Juni bis Oktober"
-   }
+   },
+   "bild": [
+    "Tadoussac_-_Panorama_01.jpg",
+    "Selbymay",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "sainte-rose-du-nord",
@@ -1468,13 +1908,18 @@ DMH.ziel({
    "region": "Saguenay & Gaspésie",
    "text": "Dorf am Saguenay-Fjord, zwischen hohen Felswänden.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Sainte-Rose-du-Nord_Saguenay_Fjord_seen_to_the_east.jpg",
+    "Ymblanter",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "reford-gardens",
    "name": "Jardins de Métis",
-   "lat": 48.625,
-   "lng": -68.201,
+   "lat": 48.62925,
+   "lng": -68.12656,
    "kat": "natur",
    "region": "Saguenay & Gaspésie",
    "text": "Gärten mit blauem Himalaya-Mohn und jährlichem Gartenfestival.",
@@ -1488,7 +1933,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Jardins_de_Métis.JPG",
+    "Gachepi",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "parc-gaspesie",
@@ -1508,7 +1958,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Lac_aux_Américains_vu_du_Mont_Xalibu,_Parc_national_de_la_Gaspésie,_Québec,_Canada.jpg",
+    "Thekidpossum",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "forillon",
@@ -1527,7 +1982,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Forillon_National_Park_Gaspé_Bay_seen_from_the_coast_1.jpg",
+    "Ymblanter",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "perce",
@@ -1538,7 +1998,12 @@ DMH.ziel({
    "region": "Saguenay & Gaspésie",
    "text": "Riesiger Felsen mit Loch im Meer, bei Ebbe zu Fuß erreichbar.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Rocher_Percé_–_Percé,_QC_–_(2018-07-19).jpg",
+    "Ryan Sharpe",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "bonaventure",
@@ -1558,7 +2023,12 @@ DMH.ziel({
      9
     ],
     "text": "Juni bis September"
-   }
+   },
+   "bild": [
+    "Northern_gannet_colony_-_Bonaventure_Island_National_Park_-_Eastern_Canada.jpg",
+    "Marc-Lautenbacher",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "peggys-cove",
@@ -1570,7 +2040,12 @@ DMH.ziel({
    "text": "Fischerdorf mit Leuchtturm auf glatt geschliffenem Granit.",
    "tipp": "Bei Wellen nicht auf die dunklen Felsen gehen.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Peggys_Cove_-_NS_-_Leuchtturm.jpg",
+    "Taxiarchos228",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "halifax",
@@ -1581,7 +2056,12 @@ DMH.ziel({
    "region": "Nova Scotia, New Brunswick & PEI",
    "text": "Holzpromenade am Hafen mit Museum zur Titanic und Einwanderungsgeschichte.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Halifax_Waterfront_in_Nova_Scotia_(April_2024).jpg",
+    "Daeva Trạc",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lunenburg",
@@ -1592,7 +2072,12 @@ DMH.ziel({
    "region": "Nova Scotia, New Brunswick & PEI",
    "text": "Bunte Hafenstadt, UNESCO-Welterbe, Heimathafen des Schoners Bluenose II.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Lunenburg_-_NS_-_Lunenburg_Hafen2.jpg",
+    "Wladyslaw",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "burntcoat-head",
@@ -1604,13 +2089,18 @@ DMH.ziel({
    "text": "Ort mit dem höchsten Tidenhub der Welt. Bei Ebbe läuft man über den Meeresboden.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Burntcoat_Head_Lighthouse.jpg",
+    "Dennis G. Jarvis",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "hopewell-rocks",
    "name": "Hopewell Rocks",
-   "lat": 45.821,
-   "lng": -64.573,
+   "lat": 45.81781,
+   "lng": -64.57829,
    "kat": "kueste",
    "region": "Nova Scotia, New Brunswick & PEI",
    "text": "Felsen wie Blumentöpfe in der Bay of Fundy, bei Ebbe zu Fuß, bei Flut per Kajak.",
@@ -1627,7 +2117,12 @@ DMH.ziel({
      10
     ],
     "text": "Mitte Mai bis Mitte Oktober"
-   }
+   },
+   "bild": [
+    "NB_-_Hopewell_Rocks1.jpg",
+    "Wladyslaw",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "fundy-np",
@@ -1639,7 +2134,12 @@ DMH.ziel({
    "text": "Küstenwald, Wasserfälle und Gezeitenbecken an der Bay of Fundy.",
    "geheim": true,
    "prio": 3,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "1998-07-21_Fundy-National-Park,_überdachte_Brücke_am_Point_Wolfe-River_(1).jpg",
+    "Eduard47",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "cavendish",
@@ -1658,7 +2158,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Cavendish_Coast,_Prince_Edward_Island_(471110)_(9447887839).jpg",
+    "Robert Linsdell",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "cabot-trail",
@@ -1679,7 +2184,12 @@ DMH.ziel({
      10
     ],
     "text": "Herbstfarben Anfang Oktober"
-   }
+   },
+   "bild": [
+    "Cabot_Trail_Skyline_Walk_Pano.jpg",
+    "Mykola Swarnyk",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "signal-hill",
@@ -1701,7 +2211,12 @@ DMH.ziel({
    "region": "Neufundland",
    "text": "Bunte Holzhäuser an steilen Straßen der ältesten Stadt Nordamerikas.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Jellybean_Row_Houses_of_St._John's,_Newfoundland.jpg",
+    "miketnorton",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "cape-spear",
@@ -1712,7 +2227,12 @@ DMH.ziel({
    "region": "Neufundland",
    "text": "Östlichster Punkt Nordamerikas mit Leuchtturm. Im Frühjahr ziehen Eisberge vorbei.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Old_Lighthouse_at_Cape_Spear_June_10,_2026.jpg",
+    "GregMcCollum",
+    "CC0"
+   ]
   },
   {
    "id": "witless-bay",
@@ -1732,7 +2252,12 @@ DMH.ziel({
      8
     ],
     "text": "Mai bis August"
-   }
+   },
+   "bild": [
+    "Atlantic_puffin_o'brien's_witless_bay_boat_tour_7.21.22_DSC_7812.jpg",
+    "lwolfartist",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "elliston",
@@ -1752,7 +2277,12 @@ DMH.ziel({
      7,
      8
     ]
-   }
+   },
+   "bild": [
+    "Elliston_Jetty,_July_2026_07.jpg",
+    "Calistemon",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "twillingate",
@@ -1771,7 +2301,12 @@ DMH.ziel({
      7
     ],
     "text": "Eisberge meist Mai bis Juni"
-   }
+   },
+   "bild": [
+    "1998-07-30_Twillingate_Eisberg_02.jpg",
+    "Eduard47",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "fogo-island",
@@ -1803,7 +2338,12 @@ DMH.ziel({
      9
     ],
     "text": "Boote Juni bis September"
-   }
+   },
+   "bild": [
+    "Western_Brook_Pond7.jpg",
+    "Mykola Swarnyk",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "tablelands",
@@ -1814,7 +2354,12 @@ DMH.ziel({
    "region": "Neufundland",
    "text": "Erdmantelgestein an der Oberfläche, eine kahle, ockerfarbene Mondlandschaft.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Tablelands_Reflected.jpg",
+    "Mgifford",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lanse-aux-meadows",
@@ -1834,7 +2379,12 @@ DMH.ziel({
      9
     ],
     "text": "Juni bis September"
-   }
+   },
+   "bild": [
+    "2022-08-28_06_Meeting_of_Two_Worlds_–_Boykov_–_Brixel_-_L'Anse_aux_Meadows,_NFL_CAN.jpg",
+    "Gordon Leggett",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "flughafen-yvr",

@@ -10,7 +10,7 @@ DMH.ziel({
   -4.6
  ],
  "zoom": 6,
- "hotelAnzahl": 0,
+ "hotelAnzahl": 215,
  "waehrung": "EUR",
  "einheit": "km",
  "titelbild": "glencoe",
@@ -136,7 +136,12 @@ DMH.ziel({
    "text": "Burg auf dem Vulkanfelsen über der Altstadt mit Kronjuwelen und dem Stein von Scone. Täglich außer sonntags um 13 Uhr der Kanonenschuss.",
    "tipp": "Tickets online mit Zeitfenster buchen, im Sommer oft Tage vorher ausverkauft.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Edinburgh_Castle_from_Esplanade_20211019.jpg",
+    "Daniel Kraft",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "royal-mile",
@@ -147,7 +152,12 @@ DMH.ziel({
    "region": "Edinburgh & Lothians",
    "text": "Hauptstraße der Altstadt zwischen Burg und Holyrood. Abseits liegen enge Durchgänge (Closes) zu Innenhöfen.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Edinburgh_Royal_Mile_from_Salisbury_Crags_20211019.jpg",
+    "Daniel Kraft",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "arthurs-seat",
@@ -158,7 +168,12 @@ DMH.ziel({
    "region": "Edinburgh & Lothians",
    "text": "Erloschener Vulkan mitten in der Stadt. Der Aufstieg dauert rund 45 Minuten, oben Blick bis zum Firth of Forth.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Edinburgh_Arthur's_Seat-20110904-RM-124927.jpg",
+    "Ermell",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "calton-hill",
@@ -169,7 +184,12 @@ DMH.ziel({
    "region": "Edinburgh & Lothians",
    "text": "Hügel mit Denkmälern und dem klassischen Blick über die Princes Street, schön bei Sonnenuntergang.",
    "prio": 2,
-   "std": 0.75
+   "std": 0.75,
+   "bild": [
+    "Edinburgh_Calton_Hill.jpg",
+    "Saffron Blaze",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "holyrood",
@@ -180,7 +200,12 @@ DMH.ziel({
    "region": "Edinburgh & Lothians",
    "text": "Offizielle Residenz des Königs in Schottland, mit den Gemächern von Maria Stuart und Abteiruine.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Palace_of_Holyroodhouse_quadrangle_Edinburgh_2025_dllu.jpg",
+    "Daniel Lu",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "dean-village",
@@ -193,7 +218,12 @@ DMH.ziel({
    "tipp": "Dem Water of Leith Walkway bis Stockbridge folgen.",
    "geheim": true,
    "prio": 2,
-   "std": 0.75
+   "std": 0.75,
+   "bild": [
+    "Dean_Village_2.jpg",
+    "Scglossop1",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "circus-lane",
@@ -205,7 +235,12 @@ DMH.ziel({
    "text": "Geschwungene Gasse mit alten Stallhäusern und Blumen in der New Town.",
    "geheim": true,
    "prio": 3,
-   "std": 0.3
+   "std": 0.3,
+   "bild": [
+    "Circus_Lane,_Edinburgh_-_geograph.org.uk_-_3546189.jpg",
+    "John Lord",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "national-museum",
@@ -216,7 +251,12 @@ DMH.ziel({
    "region": "Edinburgh & Lothians",
    "text": "Großes Museum mit Lewis-Schachfiguren und Dolly dem Schaf. Eintritt frei, Dachterrasse mit Burgblick.",
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "The_National_Museum_of_Scotland_-_geograph.org.uk_-_6323362.jpg",
+    "Des Colhoun",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "rosslyn-chapel",
@@ -227,18 +267,28 @@ DMH.ziel({
    "region": "Edinburgh & Lothians",
    "text": "Kapelle aus dem 15. Jahrhundert mit rätselhaften Steinmetzarbeiten, bekannt aus dem „Da Vinci Code“.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Roslin_-_Cappella_di_Rosslyn_01.jpg",
+    "Syrio",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "forth-bridge",
    "name": "Forth Bridge",
-   "lat": 55.9897,
-   "lng": -3.3984,
+   "lat": 55.99978,
+   "lng": -3.38827,
    "kat": "kultur",
    "region": "Edinburgh & Lothians",
    "text": "Rote Eisenbahnbrücke von 1890, UNESCO-Welterbe. Am besten vom Ufer in South Queensferry.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Forth_Bridge_2022.jpg",
+    "MrMasterKeyboard",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "tantallon",
@@ -250,7 +300,12 @@ DMH.ziel({
    "text": "Mächtige rote Burgruine auf der Klippe gegenüber dem Bass Rock.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Tantallon_Castle_from_the_west.jpg",
+    "Stephencdickson",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "seabird-centre",
@@ -273,7 +328,12 @@ DMH.ziel({
      9
     ],
     "text": "Basstölpel April bis September"
-   }
+   },
+   "bild": [
+    "Bass_Rock_from_south_east.jpg",
+    "Francis C. Franklin",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "necropolis",
@@ -285,7 +345,12 @@ DMH.ziel({
    "text": "Viktorianischer Friedhof auf einem Hügel neben der Kathedrale mit Blick über die Stadt.",
    "geheim": true,
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Wfm_glasgow_necropolis.jpg",
+    "Finlay McWalter",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "kelvingrove",
@@ -296,7 +361,12 @@ DMH.ziel({
    "region": "Glasgow & Ayrshire",
    "text": "Kunst- und Naturkundemuseum in rotem Sandstein mit Dalís „Christus des heiligen Johannes vom Kreuz“. Eintritt frei.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Kelvingrove_Art_Gallery_and_Museum_1.jpg",
+    "Zhi Yong Lee",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "riverside-museum",
@@ -307,7 +377,12 @@ DMH.ziel({
    "region": "Glasgow & Ayrshire",
    "text": "Verkehrsmuseum von Zaha Hadid am Clyde, mit dem Großsegler Glenlee davor.",
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Riverside_Museum_Glasgow_EC2018.jpg",
+    "Cutkiller2018",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "culzean",
@@ -318,7 +393,12 @@ DMH.ziel({
    "region": "Glasgow & Ayrshire",
    "text": "Schloss von Robert Adam auf den Klippen von Ayrshire mit großem Park.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Culzean_Castle_dusk.jpg",
+    "LornaMCampbell",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "arran",
@@ -330,7 +410,12 @@ DMH.ziel({
    "text": "„Schottland im Kleinen“: Berge, Strände und eine Destillerie, eine Stunde Fähre ab Ardrossan.",
    "geheim": true,
    "prio": 3,
-   "std": 5
+   "std": 5,
+   "bild": [
+    "The_Isle_of_Arran_-_geograph.org.uk_-_4984586.jpg",
+    "William Starkey",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "melrose-abbey",
@@ -341,19 +426,29 @@ DMH.ziel({
    "region": "Borders & Galloway",
    "text": "Gotische Abteiruine, in der das Herz von Robert the Bruce begraben ist.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Melrose_Abbey_-_geograph.org.uk_-_5632460.jpg",
+    "Richard Sutcliffe",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "scotts-view",
    "name": "Scott's View",
-   "lat": 55.596,
-   "lng": -2.671,
+   "lat": 55.60021,
+   "lng": -2.64689,
    "kat": "natur",
    "region": "Borders & Galloway",
    "text": "Lieblingsaussicht von Walter Scott über das Tweed-Tal zu den Eildon Hills.",
    "geheim": true,
    "prio": 3,
-   "std": 0.3
+   "std": 0.3,
+   "bild": [
+    "The_view_from_\"Scott's_View\"_at_Bemersyde_-_geograph.org.uk_-_6600874.jpg",
+    "Gordon Brown",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "st-abbs-head",
@@ -373,19 +468,29 @@ DMH.ziel({
      7
     ],
     "text": "Seevögel Mai bis Juli"
-   }
+   },
+   "bild": [
+    "St_Abb's_head_lighthouse.JPG",
+    "Emoscopes",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "caerlaverock",
    "name": "Caerlaverock Castle",
-   "lat": 55.0058,
-   "lng": -3.5236,
+   "lat": 54.97565,
+   "lng": -3.52411,
    "kat": "burg",
    "region": "Borders & Galloway",
    "text": "Dreieckige Wasserburg, einzigartig in Großbritannien.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Caerlaverock_Castle_2016.jpg",
+    "DeFacto",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "galloway-dark-sky",
@@ -409,7 +514,12 @@ DMH.ziel({
      3
     ],
     "text": "Dunkle Nächte September bis März"
-   }
+   },
+   "bild": [
+    "Galloway_Forest_Park_(48271404186).jpg",
+    "caroline legg",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "stirling-castle",
@@ -420,7 +530,12 @@ DMH.ziel({
    "region": "Stirling, Fife & Perthshire",
    "text": "Königsburg auf dem Felsen über der Ebene, in der Wallace und Bruce ihre Schlachten schlugen.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Stirling_Castle_2017.jpg",
+    "DeFacto",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "wallace-monument",
@@ -431,7 +546,12 @@ DMH.ziel({
    "region": "Stirling, Fife & Perthshire",
    "text": "Turm zu Ehren von William Wallace mit Blick über Stirling. 246 Stufen bis oben.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Wallace_monument.jpg",
+    "Eusebius",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "kelpies",
@@ -442,7 +562,12 @@ DMH.ziel({
    "region": "Stirling, Fife & Perthshire",
    "text": "Zwei 30 Meter hohe Pferdeköpfe aus Stahl am Forth-and-Clyde-Kanal, abends beleuchtet.",
    "prio": 2,
-   "std": 0.75
+   "std": 0.75,
+   "bild": [
+    "The_Kelpies_at_The_Helix_in_Falkirk,_Scotland,_June_2014.jpg",
+    "Steven Straiton",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "falkirk-wheel",
@@ -453,7 +578,12 @@ DMH.ziel({
    "region": "Stirling, Fife & Perthshire",
    "text": "Drehendes Schiffshebewerk, das Boote zwischen zwei Kanälen 24 Meter hebt.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "FalkirkWheelSide_2004_SeanMcClean.jpg",
+    "Sean Mack",
+    "CC BY 2.5"
+   ]
   },
   {
    "id": "loch-lomond",
@@ -465,7 +595,12 @@ DMH.ziel({
    "text": "Größter See Großbritanniens. Luss ist ein Dorf mit Steincottages und Bootssteg.",
    "tipp": "Für den Blick von oben auf Conic Hill bei Balmaha steigen.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "View_towards_Loch_Lomond_from_Beinn_Eich,_Luss_Hills,_Scotland.jpg",
+    "Michal Klajban",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "loch-katrine",
@@ -488,7 +623,12 @@ DMH.ziel({
      10
     ],
     "text": "Dampfer April bis Oktober"
-   }
+   },
+   "bild": [
+    "Loch_Katrine_vu_depuis_sa_promenade.jpg",
+    "Gégène24",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "st-andrews",
@@ -499,7 +639,12 @@ DMH.ziel({
    "region": "Stirling, Fife & Perthshire",
    "text": "Universitätsstadt mit Kathedralenruine, Strand und dem ältesten Golfplatz der Welt.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "St_Andrews_pier_-_geograph.org.uk_-_6796513.jpg",
+    "Jackie Proven",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "east-neuk",
@@ -511,7 +656,12 @@ DMH.ziel({
    "text": "Fischerdorf mit kleinem Hafen und Hummerbude, eines der schönsten an der Küste von Fife.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Crail_Harbour_August_2017.jpg",
+    "E-JG79",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "falkland",
@@ -522,7 +672,12 @@ DMH.ziel({
    "region": "Stirling, Fife & Perthshire",
    "text": "Jagdschloss der Stuarts in einem Dorf aus Steinhäusern, Drehort von „Outlander“.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Falkland_Palace_from_the_NW.jpg",
+    "Stephencdickson",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "hermitage",
@@ -544,7 +699,12 @@ DMH.ziel({
    "region": "Stirling, Fife & Perthshire",
    "text": "Aussicht über Loch Tummel, im Oktober mit leuchtendem Herbstlaub.",
    "prio": 2,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Schotland_Queen's_View_8-05-2010_10-39-44.JPG",
+    "Paul Hermans",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "blair-castle",
@@ -567,7 +727,12 @@ DMH.ziel({
      10
     ],
     "text": "April bis Oktober"
-   }
+   },
+   "bild": [
+    "Blair_castle_-_facade.jpg",
+    "Eusebius",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "fortingall-yew",
@@ -579,7 +744,12 @@ DMH.ziel({
    "text": "Eine der ältesten Eiben Europas, mehrere tausend Jahre alt, auf einem Dorfkirchhof.",
    "geheim": true,
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Fortingall_kirkyard_and_the_Fortingall_Yew_-_geograph.org.uk_-_4122700.jpg",
+    "Mike Pennington",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "glenturret",
@@ -590,7 +760,12 @@ DMH.ziel({
    "region": "Stirling, Fife & Perthshire",
    "text": "Älteste noch arbeitende Destillerie Schottlands bei Crieff.",
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Glenturret_Distillery_-_geograph.org.uk_-_8081087.jpg",
+    "Anne Burgess",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "oban",
@@ -601,7 +776,12 @@ DMH.ziel({
    "region": "Argyll & Inseln",
    "text": "Hafenstadt und Fährhafen zu den Inseln, mit McCaig's Tower über der Bucht und Seafood am Pier.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Oban_Bay_-_geograph.org.uk_-_2553683.jpg",
+    "Andrew Hackney",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "kilchurn",
@@ -612,7 +792,12 @@ DMH.ziel({
    "region": "Argyll & Inseln",
    "text": "Burgruine auf einer Landzunge im Loch Awe, besonders schön im Morgennebel.",
    "prio": 2,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Kilchurn_Castle_at_sunrise.jpg",
+    "MHoser",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "inveraray",
@@ -635,7 +820,12 @@ DMH.ziel({
      10
     ],
     "text": "April bis Oktober"
-   }
+   },
+   "bild": [
+    "Inveraray_Castle,_Argyll_and_Bute,_Scotland-31May2010.jpg",
+    "Son of Groucho",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "castle-stalker",
@@ -646,7 +836,12 @@ DMH.ziel({
    "region": "Argyll & Inseln",
    "text": "Turmhaus auf einer Insel im Loch Laich, eines der meistfotografierten Motive Schottlands.",
    "prio": 1,
-   "std": 0.3
+   "std": 0.3,
+   "bild": [
+    "Castle_stalker2.jpg",
+    "Gil Cavalcanti",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "kilmartin",
@@ -658,7 +853,12 @@ DMH.ziel({
    "text": "Tal mit über 800 prähistorischen Denkmälern: Steinkreise, Grabhügel und Felsritzungen.",
    "geheim": true,
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Kilmartin_glen_2006.jpg",
+    "Laurence Nolan, aka User:Lnolan",
+    "CC BY 2.5"
+   ]
   },
   {
    "id": "easdale",
@@ -670,7 +870,12 @@ DMH.ziel({
    "text": "Winzige autofreie Schieferinsel mit weißen Cottages, Fähre in fünf Minuten.",
    "geheim": true,
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Easdale_-_looking_over_Easdale_Sound_to_Dùn_Mòr_-_geograph.org.uk_-_7262718.jpg",
+    "Rob Farrow",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "tobermory",
@@ -681,7 +886,12 @@ DMH.ziel({
    "region": "Argyll & Inseln",
    "text": "Bunte Häuser am Hafen der Isle of Mull.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Tobermory_waterfront.jpg",
+    "DeFacto",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "calgary-bay",
@@ -693,7 +903,12 @@ DMH.ziel({
    "text": "Weißer Sandstrand mit türkisem Wasser im Westen von Mull.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Calgary_Bay,_Mull_-_geograph.org.uk_-_3343188.jpg",
+    "Peter Evans",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "iona",
@@ -716,7 +931,12 @@ DMH.ziel({
      10
     ],
     "text": "Fähren ganzjährig, aber im Sommer am verlässlichsten"
-   }
+   },
+   "bild": [
+    "Iona_Abbey_-_July_2011.jpeg",
+    "Akela NDE",
+    "CC BY-SA 2.0 fr"
+   ]
   },
   {
    "id": "staffa",
@@ -739,7 +959,12 @@ DMH.ziel({
      9
     ],
     "text": "Boote April bis September"
-   }
+   },
+   "bild": [
+    "Fingal's_Cave,_Staffa_-_geograph.org.uk_-_3681347.jpg",
+    "Stuart Wilding",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "islay",
@@ -751,7 +976,12 @@ DMH.ziel({
    "text": "Laphroaig, Lagavulin und Ardbeg liegen nebeneinander an der Südküste. Torfig rauchiger Whisky.",
    "tipp": "Fähre ab Kennacraig, im Sommer früh buchen.",
    "prio": 2,
-   "std": 4
+   "std": 4,
+   "bild": [
+    "Laphroaig_Distillery_-_panoramio_(4).jpg",
+    "Bjarne Henning Kvaal…",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "glencoe",
@@ -762,7 +992,12 @@ DMH.ziel({
    "region": "Glen Coe & Fort William",
    "text": "Dramatisches Tal mit drei markanten Bergflanken, Schauplatz des Massakers von 1692.",
    "prio": 1,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Down_Glen_Coe_towards_the_Three_Sisters_-_geograph.org.uk_-_3637181.jpg",
+    "Alan Reid",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "buachaille",
@@ -773,7 +1008,12 @@ DMH.ziel({
    "region": "Glen Coe & Fort William",
    "text": "Pyramidenförmiger Berg am Eingang von Glen Coe, mit dem weißen Kingshouse davor.",
    "prio": 2,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Buachaille_Etive_Mòr_01.jpg",
+    "Spike",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lost-valley",
@@ -796,7 +1036,12 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Lost_Valley_Center_13.jpg",
+    "SerenityBeing",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "glenfinnan",
@@ -808,7 +1053,12 @@ DMH.ziel({
    "text": "Bogenbrücke aus „Harry Potter“. Im Sommer fährt der Dampfzug Jacobite zweimal täglich darüber.",
    "tipp": "Fahrplan des Jacobite prüfen und vom Hügel hinter dem Besucherzentrum warten.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Jacobite_on_Glenfinnan_Viaduct_2_20211024.jpg",
+    "Daniel Kraft",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "ben-nevis",
@@ -828,7 +1078,12 @@ DMH.ziel({
      9
     ],
     "text": "Juni bis September"
-   }
+   },
+   "bild": [
+    "Ben_Nevis_Abendstimmung.JPG",
+    "Julian Nyča",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "steall-falls",
@@ -840,7 +1095,12 @@ DMH.ziel({
    "text": "Zweithöchster Wasserfall Schottlands am Ende von Glen Nevis, über eine Schlucht und eine Seilbrücke erreichbar.",
    "geheim": true,
    "prio": 2,
-   "std": 2.5
+   "std": 2.5,
+   "bild": [
+    "Steall_Falls_-_geograph.org.uk_-_1772920.jpg",
+    "Ian Stewart",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "neptunes-staircase",
@@ -851,7 +1111,12 @@ DMH.ziel({
    "region": "Glen Coe & Fort William",
    "text": "Acht Schleusen in Folge am Caledonian Canal mit Blick auf den Ben Nevis.",
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Neptune's_Staircase_20211023.jpg",
+    "Daniel Kraft",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "camusdarach",
@@ -863,7 +1128,12 @@ DMH.ziel({
    "text": "Weißer Sandstrand mit Blick auf die Inseln Eigg und Rum, Drehort von „Local Hero“.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Beach,_Camusdarach_-_geograph.org.uk_-_4975524.jpg",
+    "Richard Webb",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "ardnamurchan",
@@ -875,7 +1145,12 @@ DMH.ziel({
    "text": "Westlichster Punkt des britischen Festlands mit Leuchtturm, über eine lange einspurige Straße.",
    "geheim": true,
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Ardnamurchan_Point_-_geograph.org.uk_-_5172174.jpg",
+    "James Emmans",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "commando-memorial",
@@ -886,18 +1161,28 @@ DMH.ziel({
    "region": "Glen Coe & Fort William",
    "text": "Denkmal mit Blick auf Ben Nevis und die Grey Corries.",
    "prio": 3,
-   "std": 0.3
+   "std": 0.3,
+   "bild": [
+    "The_Commando_Memorial_-_geograph.org.uk_-_3500404.jpg",
+    "Bill Henderson",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "cairngorm",
    "name": "Cairn Gorm",
-   "lat": 57.1336,
-   "lng": -3.6705,
+   "lat": 57.11677,
+   "lng": -3.64449,
    "kat": "natur",
    "region": "Cairngorms & Nordosten",
    "text": "Hochplateau mit arktischer Landschaft. Wanderwege ab dem Skizentrum.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Cairn_Gorm_-_geograph.org.uk_-_2296053.jpg",
+    "wfmillar",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "loch-an-eilein",
@@ -909,7 +1194,12 @@ DMH.ziel({
    "text": "See im Kiefernwald mit Burgruine auf einer Insel, ebener Rundweg.",
    "geheim": true,
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Loch_an_Eilein_view.jpg",
+    "GC85",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "reindeer",
@@ -920,7 +1210,12 @@ DMH.ziel({
    "region": "Cairngorms & Nordosten",
    "text": "Einzige freilaufende Rentierherde Großbritanniens, Führungen auf den Hügel.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Reindeer_on_Cairngorm_-_geograph.org.uk_-_5287394.jpg",
+    "Alan Reid",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "wildlife-park",
@@ -931,7 +1226,12 @@ DMH.ziel({
    "region": "Cairngorms & Nordosten",
    "text": "Wildpark mit Eisbären, Wildkatzen und Wisenten.",
    "prio": 3,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Wolf_enclosure,_Highland_Wildlife_Park_-_geograph.org.uk_-_2615217.jpg",
+    "Peter Bond",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "ruthven",
@@ -943,7 +1243,12 @@ DMH.ziel({
    "text": "Ruine einer Regierungskaserne auf einem Hügel bei Kingussie.",
    "geheim": true,
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Ruthven_Barracks,_Kingussie.jpg",
+    "Colin Wells",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "balmoral",
@@ -963,7 +1268,12 @@ DMH.ziel({
      7
     ],
     "text": "Meist April bis Juli"
-   }
+   },
+   "bild": [
+    "Balmoral_Castle_panorama_20211026.jpg",
+    "Daniel Kraft",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "linn-of-dee",
@@ -975,7 +1285,12 @@ DMH.ziel({
    "text": "Enge Felsschlucht des jungen Dee unter einer alten Brücke.",
    "geheim": true,
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Bridge_at_Linn_of_Dee_-_geograph.org.uk_-_6923724.jpg",
+    "Robert Struthers",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "dunnottar",
@@ -986,7 +1301,12 @@ DMH.ziel({
    "region": "Cairngorms & Nordosten",
    "text": "Burgruine auf einem Felsplateau über dem Meer, nur über einen schmalen Grat erreichbar.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Dunnottar_Castle_2013.JPG",
+    "Mimihitam",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "craigievar",
@@ -1008,7 +1328,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Craigievar_Castle_from_the_gardens.jpg",
+    "Alan Stokes",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "glenfiddich",
@@ -1019,7 +1344,12 @@ DMH.ziel({
    "region": "Cairngorms & Nordosten",
    "text": "Bekannteste Destillerie der Speyside, Führungen ganzjährig.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Glenfiddich_Distillery.jpg",
+    "my friend, Y. Kohno",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "macallan",
@@ -1030,7 +1360,12 @@ DMH.ziel({
    "region": "Cairngorms & Nordosten",
    "text": "Destillerie unter einem begrünten Wellendach über dem Spey.",
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Approach_to_the_Macallan_Distillery_&_Visitor_Centre-geograph-6189211-by-Peter-Moore.jpg",
+    "Peter Moore",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "bow-fiddle-rock",
@@ -1042,7 +1377,12 @@ DMH.ziel({
    "text": "Felsbogen im Meer bei Portknockie, in Form eines Geigenbogens.",
    "geheim": true,
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Bow_Fiddle_Rock_East.jpg",
+    "Lucas Kendall",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "crovie",
@@ -1054,7 +1394,12 @@ DMH.ziel({
    "text": "Eine Reihe Fischerhäuser zwischen Klippe und Meer, so schmal, dass Autos draußen bleiben.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Crovie,_Aberdeenshire.JPG",
+    "Hut 8.5 at en.wikipedia",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "urquhart",
@@ -1065,7 +1410,12 @@ DMH.ziel({
    "region": "Inverness & Loch Ness",
    "text": "Burgruine am Ufer des Loch Ness, bester Platz für Nessie-Ausschau.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Urquhart_Castle_distance_2.jpg",
+    "Wknight94",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "inverness",
@@ -1076,7 +1426,12 @@ DMH.ziel({
    "region": "Inverness & Loch Ness",
    "text": "Hauptstadt der Highlands, mit Spazierweg über die Inseln im Fluss Ness.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "River_Ness_at_the_Ness_Islands,_Inverness_-_geograph.org.uk_-_4425765.jpg",
+    "Mike Pennington",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "culloden",
@@ -1092,14 +1447,19 @@ DMH.ziel({
   {
    "id": "clava-cairns",
    "name": "Clava Cairns",
-   "lat": 57.4741,
-   "lng": -4.0748,
+   "lat": 57.47306,
+   "lng": -4.07369,
    "kat": "kultur",
    "region": "Inverness & Loch Ness",
    "text": "Bronzezeitliche Grabhügel mit Steinkreisen in einem Wäldchen.",
    "geheim": true,
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Clava_Cairns_1_20211025.jpg",
+    "Daniel Kraft",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "fort-augustus",
@@ -1110,7 +1470,12 @@ DMH.ziel({
    "region": "Inverness & Loch Ness",
    "text": "Dorf am Südende des Loch Ness, wo Boote fünf Schleusen hinaufsteigen.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Loch_Ness,_Fort_Augustus_and_the_Caley_Canal_-_geograph.org.uk_-_2435359.jpg",
+    "Ian Stewart",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "foyers",
@@ -1144,13 +1509,18 @@ DMH.ziel({
      9
     ],
     "text": "Am besten Mai bis September"
-   }
+   },
+   "bild": [
+    "Chanonry_Point-Lighthouse-B.JPG",
+    "Vcarceler",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "plodda-falls",
    "name": "Plodda Falls",
-   "lat": 57.2667,
-   "lng": -4.882,
+   "lat": 57.27236,
+   "lng": -4.8596,
    "kat": "natur",
    "region": "Inverness & Loch Ness",
    "text": "Wasserfall im Wald mit einer Aussichtsplattform direkt über der Kante.",
@@ -1167,7 +1537,12 @@ DMH.ziel({
    "region": "Isle of Skye & Kintail",
    "text": "Burg auf einer kleinen Insel, wo drei Lochs zusammenkommen, über eine Steinbrücke erreichbar.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Eilean_Donan_at_Dusk.jpg",
+    "Syxaxis Photography",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "old-man-of-storr",
@@ -1179,7 +1554,12 @@ DMH.ziel({
    "text": "Felsnadel über dem Sound of Raasay. Der Weg hinauf dauert rund eine Stunde.",
    "tipp": "Bei Sonnenaufgang ist es leer und das Licht am schönsten.",
    "prio": 1,
-   "std": 2.5
+   "std": 2.5,
+   "bild": [
+    "Old_Man_of_Storr_-_geograph.org.uk_-_2391779.jpg",
+    "John Allan",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "quiraing",
@@ -1190,7 +1570,12 @@ DMH.ziel({
    "region": "Isle of Skye & Kintail",
    "text": "Abbruchkante mit Felsnadeln und grünen Plateaus. Rundweg ab dem Pass oberhalb von Staffin.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Quiraing,_Isle_of_Skye,_Scotland_-_Diliff.jpg",
+    "Diliff",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "kilt-rock",
@@ -1201,7 +1586,12 @@ DMH.ziel({
    "region": "Isle of Skye & Kintail",
    "text": "Basaltklippe, die wie ein Schottenrock gefaltet aussieht, mit Wasserfall ins Meer.",
    "prio": 2,
-   "std": 0.3
+   "std": 0.3,
+   "bild": [
+    "Schotland_Kilt_Rock_14-05-2010_14-42-23.JPG",
+    "Paul Hermans",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "brothers-point",
@@ -1213,20 +1603,30 @@ DMH.ziel({
    "text": "Landzunge mit Dinosaurier-Fußspuren am Strand und kaum Besuchern.",
    "geheim": true,
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "View_from_Rubha_nam_Brathairean,_Isle_of_Skye.jpg",
+    "Colin",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "fairy-glen",
    "name": "Fairy Glen",
-   "lat": 57.581,
-   "lng": -6.345,
+   "lat": 57.58261,
+   "lng": -6.32793,
    "kat": "natur",
    "region": "Isle of Skye & Kintail",
    "text": "Kleine Hügel und Teiche wie aus einem Märchen bei Uig.",
    "tipp": "Steinspiralen bitte nicht bauen, der Ort leidet darunter.",
    "geheim": true,
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Fairy_Glen_in_autumn_-_geograph.org.uk_-_5196231.jpg",
+    "Julian Paren",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "portree",
@@ -1237,7 +1637,12 @@ DMH.ziel({
    "region": "Isle of Skye & Kintail",
    "text": "Hauptort der Insel mit bunten Häusern am Hafen.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Portree_Regatta_-_geograph.org.uk_-_7199119.jpg",
+    "Adam Ward",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "dunvegan",
@@ -1260,7 +1665,12 @@ DMH.ziel({
      10
     ],
     "text": "April bis Oktober"
-   }
+   },
+   "bild": [
+    "Dunvegan_Castle_in_the_mist01editcrop_2007-08-22.jpg",
+    "Klaus with K",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "coral-beach",
@@ -1272,7 +1682,12 @@ DMH.ziel({
    "text": "Strand aus gebleichten Rotalgen, der weiß leuchtet wie Korallensand.",
    "geheim": true,
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Claigan_Coral_Beaches,_Isle_of_Skye.jpg",
+    "JoachimKohler-HB",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "neist-point",
@@ -1283,7 +1698,12 @@ DMH.ziel({
    "region": "Isle of Skye & Kintail",
    "text": "Leuchtturm am westlichsten Punkt von Skye, abends mit Sonnenuntergang über dem Meer.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Neist_Point_Lighthouse_20140624_182526_P1110708.jpg",
+    "Lionel Ulmer",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "talisker",
@@ -1294,18 +1714,28 @@ DMH.ziel({
    "region": "Isle of Skye & Kintail",
    "text": "Älteste Destillerie auf Skye am Loch Harport.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Talisker_distillery.jpg",
+    "DeFacto",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "fairy-pools",
    "name": "Fairy Pools",
-   "lat": 57.2496,
-   "lng": -6.2726,
+   "lat": 57.24911,
+   "lng": -6.24866,
    "kat": "natur",
    "region": "Isle of Skye & Kintail",
    "text": "Klare blaue Becken und Wasserfälle unter den Cuillin-Bergen.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "The_Fairy_Pools_(228835567).jpeg",
+    "Wojtek Szkutnik",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "sligachan",
@@ -1316,7 +1746,12 @@ DMH.ziel({
    "region": "Isle of Skye & Kintail",
    "text": "Alte Brücke vor den Cuillins. Nach der Sage schenkt das Wasser ewige Schönheit.",
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Sligachan_and_bridge.jpg",
+    "Victuallers",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "elgol",
@@ -1327,7 +1762,12 @@ DMH.ziel({
    "region": "Isle of Skye & Kintail",
    "text": "Steinstrand mit dem besten Blick auf die Cuillins, Boote zum Loch Coruisk.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Elgol_Jetty_-_geograph.org.uk_-_2391375.jpg",
+    "John Allan",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "bealach-na-ba",
@@ -1350,7 +1790,12 @@ DMH.ziel({
      10
     ],
     "text": "Im Winter oft gesperrt"
-   }
+   },
+   "bild": [
+    "Bealach_na_Bà_in_cloud.jpg",
+    "Ellievking1",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "beinn-eighe",
@@ -1361,7 +1806,12 @@ DMH.ziel({
    "region": "Wester Ross & Norden",
    "text": "Ältestes Naturschutzgebiet Großbritanniens mit Bergpfad und Kiefernresten am Loch Maree.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Beinn_Eighe_-_geograph.org.uk_-_2674258.jpg",
+    "Dave Marley",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "inverewe",
@@ -1372,7 +1822,12 @@ DMH.ziel({
    "region": "Wester Ross & Norden",
    "text": "Subtropischer Garten auf der Höhe von Sankt Petersburg, dank Golfstrom.",
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Inverewe_Garden_03.jpg",
+    "Alexandre Dulaunoy",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "corrieshalloch",
@@ -1383,7 +1838,12 @@ DMH.ziel({
    "region": "Wester Ross & Norden",
    "text": "60 Meter tiefe Schlucht mit Hängebrücke über dem Wasserfall.",
    "prio": 2,
-   "std": 0.75
+   "std": 0.75,
+   "bild": [
+    "Scotland_Corrieshalloch_Gorge_Waterfall.jpg",
+    "Wojsyl",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "ullapool",
@@ -1394,7 +1854,12 @@ DMH.ziel({
    "region": "Wester Ross & Norden",
    "text": "Weiß getünchter Fischerort, Fähre zu den Äußeren Hebriden.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Ullapool_Beach.jpg",
+    "J. Drevet",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "stac-pollaidh",
@@ -1405,7 +1870,12 @@ DMH.ziel({
    "region": "Wester Ross & Norden",
    "text": "Kleiner Berg mit Zinnen, Rundweg mit Blick auf Seen und Inselberge.",
    "prio": 3,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Stac_Pollaidh_3.jpg",
+    "Mehmet Karatay",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "achmelvich",
@@ -1417,7 +1887,12 @@ DMH.ziel({
    "text": "Weiße Bucht mit türkisem Wasser im Nordwesten.",
    "geheim": true,
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Achmelvich_Beach_-_geograph.org.uk_-_6996464.jpg",
+    "Graeme Yuill",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "ardvreck",
@@ -1428,7 +1903,12 @@ DMH.ziel({
    "region": "Wester Ross & Norden",
    "text": "Burgruine auf einer Halbinsel im Loch Assynt.",
    "prio": 2,
-   "std": 0.3
+   "std": 0.3,
+   "bild": [
+    "Ardvreck_Castle_Loch_Assynt.JPG",
+    "Cgfletch",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "sandwood-bay",
@@ -1449,7 +1929,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Sandwood_Bay_-_geograph.org.uk_-_7222260.jpg",
+    "Michael Earnshaw",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "smoo-cave",
@@ -1460,7 +1945,12 @@ DMH.ziel({
    "region": "Wester Ross & Norden",
    "text": "Meereshöhle mit Wasserfall im Inneren bei Durness.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Smoo_Cave-Second_Chamber.jpg",
+    "Florian Fuchs",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "duncansby",
@@ -1471,7 +1961,12 @@ DMH.ziel({
    "region": "Wester Ross & Norden",
    "text": "Felsnadeln vor den Klippen bei John o'Groats, im Frühsommer mit Papageitauchern.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Duncansby_Stacks_Closeup.jpg",
+    "AyaanAhmed4Real",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "whaligoe",
@@ -1483,7 +1978,12 @@ DMH.ziel({
    "text": "365 Stufen führen die Klippe hinab zu einem winzigen alten Hafen.",
    "geheim": true,
    "prio": 3,
-   "std": 0.75
+   "std": 0.75,
+   "bild": [
+    "Whaligoe_Steps_-_geograph.org.uk_-_5810985.jpg",
+    "Anthony Parkes",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "dunrobin",
@@ -1506,18 +2006,28 @@ DMH.ziel({
      10
     ],
     "text": "April bis Oktober"
-   }
+   },
+   "bild": [
+    "Dunrobin_Castle_-Sutherland_-Scotland-26May2008_(2).jpg",
+    "Dunrobin_Castle_-Sutherland_-Scotland-26May2008.jpg: jack_sp",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "luskentyre",
    "name": "Luskentyre Beach",
-   "lat": 57.889,
-   "lng": -6.942,
+   "lat": 57.87692,
+   "lng": -6.9434,
    "kat": "kueste",
    "region": "Äußere Hebriden",
    "text": "Weite Bucht mit weißem Sand und türkisem Wasser auf Harris, wie in der Karibik.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Luskentyre_Beach_-_panoramio_-_Neil_Aitkenhead.jpg",
+    "Neil Aitkenhead",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "hushinish",
@@ -1529,7 +2039,12 @@ DMH.ziel({
    "text": "Strand am Ende einer langen einspurigen Straße auf Nord-Harris.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Traigh_Hushinish_-_geograph.org.uk_-_6719426.jpg",
+    "Sandy Gerrard",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "callanish",
@@ -1540,7 +2055,12 @@ DMH.ziel({
    "region": "Äußere Hebriden",
    "text": "Steinkreis aus der Jungsteinzeit, älter als Stonehenge.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Neolithic_Callanish_Stones.jpg",
+    "SidBaility",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "dun-carloway",
@@ -1551,7 +2071,12 @@ DMH.ziel({
    "region": "Äußere Hebriden",
    "text": "Rundturm (Broch) aus der Eisenzeit, gut erhalten.",
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Dun_Carloway_Broch_by_Moonlight.jpg",
+    "Mrdog10",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "gearrannan",
@@ -1562,7 +2087,12 @@ DMH.ziel({
    "region": "Äußere Hebriden",
    "text": "Dorf aus restaurierten Steinhäusern mit Reetdach direkt an der Bucht.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "The_Gearrannan_Blackhouses_6.JPG",
+    "Dorothea Witter-Rieder",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "butt-of-lewis",
@@ -1573,7 +2103,12 @@ DMH.ziel({
    "region": "Äußere Hebriden",
    "text": "Nordspitze der Hebriden mit rotem Backsteinleuchtturm.",
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Butt_of_Lewis_Lighthouse_-_geograph.org.uk_-_2125363.jpg",
+    "John Allan",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "barra-airport",
@@ -1585,7 +2120,12 @@ DMH.ziel({
    "text": "Einziger Flughafen der Welt mit Linienflügen, die auf dem Strand landen.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "BARRA_BEACH_AIRPORT_BARRA_BEACH_ISLE_OF_BARRA_WESTERN_ISLES_SCOTLAND_SEP2010_(5040198582).jpg",
+    "calflier001",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "skara-brae",
@@ -1596,7 +2136,12 @@ DMH.ziel({
    "region": "Orkney & Shetland",
    "text": "5.000 Jahre altes Steinzeitdorf mit erhaltenen Möbeln aus Stein.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Skara_Brae_-_geograph.org.uk_-_3912232.jpg",
+    "Stuart Wilding",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "ring-of-brodgar",
@@ -1607,19 +2152,29 @@ DMH.ziel({
    "region": "Orkney & Shetland",
    "text": "Großer Steinkreis zwischen zwei Seen, UNESCO-Welterbe.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Ring_of_Brodgar,_Orkney.jpg",
+    "Stevekeiretsu",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "yesnaby",
    "name": "Yesnaby",
-   "lat": 59.0272,
-   "lng": -3.358,
+   "lat": 59.02303,
+   "lng": -3.34777,
    "kat": "kueste",
    "region": "Orkney & Shetland",
    "text": "Wilde Klippen mit Felsnadel an der Westküste von Orkney.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Yesnaby_11.jpg",
+    "Syrio",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "kirkwall",
@@ -1630,7 +2185,12 @@ DMH.ziel({
    "region": "Orkney & Shetland",
    "text": "Rote Sandsteinkathedrale der Wikinger in Kirkwall.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "St_Magnus_Cathedral,_Kirkwall_-_front.jpg",
+    "Stevekeiretsu",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "highland-park",
@@ -1641,7 +2201,12 @@ DMH.ziel({
    "region": "Orkney & Shetland",
    "text": "Nördlichste Whisky-Destillerie Schottlands mit eigenem Torf.",
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Highland_Park_Distillery_-_geograph.org.uk_-_2090032.jpg",
+    "Colin Kinnear",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "italian-chapel",
@@ -1652,19 +2217,29 @@ DMH.ziel({
    "region": "Orkney & Shetland",
    "text": "Von italienischen Kriegsgefangenen aus zwei Wellblechbaracken gebaute Kapelle.",
    "prio": 2,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Italian_Chapel_-_Lamb_Holm_-_Orkney_-_kingsley_-_29-JUN-09.JPG",
+    "Gregory J Kingsley",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "old-man-of-hoy",
    "name": "Old Man of Hoy",
-   "lat": 58.871,
-   "lng": -3.4291,
+   "lat": 58.88652,
+   "lng": -3.43083,
    "kat": "kueste",
    "region": "Orkney & Shetland",
    "text": "137 Meter hohe Felssäule vor den Klippen der Insel Hoy, Wanderung ab Rackwick.",
    "geheim": true,
    "prio": 3,
-   "std": 5
+   "std": 5,
+   "bild": [
+    "Old_Man_of_Hoy_-_geograph.org.uk_-_7202052.jpg",
+    "John Ferguson",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "sumburgh-head",
@@ -1683,7 +2258,12 @@ DMH.ziel({
      7
     ],
     "text": "Papageitaucher Mai bis Juli"
-   }
+   },
+   "bild": [
+    "Sumburgh_Head_IMG_1402_(14593097539).jpg",
+    "Ronnie Robertson",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "jarlshof",
@@ -1694,19 +2274,29 @@ DMH.ziel({
    "region": "Orkney & Shetland",
    "text": "Siedlungsreste aus 4.000 Jahren, von der Steinzeit bis zu den Wikingern.",
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Jarlshof_MG_0175.jpg",
+    "Ronnie Robertson",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "st-ninians",
    "name": "St Ninian's Isle",
-   "lat": 59.9707,
-   "lng": -1.333,
+   "lat": 59.97393,
+   "lng": -1.34576,
    "kat": "kueste",
    "region": "Orkney & Shetland",
    "text": "Insel, die über einen Sandstreifen mit Shetland verbunden ist.",
    "geheim": true,
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Tombolo_St_Ninians_5940.JPG",
+    "ThoWi",
+    "Public domain"
+   ]
   },
   {
    "id": "eshaness",
@@ -1718,7 +2308,12 @@ DMH.ziel({
    "text": "Vulkanklippen mit Leuchtturm im Nordwesten von Shetland.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "The_Skerry_of_Eshaness_-_geograph.org.uk_-_6182181.jpg",
+    "Russel Wills",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "flughafen-edi",
