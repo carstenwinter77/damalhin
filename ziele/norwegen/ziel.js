@@ -46,6 +46,10 @@ DMH.ziel({
   "anreise": {
    "name": "Anreise",
    "c": "#343a40"
+  },
+  "voegel": {
+   "name": "Vögel",
+   "c": "#8e5bb5"
   }
  },
  "regionen": [
@@ -705,7 +709,14 @@ DMH.ziel({
     "Måbødalen,_2011_August.jpg",
     "Ximonic, Simo Räsänen",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "182 m freier Fall in eine Schlucht; zur Schneeschmelze im Juni mit der größten Wassermenge.",
+    "monate": [
+     6,
+     7
+    ]
+   }
   },
   {
    "id": "kjeasen",
@@ -1447,7 +1458,19 @@ DMH.ziel({
     "Papegaaiduiker_-_Atlantic_puffin_-_Fratercula_arctica.jpg",
     "Bouke ten Cate",
     "CC BY 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Papageitaucher, Basstölpel, Skua, Seeadler",
+    "greif": true,
+    "eule": false,
+    "text": "Papageitaucher kommen abends vom Meer zurück an die Grashänge am Rundebranden. Bester Moment ab 19 Uhr.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
+   }
   },
   {
    "id": "trollstigen",
@@ -1559,7 +1582,17 @@ DMH.ziel({
     "Atlanterhavsveien,_Storseisundet_bru.jpg",
     "BIL",
     "Public domain"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Bei Herbststürmen schlagen Wellen über die Straße und die Brücken, ein bekanntes Sturmmotiv.",
+    "monate": [
+     10,
+     11,
+     12,
+     1,
+     2
+    ]
+   }
   },
   {
    "id": "trollkirka",
@@ -1748,6 +1781,17 @@ DMH.ziel({
      8
     ],
     "text": "Safaris Juni bis August"
+   },
+   "vogel": {
+    "arten": "Raufußbussard, Merlin, Sumpfohreule, Mornellregenpfeifer",
+    "greif": true,
+    "eule": true,
+    "text": "Fjellvögel neben Moschusochsen. In Lemmingjahren brüten viele Raufußbussarde und Sumpfohreulen.",
+    "monate": [
+     5,
+     6,
+     7
+    ]
    }
   },
   {
@@ -2001,7 +2045,30 @@ DMH.ziel({
     "Saltstraumen_20170722_133203_(cropped).jpg",
     "Sergei Gussev",
     "CC BY 2.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Seeadler, Möwen, Eiderente",
+    "greif": true,
+    "eule": false,
+    "text": "Bei starker Strömung jagen Seeadler und Möwen im Strudel nach Fisch. Von der Brücke und dem Ufer gut zu sehen.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "schauspiel": {
+    "text": "Stärkster Gezeitenstrom der Welt: alle sechs Stunden drücken 400 Millionen m³ Wasser durch eine 150 m schmale Enge, mit Strudeln bis 10 m Durchmesser. Gezeitentabelle beachten."
+   }
   },
   {
    "id": "kjerringoy",
@@ -2041,7 +2108,27 @@ DMH.ziel({
     "Reine_i_Lofoten_LC0148.jpg",
     "Jörg Hempel",
     "CC BY-SA 2.0 de"
-   ]
+   ],
+   "vogel": {
+    "arten": "Seeadler, Eiderente, Gryllteiste",
+    "greif": true,
+    "eule": false,
+    "text": "Seeadler sitzen auf den Felsen am Fjord; im Winter Eiderenten-Schwärme im Hafen.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
   },
   {
    "id": "reinebringen",
@@ -2200,7 +2287,20 @@ DMH.ziel({
     "Unstad-10-Strand-2019-gje.jpg",
     "Gerd Eichmann",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Arktisches Surfen: Wellen vor steilen Bergen, im Winter unter Nordlichtern. Unstad Arctic Surf verleiht Ausrüstung.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
   },
   {
    "id": "lofotr",
@@ -2258,7 +2358,20 @@ DMH.ziel({
     "Fiordo_de_Troll,_Lofoten,_Noruega,_2019-09-05,_DD_67.jpg",
     "Diego Delso",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Seeadler, Krähenscharbe",
+    "greif": true,
+    "eule": false,
+    "text": "Seeadler-Safaris ab Svolvær fahren in den Trollfjord; die Adler stoßen direkt neben dem Boot nach Fisch.",
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "bleik",
@@ -2282,7 +2395,18 @@ DMH.ziel({
     "Bleik,_Bleikstranda_og_Bleiksøya_sett_fra_Røyken.jpg",
     "Wolfgang Hägele",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Papageitaucher, Basstölpel",
+    "greif": false,
+    "eule": false,
+    "text": "Bootsfahrten zur Vogelinsel Bleiksøya mit rund 80 000 Papageitauchern.",
+    "monate": [
+     6,
+     7,
+     8
+    ]
+   }
   },
   {
    "id": "andenes",
@@ -2416,7 +2540,19 @@ DMH.ziel({
     "Ersfjordbotn_2012.JPG",
     "Geanixx",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Nordlichter über dem Fjord, oft mit Spiegelung im Wasser. Nur 20 Minuten von Tromsø und weg vom Stadtlicht.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "eismeerkathedrale",
@@ -2548,7 +2684,19 @@ DMH.ziel({
     "North_Cape_seen_from_Knivskjelvika.jpg",
     "Frankemann",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Mitternachtssonne von Mitte Mai bis Ende Juli; im Winter Polarnacht und Nordlichter.",
+    "monate": [
+     5,
+     6,
+     7,
+     11,
+     12,
+     1,
+     2
+    ]
+   }
   },
   {
    "id": "knivskjellodden",
@@ -2598,7 +2746,19 @@ DMH.ziel({
     "Gjesværstappan_natural_reserve-4.jpg",
     "Fanny Schertzer",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Papageitaucher, Basstölpel, Tordalk, Seeadler",
+    "greif": true,
+    "eule": false,
+    "text": "Kleine Boote fahren an die Vogelfelsen von Gjesværstappan heran, oft mit Seeadlern über den Kolonien.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
+   }
   },
   {
    "id": "karasjok",
@@ -2657,7 +2817,20 @@ DMH.ziel({
     "Hamningberg.jpg",
     "Ricksulman",
     "Public domain"
-   ]
+   ],
+   "vogel": {
+    "arten": "Gerfalke, Prachteiderente, Dreizehenmöwe, Raufußbussard",
+    "greif": true,
+    "eule": true,
+    "text": "Die Straße nach Hamningberg gilt als eine der besten Strecken für Arktisvögel in Europa. In Lemmingjahren Schnee-Eulen und Sumpfohreulen.",
+    "monate": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
   },
   {
    "id": "flughafen-osl",
@@ -2694,6 +2867,282 @@ DMH.ziel({
    "kat": "anreise",
    "region": "Oslo & Südosten",
    "text": "Color Line fährt täglich über Nacht von Kiel nach Oslo, rund 20 Stunden."
+  },
+  {
+   "id": "flatanger",
+   "name": "Flatanger – Adlerverstecke",
+   "lat": 64.48,
+   "lng": 10.88,
+   "region": "Trondheim & Trøndelag",
+   "text": "Küstengemeinde nördlich von Trondheim. Hier betreibt der Fotograf Ole Martin Dahle Verstecke, aus denen viele der bekanntesten Seeadler- und Steinadlerfotos stammen.",
+   "tipp": "Tarnzelte und Bootsplätze lange vorher buchen; die Steinadler-Verstecke sind vor allem im Winter belegt.",
+   "vogel": {
+    "arten": "Steinadler, Seeadler, Kolkrabe, Habicht",
+    "greif": true,
+    "eule": false,
+    "text": "Seeadler im Flug aus dem Boot, Steinadler aus dem Versteck am Futterplatz. Licht ist im Winter tief und weich.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "prio": 2,
+   "std": 6,
+   "kat": "voegel"
+  },
+  {
+   "id": "smola",
+   "name": "Smøla",
+   "lat": 63.4,
+   "lng": 8,
+   "region": "Romsdal & Atlantikstraße",
+   "text": "Flache Insel mit Mooren und Schären vor Kristiansund. Hier lebt eine der dichtesten Seeadler-Populationen Europas.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Seeadler, Sterntaucher, Goldregenpfeifer",
+    "greif": true,
+    "eule": false,
+    "text": "Seeadler sitzen auf Felsen und Masten an der Küste; vom Auto aus geduldig an Buchten warten.",
+    "monate": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "prio": 3,
+   "std": 3,
+   "kat": "voegel"
+  },
+  {
+   "id": "fokstumyra",
+   "name": "Fokstumyra",
+   "lat": 62.12,
+   "lng": 9.28,
+   "region": "Jotunheimen & Fjell",
+   "text": "Ältestes Vogelschutzgebiet Norwegens, ein Moor im Dovrefjell bei Dombås mit 7 km Rundweg und Turm.",
+   "vogel": {
+    "arten": "Raufußbussard, Kornweihe, Merlin, Sumpfohreule, Doppelschnepfe, Kampfläufer",
+    "greif": true,
+    "eule": true,
+    "text": "Im Juni Balz der Kampfläufer und Doppelschnepfen; in Mäusejahren jagen Sumpfohreulen am Abend über dem Moor.",
+    "monate": [
+     5,
+     6,
+     7
+    ]
+   },
+   "prio": 3,
+   "std": 3,
+   "kat": "voegel"
+  },
+  {
+   "id": "hornoya",
+   "name": "Hornøya bei Vardø",
+   "lat": 70.387,
+   "lng": 31.155,
+   "region": "Finnmark & Nordkap",
+   "text": "Kleine Vogelinsel vor Vardø, 10 Minuten mit dem Boot. Gilt als einer der besten Orte Europas für Seevogelfotografie.",
+   "vogel": {
+    "arten": "Papageitaucher, Dickschnabellumme, Tordalk, Krähenscharbe, Gerfalke",
+    "greif": true,
+    "eule": false,
+    "text": "Papageitaucher und Lummen sitzen auf den Felsen direkt am Pfad. Mitternachtssonne im Juni ermöglicht Licht rund um die Uhr.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "reisezeit": {
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "text": "Boot nur in der Saison"
+   },
+   "prio": 2,
+   "std": 4,
+   "kat": "voegel"
+  },
+  {
+   "id": "batsfjord",
+   "name": "Båtsfjord",
+   "lat": 70.634,
+   "lng": 29.718,
+   "region": "Finnmark & Nordkap",
+   "text": "Fischerhafen am Barentssee. Im Winter überwintern hier Prachteiderenten und Scheckenten, beides Arktisarten.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Prachteiderente, Scheckente, Eisente, Seeadler",
+    "greif": true,
+    "eule": false,
+    "text": "Schwimmende Verstecke im Hafen (Biotope) bringen die Kamera auf Wasserhöhe. Beste Zeit Februar bis April.",
+    "monate": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "reisezeit": {
+    "monate": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Prachteiderenten nur im Winter"
+   },
+   "prio": 3,
+   "std": 4,
+   "kat": "voegel"
+  },
+  {
+   "id": "ekkeroy",
+   "name": "Ekkerøy",
+   "lat": 70.07,
+   "lng": 30.13,
+   "region": "Finnmark & Nordkap",
+   "text": "Halbinsel am Varangerfjord mit einer Klippe voller Dreizehenmöwen und einem Wanderweg über die Insel.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Dreizehenmöwe, Odinshühnchen, Raufußbussard, Kurzschnabelgans",
+    "greif": true,
+    "eule": false,
+    "text": "Dreizehenmöwen nisten in Reichweite eines 200-mm-Objektivs. Im Mai ziehen Watvögel durch.",
+    "monate": [
+     5,
+     6,
+     7
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "pasvik",
+   "name": "Pasvikdalen",
+   "lat": 69.25,
+   "lng": 29.25,
+   "region": "Finnmark & Nordkap",
+   "text": "Taigawald an der Grenze zu Russland, der östlichste Zipfel Norwegens. Hier leben Arten, die es sonst im Land kaum gibt.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Bartkauz, Sperbereule, Unglückshäher, Seeadler",
+    "greif": true,
+    "eule": true,
+    "text": "Sperbereulen sitzen auf Baumspitzen am Straßenrand; Bartkäuze sind schwer zu finden, lokale Führer kennen die Reviere.",
+    "monate": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "prio": 3,
+   "std": 4,
+   "kat": "voegel"
+  },
+  {
+   "id": "lista-fyr",
+   "name": "Lista Fyr",
+   "lat": 58.11,
+   "lng": 6.57,
+   "region": "Telemark & Südküste",
+   "text": "Leuchtturm an der Südwestspitze Norwegens mit Vogelwarte. Im Frühjahr und Herbst rasten hier Zugvögel.",
+   "vogel": {
+    "arten": "Wanderfalke, Sperber, Zugvögel, Watvögel",
+    "greif": true,
+    "eule": true,
+    "text": "Die Vogelwarte beringt Vögel und zeigt sie Besuchern. Im Oktober ziehen Greifvögel und Waldohreulen durch.",
+    "monate": [
+     4,
+     5,
+     9,
+     10
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "moskstraumen",
+   "name": "Moskstraumen",
+   "lat": 67.8,
+   "lng": 12.82,
+   "kat": "fjord",
+   "region": "Lofoten & Vesterålen",
+   "text": "Gezeitenstrudel zwischen der Lofotenspitze und der Insel Mosken, berühmt seit Edgar Allan Poe und Jules Verne.",
+   "geheim": true,
+   "schauspiel": {
+    "text": "Bei starken Gezeiten entstehen Wirbel und stehende Wellen. Vom Ende des Wanderwegs hinter Å sichtbar, mit RIB-Booten näher heran."
+   },
+   "prio": 3,
+   "std": 2
+  },
+  {
+   "id": "hoddevik",
+   "name": "Hoddevik",
+   "lat": 62.12,
+   "lng": 5.15,
+   "kat": "fjord",
+   "region": "Geiranger & Ålesund",
+   "text": "Sandbucht auf der Halbinsel Stad, umgeben von steilen Bergen. Norwegens bekanntester Surfstrand mit Surfschule.",
+   "schauspiel": {
+    "text": "Stad ist die wetterexponierteste Ecke der Küste; im Herbst laufen große Dünungen in die Bucht. Am Kap selbst türmen sich bei Sturm die Wellen.",
+    "monate": [
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "prio": 3,
+   "std": 2
+  },
+  {
+   "id": "borestranden",
+   "name": "Borestranden auf Jæren",
+   "lat": 58.79,
+   "lng": 5.55,
+   "kat": "fjord",
+   "region": "Stavanger & Ryfylke",
+   "text": "Langer Sandstrand südlich von Stavanger mit Dünen. Bei Westwind einer der besten Surfspots Südnorwegens.",
+   "geheim": true,
+   "schauspiel": {
+    "text": "Bei Herbststürmen rollen lange Brecher auf den Strand, Gischt weht über die Dünen.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2
+    ]
+   },
+   "prio": 3,
+   "std": 1.5
   }
  ]
 });

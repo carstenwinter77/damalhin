@@ -46,6 +46,10 @@ DMH.ziel({
   "anreise": {
    "name": "Anreise",
    "c": "#343a40"
+  },
+  "voegel": {
+   "name": "Vögel",
+   "c": "#8e5bb5"
   }
  },
  "regionen": [
@@ -333,7 +337,21 @@ DMH.ziel({
     "Bass_Rock_from_south_east.jpg",
     "Francis C. Franklin",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Basstölpel, Papageitaucher, Tordalk",
+    "greif": false,
+    "eule": false,
+    "text": "Vom Seabird Centre fahren Boote um den Bass Rock mit 150 000 Basstölpeln; spezielle Fototouren landen auf dem Felsen.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "necropolis",
@@ -415,7 +433,22 @@ DMH.ziel({
     "The_Isle_of_Arran_-_geograph.org.uk_-_4984586.jpg",
     "William Starkey",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Steinadler, Kornweihe, Seeadler",
+    "greif": true,
+    "eule": false,
+    "text": "Im Norden der Insel (Glen Sannox, Lochranza) kreisen Steinadler über den Grate.",
+    "monate": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "melrose-abbey",
@@ -473,7 +506,18 @@ DMH.ziel({
     "St_Abb's_head_lighthouse.JPG",
     "Emoscopes",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Trottellumme, Tordalk, Dreizehenmöwe, Papageitaucher",
+    "greif": false,
+    "eule": false,
+    "text": "Vom Klippenweg Blick auf dicht besetzte Felsbänder.",
+    "monate": [
+     5,
+     6,
+     7
+    ]
+   }
   },
   {
    "id": "caerlaverock",
@@ -964,7 +1008,18 @@ DMH.ziel({
     "Fingal's_Cave,_Staffa_-_geograph.org.uk_-_3681347.jpg",
     "Stuart Wilding",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Papageitaucher, Krähenscharbe, Seeadler",
+    "greif": true,
+    "eule": false,
+    "text": "Die Touren ab Ulva Ferry halten auch auf Lunga, wo Papageitaucher bis auf einen Meter herankommen.",
+    "monate": [
+     5,
+     6,
+     7
+    ]
+   }
   },
   {
    "id": "islay",
@@ -981,7 +1036,21 @@ DMH.ziel({
     "Laphroaig_Distillery_-_panoramio_(4).jpg",
     "Bjarne Henning Kvaal…",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Weißwangengans, Kornweihe, Steinadler, Sumpfohreule",
+    "greif": true,
+    "eule": true,
+    "text": "Im Winter 30 000 Weißwangengänse; RSPB Loch Gruinart mit Verstecken, Kornweihen und Sumpfohreulen über den Mooren.",
+    "monate": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "glencoe",
@@ -997,7 +1066,14 @@ DMH.ziel({
     "Down_Glen_Coe_towards_the_Three_Sisters_-_geograph.org.uk_-_3637181.jpg",
     "Alan Reid",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Im Oktober röhren die Rothirsche in der Brunft; am Kingshouse Hotel stehen sie oft direkt am Parkplatz.",
+    "monate": [
+     9,
+     10
+    ]
+   }
   },
   {
    "id": "buachaille",
@@ -1182,7 +1258,18 @@ DMH.ziel({
     "Cairn_Gorm_-_geograph.org.uk_-_2296053.jpg",
     "wfmillar",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Mornellregenpfeifer, Alpenschneehuhn, Schneeammer, Steinadler",
+    "greif": true,
+    "eule": false,
+    "text": "Auf dem Plateau Mornellregenpfeifer und Schneehühner, die kaum Scheu zeigen. Auf dem Weg bleiben.",
+    "monate": [
+     5,
+     6,
+     7
+    ]
+   }
   },
   {
    "id": "loch-an-eilein",
@@ -1642,7 +1729,21 @@ DMH.ziel({
     "Portree_Regatta_-_geograph.org.uk_-_7199119.jpg",
     "Adam Ward",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Seeadler, Krähenscharbe, Gryllteiste",
+    "greif": true,
+    "eule": false,
+    "text": "Bootstouren aus dem Hafen fahren zu einem Seeadlerpaar im Loch Portree.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "dunvegan",
@@ -1966,7 +2067,21 @@ DMH.ziel({
     "Duncansby_Stacks_Closeup.jpg",
     "AyaanAhmed4Real",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Papageitaucher, Eissturmvogel, Basstölpel",
+    "greif": false,
+    "eule": false,
+    "text": "An der Geo nördlich der Stacks sitzen Papageitaucher am Grashang.",
+    "monate": [
+     5,
+     6,
+     7
+    ]
+   },
+   "schauspiel": {
+    "text": "Im Pentland Firth fließt einer der stärksten Gezeitenströme Europas; man sieht Strudel und stehende Wellen von den Klippen."
+   }
   },
   {
    "id": "whaligoe",
@@ -2027,7 +2142,14 @@ DMH.ziel({
     "Luskentyre_Beach_-_panoramio_-_Neil_Aitkenhead.jpg",
     "Neil Aitkenhead",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Bei Ebbe zieht sich das Meer weit zurück und hinterlässt Muster in türkisfarbenem Wasser; im Juli blüht die Machair.",
+    "monate": [
+     6,
+     7
+    ]
+   }
   },
   {
    "id": "hushinish",
@@ -2044,7 +2166,21 @@ DMH.ziel({
     "Traigh_Hushinish_-_geograph.org.uk_-_6719426.jpg",
     "Sandy Gerrard",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Steinadler, Seeadler",
+    "greif": true,
+    "eule": false,
+    "text": "Die Straße nach Hushinish führt am North Harris Eagle Observatory vorbei.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "callanish",
@@ -2108,7 +2244,18 @@ DMH.ziel({
     "Butt_of_Lewis_Lighthouse_-_geograph.org.uk_-_2125363.jpg",
     "John Allan",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Eine der stürmischsten Stellen Großbritanniens; im Winter auch Nordlichter.",
+    "monate": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "barra-airport",
@@ -2263,7 +2410,19 @@ DMH.ziel({
     "Sumburgh_Head_IMG_1402_(14593097539).jpg",
     "Ronnie Robertson",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Papageitaucher, Eissturmvogel, Basstölpel",
+    "greif": false,
+    "eule": false,
+    "text": "Papageitaucher sitzen an der Mauer unterhalb des Leuchtturms in Armlänge.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
+   }
   },
   {
    "id": "jarlshof",
@@ -2313,7 +2472,18 @@ DMH.ziel({
     "The_Skerry_of_Eshaness_-_geograph.org.uk_-_6182181.jpg",
     "Russel Wills",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Bei Atlantikstürmen schleudert die Brandung Gischt über die 60 m hohen Klippen; Nordlichter (Mirrie Dancers) im Winter.",
+    "monate": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "flughafen-edi",
@@ -2341,6 +2511,419 @@ DMH.ziel({
    "kat": "anreise",
    "region": "Inverness & Loch Ness",
    "text": "Kleiner Flughafen im Norden, gut für Skye, Nordküste und Orkney."
+  },
+  {
+   "id": "mull-seeadler",
+   "name": "Seeadler-Boot ab Ulva Ferry",
+   "lat": 56.48,
+   "lng": -6.15,
+   "region": "Argyll & Inseln",
+   "text": "Mull ist das bekannteste Seeadler-Gebiet Großbritanniens. Kleine Fotoboote fahren vom Anleger Ulva Ferry in den Loch na Keal.",
+   "vogel": {
+    "arten": "Seeadler, Steinadler, Krähenscharbe, Eistaucher",
+    "greif": true,
+    "eule": false,
+    "text": "Der Skipper wirft einen Fisch, der Seeadler stößt wenige Meter vom Boot herab. Kurze Verschlusszeit (1/2000 s) und Serienbild.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "prio": 2,
+   "std": 3,
+   "kat": "voegel"
+  },
+  {
+   "id": "north-harris-eagle",
+   "name": "North Harris Eagle Observatory",
+   "lat": 57.95,
+   "lng": -6.88,
+   "region": "Äußere Hebriden",
+   "text": "Holzhütte am Ende eines kurzen Pfads im Glen Meavaig mit Blick auf die Hänge, an denen Steinadler und Seeadler leben.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Steinadler, Seeadler, Kolkrabe",
+    "greif": true,
+    "eule": false,
+    "text": "Geduld zahlt sich aus: Steinadler kreisen über dem Grat, Seeadler fliegen das Tal entlang. Fernglas mitnehmen, Abstand ist groß.",
+    "monate": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "loch-garten",
+   "name": "Loch Garten",
+   "lat": 57.243,
+   "lng": -3.693,
+   "region": "Cairngorms & Nordosten",
+   "text": "RSPB-Reservat im Kiefernwald von Abernethy. Bekannt geworden als erstes Brutgebiet der zurückgekehrten Fischadler.",
+   "vogel": {
+    "arten": "Fischadler, Haubenmeise, Fichtenkreuzschnabel, Auerhuhn",
+    "greif": true,
+    "eule": false,
+    "text": "Haubenmeisen kommen an die Futterstellen am Weg. Das Fischadlernest ist weit weg, eher zum Beobachten.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "prio": 3,
+   "std": 1.5,
+   "kat": "voegel"
+  },
+  {
+   "id": "rothiemurchus-fischadler",
+   "name": "Fischadler-Verstecke Rothiemurchus",
+   "lat": 57.17,
+   "lng": -3.83,
+   "region": "Cairngorms & Nordosten",
+   "text": "Eine Fischzucht bei Aviemore vermietet Verstecke am Teich, an dem Fischadler im Sommer jagen.",
+   "vogel": {
+    "arten": "Fischadler, Graureiher",
+    "greif": true,
+    "eule": false,
+    "text": "Fischadler tauchen aus kurzer Distanz ins Wasser. Die Verstecke werden ab 5 Uhr früh belegt; Wochen vorher buchen.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "reisezeit": {
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "text": "Fischadler nur April bis August"
+   },
+   "prio": 3,
+   "std": 4,
+   "kat": "voegel"
+  },
+  {
+   "id": "loch-of-the-lowes",
+   "name": "Loch of the Lowes",
+   "lat": 56.583,
+   "lng": -3.55,
+   "region": "Stirling, Fife & Perthshire",
+   "text": "Kleiner See bei Dunkeld mit Beobachtungshaus, von dem man auf ein seit Jahrzehnten besetztes Fischadlernest blickt.",
+   "vogel": {
+    "arten": "Fischadler, Haubentaucher, Rotes Eichhörnchen",
+    "greif": true,
+    "eule": false,
+    "text": "Fischadler am Nest mit Teleskop; an den Futterstellen am Besucherzentrum Spechte und Eichhörnchen aus der Nähe.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "prio": 3,
+   "std": 1.5,
+   "kat": "voegel"
+  },
+  {
+   "id": "argaty-red-kites",
+   "name": "Argaty Red Kites",
+   "lat": 56.2,
+   "lng": -4.08,
+   "region": "Stirling, Fife & Perthshire",
+   "text": "Bauernhof bei Doune, auf dem täglich Rotmilane gefüttert werden. Bis zu 50 Vögel kreisen über dem Versteck.",
+   "vogel": {
+    "arten": "Rotmilan, Mäusebussard, Kolkrabe",
+    "greif": true,
+    "eule": false,
+    "text": "Fütterung meist am frühen Nachmittag; aus dem Versteck Flugbilder von Rotmilanen auf kurze Distanz.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "bellymack-red-kites",
+   "name": "Bellymack Hill Farm",
+   "lat": 54.98,
+   "lng": -4.03,
+   "region": "Borders & Galloway",
+   "text": "Futterstation am Galloway Red Kite Trail bei Laurieston. Jeden Tag um 14 Uhr kommen bis zu 100 Rotmilane.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Rotmilan, Mäusebussard, Kolkrabe",
+    "greif": true,
+    "eule": false,
+    "text": "So viele Milane auf einmal gibt es in Großbritannien sonst nirgends. Von der Terrasse oder aus dem Beobachtungsraum.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "prio": 3,
+   "std": 1.5,
+   "kat": "voegel"
+  },
+  {
+   "id": "isle-of-may",
+   "name": "Isle of May",
+   "lat": 56.185,
+   "lng": -2.557,
+   "region": "Stirling, Fife & Perthshire",
+   "text": "Naturschutzinsel im Firth of Forth, Bootsfahrt ab Anstruther. Rund 40 000 Papageitaucher brüten auf der Insel.",
+   "vogel": {
+    "arten": "Papageitaucher, Tordalk, Küstenseeschwalbe, Krähenscharbe",
+    "greif": false,
+    "eule": false,
+    "text": "Papageitaucher direkt neben den Wegen; Küstenseeschwalben verteidigen den Pfad am Anleger, Mütze tragen.",
+    "monate": [
+     5,
+     6,
+     7
+    ]
+   },
+   "reisezeit": {
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Boote nur April bis September"
+   },
+   "prio": 3,
+   "std": 4,
+   "kat": "voegel"
+  },
+  {
+   "id": "handa-island",
+   "name": "Handa Island",
+   "lat": 58.38,
+   "lng": -5.18,
+   "region": "Wester Ross & Norden",
+   "text": "Unbewohnte Insel vor Tarbet, Überfahrt mit kleinem Boot. Rundweg zu einer großen Seevogelklippe und einem freistehenden Felsturm.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Skua, Papageitaucher, Trottellumme, Tordalk",
+    "greif": false,
+    "eule": false,
+    "text": "Große Skuas brüten am Weg und fliegen Scheinangriffe, gut für Flugbilder.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "reisezeit": {
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Fähre April bis September, nicht sonntags"
+   },
+   "prio": 3,
+   "std": 3,
+   "kat": "voegel"
+  },
+  {
+   "id": "cottascarth",
+   "name": "Cottascarth & Rendall Moss",
+   "lat": 59.04,
+   "lng": -3.13,
+   "region": "Orkney & Shetland",
+   "text": "RSPB-Gebiet auf Orkney Mainland mit einem Versteck über einem Tal, in dem Kornweihen brüten.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Kornweihe, Sumpfohreule, Merlin, Brachvogel",
+    "greif": true,
+    "eule": true,
+    "text": "Orkney ist die Hochburg der Kornweihe in Großbritannien. Sumpfohreulen jagen hier auch tagsüber.",
+    "monate": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "noss",
+   "name": "Noss",
+   "lat": 60.14,
+   "lng": -1.02,
+   "region": "Orkney & Shetland",
+   "text": "Insel vor Lerwick mit 180 m hohen Klippen. Bootsfahrten unter die Klippen, im Sommer auch Fähre zur Insel.",
+   "vogel": {
+    "arten": "Basstölpel, Skua, Papageitaucher, Trottellumme",
+    "greif": false,
+    "eule": false,
+    "text": "Von unten wirken die Basstölpel-Kolonien am Noup besonders eindrucksvoll; manche Boote werfen Fisch für Tauchaufnahmen.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "prio": 3,
+   "std": 3,
+   "kat": "voegel"
+  },
+  {
+   "id": "fowlsheugh",
+   "name": "Fowlsheugh",
+   "lat": 56.918,
+   "lng": -2.2,
+   "region": "Cairngorms & Nordosten",
+   "text": "Seevogelklippe südlich von Stonehaven, frei zugänglich über einen kurzen Klippenpfad.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Trottellumme, Dreizehenmöwe, Tordalk, Papageitaucher",
+    "greif": false,
+    "eule": false,
+    "text": "130 000 Seevögel in Fotodistanz vom Pfad. Kombinierbar mit Dunnottar Castle.",
+    "monate": [
+     5,
+     6,
+     7
+    ]
+   },
+   "prio": 3,
+   "std": 1.5,
+   "kat": "voegel"
+  },
+  {
+   "id": "corryvreckan",
+   "name": "Strudel von Corryvreckan",
+   "lat": 56.155,
+   "lng": -5.72,
+   "kat": "kueste",
+   "region": "Argyll & Inseln",
+   "text": "Drittgrößter Gezeitenstrudel der Welt zwischen den Inseln Jura und Scarba. Bootstouren ab Easdale und Crinan.",
+   "schauspiel": {
+    "text": "Bei Springflut und Westwind bilden sich Wirbel und stehende Wellen bis über 4 m; das Rauschen hört man kilometerweit."
+   },
+   "prio": 3,
+   "std": 3
+  },
+  {
+   "id": "thurso-east",
+   "name": "Thurso East",
+   "lat": 58.597,
+   "lng": -3.505,
+   "kat": "kueste",
+   "region": "Wester Ross & Norden",
+   "text": "Eine der besten Wellen Europas: eine kalte Riffwelle vor den Ruinen von Thurso Castle an der Nordküste.",
+   "schauspiel": {
+    "text": "Bei Nordwest-Dünung rollen lange, perfekte Wellen ab, am besten im Herbst und Winter; Surfer im Atlantik bei 8 Grad.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "prio": 3,
+   "std": 1
+  },
+  {
+   "id": "tiree",
+   "name": "Tiree",
+   "lat": 56.5,
+   "lng": -6.88,
+   "kat": "kueste",
+   "region": "Argyll & Inseln",
+   "text": "Flache, sonnige Hebrideninsel mit weißen Stränden, erreichbar mit der Fähre ab Oban. Im Oktober findet der Wellenreit- und Windsurf-Wettbewerb Tiree Wave Classic statt.",
+   "geheim": true,
+   "schauspiel": {
+    "text": "Atlantikdünung bricht an der Westküste (Balevullin) auf türkisfarbenes Wasser.",
+    "monate": [
+     9,
+     10,
+     11
+    ]
+   },
+   "prio": 3,
+   "std": 6
+  },
+  {
+   "id": "falls-of-shin",
+   "name": "Falls of Shin",
+   "lat": 57.96,
+   "lng": -4.41,
+   "kat": "natur",
+   "region": "Wester Ross & Norden",
+   "text": "Wasserfall im Wald bei Lairg mit Aussichtsplattform direkt über den Stromschnellen.",
+   "geheim": true,
+   "schauspiel": {
+    "text": "Von Juli bis September springen Lachse den Wasserfall hinauf, oft mehrere pro Minute.",
+    "monate": [
+     7,
+     8,
+     9
+    ]
+   },
+   "prio": 3,
+   "std": 1
   }
  ]
 });

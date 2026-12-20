@@ -46,6 +46,10 @@ DMH.ziel({
   "anreise": {
    "name": "Anreise",
    "c": "#343a40"
+  },
+  "voegel": {
+   "name": "Vögel",
+   "c": "#8e5bb5"
   }
  },
  "regionen": [
@@ -543,6 +547,19 @@ DMH.ziel({
      4
     ],
     "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   },
+   "vogel": {
+    "arten": "Rotschulterbussard, Schlangenhalsvogel, Kanadareiher, Purpurhuhn",
+    "greif": true,
+    "eule": false,
+    "text": "Auf dem Steg sitzen Reiher, Schlangenhalsvögel und oft ein Rotschulterbussard nur wenige Meter entfernt. Bestes Licht früh morgens.",
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
    }
   },
   {
@@ -569,6 +586,15 @@ DMH.ziel({
      4
     ],
     "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   },
+   "schauspiel": {
+    "text": "Im Sommer türmen sich am Nachmittag Gewitterwolken über dem Grasland, Blitze über der Weite der Everglades.",
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ]
    }
   },
   {
@@ -622,6 +648,19 @@ DMH.ziel({
      4
     ],
     "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   },
+   "vogel": {
+    "arten": "Schneckenweih, Rotschulterbussard, Waldstorch",
+    "greif": true,
+    "eule": false,
+    "text": "Schneckenweihen jagen über dem Sawgrass entlang der Tram-Straße; mit dem Fahrrad kommt man am besten heran.",
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
    }
   },
   {
@@ -649,6 +688,18 @@ DMH.ziel({
      4
     ],
     "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   },
+   "vogel": {
+    "arten": "Streifenkauz, Rotschulterbussard, Reiher",
+    "greif": true,
+    "eule": true,
+    "text": "Langsam fahren und auf Streifenkäuze in den Zypressen achten, vor allem am frühen Morgen.",
+    "monate": [
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -817,6 +868,19 @@ DMH.ziel({
      4
     ],
     "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   },
+   "vogel": {
+    "arten": "Streifenkauz, Schwalbenweih, Rotschulterbussard, Waldstorch",
+    "greif": true,
+    "eule": true,
+    "text": "Streifenkäuze sitzen oft tagsüber direkt am Holzsteg. Schwalbenweihen kreisen ab Ende Februar über den Zypressen.",
+    "monate": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
    }
   },
   {
@@ -888,6 +952,18 @@ DMH.ziel({
      4
     ],
     "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   },
+   "vogel": {
+    "arten": "Rosalöffler, Fischadler, Rötelreiher, Weißkopfseeadler",
+    "greif": true,
+    "eule": false,
+    "text": "Wildlife Drive bei Niedrigwasser fahren (Gezeitentabelle prüfen), dann stehen Rosalöffler und Reiher im Watt. Freitags gesperrt.",
+    "monate": [
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -991,6 +1067,18 @@ DMH.ziel({
      4
     ],
     "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   },
+   "vogel": {
+    "arten": "Weißkopfseeadler, Fischadler, Rotschulterbussard, Waldstorch",
+    "greif": true,
+    "eule": true,
+    "text": "Am Birdwalk am Upper Myakka Lake jagen Fischadler; Streifenkäuze rufen am Abend im Wald.",
+    "monate": [
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -1055,7 +1143,19 @@ DMH.ziel({
     "La Plage ^1, Fort De Soto Park, Tierra Verde, Floride. ^1 beach - panoramio.jpg",
     "Richard Mc Neil",
     "CC BY 3.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Zugvögel, Fischadler, Rötelreiher, Watvögel",
+    "greif": true,
+    "eule": false,
+    "text": "Im April einer der besten Orte für Singvögel auf dem Zug (Mulberry-Bäume am East Beach). Fischadlernester an den Masten.",
+    "monate": [
+     3,
+     4,
+     5,
+     10
+    ]
+   }
   },
   {
    "id": "pass-a-grille",
@@ -1231,6 +1331,15 @@ DMH.ziel({
      3
     ],
     "text": "Seekühe vor allem November bis März"
+   },
+   "schauspiel": {
+    "text": "Im Winter suchen Seekühe die warmen Quellen auf; das klare Wasser macht Unterwasserfotos möglich.",
+    "monate": [
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -1325,7 +1434,20 @@ DMH.ziel({
     "Stmarkslh1867.JPG",
     "USCG",
     "Public domain"
-   ]
+   ],
+   "vogel": {
+    "arten": "Weißkopfseeadler, Fischadler, Wintergänse, Watvögel",
+    "greif": true,
+    "eule": false,
+    "text": "Deichwege mit Weißkopfseeadlern im Winter; im Oktober Monarchfalter am Leuchtturm.",
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "wakulla",
@@ -1634,6 +1756,18 @@ DMH.ziel({
      4
     ],
     "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   },
+   "vogel": {
+    "arten": "Kanadakranich, Weißkopfseeadler, Rotschwanzbussard",
+    "greif": true,
+    "eule": false,
+    "text": "Im Winter tausende Kraniche; vom Aussichtsturm La Chua Trail auch Weißkopfseeadler.",
+    "monate": [
+     11,
+     12,
+     1,
+     2
+    ]
    }
   },
   {
@@ -1876,6 +2010,14 @@ DMH.ziel({
      3
     ],
     "text": "Seekühe vor allem November bis März"
+   },
+   "schauspiel": {
+    "text": "Bei kaltem Wetter drängen sich hunderte Seekühe im 22 Grad warmen Quellbach, vom Steg aus zu sehen.",
+    "monate": [
+     12,
+     1,
+     2
+    ]
    }
   },
   {
@@ -2005,7 +2147,20 @@ DMH.ziel({
     "Gatorland entrance -Florida-23Feb2006.jpg",
     "The original uploader was Bobak at English Wikipedia.",
     "CC BY-SA 2.5"
-   ]
+   ],
+   "vogel": {
+    "arten": "Silberreiher, Schmuckreiher, Waldstorch",
+    "greif": false,
+    "eule": false,
+    "text": "Brutkolonie über dem Alligatorteich. Für Fotografen gibt es von Februar bis Juni früheren Einlass (Photographer's Pass).",
+    "monate": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
   },
   {
    "id": "bok-tower",
@@ -2072,7 +2227,20 @@ DMH.ziel({
     "Black Point Wildlife Drive - Flickr - Rusty Clark (22).jpg",
     "Rusty Clark",
     "CC BY 2.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Weißkopfseeadler, Fischadler, Rosalöffler, Wintergäste",
+    "greif": true,
+    "eule": false,
+    "text": "Black Point Wildlife Drive im Winter: tausende Enten und Watvögel, Weißkopfseeadler brüten im Gebiet.",
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "haulover",
@@ -2098,6 +2266,16 @@ DMH.ziel({
      9
     ],
     "text": "Leuchtplankton etwa Juni bis September"
+   },
+   "schauspiel": {
+    "text": "Biolumineszenz: Im Sommer leuchtet das Wasser bei Kajaktouren in der Nacht blaugrün, wenn Paddel oder Fische es bewegen (ohne Mondlicht).",
+    "monate": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
    }
   },
   {
@@ -2131,7 +2309,16 @@ DMH.ziel({
     "Cocoa Beach Pier at Sunset.jpg",
     "Cathylaurenzi",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Surferstrand mit gleichmäßigen kleinen Wellen; im Herbst bringen Hurrikane weit draußen hohe Dünung.",
+    "monate": [
+     8,
+     9,
+     10,
+     11
+    ]
+   }
   },
   {
    "id": "sebastian-inlet",
@@ -2148,7 +2335,19 @@ DMH.ziel({
     "SebastianInletStatePark.jpg",
     "Stephen Lea",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Bester Surfspot der Ostküste Floridas: an der Nordmole entsteht die Welle „First Peak“, bei Nordost-Dünung im Herbst und Winter am besten.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "pelican-island",
@@ -2165,7 +2364,19 @@ DMH.ziel({
     "Orchid FL PI NWR view area Centennial Trail03.jpg",
     "Ebyabe",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Braunpelikan, Fischadler, Waldstorch",
+    "greif": true,
+    "eule": false,
+    "text": "Erstes Schutzgebiet der USA. Vom Aussichtsturm Blick auf die Brutinsel; mit dem Kajak näher heran.",
+    "monate": [
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "bathtub-reef",
@@ -2227,6 +2438,17 @@ DMH.ziel({
      10
     ],
     "text": "Schildkröten nisten Mai bis Oktober"
+   },
+   "schauspiel": {
+    "text": "Bei Flut und Ostwind schießt das Meer durch Löcher im Kalkfelsen bis zu 15 m hoch in die Luft.",
+    "monate": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -2319,7 +2541,20 @@ DMH.ziel({
     "Greencayboardwalk.jpg",
     "No machine-readable author provided. Johnskate17 assumed (based on copyright cla",
     "Public domain"
-   ]
+   ],
+   "vogel": {
+    "arten": "Purpurhuhn, Zwergdommel, Rotschulterbussard",
+    "greif": true,
+    "eule": false,
+    "text": "2,5 km Holzsteg über künstliche Feuchtgebiete. Vögel sind an Menschen gewöhnt, gut für Nahaufnahmen.",
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
   },
   {
    "id": "morikami",
@@ -2718,6 +2953,13 @@ DMH.ziel({
      10
     ],
     "text": "Schildkröten nisten Mai bis Oktober"
+   },
+   "schauspiel": {
+    "text": "Im Sommer kommen nachts Meeresschildkröten zur Eiablage an die Strände; geführte Turtle Walks im Juni und Juli.",
+    "monate": [
+     6,
+     7
+    ]
    }
   },
   {
@@ -2765,6 +3007,19 @@ DMH.ziel({
      4
     ],
     "text": "Trockene, klare Nächte für den Sternenhimmel"
+   },
+   "vogel": {
+    "arten": "Kammcaracara, Rotschwanzbussard, Florida-Grashüpferammer, Kanadakranich",
+    "greif": true,
+    "eule": true,
+    "text": "Kammcaracaras auf Zaunpfählen entlang der Zufahrt, nachts Virginia-Uhu und Schleiereule im Grasland.",
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
    }
   },
   {
@@ -2920,6 +3175,274 @@ DMH.ziel({
     "unbekannt",
     "CC0"
    ]
+  },
+  {
+   "id": "cape-coral-kaninchenkauz",
+   "name": "Kaninchenkäuze in Cape Coral",
+   "lat": 26.6406,
+   "lng": -81.993,
+   "region": "Golfküste Süd",
+   "text": "Cape Coral hat die größte Population von Kaninchenkäuzen in Florida, über 1000 Brutpaare. Die Bruthöhlen liegen auf Grundstücken mitten in Wohnstraßen, markiert mit Stäben.",
+   "tipp": "Abstand halten (etwa 10 m) und vom Gehweg aus fotografieren; im Rotary Park gibt es Infos und Karten.",
+   "vogel": {
+    "arten": "Kaninchenkauz",
+    "greif": false,
+    "eule": true,
+    "text": "Die kleinen Eulen sind tagaktiv und sitzen am Höhleneingang. Ab März sind Junge zu sehen. Niedriger Aufnahmewinkel aus dem Auto wirkt am besten.",
+    "monate": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "prio": 2,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "brian-piccolo",
+   "name": "Brian Piccolo Park",
+   "lat": 26.0464,
+   "lng": -80.2895,
+   "region": "Palm Beach & Fort Lauderdale",
+   "text": "Sportpark in Cooper City, in dem Kaninchenkäuze zwischen den Feldern brüten. Bekannt bei Fotografen aus ganz Südflorida.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Kaninchenkauz",
+    "greif": false,
+    "eule": true,
+    "text": "Die Bruthöhlen sind abgesperrt; mit 400 bis 600 mm vom Rand aus fotografieren.",
+    "monate": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "prio": 3,
+   "std": 1.5,
+   "kat": "voegel"
+  },
+  {
+   "id": "lake-apopka",
+   "name": "Lake Apopka Wildlife Drive",
+   "lat": 28.6625,
+   "lng": -81.6265,
+   "region": "Orlando & Zentralflorida",
+   "text": "18 km lange Einbahnstraße durch renaturierte Feuchtgebiete nördlich von Orlando, nur Freitag bis Sonntag offen. Über 370 Vogelarten nachgewiesen.",
+   "vogel": {
+    "arten": "Weißkopfseeadler, Fischadler, Rotschulterbussard, Kornweihe, Streifenkauz, Virginia-Uhu",
+    "greif": true,
+    "eule": true,
+    "text": "Das Auto dient als Versteck. Im Winter Kornweihen und Weißkopfseeadler, Streifenkäuze in den Baumreihen.",
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "prio": 3,
+   "std": 3,
+   "kat": "voegel"
+  },
+  {
+   "id": "viera-wetlands",
+   "name": "Viera Wetlands",
+   "lat": 28.2275,
+   "lng": -80.7369,
+   "region": "Space Coast & Treasure Coast",
+   "text": "Klärteiche mit Dammwegen, auf denen man langsam fahren darf. Einer der besten Orte Floridas für Vogelfotografie aus kurzer Distanz.",
+   "vogel": {
+    "arten": "Fischadler, Weißkopfseeadler, Rotschulterbussard, Kanadakranich, Virginia-Uhu",
+    "greif": true,
+    "eule": true,
+    "text": "Virginia-Uhus brüten oft in den Bäumen am Eingang. Fischadler stürzen sich in die Becken.",
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "circle-b",
+   "name": "Circle B Bar Reserve",
+   "lat": 27.9894,
+   "lng": -81.8567,
+   "region": "Orlando & Zentralflorida",
+   "text": "Naturschutzgebiet am Lake Hancock bei Lakeland mit Wegen unter Eichen und entlang der Marsch.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Weißkopfseeadler, Fischadler, Rotschulterbussard, Schneckenweih, Streifenkauz",
+    "greif": true,
+    "eule": true,
+    "text": "Auf dem Marsh Rabbit Run sitzen Greifvögel und Reiher nahe am Weg; Alligatoren auch.",
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "prio": 3,
+   "std": 2.5,
+   "kat": "voegel"
+  },
+  {
+   "id": "joe-overstreet",
+   "name": "Joe Overstreet Road",
+   "lat": 27.935,
+   "lng": -81.225,
+   "region": "Orlando & Zentralflorida",
+   "text": "Schotterstraße durch Weideland bei Kenansville bis zum Lake Kissimmee. Ein Klassiker unter Vogelfotografen in Zentralflorida.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Kammcaracara, Schneckenweih, Weißkopfseeadler, Kanadakranich, Virginia-Uhu",
+    "greif": true,
+    "eule": true,
+    "text": "Kammcaracaras auf den Weiden, Schneckenweihen am Bootsanleger am See. Frühmorgens langsam fahren.",
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "lake-toho",
+   "name": "Lake Tohopekaliga",
+   "lat": 28.29,
+   "lng": -81.405,
+   "region": "Orlando & Zentralflorida",
+   "text": "Großer See am Stadtrand von Kissimmee mit Uferpromenade und Bootstouren.",
+   "vogel": {
+    "arten": "Schneckenweih, Fischadler, Weißkopfseeadler",
+    "greif": true,
+    "eule": false,
+    "text": "Einer der besten Orte für Schneckenweihen; Airboat- und Bootstouren fahren an ihre Jagdgebiete heran.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "wakodahatchee",
+   "name": "Wakodahatchee Wetlands",
+   "lat": 26.4789,
+   "lng": -80.1453,
+   "region": "Palm Beach & Fort Lauderdale",
+   "text": "Kleines Feuchtgebiet in Delray Beach mit 1,2 km Holzsteg. Vögel brüten in Armlänge vom Weg.",
+   "vogel": {
+    "arten": "Silberreiher, Kanadareiher, Rosalöffler, Purpurhuhn, Rotschulterbussard",
+    "greif": true,
+    "eule": false,
+    "text": "Im Winter und Frühjahr Brutkolonien mit Küken auf Augenhöhe; ein 300-mm-Objektiv reicht.",
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "prio": 3,
+   "std": 1.5,
+   "kat": "voegel"
+  },
+  {
+   "id": "venice-rookery",
+   "name": "Venice Area Audubon Rookery",
+   "lat": 27.064,
+   "lng": -82.395,
+   "region": "Tampa Bay & Sarasota",
+   "text": "Kleiner Teich mit einer Insel voller brütender Reiher, direkt neben einem Parkplatz.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Silberreiher, Kanadareiher, Schlangenhalsvogel",
+    "greif": false,
+    "eule": false,
+    "text": "Silberreiher im Prachtkleid bei der Balz, Februar und März am schönsten. Morgens Gegenlicht, nachmittags besser.",
+    "monate": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "prio": 3,
+   "std": 1,
+   "kat": "voegel"
+  },
+  {
+   "id": "fisheating-creek",
+   "name": "Fisheating Creek",
+   "lat": 26.93,
+   "lng": -81.31,
+   "region": "Orlando & Zentralflorida",
+   "text": "Fluss durch Zypressenwald westlich des Lake Okeechobee, mit Campingplatz und Kanuverleih in Palmdale.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Schwalbenweih, Kammcaracara, Rotschulterbussard",
+    "greif": true,
+    "eule": false,
+    "text": "Im Juli und August sammeln sich hier hunderte Schwalbenweihen vor dem Zug nach Südamerika, abends am Schlafplatz.",
+    "monate": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "prio": 3,
+   "std": 3,
+   "kat": "voegel"
+  },
+  {
+   "id": "new-smyrna-inlet",
+   "name": "New Smyrna Beach Inlet",
+   "lat": 29.07,
+   "lng": -80.91,
+   "kat": "strand",
+   "region": "Nordosten",
+   "text": "Eine der beständigsten Surfwellen Floridas an der Mole des Ponce Inlet. Viele Surfer, viele Schulen.",
+   "schauspiel": {
+    "text": "Bei Nordost-Dünung brechen Wellen sauber an der Sandbank; abends Surfer im Gegenlicht vor der Mole.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "prio": 3,
+   "std": 2
   }
  ]
 });

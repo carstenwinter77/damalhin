@@ -15,7 +15,7 @@ DMH.ziel({
   waehrung: "CAD",                           // ISO-Code für Hotelpreise
   titelbild: "<ort-id>",                     // Foto dieses Orts im Kopf
   eigenLabel: "Unsere Liste",                // optional: Name für Orte mit eigen:true
-  kategorien: { natur: {name: "Natur", c: "#1b998b"}, … },   // c = Markerfarbe
+  kategorien: { natur: {name: "Natur", c: "#1b998b"}, voegel: {name: "Vögel", c: "#8e5bb5"}, … },   // c = Markerfarbe; reine Vogelorte bekommen kat "voegel"
   regionen: ["Region A", "Region B"],        // Reihenfolge in der Liste
   planer: {                                  // optional, ohne planer kein Planer-Tab
     starts: [{id: "yvr", name: "Flughafen Vancouver", lat: 49.19, lng: -123.18}],
@@ -36,6 +36,9 @@ DMH.ziel({
      geheim: true,                           // optional: Geheimtipp
      eigen: true,                            // optional: aus der eigenen Liste
      reisezeit: {monate: [6, 7, 8, 9], text: "F-Straße nur im Sommer offen"},   // optional: wann der Ort gut ist; ohne = ganzjährig
+     vogel: {arten: "Weißkopfseeadler, Fischadler", greif: true, eule: false,   // optional: Vogelfotografie (Filter Vögel/Greifvögel/Eulen)
+             text: "Wo und wie fotografieren", monate: [11, 12, 1]},
+     schauspiel: {text: "Was passiert, wann am besten", monate: [10, 11]},   // optional: Naturschauspiel (hohe Wellen, Gezeiten, Vulkan …)
      prio: 1, std: 1.5,                      // für den Planer: 1 Muss, 2 lohnt sich, 3 wenn Zeit ist; Stunden vor Ort
      bild: ["Datei.jpg", "Urheber", "CC BY-SA 4.0", "optionale Bildunterschrift"]}   // Wikimedia-Commons-Dateiname
   ]

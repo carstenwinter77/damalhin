@@ -46,6 +46,10 @@ DMH.ziel({
   "anreise": {
    "name": "Anreise",
    "c": "#343a40"
+  },
+  "voegel": {
+   "name": "Vögel",
+   "c": "#8e5bb5"
   }
  },
  "regionen": [
@@ -62,7 +66,10 @@ DMH.ziel({
   "Ottawa & Montréal",
   "Québec & Charlevoix",
   "Saguenay & Gaspésie",
-  "Nova Scotia, New Brunswick & PEI",
+  "Halifax & Südküste",
+  "Annapolis Valley & Fundy",
+  "Cape Breton",
+  "New Brunswick & PEI",
   "Neufundland"
  ],
  "planer": {
@@ -397,7 +404,16 @@ DMH.ziel({
     "Tofino_harbor.jpg",
     "গীতাশ্ৰী গগৈ আপ্তে",
     "CC0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Sturmbeobachtung (Storm Watching) von November bis Februar: Pazifikwellen bis 8 m an den Felsen; im Sommer Kanadas Surfhauptstadt.",
+    "monate": [
+     11,
+     12,
+     1,
+     2
+    ]
+   }
   },
   {
    "id": "long-beach",
@@ -413,7 +429,30 @@ DMH.ziel({
     "Long_Beach_Panorama_-_Pacific_Rim_National_Park_-_Vancouver_Island_BC_-_Canada_-_02.jpg",
     "Adam Jones, Ph.D.",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Weißkopfseeadler, Watvögel",
+    "greif": true,
+    "eule": false,
+    "text": "Weißkopfseeadler sitzen auf toten Bäumen am Strand; im Frühjahr ziehen Watvögel durch.",
+    "monate": [
+     4,
+     5,
+     9,
+     10
+    ]
+   },
+   "schauspiel": {
+    "text": "Breiter Surfstrand mit Wellen das ganze Jahr; im Winter Stürme direkt vom offenen Pazifik.",
+    "monate": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "telegraph-cove",
@@ -591,7 +630,15 @@ DMH.ziel({
     "Spotted_Lake_Osoyoos.JPG",
     "Mykola Swarnyk",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Im Sommer verdunstet das Wasser und lässt hunderte bunte Mineralienbecken zurück.",
+    "monate": [
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "moraine-lake",
@@ -618,7 +665,13 @@ DMH.ziel({
     "Moraine_Lake-Banff_NP.JPG",
     "Tobias Alt",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Mitte bis Ende September färben sich die Lärchen im Larch Valley oberhalb des Sees golden.",
+    "monate": [
+     9
+    ]
+   }
   },
   {
    "id": "lake-louise",
@@ -1239,7 +1292,19 @@ DMH.ziel({
     "Aurora_Borealis_(Yukon).jpg",
     "Elaine R. Wilson",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Polarlichter von Ende August bis April; die heißen Quellen machen das Warten bei minus 30 Grad erträglich.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "emerald-lake-yukon",
@@ -1372,7 +1437,28 @@ DMH.ziel({
     "Polar_Bear_-_Churchill,_Manitoba_(41299228071).jpg",
     "TravelingOtter",
     "CC BY 2.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Schnee-Eule, Gerfalke, Moorschneehuhn, Rosenmöwe",
+    "greif": true,
+    "eule": true,
+    "text": "Im Juni brüten hunderte Arten in der Tundra; im Herbst und Winter Schnee-Eulen und Moorschneehühner.",
+    "monate": [
+     6,
+     7,
+     10,
+     11
+    ]
+   },
+   "schauspiel": {
+    "text": "Im Oktober und November warten Eisbären an der Küste auf das Zufrieren der Hudson Bay; im Juli und August Belugawale in der Flussmündung; Polarlichter an rund 300 Nächten im Jahr.",
+    "monate": [
+     7,
+     8,
+     10,
+     11
+    ]
+   }
   },
   {
    "id": "cn-tower",
@@ -1480,7 +1566,10 @@ DMH.ziel({
     "Maid_of_the_Mist_VII_approaching_the_Horseshoe_Falls,_West_view_20170418_1.jpg",
     "DXR",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "2800 m³ Wasser pro Sekunde, nachts farbig beleuchtet; im Winter Eisformationen an den Rändern."
+   }
   },
   {
    "id": "niagara-on-the-lake",
@@ -1524,7 +1613,20 @@ DMH.ziel({
     "A_view_from_the_Centennial_Ridges_Trail_in_Algonquin_Provincial_Park_(Ontario,_Canada).jpg",
     "Maksim Sokolov",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Kanadahäher, Fichtenhuhn, Bartkauz, Eistaucher",
+    "greif": false,
+    "eule": true,
+    "text": "Kanadahäher und Fichtenhühner am Spruce Bog Trail aus kurzer Distanz; Eistaucher auf jedem See.",
+    "monate": [
+     2,
+     3,
+     5,
+     6,
+     7
+    ]
+   }
   },
   {
    "id": "bruce-grotto",
@@ -2003,7 +2105,19 @@ DMH.ziel({
     "Rocher_Percé_–_Percé,_QC_–_(2018-07-19).jpg",
     "Ryan Sharpe",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Basstölpel, Papageitaucher, Tordalk",
+    "greif": false,
+    "eule": false,
+    "text": "Ausflugsboote fahren um den Rocher Percé und an den Klippen der Île Bonaventure entlang.",
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "bonaventure",
@@ -2028,7 +2142,19 @@ DMH.ziel({
     "Northern_gannet_colony_-_Bonaventure_Island_National_Park_-_Eastern_Canada.jpg",
     "Marc-Lautenbacher",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Basstölpel",
+    "greif": false,
+    "eule": false,
+    "text": "Der Weg endet mitten in der Kolonie, die Basstölpel sitzen am Zaun. Weitwinkel und Tele mitnehmen.",
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "peggys-cove",
@@ -2036,7 +2162,7 @@ DMH.ziel({
    "lat": 44.4919,
    "lng": -63.9183,
    "kat": "kueste",
-   "region": "Nova Scotia, New Brunswick & PEI",
+   "region": "Halifax & Südküste",
    "text": "Fischerdorf mit Leuchtturm auf glatt geschliffenem Granit.",
    "tipp": "Bei Wellen nicht auf die dunklen Felsen gehen.",
    "prio": 1,
@@ -2045,7 +2171,10 @@ DMH.ziel({
     "Peggys_Cove_-_NS_-_Leuchtturm.jpg",
     "Taxiarchos228",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Bei Sturm schlagen die Wellen über die Granitfelsen. Hier ertrinken immer wieder Menschen: nicht auf die schwarzen, nassen Felsen gehen."
+   }
   },
   {
    "id": "halifax",
@@ -2053,7 +2182,7 @@ DMH.ziel({
    "lat": 44.645,
    "lng": -63.57,
    "kat": "kultur",
-   "region": "Nova Scotia, New Brunswick & PEI",
+   "region": "Halifax & Südküste",
    "text": "Holzpromenade am Hafen mit Museum zur Titanic und Einwanderungsgeschichte.",
    "prio": 2,
    "std": 1.5,
@@ -2069,7 +2198,7 @@ DMH.ziel({
    "lat": 44.377,
    "lng": -64.309,
    "kat": "kultur",
-   "region": "Nova Scotia, New Brunswick & PEI",
+   "region": "Halifax & Südküste",
    "text": "Bunte Hafenstadt, UNESCO-Welterbe, Heimathafen des Schoners Bluenose II.",
    "prio": 2,
    "std": 1.5,
@@ -2085,7 +2214,7 @@ DMH.ziel({
    "lat": 45.311,
    "lng": -63.806,
    "kat": "kueste",
-   "region": "Nova Scotia, New Brunswick & PEI",
+   "region": "Annapolis Valley & Fundy",
    "text": "Ort mit dem höchsten Tidenhub der Welt. Bei Ebbe läuft man über den Meeresboden.",
    "geheim": true,
    "prio": 3,
@@ -2094,7 +2223,10 @@ DMH.ziel({
     "Burntcoat_Head_Lighthouse.jpg",
     "Dennis G. Jarvis",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Hier wurde der höchste Tidenhub der Erde gemessen; bei Ebbe läuft man über den Meeresboden zu Felsinseln."
+   }
   },
   {
    "id": "hopewell-rocks",
@@ -2102,7 +2234,7 @@ DMH.ziel({
    "lat": 45.81781,
    "lng": -64.57829,
    "kat": "kueste",
-   "region": "Nova Scotia, New Brunswick & PEI",
+   "region": "New Brunswick & PEI",
    "text": "Felsen wie Blumentöpfe in der Bay of Fundy, bei Ebbe zu Fuß, bei Flut per Kajak.",
    "tipp": "Bei Niedrigwasser kommen.",
    "prio": 1,
@@ -2122,7 +2254,10 @@ DMH.ziel({
     "NB_-_Hopewell_Rocks1.jpg",
     "Wladyslaw",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Höchster Tidenhub der Welt: bis 16 m. Bei Ebbe geht man zwischen den Felsentöpfen auf dem Meeresboden, sechs Stunden später paddelt man um sie herum."
+   }
   },
   {
    "id": "fundy-np",
@@ -2130,7 +2265,7 @@ DMH.ziel({
    "lat": 45.595,
    "lng": -64.95,
    "kat": "natur",
-   "region": "Nova Scotia, New Brunswick & PEI",
+   "region": "New Brunswick & PEI",
    "text": "Küstenwald, Wasserfälle und Gezeitenbecken an der Bay of Fundy.",
    "geheim": true,
    "prio": 3,
@@ -2147,7 +2282,7 @@ DMH.ziel({
    "lat": 46.493,
    "lng": -63.379,
    "kat": "kueste",
-   "region": "Nova Scotia, New Brunswick & PEI",
+   "region": "New Brunswick & PEI",
    "text": "Rote Klippen und Strände auf Prince Edward Island, Heimat von Anne auf Green Gables.",
    "prio": 2,
    "std": 2,
@@ -2171,7 +2306,7 @@ DMH.ziel({
    "lat": 46.74,
    "lng": -60.88,
    "kat": "strasse",
-   "region": "Nova Scotia, New Brunswick & PEI",
+   "region": "Cape Breton",
    "text": "Küstenstraße um Cape Breton. Der Skyline Trail endet über dem Meer, oft mit Elchen und Walen.",
    "prio": 1,
    "std": 3,
@@ -2189,7 +2324,19 @@ DMH.ziel({
     "Cabot_Trail_Skyline_Walk_Pano.jpg",
     "Mykola Swarnyk",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Weißkopfseeadler, Fichtenhuhn, Elch",
+    "greif": true,
+    "eule": false,
+    "text": "Weißkopfseeadler sitzen an der Küste; im Hochland Fichtenhühner am Skyline Trail.",
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "signal-hill",
@@ -2257,7 +2404,18 @@ DMH.ziel({
     "Atlantic_puffin_o'brien's_witless_bay_boat_tour_7.21.22_DSC_7812.jpg",
     "lwolfartist",
     "CC BY 2.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Papageitaucher, Trottellumme, Dreizehenmöwe",
+    "greif": false,
+    "eule": false,
+    "text": "Bootstouren fahren an die Inseln mit Nordamerikas größter Papageitaucher-Kolonie.",
+    "monate": [
+     6,
+     7,
+     8
+    ]
+   }
   },
   {
    "id": "elliston",
@@ -2306,7 +2464,14 @@ DMH.ziel({
     "1998-07-30_Twillingate_Eisberg_02.jpg",
     "Eduard47",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Iceberg Alley: im Mai und Juni treiben Eisberge aus Grönland an der Küste vorbei, oft direkt vor dem Ort.",
+    "monate": [
+     5,
+     6
+    ]
+   }
   },
   {
    "id": "fogo-island",
@@ -2428,8 +2593,829 @@ DMH.ziel({
    "lat": 44.8808,
    "lng": -63.5086,
    "kat": "anreise",
-   "region": "Nova Scotia, New Brunswick & PEI",
-   "text": "Start für die Atlantikprovinzen."
+   "text": "Start für die Atlantikprovinzen.",
+   "region": "Halifax & Südküste"
+  },
+  {
+   "id": "halifax-citadel",
+   "name": "Halifax Citadel",
+   "lat": 44.6475,
+   "lng": -63.5806,
+   "kat": "kultur",
+   "region": "Halifax & Südküste",
+   "text": "Sternförmige Festung auf dem Hügel über der Innenstadt. Im Sommer Wachablösung in Highlander-Uniform, täglich Mittagsschuss aus der Kanone.",
+   "tipp": "Vom Wall aus der beste Blick auf Hafen und Uhrturm.",
+   "prio": 2,
+   "std": 1.5
+  },
+  {
+   "id": "pier-21",
+   "name": "Pier 21",
+   "lat": 44.6383,
+   "lng": -63.5677,
+   "kat": "kultur",
+   "region": "Halifax & Südküste",
+   "text": "Museum für Einwanderung im alten Ankunftsgebäude am Hafen. Fast eine Million Menschen kamen hier zwischen 1928 und 1971 an.",
+   "tipp": "Die Datenbank nach eigenen Vorfahren durchsuchen, die nach Kanada ausgewandert sind.",
+   "prio": 3,
+   "std": 1.5
+  },
+  {
+   "id": "crystal-crescent",
+   "name": "Crystal Crescent Beach",
+   "lat": 44.4597,
+   "lng": -63.6185,
+   "kat": "kueste",
+   "region": "Halifax & Südküste",
+   "text": "Drei helle Sandbuchten zwischen Granitfelsen, nur 30 Minuten von Halifax. Von hier führt ein 10 km langer Küstenpfad nach Pennant Point.",
+   "geheim": true,
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Wasser auch im August kühl"
+   },
+   "prio": 3,
+   "std": 2
+  },
+  {
+   "id": "mahone-bay",
+   "name": "Mahone Bay",
+   "lat": 44.4472,
+   "lng": -64.3812,
+   "kat": "kultur",
+   "region": "Halifax & Südküste",
+   "text": "Kleiner Ort mit drei Kirchen nebeneinander am Wasser, das bekannteste Fotomotiv der Südküste. Kunsthandwerk, Cafés und Kajakverleih.",
+   "prio": 2,
+   "std": 1
+  },
+  {
+   "id": "blue-rocks",
+   "name": "Blue Rocks",
+   "lat": 44.3667,
+   "lng": -64.2667,
+   "kat": "kueste",
+   "region": "Halifax & Südküste",
+   "text": "Fischerdorf auf blaugrauem Schiefer, fünf Minuten von Lunenburg. Bunte Schuppen, Hummerkörbe, kaum Touristen.",
+   "tipp": "Bei Ebbe mit dem Kajak zwischen den Inseln paddeln.",
+   "geheim": true,
+   "prio": 3,
+   "std": 1
+  },
+  {
+   "id": "kejimkujik",
+   "name": "Kejimkujik",
+   "lat": 44.3833,
+   "lng": -65.2167,
+   "kat": "natur",
+   "region": "Halifax & Südküste",
+   "text": "Nationalpark im Landesinneren mit Seen, Wäldern und Felszeichnungen der Mi'kmaq. Ausgewiesener Sternenpark mit sehr dunklem Himmel.",
+   "tipp": "Kanu leihen und auf der Mersey River paddeln; nachts Sterne am Seeufer.",
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Kanuverleih und Führungen nur im Sommer"
+   },
+   "prio": 2,
+   "std": 3
+  },
+  {
+   "id": "kejimkujik-seaside",
+   "name": "Kejimkujik Seaside",
+   "lat": 43.83,
+   "lng": -64.84,
+   "kat": "kueste",
+   "region": "Halifax & Südküste",
+   "text": "Abgelegener Küstenteil des Nationalparks mit weißen Stränden, Lagunen und Robben auf den Felsen. Nur zu Fuß erreichbar, rund 9 km hin und zurück.",
+   "geheim": true,
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Strandabschnitte im Frühsommer wegen brütender Regenpfeifer gesperrt"
+   },
+   "prio": 3,
+   "std": 3
+  },
+  {
+   "id": "cape-forchu",
+   "name": "Cape Forchu",
+   "lat": 43.7944,
+   "lng": -66.155,
+   "kat": "kueste",
+   "region": "Halifax & Südküste",
+   "text": "Leuchtturm in Apfelkernform auf Felsen vor Yarmouth, am Südwestende der Provinz. Kleines Museum und Wege über die Klippen.",
+   "prio": 3,
+   "std": 1
+  },
+  {
+   "id": "martinique-beach",
+   "name": "Martinique Beach",
+   "lat": 44.695,
+   "lng": -63.145,
+   "kat": "kueste",
+   "region": "Halifax & Südküste",
+   "text": "Längster Sandstrand der Provinz, fast 5 km, an der Eastern Shore östlich von Halifax. Gute Wellen zum Surfen, dahinter ein Vogelschutzgebiet.",
+   "reisezeit": {
+    "monate": [
+     7,
+     8,
+     9
+    ],
+    "text": "Badewetter nur im Hochsommer"
+   },
+   "prio": 3,
+   "std": 2
+  },
+  {
+   "id": "sherbrooke-village",
+   "name": "Sherbrooke Village",
+   "lat": 45.1414,
+   "lng": -61.9875,
+   "kat": "kultur",
+   "region": "Halifax & Südküste",
+   "text": "Freilichtmuseum mit über 25 Häusern aus dem 19. Jahrhundert, Schmiede, Druckerei und Laden, in denen kostümierte Leute arbeiten.",
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Nur im Sommer geöffnet"
+   },
+   "prio": 3,
+   "std": 2
+  },
+  {
+   "id": "annapolis-royal",
+   "name": "Annapolis Royal",
+   "lat": 44.7414,
+   "lng": -65.5181,
+   "kat": "kultur",
+   "region": "Annapolis Valley & Fundy",
+   "text": "Eine der ältesten europäischen Siedlungen Nordamerikas mit den Erdwällen von Fort Anne und historischen Gärten.",
+   "tipp": "Abends die Laternenführung über den Friedhof mitmachen.",
+   "prio": 2,
+   "std": 2
+  },
+  {
+   "id": "balancing-rock",
+   "name": "Balancing Rock",
+   "lat": 44.3982,
+   "lng": -66.2131,
+   "kat": "natur",
+   "region": "Annapolis Valley & Fundy",
+   "text": "Eine Basaltsäule steht scheinbar schwerelos auf einer Felskante über der Fundy-Bucht. Ein Waldweg mit 235 Stufen führt hin.",
+   "geheim": true,
+   "prio": 3,
+   "std": 1
+  },
+  {
+   "id": "brier-island",
+   "name": "Brier Island",
+   "lat": 44.27,
+   "lng": -66.35,
+   "kat": "tiere",
+   "region": "Annapolis Valley & Fundy",
+   "text": "Insel am Ende des Digby Neck, erreichbar mit zwei kurzen Fähren. Eine der besten Stellen Kanadas für Buckelwale und Finnwale.",
+   "tipp": "Ruhige Tage wählen, die Bootstouren fahren weit hinaus.",
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Walsaison Juni bis Oktober"
+   },
+   "prio": 2,
+   "std": 4,
+   "vogel": {
+    "arten": "Greifvogelzug, Wanderfalke, Merlin, Papageitaucher",
+    "greif": true,
+    "eule": false,
+    "text": "Im September und Oktober ziehen Falken und Habichte über die Insel; einer der besten Zugvogelorte der Atlantikküste.",
+    "monate": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "id": "grand-pre",
+   "name": "Grand-Pré",
+   "lat": 45.1087,
+   "lng": -64.3071,
+   "kat": "kultur",
+   "region": "Annapolis Valley & Fundy",
+   "text": "UNESCO-Welterbe: Deichland der Akadier und Gedenkstätte an ihre Vertreibung 1755. Rundherum Weingüter des Annapolis Valley.",
+   "tipp": "Vom Aussichtspunkt in Wolfville über das Deichland zur Fundy-Bucht schauen.",
+   "prio": 2,
+   "std": 2
+  },
+  {
+   "id": "cape-split",
+   "name": "Cape Split",
+   "lat": 45.3333,
+   "lng": -64.4914,
+   "kat": "natur",
+   "region": "Annapolis Valley & Fundy",
+   "text": "Wanderung durch Wald zu einer Klippe, die weit in die Fundy-Bucht ragt. Unten rauscht bei Gezeitenwechsel das Wasser mit großer Kraft vorbei.",
+   "tipp": "Hin und zurück rund 13 km, etwa 4 Stunden.",
+   "prio": 2,
+   "std": 4
+  },
+  {
+   "id": "halls-harbour",
+   "name": "Hall's Harbour",
+   "lat": 45.2006,
+   "lng": -64.6206,
+   "kat": "kueste",
+   "region": "Annapolis Valley & Fundy",
+   "text": "Kleiner Fischerhafen, in dem die Boote bei Ebbe auf dem Meeresboden liegen. Hummer kauft man direkt aus dem Becken.",
+   "geheim": true,
+   "tipp": "Zur Ebbe und sechs Stunden später zur Flut kommen.",
+   "prio": 3,
+   "std": 1
+  },
+  {
+   "id": "joggins",
+   "name": "Joggins Fossil Cliffs",
+   "lat": 45.7089,
+   "lng": -64.4467,
+   "kat": "natur",
+   "region": "Annapolis Valley & Fundy",
+   "text": "UNESCO-Welterbe: Klippen mit versteinerten Bäumen und Spuren aus dem Karbon, über 300 Millionen Jahre alt. Bei Ebbe am Strand Fossilien suchen.",
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Besucherzentrum nur Mai bis Oktober"
+   },
+   "prio": 3,
+   "std": 2
+  },
+  {
+   "id": "five-islands",
+   "name": "Five Islands",
+   "lat": 45.3953,
+   "lng": -64.0897,
+   "kat": "kueste",
+   "region": "Annapolis Valley & Fundy",
+   "text": "Provinzpark mit roten Klippen und fünf Inseln im Minas Basin. Bei Ebbe zieht sich das Meer kilometerweit zurück.",
+   "geheim": true,
+   "prio": 3,
+   "std": 2
+  },
+  {
+   "id": "tidal-bore",
+   "name": "Tidal-Bore-Rafting Shubenacadie",
+   "lat": 45.23,
+   "lng": -63.495,
+   "kat": "natur",
+   "region": "Annapolis Valley & Fundy",
+   "text": "Die Flut der Fundy-Bucht läuft als Welle den Shubenacadie River hinauf. Mit dem Schlauchboot fährt man durch die Stromschnellen, die dabei entstehen.",
+   "tipp": "Kleidung, die schlammig werden darf.",
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Touren Juni bis September, abhängig von den Gezeiten"
+   },
+   "prio": 3,
+   "std": 3,
+   "schauspiel": {
+    "text": "Die Flutwelle läuft gegen die Strömung den Fluss hinauf und baut Stromschnellen bis 3 m auf."
+   }
+  },
+  {
+   "id": "meat-cove",
+   "name": "Meat Cove",
+   "lat": 47.0242,
+   "lng": -60.5578,
+   "kat": "kueste",
+   "region": "Cape Breton",
+   "text": "Nördlichster Ort Nova Scotias am Ende einer Schotterstraße. Steile grüne Klippen, eine kleine Bucht und oft Wale vor der Küste.",
+   "geheim": true,
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Schotterstraße im Winter schwierig"
+   },
+   "prio": 3,
+   "std": 2
+  },
+  {
+   "id": "ingonish",
+   "name": "Middle Head bei Ingonish",
+   "lat": 46.65,
+   "lng": -60.34,
+   "kat": "natur",
+   "region": "Cape Breton",
+   "text": "Schmale Halbinsel zwischen zwei Buchten an der Ostseite des Cabot Trail. Wanderweg bis zur Spitze, nebenan der Strand von Ingonish.",
+   "prio": 2,
+   "std": 2
+  },
+  {
+   "id": "louisbourg",
+   "name": "Festung Louisbourg",
+   "lat": 45.8906,
+   "lng": -59.9864,
+   "kat": "kultur",
+   "region": "Cape Breton",
+   "text": "Rekonstruierte französische Festungsstadt von 1744, die größte ihrer Art in Nordamerika. Darsteller in Kostümen, Bäckerei und Kanonenschießen.",
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Volles Programm nur im Sommer"
+   },
+   "prio": 2,
+   "std": 3
+  },
+  {
+   "id": "baddeck",
+   "name": "Baddeck",
+   "lat": 46.1036,
+   "lng": -60.7461,
+   "kat": "kultur",
+   "region": "Cape Breton",
+   "text": "Ort am Bras d'Or Lake und Ausgangspunkt des Cabot Trail. Hier lebte Alexander Graham Bell, ein Museum zeigt seine Erfindungen.",
+   "prio": 2,
+   "std": 2,
+   "vogel": {
+    "arten": "Weißkopfseeadler, Fischadler",
+    "greif": true,
+    "eule": false,
+    "text": "Rund um den Bras d'Or Lake lebt eine der dichtesten Weißkopfseeadler-Populationen Nordamerikas.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "id": "inverness-beach",
+   "name": "Inverness Beach",
+   "lat": 46.2333,
+   "lng": -61.3083,
+   "kat": "kueste",
+   "region": "Cape Breton",
+   "text": "Langer Sandstrand an der Westküste von Cape Breton mit dem wärmsten Wasser der Region. Am Abend Sonnenuntergang über dem Meer.",
+   "reisezeit": {
+    "monate": [
+     7,
+     8,
+     9
+    ],
+    "text": "Badewetter Juli bis September"
+   },
+   "prio": 3,
+   "std": 1.5
+  },
+  {
+   "id": "cheticamp",
+   "name": "Chéticamp",
+   "lat": 46.6378,
+   "lng": -60.9478,
+   "kat": "kultur",
+   "region": "Cape Breton",
+   "text": "Akadischer Fischerort am Westeingang des Nationalparks, bekannt für Teppiche aus Haken-Knüpferei und Musik in den Pubs.",
+   "prio": 3,
+   "std": 1
+  },
+  {
+   "id": "pleasant-bay",
+   "name": "Pleasant Bay",
+   "lat": 46.8306,
+   "lng": -60.7989,
+   "kat": "tiere",
+   "region": "Cape Breton",
+   "text": "Kleiner Hafen am Cabot Trail mit Walbeobachtung. Grindwale kommen oft bis dicht an die Boote.",
+   "tipp": "Gleich nebenan das tibetische Kloster Gampo Abbey mit Blick aufs Meer.",
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Walsaison Juni bis Oktober"
+   },
+   "prio": 3,
+   "std": 3
+  },
+  {
+   "id": "brackendale",
+   "name": "Brackendale – Weißkopfseeadler",
+   "lat": 49.78,
+   "lng": -123.15,
+   "region": "Vancouver & Sea to Sky",
+   "text": "Am Squamish River sammeln sich im Winter hunderte bis über tausend Weißkopfseeadler, um Lachse zu fressen.",
+   "vogel": {
+    "arten": "Weißkopfseeadler, Kanadareiher",
+    "greif": true,
+    "eule": false,
+    "text": "Vom Damm Eagle Run aus; die Adler sitzen am anderen Ufer, daher 600 mm. Raftingtouren kommen näher heran.",
+    "monate": [
+     12,
+     1
+    ]
+   },
+   "reisezeit": {
+    "monate": [
+     11,
+     12,
+     1,
+     2
+    ],
+    "text": "Adler von Mitte November bis Februar, Höhepunkt im Januar"
+   },
+   "prio": 2,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "harrison-mills",
+   "name": "Harrison Mills",
+   "lat": 49.24,
+   "lng": -121.95,
+   "region": "Vancouver & Sea to Sky",
+   "text": "Flussmündung im Fraser Valley mit einem der größten Adlertreffen der Welt im Spätherbst. Im November findet das Bald Eagle Festival statt.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Weißkopfseeadler, Trompeterschwan",
+    "greif": true,
+    "eule": false,
+    "text": "Vom Aussichtspunkt Tapadera Estates und der Eagle Point Lodge; Adler auf den Bäumen am Fluss im Morgennebel.",
+    "monate": [
+     11,
+     12
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "boundary-bay",
+   "name": "Boundary Bay",
+   "lat": 49.07,
+   "lng": -123.03,
+   "region": "Vancouver & Sea to Sky",
+   "text": "Weite Salzwiesen und Watt am Südrand von Vancouver. Im Winter eines der besten Eulen- und Greifvogelgebiete Kanadas.",
+   "vogel": {
+    "arten": "Schnee-Eule, Sumpfohreule, Schleiereule, Kornweihe, Wanderfalke, Weißkopfseeadler",
+    "greif": true,
+    "eule": true,
+    "text": "Sumpfohreulen jagen am Nachmittag über dem Gras am Damm (72nd Street). In Invasionsjahren sitzen Schnee-Eulen auf dem Treibholz. Auf dem Damm bleiben.",
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "prio": 2,
+   "std": 3,
+   "kat": "voegel"
+  },
+  {
+   "id": "reifel",
+   "name": "Reifel Bird Sanctuary",
+   "lat": 49.1,
+   "lng": -123.18,
+   "region": "Vancouver & Sea to Sky",
+   "text": "Vogelschutzgebiet auf Westham Island im Fraser-Delta mit Wegen und Türmen.",
+   "vogel": {
+    "arten": "Sägekauz, Kanadakranich, Schneegans, Wanderfalke",
+    "greif": true,
+    "eule": true,
+    "text": "Im Winter sitzen Sägekäuze tagsüber in den Büschen am Weg (Ranger fragen). Kanadakraniche fressen aus der Hand, nicht füttern.",
+    "monate": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "amherst-island",
+   "name": "Amherst Island",
+   "lat": 44.13,
+   "lng": -76.7,
+   "region": "Ontario: Parks & Seen",
+   "text": "Ländliche Insel bei Kingston, Fähre ab Millhaven. Im Winter eines der bekanntesten Eulengebiete Nordamerikas.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Schnee-Eule, Sumpfohreule, Waldohreule, Raufußbussard, Kornweihe",
+    "greif": true,
+    "eule": true,
+    "text": "Im Owl Woods überwintern Eulen; Schnee-Eulen sitzen auf Zaunpfählen und Scheunen. Private Grundstücke nicht betreten, Eulen nicht ködern.",
+    "monate": [
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "prio": 3,
+   "std": 4,
+   "kat": "voegel"
+  },
+  {
+   "id": "hawk-cliff",
+   "name": "Hawk Cliff",
+   "lat": 42.66,
+   "lng": -81.18,
+   "region": "Toronto & Niagara",
+   "text": "Steilufer am Lake Erie bei Port Stanley. Greifvögel sammeln sich hier, bevor sie den See umfliegen.",
+   "vogel": {
+    "arten": "Breitflügelbussard, Rotschwanzbussard, Eckschwanzsperber, Truthahngeier, Weißkopfseeadler",
+    "greif": true,
+    "eule": false,
+    "text": "An Septembertagen mit Nordwind ziehen zehntausende Breitflügelbussarde in Spiralen. An zwei Wochenenden Mitte September zeigen Beringer Greifvögel aus der Nähe.",
+    "monate": [
+     9,
+     10
+    ]
+   },
+   "prio": 3,
+   "std": 3,
+   "kat": "voegel"
+  },
+  {
+   "id": "point-pelee",
+   "name": "Point Pelee",
+   "lat": 41.96,
+   "lng": -82.52,
+   "region": "Toronto & Niagara",
+   "text": "Südlichster Punkt des kanadischen Festlands, eine schmale Landzunge im Lake Erie. Im Mai einer der besten Orte Nordamerikas für den Singvogelzug.",
+   "vogel": {
+    "arten": "Waldsänger, Scharlachtangare, Pirol, Sägekauz, Virginia-Uhu",
+    "greif": false,
+    "eule": true,
+    "text": "Nach Gewitternächten Anfang bis Mitte Mai sind die Bäume voller bunter Waldsänger. Früh mit dem Shuttle zur Spitze.",
+    "monate": [
+     5,
+     9
+    ]
+   },
+   "prio": 3,
+   "std": 4,
+   "kat": "voegel"
+  },
+  {
+   "id": "cap-tourmente",
+   "name": "Cap Tourmente",
+   "lat": 47.07,
+   "lng": -70.78,
+   "region": "Québec & Charlevoix",
+   "text": "Schutzgebiet am Sankt-Lorenz-Strom östlich von Québec. Im Frühjahr und Herbst rasten hier zehntausende Schneegänse.",
+   "vogel": {
+    "arten": "Schneegans, Wanderfalke, Kornweihe, Weißkopfseeadler",
+    "greif": true,
+    "eule": false,
+    "text": "Wenn ein Wanderfalke angreift, steigen tausende Gänse gleichzeitig auf. Oktober ist der Höhepunkt.",
+    "monate": [
+     4,
+     5,
+     10
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "sheffield-mills",
+   "name": "Sheffield Mills – Eagle Watch",
+   "lat": 45.14,
+   "lng": -64.48,
+   "region": "Annapolis Valley & Fundy",
+   "text": "Kleiner Ort im Annapolis Valley, in dem sich im Winter hunderte Weißkopfseeadler an den Geflügelfarmen sammeln. Ende Januar und Anfang Februar findet das Eagle Watch statt.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Weißkopfseeadler, Rotschwanzbussard, Raufußbussard",
+    "greif": true,
+    "eule": false,
+    "text": "Adler auf Bäumen und Feldern direkt an der Straße, oft 50 und mehr auf einmal. Bei Schnee besonders schön.",
+    "monate": [
+     1,
+     2
+    ]
+   },
+   "reisezeit": {
+    "monate": [
+     1,
+     2
+    ],
+    "text": "Adler nur im Winter, Höhepunkt Ende Januar"
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "cape-st-marys",
+   "name": "Cape St. Mary's",
+   "lat": 46.82,
+   "lng": -54.18,
+   "region": "Neufundland",
+   "text": "Ökoreservat auf der Avalon-Halbinsel. Ein 1 km langer Pfad führt zu einem Felsen mit rund 24 000 Basstölpeln, nur durch eine Schlucht vom Festland getrennt.",
+   "vogel": {
+    "arten": "Basstölpel, Dreizehenmöwe, Trottellumme, Dickschnabellumme",
+    "greif": false,
+    "eule": false,
+    "text": "Die Basstölpel sitzen nur rund 15 Meter entfernt. Oft Nebel: dann wirkt der Felsen geheimnisvoll, Belichtung korrigieren.",
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "prio": 2,
+   "std": 3,
+   "kat": "voegel"
+  },
+  {
+   "id": "marys-point",
+   "name": "Mary's Point",
+   "lat": 45.72,
+   "lng": -64.65,
+   "region": "New Brunswick & PEI",
+   "text": "Strand an der Fundy-Bucht, an dem im Spätsommer bis zu 100 000 Sandstrandläufer rasten, bevor sie nach Südamerika fliegen.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Sandstrandläufer, Wanderfalke, Merlin",
+    "greif": true,
+    "eule": false,
+    "text": "Zwei Stunden vor Flut kommen, die Schwärme werden vom Wasser nah an den Strand gedrückt. Wanderfalken jagen in die Wolken aus Vögeln.",
+    "monate": [
+     7,
+     8
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "cox-bay",
+   "name": "Cox Bay",
+   "lat": 49.1,
+   "lng": -125.875,
+   "kat": "kueste",
+   "region": "Vancouver Island",
+   "text": "Halbmondförmige Bucht südlich von Tofino und einer der beständigsten Surfstrände Kanadas.",
+   "schauspiel": {
+    "text": "Im Winter große Pazifikdünung, an Sturmtagen ein Schauspiel vom Strand aus; im Sommer kleine Wellen für Anfänger.",
+    "monate": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "prio": 3,
+   "std": 2
+  },
+  {
+   "id": "lawrencetown-beach",
+   "name": "Lawrencetown Beach",
+   "lat": 44.64,
+   "lng": -63.34,
+   "kat": "kueste",
+   "region": "Halifax & Südküste",
+   "text": "Surfstrand 25 Minuten östlich von Halifax, das Zentrum der Surfszene Nova Scotias.",
+   "geheim": true,
+   "schauspiel": {
+    "text": "Bei Herbststürmen und Hurrikan-Dünung im September brechen hier hohe Wellen; Surfer sind auch im Winter mit Eis am Strand draußen.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "prio": 3,
+   "std": 1.5
+  },
+  {
+   "id": "reversing-falls",
+   "name": "Reversing Falls",
+   "lat": 45.262,
+   "lng": -66.087,
+   "kat": "natur",
+   "region": "New Brunswick & PEI",
+   "text": "In Saint John trifft der Saint John River auf die Fundy-Gezeiten. Bei Flut drückt das Meer den Fluss zurück, die Stromschnellen kehren ihre Richtung um.",
+   "schauspiel": {
+    "text": "Zweimal am Tag wechseln Strudel und Stromschnellen die Richtung. Zeiten nach der Gezeitentabelle wählen."
+   },
+   "prio": 3,
+   "std": 1
+  },
+  {
+   "id": "abraham-lake",
+   "name": "Abraham Lake",
+   "lat": 52.25,
+   "lng": -116.43,
+   "kat": "winter",
+   "region": "Banff, Yoho & Kootenay",
+   "text": "Stausee am David Thompson Highway östlich des Icefields Parkway.",
+   "geheim": true,
+   "schauspiel": {
+    "text": "Im Winter frieren aufsteigende Methanblasen im glasklaren Eis ein und bilden weiße Türme unter der Oberfläche. Am besten bei Preacher's Point, Spikes und Vorsicht auf dem Eis.",
+    "monate": [
+     1,
+     2
+    ]
+   },
+   "reisezeit": {
+    "monate": [
+     12,
+     1,
+     2
+    ],
+    "text": "Eisblasen nur im Hochwinter"
+   },
+   "prio": 3,
+   "std": 2
+  },
+  {
+   "id": "adams-river",
+   "name": "Adams River – Lachswanderung",
+   "lat": 50.89,
+   "lng": -119.55,
+   "kat": "tiere",
+   "region": "Whistler & British Columbia",
+   "text": "Im Tsútswecw Provincial Park laichen im Oktober Rotlachse. Alle vier Jahre ist ein Dominanzjahr mit mehreren Millionen Fischen, zuletzt 2026, das nächste 2030.",
+   "schauspiel": {
+    "text": "Der Fluss färbt sich rot von den Lachsen; Weißkopfseeadler und Bären kommen zum Fressen.",
+    "monate": [
+     10
+    ]
+   },
+   "reisezeit": {
+    "monate": [
+     10
+    ],
+    "text": "Nur im Oktober"
+   },
+   "prio": 3,
+   "std": 2
   }
  ]
 });

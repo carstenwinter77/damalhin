@@ -46,6 +46,10 @@ DMH.ziel({
   "anreise": {
    "name": "Anreise",
    "c": "#343a40"
+  },
+  "voegel": {
+   "name": "Vögel",
+   "c": "#8e5bb5"
   }
  },
  "regionen": [
@@ -669,7 +673,17 @@ DMH.ziel({
     "Store_Mosse_nationalpark_(spång).jpg",
     "Peter Mattiasson",
     "CC0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Kranich, Kornweihe, Goldregenpfeifer",
+    "greif": true,
+    "eule": false,
+    "text": "Im Frühjahr balzende Kraniche auf dem Moor; Kornweihen jagen über der offenen Fläche.",
+    "monate": [
+     4,
+     5
+    ]
+   }
   },
   {
    "id": "visby",
@@ -712,7 +726,18 @@ DMH.ziel({
     "Langhammars_July_2025_02.jpg",
     "Arild Vågen",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Eiderente, Steinwälzer, Zugvögel",
+    "greif": false,
+    "eule": false,
+    "text": "Flache Küsten mit Watvögeln, im Mai und September viele Zugvögel.",
+    "monate": [
+     5,
+     6,
+     9
+    ]
+   }
   },
   {
    "id": "holmhallar",
@@ -826,7 +851,19 @@ DMH.ziel({
     "Långe_Jan_2015_07.JPG",
     "Jopparn",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Zugvögel, Sperber, Merlin, Watvögel",
+    "greif": true,
+    "eule": true,
+    "text": "Ottenby ist Schwedens bekannteste Vogelwarte. Im Herbst ziehen tausende Vögel über die Südspitze, Waldohreulen rasten im Wäldchen.",
+    "monate": [
+     4,
+     5,
+     9,
+     10
+    ]
+   }
   },
   {
    "id": "malmo",
@@ -965,7 +1002,20 @@ DMH.ziel({
     "Kullen-1.jpg",
     "David Castor",
     "Public domain"
-   ]
+   ],
+   "vogel": {
+    "arten": "Wanderfalke, Uhu, Seevögel",
+    "greif": true,
+    "eule": true,
+    "text": "Wanderfalken brüten in den Klippen; im Herbst ziehen Seevögel dicht vorbei.",
+    "monate": [
+     4,
+     5,
+     6,
+     9,
+     10
+    ]
+   }
   },
   {
    "id": "hovs-hallar",
@@ -982,7 +1032,17 @@ DMH.ziel({
     "Hovs_hallar_17_april_2022_(02).jpg",
     "David Castor",
     "CC0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Bei Sturm aus Nordwest schlägt die Brandung gegen die roten Klippen.",
+    "monate": [
+     10,
+     11,
+     12,
+     1,
+     2
+    ]
+   }
   },
   {
    "id": "soderasen",
@@ -1189,6 +1249,13 @@ DMH.ziel({
      6,
      7,
      8
+    ]
+   },
+   "schauspiel": {
+    "text": "Im August Meeresleuchten: nachts leuchtet das Wasser beim Schwimmen oder Paddeln.",
+    "monate": [
+     8,
+     9
     ]
    }
   },
@@ -1597,7 +1664,16 @@ DMH.ziel({
     "Tännforsen_July_2021_02.jpg",
     "Arild Vågen",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Größter Wasserfall Schwedens; zur Frühjahrsflut Ende Mai und Juni am stärksten, im Winter mit Eisskulpturen.",
+    "monate": [
+     5,
+     6,
+     1,
+     2
+    ]
+   }
   },
   {
    "id": "ristafallet",
@@ -1656,7 +1732,19 @@ DMH.ziel({
     "Flatruet_02.jpg",
     "Anders Öquist",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Steinadler, Raufußbussard, Mornellregenpfeifer",
+    "greif": true,
+    "eule": false,
+    "text": "Schwedens höchste Passstraße führt durch offenes Fjell, Steinadler kreisen über den Hängen.",
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "helags",
@@ -1721,7 +1809,18 @@ DMH.ziel({
     "Aurora_in_Abisko_near_Torneträsk.jpg",
     "Pavel Shyshkouski",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Raufußbussard, Blaukehlchen, Unglückshäher, Schneehuhn",
+    "greif": true,
+    "eule": false,
+    "text": "Am Kungsleden Raufußbussarde und Blaukehlchen; Unglückshäher kommen an Picknickplätze.",
+    "monate": [
+     6,
+     7,
+     8
+    ]
+   }
   },
   {
    "id": "aurora-sky-station",
@@ -1749,7 +1848,19 @@ DMH.ziel({
     "Aurora_sky_station_view.jpg",
     "Mohsen Ramezanimofrad",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Abisko liegt im Regenschatten der Berge und hat dadurch besonders oft klaren Himmel für Nordlichter.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "kebnekaise",
@@ -1849,7 +1960,13 @@ DMH.ziel({
     "Storforsen_koski_ja_hotelli.JPG",
     "Tetopa",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Größte unregulierte Stromschnelle Europas: zur Schneeschmelze im Juni donnern 870 m³ Wasser pro Sekunde über 5 km Gefälle.",
+    "monate": [
+     6
+    ]
+   }
   },
   {
    "id": "treehotel",
@@ -1882,7 +1999,18 @@ DMH.ziel({
     "Street_in_Gammelstad_Church_Town,_Lulea.JPG",
     "Kola Adebayo",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Zugvögel, Rohrweihe, Seeadler",
+    "greif": true,
+    "eule": false,
+    "text": "Nebenan liegt Gammelstadsviken, ein Vogelsee mit Turm und über 200 Arten.",
+    "monate": [
+     5,
+     6,
+     7
+    ]
+   }
   },
   {
    "id": "kukkolaforsen",
@@ -1898,6 +2026,13 @@ DMH.ziel({
    "reisezeit": {
     "monate": [
      6,
+     7,
+     8
+    ]
+   },
+   "schauspiel": {
+    "text": "Stromschnelle am Grenzfluss Torne; im Sommer fischen Einheimische mit Keschern von Holzstegen nach Renken wie vor 500 Jahren.",
+    "monate": [
      7,
      8
     ]
@@ -1938,6 +2073,208 @@ DMH.ziel({
    "kat": "anreise",
    "region": "Lappland & Norrbotten",
    "text": "Ausgangspunkt für Lappland, Abisko und das Icehotel."
+  },
+  {
+   "id": "falsterbo",
+   "name": "Falsterbo",
+   "lat": 55.385,
+   "lng": 12.82,
+   "region": "Skåne",
+   "text": "Südwestspitze Schwedens und einer der besten Orte Europas für Greifvogelzug. An guten Tagen im September ziehen tausende Greifvögel über die Landzunge.",
+   "tipp": "Bei Nordwestwind sind die Zahlen am höchsten. Die Zählstation am Nabben ist morgens besetzt.",
+   "vogel": {
+    "arten": "Wespenbussard, Rotmilan, Sperber, Mäusebussard, Fischadler, Kornweihe",
+    "greif": true,
+    "eule": false,
+    "text": "Greifvögel fliegen tief über den Leuchtturmpark und den Golfplatz. Flugaufnahmen mit 400 bis 600 mm.",
+    "monate": [
+     8,
+     9,
+     10
+    ]
+   },
+   "prio": 2,
+   "std": 3,
+   "kat": "voegel"
+  },
+  {
+   "id": "hornborgasjon",
+   "name": "Hornborgasjön",
+   "lat": 58.32,
+   "lng": 13.55,
+   "region": "Göteborg & Westküste",
+   "text": "See in Västergötland, an dem im April bis zu 25 000 Kraniche rasten und tanzen.",
+   "vogel": {
+    "arten": "Kranich, Rohrweihe, Seeadler, Fischadler",
+    "greif": true,
+    "eule": false,
+    "text": "Vom Besucherzentrum Trandansen aus sieht man die Kraniche aus kurzer Distanz. Früh am Morgen im Gegenlicht.",
+    "monate": [
+     3,
+     4
+    ]
+   },
+   "reisezeit": {
+    "monate": [
+     3,
+     4
+    ],
+    "text": "Kranichrast Ende März bis Mitte April"
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "takern",
+   "name": "Tåkern",
+   "lat": 58.36,
+   "lng": 14.82,
+   "region": "Östergötland & Småland",
+   "text": "Flacher Schilfsee am Fuß des Omberg, eines der wichtigsten Vogelseen Nordeuropas. Naturum und mehrere Türme.",
+   "vogel": {
+    "arten": "Rohrweihe, Seeadler, Fischadler, Rohrdommel, Bartmeise",
+    "greif": true,
+    "eule": false,
+    "text": "Rohrweihen jagen im Frühjahr über dem Schilf; im Herbst rasten zehntausende Gänse, Seeadler jagen dazwischen.",
+    "monate": [
+     4,
+     5,
+     9,
+     10
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "kristianstad-vattenrike",
+   "name": "Kristianstads Vattenrike",
+   "lat": 56.03,
+   "lng": 14.16,
+   "region": "Skåne",
+   "text": "UNESCO-Biosphärengebiet entlang des Helge å mit Wiesen und Seen direkt an der Stadt. Naturum mit Blick über das Feuchtgebiet.",
+   "vogel": {
+    "arten": "Seeadler, Rohrweihe, Weißstorch, Kranich",
+    "greif": true,
+    "eule": false,
+    "text": "Im Winter überwintern Seeadler am Hammarsjön; im Frühjahr Weißstörche und Rohrweihen.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "kalvtrask",
+   "name": "Kalvträsk – Steinadlerversteck",
+   "lat": 64.95,
+   "lng": 20.3,
+   "region": "Lappland & Norrbotten",
+   "text": "Waldgebiet bei Skellefteå, wo der Fotograf Conny Lundström im Winter Verstecke für Steinadler betreibt.",
+   "geheim": true,
+   "tipp": "Nur mit Buchung, man sitzt einen ganzen Tag im Versteck bei bis zu minus 30 Grad.",
+   "vogel": {
+    "arten": "Steinadler, Seeadler, Kolkrabe, Unglückshäher",
+    "greif": true,
+    "eule": false,
+    "text": "Steinadler am Luder im Schnee, oft aus wenigen Metern. Weißes Umfeld: knapp belichten.",
+    "monate": [
+     1,
+     2,
+     3
+    ]
+   },
+   "reisezeit": {
+    "monate": [
+     1,
+     2,
+     3
+    ],
+    "text": "Versteck nur im Winter"
+   },
+   "prio": 3,
+   "std": 8,
+   "kat": "voegel"
+  },
+  {
+   "id": "halsingland-eulen",
+   "name": "Eulenwälder in Hälsingland",
+   "lat": 61.35,
+   "lng": 16.39,
+   "region": "Hälsingland & Höga Kusten",
+   "text": "Die Wälder um Bollnäs gehören zu den besten Gebieten Schwedens für Habichtskauz und Bartkauz. Lokale Führer kennen die Reviere.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Habichtskauz, Bartkauz, Raufußkauz, Sperlingskauz, Auerhuhn",
+    "greif": false,
+    "eule": true,
+    "text": "Im Spätwinter rufen die Eulen; Habichtskäuze jagen dann auch tagsüber am Waldrand. Nester nie stören, Abstand halten.",
+    "monate": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "prio": 3,
+   "std": 4,
+   "kat": "voegel"
+  },
+  {
+   "id": "hjalstaviken",
+   "name": "Hjälstaviken",
+   "lat": 59.67,
+   "lng": 17.38,
+   "region": "Uppland & Mälartal",
+   "text": "Vogelsee zwischen Stockholm und Uppsala mit Rundweg, Hügel und Beobachtungsturm. Einer der artenreichsten Orte Mittelschwedens.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Rohrweihe, Fischadler, Seeadler, Sumpfohreule, Rohrdommel",
+    "greif": true,
+    "eule": true,
+    "text": "Vom Hügel Kvarnbacken Überblick über das Schilf; Rohrweihen und Fischadler jagen direkt davor.",
+    "monate": [
+     4,
+     5,
+     6,
+     8,
+     9
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "toro-stenstrand",
+   "name": "Torö Stenstrand",
+   "lat": 58.82,
+   "lng": 17.83,
+   "kat": "kueste",
+   "region": "Stockholm & Schären",
+   "text": "Strand aus runden Steinen am Rand der Ostsee südlich von Stockholm. Bei Herbststürmen surfen hier sogar Leute im Schnee.",
+   "geheim": true,
+   "schauspiel": {
+    "text": "Wenn Wellen zurücklaufen, rollen die Steine mit lautem Klackern; bei Sturm hohe Ostsee-Brandung.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2
+    ]
+   },
+   "prio": 3,
+   "std": 1.5
   }
  ]
 });

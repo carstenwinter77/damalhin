@@ -59,6 +59,10 @@ DMH.ziel({
   "anreise": {
    "name": "Anreise",
    "c": "#343a40"
+  },
+  "voegel": {
+   "name": "Vögel",
+   "c": "#8e5bb5"
   }
  },
  "regionen": [
@@ -446,7 +450,10 @@ DMH.ziel({
     "Brimketill,_Iceland,_20230506_1112_5330.jpg",
     "Jakub Hałun",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Bei Sturm aus Süden schlagen die Wellen meterhoch über das Lavabecken. Nicht zu nah an die Kante."
+   }
   },
   {
    "id": "reykjadalur",
@@ -528,7 +535,10 @@ DMH.ziel({
     "Strokkur_geyser_eruption,_close-up_view.jpg",
     "Andreas Tille",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Der Strokkur bricht alle 5 bis 10 Minuten bis zu 30 m hoch aus. Serienbild ab dem Moment, in dem sich die blaue Blase wölbt."
+   }
   },
   {
    "id": "gullfoss",
@@ -1004,7 +1014,19 @@ DMH.ziel({
     "Reynisfjara_and_Reynisdrangar,_Iceland.jpg",
     "Martin Falbisoner",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Papageitaucher, Eissturmvogel",
+    "text": "In der Steilwand am Westende des Strands brüten Papageitaucher, gut mit langem Tele vom Strand aus.",
+    "monate": [
+     6,
+     7,
+     8
+    ]
+   },
+   "schauspiel": {
+    "text": "Eine der gewaltigsten Brandungen Islands. Unberechenbare Sneaker Waves laufen weit den Strand hinauf und haben schon Menschen ins Meer gezogen: mindestens 30 m Abstand zum Wasser."
+   }
   },
   {
    "id": "vik-camping",
@@ -1104,6 +1126,15 @@ DMH.ziel({
      9
     ],
     "text": "Papageitaucher im Sommer; Mitte Mai bis Ende Juni ist der obere Teil zur Brutzeit teils gesperrt"
+   },
+   "vogel": {
+    "arten": "Papageitaucher, Eiderente, Küstenseeschwalbe",
+    "text": "Papageitaucher am Hang unterhalb des Leuchtturms. Teile des Kaps sind in der Brutzeit von Mitte Mai bis Ende Juni gesperrt.",
+    "monate": [
+     6,
+     7,
+     8
+    ]
    }
   },
   {
@@ -1231,6 +1262,19 @@ DMH.ziel({
      10
     ],
     "text": "Bootstouren etwa April bis Oktober, die Lagune ist ganzjährig sehenswert"
+   },
+   "vogel": {
+    "arten": "Skua, Küstenseeschwalbe, Eiderente",
+    "text": "Große Raubmöwen (Skuas) jagen über der Lagune, Küstenseeschwalben stoßen auf Fische. Gute Flugbilder vor Eis.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "schauspiel": {
+    "text": "Eisberge treiben mit der Gezeit aus der Lagune ins Meer; Robben schwimmen zwischen ihnen."
    }
   },
   {
@@ -1248,7 +1292,10 @@ DMH.ziel({
     "Diamond_beach_iceland_.jpg",
     "Ashleyatnyu",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Eisbrocken aus der Gletscherlagune liegen auf schwarzem Sand und werden von der Brandung umspült, bei Sonnenaufgang am schönsten."
+   }
   },
   {
    "id": "haukafell",
@@ -1389,7 +1436,19 @@ DMH.ziel({
     "Vestrahorn_and_Stokksnes_beach_in_Iceland.jpg",
     "Daniel Oberhaus",
     "CC BY 4.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Brandung vor dem Vestrahorn, schwarze Dünen und im Winter Nordlichter über den Bergspitzen.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "hengifoss",
@@ -1493,6 +1552,16 @@ DMH.ziel({
      8
     ],
     "text": "Papageitaucher etwa von Mai bis Mitte August"
+   },
+   "vogel": {
+    "arten": "Papageitaucher, Eiderente, Dreizehenmöwe",
+    "text": "Steg und Plattform mitten in der Papageitaucher-Kolonie, bequem auf Augenhöhe. Früh morgens kaum Leute.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
    }
   },
   {
@@ -1509,7 +1578,16 @@ DMH.ziel({
     "Dettifoss,_Iceland,_20240716_1500_1531.jpg",
     "Jakub Hałun",
     "CC BY 4.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Wasserreichster Wasserfall Europas, 500 m³ Gletscherwasser pro Sekunde stürzen 44 m tief. Die Gischtwolke sieht man kilometerweit.",
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "asbyrgi",
@@ -1581,6 +1659,15 @@ DMH.ziel({
      10
     ],
     "text": "Walbeobachtung vor allem April bis Oktober"
+   },
+   "vogel": {
+    "arten": "Papageitaucher, Basstölpel",
+    "text": "Walbeobachtungsboote fahren oft an der Insel Lundey mit Papageitaucher-Kolonie vorbei.",
+    "monate": [
+     6,
+     7,
+     8
+    ]
    }
   },
   {
@@ -1614,7 +1701,10 @@ DMH.ziel({
     "Hverir_Geothermal_Area_Viewed_from_Námafjall_-_2013.08_-_panoramio.jpg",
     "rheins",
     "CC BY 3.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Brodelnde Schlammtöpfe und zischende Dampfquellen in orangefarbener Erde, es riecht stark nach Schwefel."
+   }
   },
   {
    "id": "viti",
@@ -1711,7 +1801,18 @@ DMH.ziel({
     "North_Iceland_Skútustaðagígar.jpg",
     "JRodSilva",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Ohrentaucher, Odinshühnchen, Sumpfohreule",
+    "greif": false,
+    "eule": true,
+    "text": "Pseudokrater am Südufer des Mývatn. Ohrentaucher brüten in den Tümpeln, Sumpfohreulen jagen in der Dämmerung über dem Gras.",
+    "monate": [
+     5,
+     6,
+     7
+    ]
+   }
   },
   {
    "id": "godafoss",
@@ -1881,6 +1982,16 @@ DMH.ziel({
      8
     ],
     "text": "Papageitaucher etwa von Mai bis Mitte August"
+   },
+   "vogel": {
+    "arten": "Papageitaucher, Tordalk, Trottellumme, Eissturmvogel",
+    "text": "Papageitaucher sitzen an der Klippenkante oft nur zwei, drei Meter entfernt, kein Tarnzelt nötig. Abends kommt das Licht von Westen über das Meer.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
    }
   },
   {
@@ -2153,7 +2264,17 @@ DMH.ziel({
     "Arnarstapi,_Iceland,_20240714_1339_1064.jpg",
     "Jakub Hałun",
     "CC BY 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Dreizehenmöwe, Eissturmvogel, Küstenseeschwalbe",
+    "text": "Dreizehenmöwen nisten in den Basaltbögen, gut von den Klippenwegen aus.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
+   }
   },
   {
    "id": "djupalonssandur",
@@ -2185,7 +2306,20 @@ DMH.ziel({
     "Kirkjufellsfoss_Kirkjufell_Snæfellsnes_-_panoramio.jpg",
     "Jon Gretarsson",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "schauspiel": {
+    "text": "Klassisches Nordlicht-Motiv mit Wasserfall im Vordergrund.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
   },
   {
    "id": "thorufoss",
@@ -2253,6 +2387,20 @@ DMH.ziel({
      12
     ],
     "text": "1. Mai bis 15. Juli wegen Vogelbrut gesperrt; im Winter guter Nordlichtplatz"
+   },
+   "vogel": {
+    "arten": "Odinshühnchen, Meerstrandläufer, Küstenseeschwalbe",
+    "text": "Am Stadtrand von Reykjavík: im Sommer Küstenseeschwalben, im Winter Meerstrandläufer und Eiderenten am Ufer.",
+    "monate": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     11,
+     12
+    ]
    }
   },
   {
@@ -2558,7 +2706,15 @@ DMH.ziel({
    "prio": 3,
    "std": 1,
    "text": "Fischerdorf an der Spitze von Snæfellsnes, das sich mit großen Wandbildern zur „Street-Art-Hauptstadt“ Islands gemacht hat.",
-   "tipp": "Auf dem kleinen Parkplatz im Ort parken und zu Fuß die Wände abgehen."
+   "tipp": "Auf dem kleinen Parkplatz im Ort parken und zu Fuß die Wände abgehen.",
+   "vogel": {
+    "arten": "Küstenseeschwalbe, Eiderente, Odinshühnchen",
+    "text": "Bei Rif liegt eine der größten Küstenseeschwalben-Kolonien Islands direkt an der Straße. Die Vögel greifen an, Mütze tragen.",
+    "monate": [
+     6,
+     7
+    ]
+   }
   },
   {
    "id": "berserkjahraun",
@@ -2577,6 +2733,269 @@ DMH.ziel({
     "Helga Stolzenwald",
     "Public domain"
    ]
+  },
+  {
+   "id": "vogelmuseum-myvatn",
+   "name": "Vogelmuseum Sigurgeir am Mývatn",
+   "lat": 65.6366,
+   "lng": -16.9733,
+   "region": "Mývatn & Nordosten",
+   "text": "Museum mit fast allen Brutvögeln Islands und einem Beobachtungsraum direkt am See. Der Mývatn ist Europas bestes Gebiet für Kragenenten und Spatelenten.",
+   "tipp": "Das Museum leiht ein Boot und hat ein Tarnversteck am Ufer; vorher fragen.",
+   "vogel": {
+    "arten": "Gerfalke, Sumpfohreule, Spatelente, Kragenente, Ohrentaucher",
+    "greif": true,
+    "eule": true,
+    "text": "Gerfalken jagen im Frühjahr Schneehühner rund um den See, am besten zwischen Námaskarð und Krafla. Sumpfohreulen abends über den Wiesen am Nordufer.",
+    "monate": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "kat": "voegel"
+  },
+  {
+   "id": "laxa-myvatn",
+   "name": "Laxá am Mývatn",
+   "lat": 65.59,
+   "lng": -17.04,
+   "region": "Mývatn & Nordosten",
+   "text": "Der Abfluss des Mývatn ist ein schnell fließender Fluss mit vielen kleinen Inseln. Hier sammeln sich Kragenenten in den Stromschnellen.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Kragenente, Spatelente, Gänsesäger, Gerfalke",
+    "greif": true,
+    "eule": false,
+    "text": "Kragenenten aus wenigen Metern vom Ufer, bei bedecktem Himmel ohne harte Reflexe auf dem Wasser.",
+    "monate": [
+     5,
+     6
+    ]
+   },
+   "prio": 3,
+   "std": 1.5,
+   "kat": "voegel"
+  },
+  {
+   "id": "breidafjordur-seeadler",
+   "name": "Seeadler-Bootstour Stykkishólmur",
+   "lat": 65.0753,
+   "lng": -22.7303,
+   "region": "Westen & Snæfellsnes",
+   "text": "Bootsfahrten durch die Inselwelt des Breiðafjörður. Hier lebt der größte Teil der rund 90 Seeadlerpaare Islands.",
+   "vogel": {
+    "arten": "Seeadler, Papageitaucher, Krähenscharbe, Eiderente",
+    "greif": true,
+    "eule": false,
+    "text": "Die Boote fahren an Horste und Ruheplätze heran; Seeadler meist sitzend auf Felsen. Langes Tele (500 mm und mehr) und kurze Belichtung wegen Schaukeln.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "prio": 3,
+   "std": 2.5,
+   "kat": "voegel"
+  },
+  {
+   "id": "reykholar",
+   "name": "Reykhólar",
+   "lat": 65.445,
+   "lng": -22.205,
+   "region": "Westfjorde",
+   "text": "Kleiner Ort an der flachen Nordküste des Breiðafjörður mit Salzwiesen und Schären. Wenig Verkehr, viele Vögel.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Seeadler, Singschwan, Odinshühnchen",
+    "greif": true,
+    "eule": false,
+    "text": "Seeadler jagen über dem Watt; vom Auto aus geduldig an den Buchten warten. Kleines Vogelmuseum im Ort.",
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "prio": 3,
+   "std": 1.5,
+   "kat": "voegel"
+  },
+  {
+   "id": "ingolfshofdi",
+   "name": "Ingólfshöfði",
+   "lat": 63.806,
+   "lng": -16.64,
+   "region": "Skaftafell",
+   "text": "Felskap vor der Südküste, erreichbar nur mit einem Traktoranhänger über den Sand. Oben brüten Papageitaucher und Skuas.",
+   "vogel": {
+    "arten": "Papageitaucher, Skua, Eissturmvogel",
+    "greif": false,
+    "eule": false,
+    "text": "Papageitaucher am Rand der Grasfläche aus nächster Nähe, Skuas fliegen dicht über die Gruppe.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "text": "Touren nur Mai bis August"
+   },
+   "prio": 3,
+   "std": 3,
+   "kat": "voegel"
+  },
+  {
+   "id": "vestmannaeyjar",
+   "name": "Vestmannaeyjar",
+   "lat": 63.44,
+   "lng": -20.27,
+   "region": "Südküste",
+   "text": "Inselgruppe mit der größten Papageitaucher-Kolonie der Welt. Fähre ab Landeyjahöfn, 35 Minuten.",
+   "vogel": {
+    "arten": "Papageitaucher, Basstölpel, Trottellumme",
+    "greif": false,
+    "eule": false,
+    "text": "Am Stórhöfði gibt es ein Beobachtungshäuschen an der Klippe. Im August werden junge Papageitaucher nachts von Kindern gerettet.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "prio": 3,
+   "std": 5,
+   "kat": "voegel"
+  },
+  {
+   "id": "skoruvikurbjarg",
+   "name": "Skoruvíkurbjarg auf Langanes",
+   "lat": 66.38,
+   "lng": -14.83,
+   "region": "Mývatn & Nordosten",
+   "text": "Abgelegene Halbinsel im Nordosten. Eine Plattform ragt über die Klippe zu einem Felsen mit Basstölpel-Kolonie.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Basstölpel, Dickschnabellumme, Dreizehenmöwe",
+    "greif": false,
+    "eule": false,
+    "text": "Von der Plattform blickt man von oben auf hunderte Basstölpel. Schotterpiste, nur im Sommer befahrbar.",
+    "monate": [
+     6,
+     7,
+     8
+    ]
+   },
+   "prio": 3,
+   "std": 3,
+   "kat": "voegel"
+  },
+  {
+   "id": "floi-vogelschutz",
+   "name": "Vogelschutzgebiet Flói",
+   "lat": 63.88,
+   "lng": -21.13,
+   "region": "Reykjavík & Südwesten",
+   "text": "Feuchtgebiet bei Eyrarbakki mit Rundweg und Beobachtungsstand, eine Stunde von Reykjavík.",
+   "geheim": true,
+   "vogel": {
+    "arten": "Sterntaucher, Odinshühnchen, Uferschnepfe, Sumpfohreule",
+    "greif": false,
+    "eule": true,
+    "text": "Sterntaucher im Prachtkleid auf den Tümpeln; mit Glück jagt eine Sumpfohreule über dem Moor.",
+    "monate": [
+     5,
+     6,
+     7
+    ]
+   },
+   "prio": 3,
+   "std": 1.5,
+   "kat": "voegel"
+  },
+  {
+   "id": "thorlakshofn-surf",
+   "name": "Þorlákshöfn – Surfspot",
+   "lat": 63.853,
+   "lng": -21.37,
+   "kat": "baden",
+   "region": "Reykjavík & Südwesten",
+   "text": "Bekanntester Surfspot Islands an der Hafenmole von Þorlákshöfn. Die Nordatlantik-Dünung bricht hier über Lava, im Winter mit Schnee am Strand.",
+   "schauspiel": {
+    "text": "Bei Südwest-Dünung lange Wellen vor schwarzem Sand; Surfer in dicken Neoprenanzügen im 2 bis 10 Grad kalten Wasser.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "geheim": true
+  },
+  {
+   "id": "eishoehlen-vatnajokull",
+   "name": "Eishöhlen im Vatnajökull",
+   "lat": 64.05,
+   "lng": -16.35,
+   "kat": "gletscher",
+   "region": "Jökulsárlón & Höfn",
+   "text": "Jeden Winter entstehen im Breiðamerkurjökull neue Höhlen aus blauem Gletschereis. Nur mit zertifizierten Führern, Treffpunkt meist am Jökulsárlón.",
+   "schauspiel": {
+    "text": "Das Eis leuchtet tiefblau, weil es alte Luftblasen fast vollständig verloren hat. Jede Saison sehen die Höhlen anders aus.",
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "reisezeit": {
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "text": "Nur im Winter sicher begehbar"
+   },
+   "prio": 2,
+   "std": 3
+  },
+  {
+   "id": "reykjanes-vulkane",
+   "name": "Vulkangebiet Sundhnúkur",
+   "lat": 63.87,
+   "lng": -22.41,
+   "kat": "vulkan",
+   "region": "Reykjanes & Ankunft",
+   "text": "Seit 2021 brechen auf der Halbinsel Reykjanes immer wieder Spalten auf, zuletzt mehrfach nördlich von Grindavík. Frische Lavafelder liegen neben der Straße zur Blauen Lagune.",
+   "schauspiel": {
+    "text": "Während eines Ausbruchs leuchten Lavafontänen nachts orange. Ob und wo man hin darf, steht tagesaktuell bei safetravel.is und vedur.is."
+   },
+   "prio": 3,
+   "std": 2
   }
  ]
 });
