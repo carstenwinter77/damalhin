@@ -1883,6 +1883,336 @@ DMH.ziel({
     "Jon Gretarsson",
     "CC BY-SA 3.0"
    ]
+  },
+  {
+   "id": "thorufoss",
+   "name": "Þórufoss",
+   "lat": 64.2608,
+   "lng": -21.37,
+   "kat": "wasserfall",
+   "region": "Golden Circle",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.5,
+   "text": "Breiter, 18 m hoher Wasserfall an der Straße 48 zwischen Hvalfjörður und Þingvellir. Kaum Busse, obwohl er in Game of Thrones vorkam.",
+   "tipp": "Kleiner Parkplatz direkt an der Straße, gut als Abkürzung von Reykjavík zum Golden Circle.",
+   "bild": [
+    "Þórufoss, Iceland (Unsplash).jpg",
+    "Tim Trad",
+    "CC0"
+   ]
+  },
+  {
+   "id": "helgufoss",
+   "name": "Helgufoss",
+   "lat": 64.1749,
+   "lng": -21.5315,
+   "kat": "wasserfall",
+   "region": "Reykjavík & Südwesten",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "text": "Kleiner Wasserfall in einem stillen Tal im Mosfellsdalur, nur 25 Minuten von Reykjavík. Den kennen fast nur Einheimische.",
+   "tipp": "Vom Parkplatz rund 15 Minuten zu Fuß, schön am ersten oder letzten Tag.",
+   "bild": [
+    "Helgufoss2011.jpg",
+    "Bromr",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "grotta",
+   "name": "Grótta",
+   "lat": 64.1643,
+   "lng": -22.0219,
+   "kat": "natur",
+   "region": "Reykjavík & Südwesten",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "text": "Leuchtturm-Insel am Westende von Seltjarnarnes mit Vogelschutzgebiet und einem kleinen Fußbad im Fels (Kvika).",
+   "tipp": "Nur bei Ebbe zu Fuß erreichbar und vom 1. Mai bis 15. Juli wegen Brutzeit gesperrt. Im Winter guter Nordlichtplatz am Stadtrand.",
+   "bild": [
+    "Grótta Island Lighthouse and Snæfellsjökull.jpg",
+    "Olga Ernst",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "thjodveldisbaer",
+   "name": "Þjóðveldisbærinn",
+   "lat": 64.12,
+   "lng": -19.8206,
+   "kat": "kultur",
+   "region": "Þjórsárdalur & Hochland",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "text": "Nachgebauter Hof aus der Wikingerzeit mit Torfdach, nach den Ausgrabungen von Stöng. Liegt auf dem Weg zu Hjálparfoss und Gjáin.",
+   "tipp": "Nur im Sommer geöffnet, gut mit Hjálparfoss in einem Abstecher.",
+   "bild": [
+    "Thjóveldisbarinn Stöng02(js).jpg",
+    "Jerzy Strzelecki",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "sigoldugljufur",
+   "name": "Sigöldugljúfur",
+   "lat": 64.1601,
+   "lng": -19.1166,
+   "kat": "wasserfall",
+   "region": "Þjórsárdalur & Hochland",
+   "geheim": true,
+   "text": "Trockene Schlucht mit Dutzenden kleinen Wasserfällen über türkisblauem Wasser, das „Tal der Tränen“. Liegt an der F208 Richtung Landmannalaugar.",
+   "tipp": "Nur im Sommer mit Allrad (F-Straße). Vom Straßenrand rund 30 Minuten zu Fuß.",
+   "bild": [
+    "View of Sigöldugljúfur.jpg",
+    "Syony",
+    "CC0"
+   ]
+  },
+  {
+   "id": "gigjagja",
+   "name": "Gígjagjá (Yoda-Höhle)",
+   "lat": 63.4169,
+   "lng": -18.7633,
+   "kat": "natur",
+   "region": "Vík & Umgebung",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.5,
+   "text": "Höhle am Hjörleifshöfði, deren Eingang von innen wie Yodas Kopf aussieht. Kam in Star Wars: Rogue One vor.",
+   "tipp": "Schotterpiste östlich von Vík, langsam fahren. Kurzer Halt, gut mit dem Hjörleifshöfði-Rundweg.",
+   "bild": [
+    "Yoda Cave (Gígjagjá).jpg",
+    "GatewayPolitics",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "breidarlon",
+   "name": "Breiðárlón",
+   "lat": 64.0538,
+   "lng": -16.3682,
+   "kat": "gletscher",
+   "region": "Jökulsárlón & Höfn",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "text": "Stille Gletscherlagune mit Eisbergen am Breiðamerkurjökull, nur wenige Kilometer von Jökulsárlón. Meist ist man fast allein.",
+   "tipp": "Holprige Schotterpiste vom Ringweg, mit normalem Auto vorsichtig fahrbar, bei Nässe eher Allrad.",
+   "bild": [
+    "Breiðárlón og Breiðamerkurjökull 0618.jpg",
+    "Steinninn",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "hvannagil",
+   "name": "Hvannagil",
+   "lat": 64.465,
+   "lng": -14.9294,
+   "kat": "natur",
+   "region": "Jökulsárlón & Höfn",
+   "geheim": true,
+   "prio": 3,
+   "std": 2,
+   "text": "Bunte Rhyolith-Schlucht bei Stafafell in der Lón-Bucht, mit gelben, roten und grünen Hängen. Kaum besucht.",
+   "tipp": "Rundweg etwa 2 Stunden. Im Tal stehen private Ferienhäuser: nicht dort parken oder durchlaufen.",
+   "bild": [
+    "Hvannagil canyon in Iceland, 20240718 1232 2008.jpg",
+    "Jakub Hałun",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "strutsfoss",
+   "name": "Strútsfoss",
+   "lat": 64.8944,
+   "lng": -15.0237,
+   "kat": "wasserfall",
+   "region": "Ostfjorde",
+   "geheim": true,
+   "prio": 3,
+   "std": 3,
+   "text": "Hoher Wasserfall über rote Gesteinsschichten im hinteren Fljótsdalur, sehr viel ruhiger als das nahe Hengifoss.",
+   "tipp": "Über Straße 935 bis zum Hof Sturluflöt, dann rund 1,5 Stunden pro Richtung zu Fuß. Der Weg ist schlecht ausgeschildert.",
+   "bild": [
+    "Strútsfoss .jpg",
+    "Thorhallur90",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "rjukandi",
+   "name": "Rjúkandi",
+   "lat": 65.3336,
+   "lng": -15.0795,
+   "kat": "wasserfall",
+   "region": "Ostfjorde",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.5,
+   "text": "Mehrstufiger Wasserfall im Jökuldalur, nur ein paar Minuten vom Ringweg. Die meisten fahren einfach vorbei.",
+   "tipp": "Gut als Pause auf der langen Strecke zwischen Egilsstaðir und Mývatn.",
+   "bild": [
+    "Rjúkandi1.jpg",
+    "Reykholt",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "hafragilsfoss",
+   "name": "Hafragilsfoss",
+   "lat": 65.8321,
+   "lng": -16.4,
+   "kat": "wasserfall",
+   "region": "Mývatn & Nordosten",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "text": "Wasserfall in der Jökulsárgljúfur-Schlucht, 2 km flussabwärts von Dettifoss. Der Blick von oben in den Canyon ist spektakulär.",
+   "tipp": "Ostseite über Straße 864 (Schotter). Vom Parkplatz kurzer, steiler Abstieg zu einem Aussichtspunkt.",
+   "bild": [
+    "Hafragilsfoss waterfall 2007.jpg",
+    "Kilmer",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "leirhnjukur",
+   "name": "Leirhnjúkur",
+   "lat": 65.7213,
+   "lng": -16.7935,
+   "kat": "vulkan",
+   "region": "Mývatn & Nordosten",
+   "geheim": true,
+   "prio": 2,
+   "std": 1.5,
+   "text": "Dampfendes Lavafeld der Krafla-Ausbrüche von 1975 bis 1984, mit bunten Schwefelhängen und noch warmer Lava.",
+   "tipp": "Rundweg 1 bis 2 Stunden, unbedingt auf den markierten Wegen bleiben. Gut zusammen mit dem Víti-Krater.",
+   "bild": [
+    "Leirhnjukur.jpg",
+    "Andreas Tille",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "siglufjordur",
+   "name": "Siglufjörður",
+   "lat": 66.1505,
+   "lng": -18.9096,
+   "kat": "kultur",
+   "region": "Norden",
+   "geheim": true,
+   "prio": 3,
+   "std": 2,
+   "text": "Ehemalige Heringshauptstadt ganz im Norden der Halbinsel Tröllaskagi. Das Heringsmuseum ist eines der besten Museen Islands.",
+   "tipp": "Die Strecke über Tröllaskagi mit den Tunneln nach Ólafsfjörður ist ein Ausflug für sich.",
+   "bild": [
+    "Siglufjörður (2024).jpg",
+    "ThibautRe",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "hofsos-laug",
+   "name": "Schwimmbad Hofsós",
+   "lat": 65.8958,
+   "lng": -19.411,
+   "kat": "baden",
+   "region": "Norden",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "text": "Infinity-Pool am Skagafjörður mit Blick aufs Meer und die Insel Drangey. Eines der schönsten Bäder des Landes.",
+   "tipp": "Am Abend am ruhigsten. Unten am Hafen liegen Basaltsäulen am Ufer.",
+   "bild": [
+    "Hofsos, swimming pool.JPG",
+    "Danapit",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "fosslaug",
+   "name": "Fosslaug",
+   "lat": 65.4841,
+   "lng": -19.3646,
+   "kat": "baden",
+   "region": "Norden",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "text": "Kleine natürliche Hot Pot direkt neben dem Wasserfall Reykjafoss im Skagafjörður, etwa 38 Grad warm.",
+   "tipp": "Vom Parkplatz rund 10 Minuten zu Fuß. Keine Umkleide, Badesachen schon drunter tragen."
+  },
+  {
+   "id": "kalfshamarsvik",
+   "name": "Kálfshamarsvík",
+   "lat": 66.0172,
+   "lng": -20.433,
+   "kat": "natur",
+   "region": "Norden",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "text": "Kleine Bucht mit hohen Basaltsäulen und einem Leuchtturm auf der Halbinsel Skagi. Früher stand hier ein Fischerdorf.",
+   "tipp": "Schotterstraße 745 von Skagaströnd. Auch ein guter Abendplatz.",
+   "bild": [
+    "Kálfshamarsvík2010.jpg",
+    "Bromr",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "saxholl",
+   "name": "Saxhóll",
+   "lat": 64.8517,
+   "lng": -23.9265,
+   "kat": "vulkan",
+   "region": "Westen & Snæfellsnes",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.5,
+   "text": "Schlackenkrater im Nationalpark Snæfellsjökull, über eine Treppe in 10 Minuten zu besteigen. Oben Blick über Lavafelder bis zum Meer.",
+   "tipp": "Im Winter können die Stufen vereist sein.",
+   "bild": [
+    "Cráter Saxhóll, Vesturland, Islandia, 2014-08-14, DD 061.JPG",
+    "Diego Delso",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "hellissandur",
+   "name": "Hellissandur",
+   "lat": 64.9172,
+   "lng": -23.8825,
+   "kat": "kultur",
+   "region": "Westen & Snæfellsnes",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "text": "Fischerdorf an der Spitze von Snæfellsnes, das sich mit großen Wandbildern zur „Street-Art-Hauptstadt“ Islands gemacht hat.",
+   "tipp": "Auf dem kleinen Parkplatz im Ort parken und zu Fuß die Wände abgehen."
+  },
+  {
+   "id": "berserkjahraun",
+   "name": "Berserkjahraun",
+   "lat": 64.9783,
+   "lng": -22.9073,
+   "kat": "vulkan",
+   "region": "Westen & Snæfellsnes",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "text": "Bemoostes Lavafeld zwischen Grundarfjörður und Stykkishólmur, zu dem eine Saga über zwei Berserker gehört. Eine Piste führt mitten hindurch.",
+   "tipp": "Die Piste (Straße 558) ist mit normalem Auto langsam fahrbar.",
+   "bild": [
+    "Berserkjahraun um sumar.jpg",
+    "Helga Stolzenwald",
+    "Public domain"
+   ]
   }
  ]
 });

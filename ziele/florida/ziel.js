@@ -2212,6 +2212,305 @@ DMH.ziel({
     "Quintin Soloviev",
     "CC BY 4.0"
    ]
+  },
+  {
+   "id": "honeymoon-island",
+   "name": "Honeymoon Island State Park",
+   "lat": 28.0686,
+   "lng": -82.8319,
+   "kat": "strand",
+   "region": "Tampa Bay & Sarasota",
+   "geheim": true,
+   "prio": 3,
+   "std": 3,
+   "text": "Naturbelassene Insel bei Dunedin mit Muschelstränden, einem Pinienwald voller Fischadlernester und Wanderweg zur Nordspitze.",
+   "tipp": "Hier legt auch die Fähre nach Caladesi Island ab. Beste Zeit Februar bis Mai."
+  },
+  {
+   "id": "cortez",
+   "name": "Fischerdorf Cortez",
+   "lat": 27.464,
+   "lng": -82.6683,
+   "kat": "essen",
+   "region": "Tampa Bay & Sarasota",
+   "geheim": true,
+   "prio": 3,
+   "std": 1.5,
+   "text": "Eines der letzten echten Fischerdörfer an der Golfküste, mit alten Holzhäusern, Fischhändlern und Restaurants direkt am Steg.",
+   "tipp": "Zum Sonnenuntergang Fisch essen, danach ist Anna Maria Island 10 Minuten entfernt.",
+   "bild": [
+    "Historic fishing village of Cortez, Florida.jpg",
+    "William Folsom, NOAA",
+    "Public domain"
+   ]
+  },
+  {
+   "id": "sunken-gardens",
+   "name": "Sunken Gardens",
+   "lat": 27.79,
+   "lng": -82.6372,
+   "kat": "natur",
+   "region": "Tampa Bay & Sarasota",
+   "geheim": true,
+   "prio": 3,
+   "std": 1.5,
+   "text": "Über 100 Jahre alter tropischer Garten in einer alten Senke mitten in St. Petersburg, mit Flamingos und Wasserfällen.",
+   "tipp": "Gut zu kombinieren mit dem Dalí Museum.",
+   "bild": [
+    "St. Petersburg FL Sunken Gardens gate01.jpg",
+    "Ebyabe",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "solomons-castle",
+   "name": "Solomon's Castle",
+   "lat": 27.3732,
+   "lng": -81.9773,
+   "kat": "kultur",
+   "region": "Tampa Bay & Sarasota",
+   "geheim": true,
+   "prio": 3,
+   "std": 2,
+   "text": "Schräges Schloss mitten im Sumpfland bei Ona, gebaut von einem Künstler aus Blechplatten einer Druckerei. Mit Kunst, Humor und Restaurant in einem Schiffsnachbau.",
+   "tipp": "Nur von Oktober bis Juli und nicht jeden Tag geöffnet, vorher Öffnungszeiten prüfen.",
+   "bild": [
+    "King Solomon's Castle, Ona, Florida.jpg",
+    "Richard Elzey",
+    "CC BY 2.0"
+   ]
+  },
+  {
+   "id": "pineland",
+   "name": "Calusa Heritage Trail (Pineland)",
+   "lat": 26.686,
+   "lng": -82.163,
+   "kat": "kultur",
+   "region": "Golfküste Süd",
+   "geheim": true,
+   "prio": 3,
+   "std": 1.5,
+   "text": "Pfad über riesige Muschelhügel der Calusa-Indianer auf Pine Island, mit Tafeln zu ihrer Geschichte. Ruhig und kaum bekannt.",
+   "tipp": "Morgens gehen, mittags ist es auf den Hügeln heiß. Danach Fisch im nahen Bokeelia."
+  },
+  {
+   "id": "joanies",
+   "name": "Joanie's Blue Crab Cafe",
+   "lat": 25.9015,
+   "lng": -81.295,
+   "kat": "essen",
+   "region": "Everglades",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "text": "Urige Holzhütte am Tamiami Trail mitten in den Everglades, mit gebratener Blaukrabbe, Alligator und Froschschenkeln.",
+   "tipp": "Key Lime Pie zum Nachtisch. Nicht jeden Tag geöffnet, am besten vorher nachsehen.",
+   "bild": [
+    "Joanie's Blue Crab Cafe - panoramio.jpg",
+    "MikesMegapixels",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "key-west-cemetery",
+   "name": "Key West Cemetery",
+   "lat": 24.5565,
+   "lng": -81.7949,
+   "kat": "kultur",
+   "region": "Florida Keys",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "text": "Alter Friedhof in der Altstadt mit oberirdischen Gräbern und berühmten Grabsprüchen wie „I told you I was sick“.",
+   "tipp": "Morgens hingehen, mittags gibt es kaum Schatten."
+  },
+  {
+   "id": "loggerhead-center",
+   "name": "Loggerhead Marinelife Center",
+   "lat": 26.8846,
+   "lng": -80.0559,
+   "kat": "tiere",
+   "region": "Palm Beach & Fort Lauderdale",
+   "geheim": true,
+   "prio": 3,
+   "std": 1.5,
+   "text": "Klinik für verletzte Meeresschildkröten in Juno Beach, man kann die Patienten in den Becken sehen. Davor einer der dichtesten Nistplätze der Welt.",
+   "tipp": "Eintritt frei, Spende erwünscht. Im Sommer gibt es abends geführte Schildkröten-Spaziergänge.",
+   "bild": [
+    "Juno Beach FL Loggerhead Marinelife Center01.jpg",
+    "Ebyabe",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "house-of-refuge",
+   "name": "House of Refuge (Gilbert's Bar)",
+   "lat": 27.1995,
+   "lng": -80.1656,
+   "kat": "kultur",
+   "region": "Space Coast & Treasure Coast",
+   "geheim": true,
+   "prio": 3,
+   "std": 1,
+   "text": "Ältestes Haus im Martin County von 1876, eine Station für Schiffbrüchige auf einem Felsriff am Atlantik.",
+   "tipp": "Gleich nebenan liegt der Bathtub Reef Beach.",
+   "bild": [
+    "Gilbert's Bar House of Refuge (1).jpg",
+    "Tamanoeconomico",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "kissimmee-prairie",
+   "name": "Kissimmee Prairie Preserve",
+   "lat": 27.5614,
+   "lng": -81.0571,
+   "kat": "natur",
+   "region": "Orlando & Zentralflorida",
+   "geheim": true,
+   "prio": 3,
+   "std": 3,
+   "text": "Weite, abgelegene Prärie und Floridas erster Dark-Sky-Park. Nachts sieht man hier die Milchstraße wie sonst kaum im Osten der USA.",
+   "tipp": "Am besten auf dem Campingplatz übernachten. Lange Schotterzufahrt, Proviant mitnehmen.",
+   "bild": [
+    "Kissimmee Prairie Preserve State Park Florida - Military Trail.jpg",
+    "Daniel Di Palma",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "highlands-hammock",
+   "name": "Highlands Hammock State Park",
+   "lat": 27.4671,
+   "lng": -81.5414,
+   "kat": "natur",
+   "region": "Orlando & Zentralflorida",
+   "geheim": true,
+   "prio": 3,
+   "std": 2,
+   "text": "Einer der ältesten State Parks Floridas bei Sebring, mit Holzstegen durch einen alten Zypressensumpf und uralten Eichen.",
+   "tipp": "Der Cypress Swamp Trail ist der schönste Steg, Alligatoren liegen oft direkt daneben.",
+   "bild": [
+    "Highlands Hammock State Park May 2025 (5).jpg",
+    "Brandon Moore (Raskuly)",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "spook-hill",
+   "name": "Spook Hill",
+   "lat": 27.9113,
+   "lng": -81.5845,
+   "kat": "kultur",
+   "region": "Orlando & Zentralflorida",
+   "geheim": true,
+   "prio": 3,
+   "std": 0.5,
+   "text": "Optische Täuschung in Lake Wales: Im Leerlauf rollt das Auto scheinbar bergauf. Ein Stück altes Straßen-Florida.",
+   "tipp": "An der weißen Linie auf der North Wales Drive halten, Gang raus und Bremse lösen. Gut mit Bok Tower Gardens.",
+   "bild": [
+    "Lake Wales Spook Hill sign01.jpg",
+    "Ebyabe",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "cassadaga",
+   "name": "Cassadaga",
+   "lat": 28.9664,
+   "lng": -81.2359,
+   "kat": "kultur",
+   "region": "Orlando & Zentralflorida",
+   "geheim": true,
+   "prio": 3,
+   "std": 1.5,
+   "text": "Seit 1894 ein Dorf von Spiritisten und Medien, mit alten Holzhäusern und einem verschrobenen Hotel.",
+   "tipp": "Ein Rundgang reicht, Lesungen kosten extra. Gut mit Blue Spring oder De Leon Springs.",
+   "bild": [
+    "Southern Cassadaga Spiritualist Camp Hist Dist01.jpg",
+    "Ebyabe",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "kings-landing",
+   "name": "King's Landing",
+   "lat": 28.7684,
+   "lng": -81.5037,
+   "kat": "baden",
+   "region": "Orlando & Zentralflorida",
+   "geheim": true,
+   "prio": 3,
+   "std": 3,
+   "text": "Startpunkt für Kajaktouren auf dem glasklaren, quellgespeisten Rock Springs Run nördlich von Orlando. Bei Einheimischen sehr beliebt.",
+   "tipp": "Kajak vor Ort leihen, am Wochenende früh kommen."
+  },
+  {
+   "id": "fanning-springs",
+   "name": "Fanning Springs",
+   "lat": 29.5881,
+   "lng": -82.9326,
+   "kat": "baden",
+   "region": "Nature Coast & Quellen",
+   "geheim": true,
+   "prio": 3,
+   "std": 2,
+   "text": "Klare Quelle direkt am Suwannee River, im Winter mit Seekühen. Deutlich ruhiger als die bekannten Quellen.",
+   "tipp": "Danach Barbecue im Ort, wie es die Einheimischen machen."
+  },
+  {
+   "id": "cross-creek",
+   "name": "Cross Creek (Marjorie Kinnan Rawlings)",
+   "lat": 29.4801,
+   "lng": -82.1554,
+   "kat": "kultur",
+   "region": "Nature Coast & Quellen",
+   "geheim": true,
+   "prio": 3,
+   "std": 1.5,
+   "text": "Farmhaus der Autorin von „Die Frühlingsfee“ (The Yearling) in einem Orangenhain, so erhalten wie in den 1930er-Jahren.",
+   "tipp": "Hausführungen nur an bestimmten Tagen. Gleich nebenan das Restaurant The Yearling mit „Cracker“-Küche.",
+   "bild": [
+    "View showing the Marjorie Kinnan Rawlings home at the State Park- Cross Creek, Florida (3248152942).jpg",
+    "State Library and Archives of Florida",
+    "Public domain"
+   ]
+  },
+  {
+   "id": "tates-hell",
+   "name": "Zwergzypressen in Tate's Hell",
+   "lat": 29.8342,
+   "lng": -84.7931,
+   "kat": "natur",
+   "region": "Panhandle",
+   "geheim": true,
+   "prio": 3,
+   "std": 1.5,
+   "text": "Holzsteg zu einem Wald aus Zwergzypressen, die über 150 Jahre alt und nur wenige Meter hoch sind. Mitten im Tate's Hell State Forest.",
+   "tipp": "Schotterstraßen ab Carrabelle, Navi vorher offline laden.",
+   "bild": [
+    "Dwarf Cypress Swamp, Tate’s Hell State Forest, Carrabelle, FL (34485505672).jpg",
+    "Doug McGrady",
+    "CC BY 2.0"
+   ]
+  },
+  {
+   "id": "kingsley",
+   "name": "Kingsley Plantation",
+   "lat": 30.4393,
+   "lng": -81.4379,
+   "kat": "kultur",
+   "region": "Nordosten",
+   "geheim": true,
+   "prio": 3,
+   "std": 1.5,
+   "text": "Älteste erhaltene Plantage Floridas auf Fort George Island, mit Ruinen von 25 Sklavenhütten aus Muschelkalk. Eindrücklich und ruhig.",
+   "tipp": "Eintritt frei. Gut mit dem Boneyard Beach auf Big Talbot Island.",
+   "bild": [
+    "Kingsley Plantation – restored and unrestored slave cabins.jpg",
+    "unbekannt",
+    "CC0"
+   ]
   }
  ]
 });
