@@ -93,6 +93,46 @@ DMH.ziel({
   "hinweis": "Rundreise ab Flughafen Keflavík mit Mietwagen. Hochlandziele mit F-Straßen plant der Planer nicht ein.",
   "hotelHinweis": "Geschätzte Richtwerte pro Nacht im Doppelzimmer in der Hochsaison (Juni bis August). Im Winter oft 30–40 % günstiger."
  },
+ "reisezeit": {
+  "monate": [
+   6,
+   7,
+   8
+  ],
+  "text": "Juni bis August: lange Tage, alle Straßen inklusive Hochland offen, aber volle Unterkünfte. Mai und September sind ruhiger und günstiger. Von Oktober bis März kurze Tage, Sturm und Glätte, dafür Nordlichter und Eishöhlen.",
+  "hinweise": {
+   "1": "4 bis 6 Std. Tageslicht, Nordlichter, Eishöhlen",
+   "2": "Nordlichter, Eishöhlen, oft Sturm",
+   "3": "Tage werden länger, noch Nordlichter",
+   "4": "Erste Papageitaucher Ende April, viele Nebenstraßen noch nass",
+   "5": "Ruhig und günstig, Hochland noch zu",
+   "6": "Mitternachtssonne, F-Straßen öffnen meist Ende Juni",
+   "7": "Hochsaison, alles offen",
+   "8": "Hochsaison, Papageitaucher bis Mitte August",
+   "9": "Erste Nordlichter, Hochland schließt ab Mitte September",
+   "10": "Herbstfarben, Wetter wechselhaft",
+   "11": "Kurze Tage, Nordlichter, Eishöhlen ab Mitte November",
+   "12": "Kaum Tageslicht, Weihnachtsstimmung, Nordlichter"
+  }
+ },
+ "strassen": [
+  {
+   "name": "Straßenzustand (umferdin.is, Vegagerðin)",
+   "url": "https://umferdin.is/en"
+  },
+  {
+   "name": "Warnungen und Reisepläne (SafeTravel)",
+   "url": "https://safetravel.is/"
+  },
+  {
+   "name": "Wetter und Sturmwarnungen (Veðurstofa Íslands)",
+   "url": "https://en.vedur.is/"
+  },
+  {
+   "name": "Vulkan- und Erdbebenlage (vedur.is)",
+   "url": "https://en.vedur.is/earthquakes-and-volcanism/"
+  }
+ ],
  "quellen": "Orte: eigene Google-Maps-Liste „2018 – Islandroute“ plus ergänzte Highlights. Hotels: © OpenStreetMap-Mitwirkende (ODbL), Stand Dezember 2026. Fotos: Wikimedia Commons.",
  "orte": [
   {
@@ -176,7 +216,18 @@ DMH.ziel({
     "Glymur_waterfall-pjt.jpg",
     "Pjt56",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Der Baumstamm über den Fluss liegt nur im Sommer"
+   }
   },
   {
    "id": "keflavik",
@@ -444,7 +495,24 @@ DMH.ziel({
     "Silfra_waters.jpg",
     "Delahanty",
     "CC BY 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "Schnorcheln ganzjährig, Wasser immer etwa 2 bis 4 Grad"
+   }
   },
   {
    "id": "geysir",
@@ -612,7 +680,16 @@ DMH.ziel({
     "Valle_di_Gjáin_-_Fiume_Rauðá_02.jpg",
     "Syrio",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Schotterzufahrt, im Winter meist nicht befahrbar"
+   }
   },
   {
    "id": "haifoss",
@@ -628,7 +705,16 @@ DMH.ziel({
     "Háifoss_03.jpg",
     "Syrio",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Schotterzufahrt, im Winter meist nicht befahrbar"
+   }
   },
   {
    "id": "landmannalaugar",
@@ -642,7 +728,14 @@ DMH.ziel({
     "Landmannalaugar_in_summer_2009_(13).jpg",
     "Chmee2/Valtameri",
     "CC BY 3.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     7,
+     8
+    ],
+    "text": "F-Straßen meist Ende Juni bis Anfang September offen, nur mit Allrad"
+   }
   },
   {
    "id": "thorsmork",
@@ -656,7 +749,14 @@ DMH.ziel({
     "Þórsmörk.jpeg",
     "Andreas Tille",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     7,
+     8
+    ],
+    "text": "F-Straßen meist Ende Juni bis Anfang September offen, nur mit Allrad"
+   }
   },
   {
    "id": "hveravellir",
@@ -671,7 +771,14 @@ DMH.ziel({
     "Hveravellir_02.jpg",
     "Christian Bickel (fingalo)",
     "CC BY-SA 2.0 de"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     7,
+     8
+    ],
+    "text": "F-Straßen meist Ende Juni bis Anfang September offen, nur mit Allrad"
+   }
   },
   {
    "id": "kerlingarfjoll",
@@ -687,7 +794,14 @@ DMH.ziel({
     "Syrio",
     "CC BY-SA 4.0",
     "Hveradalir in den Kerlingarfjöll"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     7,
+     8
+    ],
+    "text": "F-Straßen meist Ende Juni bis Anfang September offen, nur mit Allrad"
+   }
   },
   {
    "id": "stokkseyri",
@@ -938,7 +1052,16 @@ DMH.ziel({
     "Þakgil_Canyon_Campsite,_Iceland_-_Eric_Marchese.jpg",
     "Eric Marchese",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Schotterzufahrt, im Winter meist nicht befahrbar"
+   }
   },
   {
    "id": "eldhraun",
@@ -972,7 +1095,16 @@ DMH.ziel({
     "Dyrhólaey_Peninsula,_Iceland,_20240720_1019_2885.jpg",
     "Jakub Hałun",
     "CC BY 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Papageitaucher im Sommer; Mitte Mai bis Ende Juni ist der obere Teil zur Brutzeit teils gesperrt"
+   }
   },
   {
    "id": "fjadrargljufur",
@@ -1087,7 +1219,19 @@ DMH.ziel({
     "Jökulsárlón,_Iceland,_20240719_1143_2545.jpg",
     "Jakub Hałun",
     "CC BY 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Bootstouren etwa April bis Oktober, die Lagune ist ganzjährig sehenswert"
+   }
   },
   {
    "id": "diamond-beach",
@@ -1189,7 +1333,19 @@ DMH.ziel({
     "Fjallsárlón_glacier_lake,_Iceland,_20240719_1720_2774.jpg",
     "Jakub Hałun",
     "CC BY 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Bootstouren etwa April bis Oktober, die Lagune ist ganzjährig sehenswert"
+   }
   },
   {
    "id": "mulagljufur",
@@ -1206,7 +1362,18 @@ DMH.ziel({
     "Múlagljúfur_03.jpg",
     "Syrio",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   }
   },
   {
    "id": "stokksnes",
@@ -1254,7 +1421,18 @@ DMH.ziel({
     "Stuðlagil_Canyon_2.jpg",
     "Maxim Bilovitskiy",
     "CC BY 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   }
   },
   {
    "id": "seydisfjordur",
@@ -1306,7 +1484,16 @@ DMH.ziel({
     "Jakub Hałun",
     "CC BY 4.0",
     "Papageitaucher in Borgarfjörður eystri"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "text": "Papageitaucher etwa von Mai bis Mitte August"
+   }
   },
   {
    "id": "dettifoss",
@@ -1355,7 +1542,18 @@ DMH.ziel({
     "Hljóðaklettar_01.jpg",
     "Spike",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   }
   },
   {
    "id": "husavik",
@@ -1371,7 +1569,19 @@ DMH.ziel({
     "Husavik_Iceland_2005_1.JPG",
     "Chris 73",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Walbeobachtung vor allem April bis Oktober"
+   }
   },
   {
    "id": "geosea",
@@ -1534,7 +1744,14 @@ DMH.ziel({
     "Aldeyjarfoss.jpg",
     "Andreas Tille",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     7,
+     8
+    ],
+    "text": "F-Straßen meist Ende Juni bis Anfang September offen, nur mit Allrad"
+   }
   },
   {
    "id": "hvitserkur",
@@ -1568,7 +1785,18 @@ DMH.ziel({
     "Kolugljúfur_(6797788091).jpg",
     "Arian Zwegers",
     "CC BY 2.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   }
   },
   {
    "id": "glaumbaer",
@@ -1617,7 +1845,18 @@ DMH.ziel({
     "Cascada_Dynjandi,_Vestfirðir,_Islandia,_2014-08-14,_DD_133-135_HDR.JPG",
     "Diego Delso",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   }
   },
   {
    "id": "latrabjarg",
@@ -1633,7 +1872,16 @@ DMH.ziel({
     "Puffin_Latrabjarg_Iceland.jpg",
     "Boaworm",
     "CC BY 3.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "text": "Papageitaucher etwa von Mai bis Mitte August"
+   }
   },
   {
    "id": "raudasandur",
@@ -1650,7 +1898,18 @@ DMH.ziel({
     "Rauðasandur,_longest_beach_in_WestFjords_-_panoramio.jpg",
     "Evgeniy Metyolkin",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   }
   },
   {
    "id": "hellulaug",
@@ -1667,7 +1926,18 @@ DMH.ziel({
     "Hellulaug_20150823_141102.jpg",
     "Schoschi",
     "CC BY 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   }
   },
   {
    "id": "pollurinn",
@@ -1685,7 +1955,18 @@ DMH.ziel({
     "Steinninn",
     "CC BY 4.0",
     "Tálknafjörður"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   }
   },
   {
    "id": "drangsnes",
@@ -1702,7 +1983,18 @@ DMH.ziel({
     "Hottubs-Drangsnes.JPG",
     "Bromr",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   }
   },
   {
    "id": "krossneslaug",
@@ -1717,7 +2009,18 @@ DMH.ziel({
     "Krossneslaug.jpg",
     "Jóna Þórunn",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   }
   },
   {
    "id": "hraunfossar",
@@ -1936,7 +2239,21 @@ DMH.ziel({
     "Grótta Island Lighthouse and Snæfellsjökull.jpg",
     "Olga Ernst",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "1. Mai bis 15. Juli wegen Vogelbrut gesperrt; im Winter guter Nordlichtplatz"
+   }
   },
   {
    "id": "thjodveldisbaer",
@@ -1970,7 +2287,14 @@ DMH.ziel({
     "View of Sigöldugljúfur.jpg",
     "Syony",
     "CC0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     7,
+     8
+    ],
+    "text": "F-Straßen meist Ende Juni bis Anfang September offen, nur mit Allrad"
+   }
   },
   {
    "id": "gigjagja",
@@ -2024,7 +2348,18 @@ DMH.ziel({
     "Hvannagil canyon in Iceland, 20240718 1232 2008.jpg",
     "Jakub Hałun",
     "CC BY 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   }
   },
   {
    "id": "strutsfoss",
@@ -2042,7 +2377,16 @@ DMH.ziel({
     "Strútsfoss .jpg",
     "Thorhallur90",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Schotterzufahrt, im Winter meist nicht befahrbar"
+   }
   },
   {
    "id": "rjukandi",
@@ -2078,7 +2422,16 @@ DMH.ziel({
     "Hafragilsfoss waterfall 2007.jpg",
     "Kilmer",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Schotterzufahrt, im Winter meist nicht befahrbar"
+   }
   },
   {
    "id": "leirhnjukur",
@@ -2145,7 +2498,18 @@ DMH.ziel({
    "prio": 3,
    "std": 1,
    "text": "Kleine natürliche Hot Pot direkt neben dem Wasserfall Reykjafoss im Skagafjörður, etwa 38 Grad warm.",
-   "tipp": "Vom Parkplatz rund 10 Minuten zu Fuß. Keine Umkleide, Badesachen schon drunter tragen."
+   "tipp": "Vom Parkplatz rund 10 Minuten zu Fuß. Keine Umkleide, Badesachen schon drunter tragen.",
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   }
   },
   {
    "id": "kalfshamarsvik",

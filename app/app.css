@@ -306,3 +306,33 @@ legend+*{clear:both}
  #druck .nr{width:24px;height:24px;font-size:11px;background:#246451;color:#fff}
  #druck .nr.e{background:#F4A55C;color:#2b1700}
 }
+
+/* ---------- Reisezeit, Wetter, Reiseinfo ---------- */
+.monate{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:6px 0 4px}
+.monate span{font-size:10px;font-weight:700;text-align:center;padding:3px 0;border-radius:4px;background:var(--dh-border);color:var(--dh-muted)}
+.monate span.an{background:var(--dh-primary);color:var(--dh-on-primary)}
+.monate span.jetzt{outline:2px solid var(--dh-accent);outline-offset:-2px}
+.monate.gross span{font-size:12px;padding:7px 0}
+.rz{margin:8px 0}
+.rz .klein{display:block}
+.wetter{margin:8px 0;font-size:13px}
+.wj b{font-size:15px}
+.wtage{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:13px}
+.wtage span{background:var(--dh-surface);border:1px solid var(--dh-border);border-radius:8px;padding:3px 7px;white-space:nowrap}
+.wwarn{margin-top:6px;padding:6px 9px;border-radius:8px;background:#fff4e5;color:#7a3c00;border:1px solid var(--dh-accent);font-size:13px;font-weight:600}
+.wwarn.stark{background:#fde8e8;color:#8a1111;border-color:#e03131}
+:root[data-theme="dark"] .wwarn{background:#3a2610;color:#ffd8a8}
+:root[data-theme="dark"] .wwarn.stark{background:#3b1414;color:#ffc9c9}
+.wq{display:block;margin-top:4px;font-size:11px}
+.wpin{background:var(--dh-surface);color:var(--dh-text);border:1px solid var(--dh-border);border-radius:13px;padding:3px 8px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:var(--schatten);text-align:center}
+.info h2{font-size:17px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.info p{margin:8px 0}
+.wzeile{padding:9px 0;border-bottom:1px solid var(--dh-border);font-size:14px}
+.wzeile>b{display:block;margin-bottom:2px}
+.linkliste{margin:0;padding-left:18px;line-height:1.8}
+.mhinweise{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px;margin:8px 0}
+.mhinweise dt{font-weight:700}.mhinweise dd{margin:0;color:var(--dh-muted)}
+.monatwahl{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600}
+.monatwahl select{flex:1;min-height:36px}
+#monathinweis{margin:6px 0 0}
+#monathinweis:empty{display:none}

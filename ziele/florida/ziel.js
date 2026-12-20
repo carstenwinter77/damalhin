@@ -90,6 +90,49 @@ DMH.ziel({
   "hinweis": "Rundreise mit dem Mietwagen ab dem gewählten Flughafen und zurück. Freizeitparks plant der Planer als ganze Tage ein. Ziele nur per Boot oder Fähre (Dry Tortugas, Cayo Costa, Indian Key, Looe Key, Peanut Island) plant er nicht ein, die sind gute Extratage.",
   "hotelHinweis": "Geschätzte Richtwerte pro Nacht im Doppelzimmer in der Hauptsaison (Januar bis April), ohne Hotelsteuer von 11–13 % und ohne Resort-Fee. Von Juni bis Oktober oft 30–40 % günstiger, um Weihnachten und Ostern teurer."
  },
+ "reisezeit": {
+  "monate": [
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "text": "November bis April ist Trockenzeit: angenehm warm, wenig Mücken, Seekühe an den Quellen, viele Vögel in den Everglades. Von Juni bis November ist Hurrikansaison, dazu Hitze und tägliche Gewitter. Im Panhandle ist es im Winter kühl, dort sind Mai und Oktober am schönsten.",
+  "hinweise": {
+   "1": "Seekühe an den Quellen, kühle Nächte im Norden",
+   "2": "Trockenzeit, Everglades am besten",
+   "3": "Spring Break: Strände voll, Preise hoch",
+   "4": "Warm und trocken, Ostern teuer",
+   "5": "Heiß, Schildkröten beginnen zu nisten",
+   "6": "Hurrikansaison beginnt, tägliche Gewitter",
+   "7": "Heiß und schwül, Leuchtplankton",
+   "8": "Heißester Monat, Hurrikangefahr",
+   "9": "Höhepunkt der Hurrikansaison, günstig",
+   "10": "Hurrikansaison noch offen, Panhandle schön",
+   "11": "Trockenzeit beginnt, Seekühe kommen",
+   "12": "Angenehm, Weihnachten teuer"
+  }
+ },
+ "strassen": [
+  {
+   "name": "Verkehr und Baustellen (FL511)",
+   "url": "https://fl511.com/"
+  },
+  {
+   "name": "Hurrikane (National Hurricane Center)",
+   "url": "https://www.nhc.noaa.gov/"
+  },
+  {
+   "name": "Wetterwarnungen (National Weather Service)",
+   "url": "https://www.weather.gov/"
+  },
+  {
+   "name": "Schließungen der State Parks",
+   "url": "https://www.floridastateparks.org/"
+  }
+ ],
  "quellen": "Orte und Geheimtipps aus Reiseblogs, Reiseführern und Empfehlungen von Einheimischen, Koordinaten mit OpenStreetMap abgeglichen. Hotels: © OpenStreetMap-Mitwirkende (ODbL), Stand Dezember 2026. Fotos: Wikimedia Commons.",
  "orte": [
   {
@@ -106,7 +149,16 @@ DMH.ziel({
     "Fish and corals in John Pennekamp Marine Park (2351507031).jpg",
     "Matt Kieffer from London, United Kingdom",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "text": "Ruhigste See und beste Sicht meist im Frühjahr; im Winter oft Wind"
+   }
   },
   {
    "id": "laura-quinn",
@@ -254,7 +306,16 @@ DMH.ziel({
     "Elkhorn 01 Looe Key 2010.jpg",
     "Jstuby",
     "Public domain"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "text": "Ruhigste See und beste Sicht meist im Frühjahr; im Winter oft Wind"
+   }
   },
   {
    "id": "key-deer",
@@ -385,7 +446,16 @@ DMH.ziel({
     "Fort-Jefferson Dry-Tortugas.jpg",
     "U.S. National Park Service",
     "Public domain"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "text": "Ruhigste See und beste Sicht meist im Frühjahr; im Winter oft Wind"
+   }
   },
   {
    "id": "robert-is-here",
@@ -438,7 +508,16 @@ DMH.ziel({
     "National Park Service",
     "Public domain",
     "Boca Chita Key"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "text": "Ruhigste See und beste Sicht meist im Frühjahr; im Winter oft Wind"
+   }
   },
   {
    "id": "anhinga",
@@ -454,7 +533,17 @@ DMH.ziel({
     "Anhinga Trail boardwalk.JPG",
     "Fredlyfish4",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   }
   },
   {
    "id": "pa-hay-okee",
@@ -470,7 +559,17 @@ DMH.ziel({
     "Sunset over the River of Grass, NPSphoto, G.Gardner (9255157507).jpg",
     "Everglades NPS from Homestead, Florida, United States",
     "Public domain"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   }
   },
   {
    "id": "flamingo",
@@ -487,7 +586,17 @@ DMH.ziel({
     "Flamingo Visitor Center FL1.jpg",
     "Acroterion",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   }
   },
   {
    "id": "shark-valley",
@@ -503,7 +612,17 @@ DMH.ziel({
     "Shark Valley Tower.jpg",
     "Everglades National Park Photo",
     "Public domain"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   }
   },
   {
    "id": "loop-road",
@@ -520,7 +639,17 @@ DMH.ziel({
     "Big Cypress National Preserve.jpg",
     "Antonio Chaves",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   }
   },
   {
    "id": "kirby-storter",
@@ -538,7 +667,17 @@ DMH.ziel({
     "Antonio Chaves",
     "CC BY-SA 4.0",
     "Big Cypress National Preserve"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   }
   },
   {
    "id": "clyde-butcher",
@@ -584,7 +723,17 @@ DMH.ziel({
     "Fakahatchee Strand Preserve.jpg",
     "Miguel Vieira from Walnut Creek, CA, USA",
     "CC BY 2.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   }
   },
   {
    "id": "everglades-city",
@@ -658,7 +807,17 @@ DMH.ziel({
     "Corkscrew - Lettuce Lakes.jpg",
     "Beyond My Ken",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   }
   },
   {
    "id": "barefoot-beach",
@@ -719,7 +878,17 @@ DMH.ziel({
     "J. N. \"Ding\" Darling National Wildlife Refuge - Diversity!.jpg",
     "Mathisen, Jim (USFWS)",
     "Public domain"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   }
   },
   {
    "id": "bowmans-beach",
@@ -812,7 +981,17 @@ DMH.ziel({
     "Trail in Myakka River State Park.jpg",
     "Mx. Granger",
     "CC0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   }
   },
   {
    "id": "siesta-key",
@@ -1009,7 +1188,24 @@ DMH.ziel({
     "Homossa springs.png",
     "Motwog",
     "CC BY 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "Seekühe ganzjährig im Park, im Winter auch wilde im Fluss"
+   }
   },
   {
    "id": "three-sisters",
@@ -1025,7 +1221,17 @@ DMH.ziel({
     "Crystal River NWR 2.jpg",
     "LittleT889",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "text": "Seekühe vor allem November bis März"
+   }
   },
   {
    "id": "rainbow-springs",
@@ -1092,7 +1298,17 @@ DMH.ziel({
     "WB FL 320; Manatee Springs SP; U-Turn-2.jpg",
     "DanTD",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "text": "Seekühe vor allem November bis März"
+   }
   },
   {
    "id": "st-marks",
@@ -1143,7 +1359,17 @@ DMH.ziel({
     "St George Island Fl.png",
     "unbekannt",
     "Public domain"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     4,
+     5,
+     6,
+     9,
+     10
+    ],
+    "text": "Im Winter kühl, im Hochsommer voll"
+   }
   },
   {
    "id": "apalachicola",
@@ -1172,7 +1398,17 @@ DMH.ziel({
    "text": "Schmale Halbinsel mit bis zu 18 m hohen Dünen und Sternenhimmel. Kaum Bebauung, im Herbst ziehen Monarchfalter durch.",
    "geheim": true,
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "reisezeit": {
+    "monate": [
+     4,
+     5,
+     6,
+     9,
+     10
+    ],
+    "text": "Im Winter kühl, im Hochsommer voll"
+   }
   },
   {
    "id": "seaside",
@@ -1188,7 +1424,17 @@ DMH.ziel({
     "Seaside, Florida.jpg",
     "paigeh",
     "CC BY-SA 2.5"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     4,
+     5,
+     6,
+     9,
+     10
+    ],
+    "text": "Im Winter kühl, im Hochsommer voll"
+   }
   },
   {
    "id": "grayton",
@@ -1205,7 +1451,17 @@ DMH.ziel({
     "Grayton beach.jpg",
     "Larry D. Moore",
     "CC BY 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     4,
+     5,
+     6,
+     9,
+     10
+    ],
+    "text": "Im Winter kühl, im Hochsommer voll"
+   }
   },
   {
    "id": "fort-pickens",
@@ -1221,7 +1477,17 @@ DMH.ziel({
     "Bastion of Fort Pickens.jpg",
     "Notneb82",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     4,
+     5,
+     6,
+     9,
+     10
+    ],
+    "text": "Im Winter kühl, im Hochsommer voll"
+   }
   },
   {
    "id": "naval-aviation",
@@ -1254,7 +1520,16 @@ DMH.ziel({
     "Falling Waters State Park 1.jpg",
     "Balon Greyjoy",
     "CC0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Der Wasserfall braucht Regen, in der Trockenzeit nur ein Rinnsal"
+   }
   },
   {
    "id": "florida-caverns",
@@ -1288,7 +1563,17 @@ DMH.ziel({
     "Head Spring.jpg",
     "Pengd0t",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Tubing auf dem ganzen Fluss etwa Ende Mai bis Anfang September"
+   }
   },
   {
    "id": "ginnie",
@@ -1339,7 +1624,17 @@ DMH.ziel({
     "Paynes Prairie Preserve State Park 25.jpg",
     "Operator 16",
     "CC0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   }
   },
   {
    "id": "silver-springs",
@@ -1571,7 +1866,17 @@ DMH.ziel({
     "Manatee in blue spring.jpg",
     "No machine-readable author provided. Tetraminoe assumed (based on copyright clai",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "text": "Seekühe vor allem November bis März"
+   }
   },
   {
    "id": "mount-dora",
@@ -1733,7 +2038,24 @@ DMH.ziel({
     "KSC Visitor Complex logo.svg",
     "Kennedy Space Center",
     "Public domain"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "Startkalender vorher ansehen, ein Raketenstart ist das Highlight"
+   }
   },
   {
    "id": "merritt-island",
@@ -1767,7 +2089,16 @@ DMH.ziel({
     "Haulover Canal Bridge, FL, US.jpg",
     "Jud McCranie",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Leuchtplankton etwa Juni bis September"
+   }
   },
   {
    "id": "playalinda",
@@ -1885,7 +2216,18 @@ DMH.ziel({
     "Blowing Rocks Preserve, FL (154470740).jpg",
     "Clinton & Charles Robertson from RAF Lakenheath, UK & San Marcos, TX, USA & UK",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Schildkröten nisten Mai bis Oktober"
+   }
   },
   {
    "id": "jupiter-lighthouse",
@@ -1919,7 +2261,17 @@ DMH.ziel({
     "Galen Rathbun",
     "Public domain",
     "Seekuh"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "text": "Seekühe vor allem November bis März"
+   }
   },
   {
    "id": "peanut-island",
@@ -2278,7 +2630,22 @@ DMH.ziel({
     "King Solomon's Castle, Ona, Florida.jpg",
     "Richard Elzey",
     "CC BY 2.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "text": "Im August und September geschlossen"
+   }
   },
   {
    "id": "pineland",
@@ -2340,7 +2707,18 @@ DMH.ziel({
     "Juno Beach FL Loggerhead Marinelife Center01.jpg",
     "Ebyabe",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Schildkröten nisten Mai bis Oktober"
+   }
   },
   {
    "id": "house-of-refuge",
@@ -2376,7 +2754,18 @@ DMH.ziel({
     "Kissimmee Prairie Preserve State Park Florida - Military Trail.jpg",
     "Daniel Di Palma",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Trockene, klare Nächte für den Sternenhimmel"
+   }
   },
   {
    "id": "highlands-hammock",
@@ -2394,7 +2783,17 @@ DMH.ziel({
     "Highlands Hammock State Park May 2025 (5).jpg",
     "Brandon Moore (Raskuly)",
     "CC BY 4.0"
-   ]
+   ],
+   "reisezeit": {
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   }
   },
   {
    "id": "spook-hill",
@@ -2456,7 +2855,17 @@ DMH.ziel({
    "prio": 3,
    "std": 2,
    "text": "Klare Quelle direkt am Suwannee River, im Winter mit Seekühen. Deutlich ruhiger als die bekannten Quellen.",
-   "tipp": "Danach Barbecue im Ort, wie es die Einheimischen machen."
+   "tipp": "Danach Barbecue im Ort, wie es die Einheimischen machen.",
+   "reisezeit": {
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "text": "Seekühe vor allem November bis März"
+   }
   },
   {
    "id": "cross-creek",

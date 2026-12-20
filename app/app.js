@@ -28,6 +28,59 @@ const fmtZahl = n => n < 10 ? n.toFixed(1).replace(".", ",") : Math.round(n).toL
 const fmtD = km => E.einheit === "mi" ? `${fmtZahl(km * 0.621371)} mi` : `${fmtZahl(km)} km`;
 const stdFmt = h => { const m = Math.round(h * 4) / 4; const g = Math.floor(m), r = Math.round((m - g) * 60); return g ? `${g}${r ? ":" + String(r).padStart(2, "0") : ""} Std.` : `${r} Min.`; };
 
+// ================= Reisezeit =================
+const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+const MK = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+const monateText = m => { const s = [...m].sort((a, b) => a - b); if (s.length === 12) return "ganzjährig";
+  const teile = []; let a = s[0], b = s[0];
+  for (const x of s.slice(1).concat(99)) { if (x === b + 1) b = x; else { teile.push(a === b ? MONATE[a - 1] : `${MONATE[a - 1]} bis ${MONATE[b - 1]}`); a = b = x; } }
+  return teile.join(", "); };
+function monatsLeiste(monate, hinweise = {}, gross = false) {
+  const set = new Set(monate || []), jetzt = new Date().getMonth() + 1;
+  return `<div class="monate${gross ? " gross" : ""}" role="img" aria-label="Beste Reisezeit: ${esc(monateText(set))}">${MK.map((k, i) => `<span class="${set.has(i + 1) ? "an" : ""}${i + 1 === jetzt ? " jetzt" : ""}" title="${esc(MONATE[i] + (hinweise[i + 1] ? ": " + hinweise[i + 1] : ""))}">${gross ? MONATE[i].slice(0, 3) : k}</span>`).join("")}</div>`;
+}
+
+// ================= Wetter (Open-Meteo) =================
+const WCODE = {0: ["☀️", "klar"], 1: ["🌤️", "fast klar"], 2: ["⛅", "teils bewölkt"], 3: ["☁️", "bedeckt"], 45: ["🌫️", "Nebel"], 48: ["🌫️", "Reifnebel"],
+  51: ["🌦️", "leichter Niesel"], 53: ["🌦️", "Niesel"], 55: ["🌧️", "starker Niesel"], 56: ["🧊", "gefrierender Niesel"], 57: ["🧊", "gefrierender Niesel"],
+  61: ["🌧️", "leichter Regen"], 63: ["🌧️", "Regen"], 65: ["🌧️", "starker Regen"], 66: ["🧊", "gefrierender Regen"], 67: ["🧊", "gefrierender Regen"],
+  71: ["🌨️", "leichter Schnee"], 73: ["🌨️", "Schnee"], 75: ["❄️", "starker Schnee"], 77: ["🌨️", "Schneegriesel"],
+  80: ["🌦️", "Schauer"], 81: ["🌧️", "kräftige Schauer"], 82: ["⛈️", "heftige Schauer"], 85: ["🌨️", "Schneeschauer"], 86: ["❄️", "starke Schneeschauer"],
+  95: ["⛈️", "Gewitter"], 96: ["⛈️", "Gewitter mit Hagel"], 99: ["⛈️", "schweres Gewitter mit Hagel"]};
+const wc = c => WCODE[c] || ["🌡️", ""];
+const WKEY = "dmh-wetter", WETTER = (() => { try { return JSON.parse(localStorage.getItem(WKEY)) || {}; } catch (e) { return {}; } })();
+const wSchluessel = p => `${p.lat.toFixed(2)},${p.lng.toFixed(2)},${E.einheit}`;
+async function wetterLaden(punkte) {
+  const frisch = Date.now() - 30 * 60e3, fehlt = punkte.filter(p => !(WETTER[wSchluessel(p)] && WETTER[wSchluessel(p)].t > frisch));
+  for (let i = 0; i < fehlt.length; i += 50) {
+    const teil = fehlt.slice(i, i + 50), mi = E.einheit === "mi";
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${teil.map(p => p.lat.toFixed(3)).join(",")}&longitude=${teil.map(p => p.lng.toFixed(3)).join(",")}`
+      + "&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_gusts_10m_max"
+      + `&timezone=auto&forecast_days=3${mi ? "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch" : ""}`;
+    try {
+      let j = await (await fetch(url)).json(); if (!Array.isArray(j)) j = [j];
+      teil.forEach((p, k) => { if (j[k] && j[k].current) WETTER[wSchluessel(p)] = {t: Date.now(), c: j[k].current, d: j[k].daily}; });
+    } catch (e) { /* offline: alter Stand bleibt */ }
+  }
+  for (const k of Object.keys(WETTER)) if (WETTER[k].t < Date.now() - 3 * 864e5) delete WETTER[k];
+  try { localStorage.setItem(WKEY, JSON.stringify(WETTER)); } catch (e) {}
+  return punkte.map(p => WETTER[wSchluessel(p)] || null);
+}
+const wEinheit = () => E.einheit === "mi" ? {t: "°F", v: "mph", sturm: 47, orkan: 56} : {t: "°C", v: "km/h", sturm: 75, orkan: 90};
+const TAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+function wetterHtml(w, kurz = false) {
+  if (!w) return `<span class="klein">Wetter gerade nicht abrufbar.</span>`;
+  const u = wEinheit(), c = w.c, d = w.d, boe = Math.max(c.wind_gusts_10m || 0, ...(d.wind_gusts_10m_max || []).slice(0, 2));
+  const alt = Date.now() - w.t > 60 * 60e3 ? ` <span class="klein">(Stand ${new Date(w.t).toLocaleString("de-DE", {weekday: "short", hour: "2-digit", minute: "2-digit"})})</span>` : "";
+  const warn = boe >= u.orkan ? `<div class="wwarn stark">Sturm: Böen bis ${Math.round(boe)} ${u.v}. Fahrten möglichst verschieben, Autotüren festhalten, Straßenzustand prüfen.</div>`
+    : boe >= u.sturm ? `<div class="wwarn">Sturmböen bis ${Math.round(boe)} ${u.v}. Vorsicht beim Fahren und Türöffnen.</div>` : "";
+  const jetzt = `<span class="wj">${wc(c.weather_code)[0]} <b>${Math.round(c.temperature_2m)}${u.t}</b> ${esc(wc(c.weather_code)[1])} · Wind ${Math.round(c.wind_speed_10m)} ${u.v}, Böen ${Math.round(c.wind_gusts_10m)}</span>${alt}`;
+  if (kurz) return jetzt + warn;
+  const tage = d.time.map((t, i) => `<span title="${esc(wc(d.weather_code[i])[1])}, Niederschlag ${d.precipitation_sum[i]}${E.einheit === "mi" ? " in" : " mm"}, Böen ${Math.round(d.wind_gusts_10m_max[i])} ${u.v}">${i ? TAG[new Date(t + "T12:00").getDay()] : "Heute"} ${wc(d.weather_code[i])[0]} ${Math.round(d.temperature_2m_max[i])}°/${Math.round(d.temperature_2m_min[i])}°</span>`).join("");
+  return `${jetzt}<div class="wtage">${tage}</div>${warn}`;
+}
+const WQUELLE = `Wetter: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)`;
+
 // ================= Reiseziele =================
 const ZIELE = {}, HOTELS = {}, ORTREF = {};
 window.DMH = {
@@ -155,6 +208,8 @@ function ortPopup(o) {
   <h3>${esc(o.name)}</h3>
   <div class="k">${esc(katName(o))} · ${esc(o.region)}${o.geheim ? " · <b>Geheimtipp</b>" : ""}${o.eigen && o.ziel.eigenLabel ? " · " + esc(o.ziel.eigenLabel) : ""}</div>
   <p>${esc(o.text)}</p>${o.tipp ? `<p class="tipp">${esc(o.tipp)}</p>` : ""}
+  ${o.reisezeit ? `<div class="rz"><span class="klein">Beste Zeit: ${esc(monateText(o.reisezeit.monate))}</span>${monatsLeiste(o.reisezeit.monate)}${o.reisezeit.text ? `<span class="klein">${esc(o.reisezeit.text)}</span>` : ""}</div>` : ""}
+  <div class="wetter" data-wlat="${o.lat}" data-wlng="${o.lng}"><span class="klein">Wetter wird geladen …</span></div>
   <div class="links">
    <button data-fav="${esc(o.ref)}" aria-pressed="${an}">${an ? "★ In der Reise" : "☆ Zur Reise"}</button>
    <a class="haupt" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">Route</a>
@@ -167,6 +222,11 @@ $("karte").addEventListener("click", e => {
   if (f) { const neu = umschalten(f.dataset.fav); f.setAttribute("aria-pressed", neu); f.textContent = neu ? "★ In der Reise" : "☆ Zur Reise"; nachSammeln(); return; }
   const l = e.target.closest("[data-link]");
   if (l) { const [z, o] = l.dataset.link.split(":"); kopieren(basisUrl() + `#/ziel/${z}/ort/${o}`, "Link zum Ort kopiert."); }
+});
+map.on("popupopen", async e => {
+  const w = e.popup.getElement() && e.popup.getElement().querySelector(".wetter[data-wlat]"); if (!w) return;
+  const [x] = await wetterLaden([{lat: +w.dataset.wlat, lng: +w.dataset.wlng}]);
+  w.innerHTML = wetterHtml(x, true) + `<span class="klein wq">${WQUELLE}</span>`;
 });
 let nachSammeln = () => {};
 const basisUrl = () => location.href.split("#")[0];
@@ -261,8 +321,8 @@ function reisenAnsicht() {
 const zStatus = {};   // Filter je Reiseziel merken
 function zielAnsicht(z, tab, t, q, gleich) {
   pfad([["Start", "#/"], [z.name]]);
-  const st = zStatus[z.id] = zStatus[z.id] || {kat: new Set(Object.keys(z.kategorien)), geheim: false, eigen: false, fav: false, suche: "", hk: new Set([1, 2, 3, 4]), hregion: "", hsort: "preis", hsuche: "", tage: z.planer ? z.planer.standardTage || 7 : 7, tempo: 8, start: 0};
-  if (!["orte", "hotels", "planer", "ort"].includes(tab)) tab = "orte";
+  const st = zStatus[z.id] = zStatus[z.id] || {kat: new Set(Object.keys(z.kategorien)), geheim: false, eigen: false, fav: false, suche: "", hk: new Set([1, 2, 3, 4]), hregion: "", hsort: "preis", hsuche: "", tage: z.planer ? z.planer.standardTage || 7 : 7, tempo: 8, start: 0, monat: 0};
+  if (!["orte", "hotels", "planer", "ort", "info"].includes(tab)) tab = "orte";
   const ortId = tab === "ort" ? t[3] : null;
   if (tab === "ort") tab = "orte";
   if (!gleich || panel.dataset.tab !== tab || panel.dataset.ziel !== z.id) {
@@ -275,11 +335,13 @@ function zielAnsicht(z, tab, t, q, gleich) {
       <button role="tab" aria-selected="${tab === "orte"}" data-tab="orte">Orte <small>${z.orte.length}</small></button>
       <button role="tab" aria-selected="${tab === "hotels"}" data-tab="hotels">Hotels</button>
       ${z.planer ? `<button role="tab" aria-selected="${tab === "planer"}" data-tab="planer">Planer</button>` : ""}
+      <button role="tab" aria-selected="${tab === "info"}" data-tab="info">Reiseinfo</button>
      </div>
      <div id="tabinhalt"></div>`;
     panel.querySelector(".tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) location.hash = `#/ziel/${z.id}${b.dataset.tab === "orte" ? "" : "/" + b.dataset.tab}`; };
     if (tab === "orte") zielOrte(z, st);
     else if (tab === "hotels") zielHotels(z, st);
+    else if (tab === "info") zielInfo(z);
     else zielPlaner(z, st, q);
   }
   if (ortId && z.byId[ortId]) setTimeout(() => ortWaehlen(z.byId[ortId]), 50);
@@ -318,7 +380,10 @@ function zielOrte(z, st) {
   const ziel = $("tabinhalt");
   const eigeneZahl = z.orte.filter(o => o.eigen).length;
   ziel.innerHTML = `${sammelLeiste(z)}
-   <div class="block" style="padding-bottom:0"><div class="suche"><input id="osuche" class="feld" type="search" placeholder="Ort, Region oder Stichwort …" aria-label="Orte durchsuchen" autocomplete="off" value="${esc(st.suche)}"></div></div>
+   <div class="block" style="padding-bottom:0"><div class="suche"><input id="osuche" class="feld" type="search" placeholder="Ort, Region oder Stichwort …" aria-label="Orte durchsuchen" autocomplete="off" value="${esc(st.suche)}"></div>
+    <div class="monatwahl"><label for="omonat">Reisemonat</label><select id="omonat" class="feld"><option value="0">egal</option>${MONATE.map((m, i) => `<option value="${i + 1}"${st.monat === i + 1 ? " selected" : ""}>${m}</option>`).join("")}</select>
+     ${tip("Zeigt nur Orte, die in diesem Monat gut zu besuchen sind. Orte ohne Angabe gelten als ganzjährig.", "links unten")}</div>
+    <p id="monathinweis" class="klein"></p></div>
    <div class="chips" role="group" aria-label="Filter">
     <button class="chip flag" data-f="geheim" aria-pressed="${st.geheim}">Geheimtipps <small>${z.orte.filter(o => o.geheim).length}</small></button>
     ${eigeneZahl ? `<button class="chip flag" data-f="eigen" aria-pressed="${st.eigen}">${esc(z.eigenLabel || "Eigene")} <small>${eigeneZahl}</small></button>` : ""}
@@ -329,7 +394,7 @@ function zielOrte(z, st) {
    <p class="klein block">${esc(z.quellen || "")}</p>`;
   ortMarker = {}; ortAktuell = null;
   for (const o of z.orte) ortMarker[o.ref] = L.marker([o.lat, o.lng], {icon: pinIcon(o), title: o.name}).bindPopup(() => ortPopup(o), popOpt).on("click", () => ortWaehlen(o, false));
-  const sichtbar = o => st.kat.has(o.kat) && (!st.geheim || o.geheim) && (!st.eigen || o.eigen) && (!st.fav || inReise(aktiveReise(), o.ref)) && (!st.suche || norm(o.name + " " + o.region + " " + o.text + " " + katName(o)).includes(st.suche));
+  const sichtbar = o => st.kat.has(o.kat) && (!st.geheim || o.geheim) && (!st.eigen || o.eigen) && (!st.fav || inReise(aktiveReise(), o.ref)) && (!st.monat || !o.reisezeit || o.reisezeit.monate.includes(st.monat)) && (!st.suche || norm(o.name + " " + o.region + " " + o.text + " " + katName(o)).includes(st.suche));
   const zeichnen = () => {
     const r = aktiveReise(), sicht = z.orte.filter(sichtbar);
     $("oliste").innerHTML = sicht.length ? z.regionen.map(reg => {
@@ -357,6 +422,9 @@ function zielOrte(z, st) {
     zeichnen();
   };
   $("osuche").oninput = e => { st.suche = norm(e.target.value.trim()); zeichnen(); };
+  const monatHinweis = () => { const m = st.monat, rz = z.reisezeit; $("monathinweis").textContent = !m || !rz ? "" : `${MONATE[m - 1]}: ${(rz.hinweise || {})[m] || (rz.monate.includes(m) ? "gute Reisezeit" : "Nebensaison")}${rz.monate.includes(m) ? "" : " (beste Zeit: " + monateText(rz.monate) + ")"}`; };
+  $("omonat").onchange = e => { st.monat = +e.target.value; monatHinweis(); zeichnen(); };
+  monatHinweis();
   $("oliste").onclick = e => {
     const s = e.target.closest("[data-stern]"); if (s) { umschalten(s.dataset.stern); return nachSammeln(); }
     const b = e.target.closest(".wahl"); if (b) ortWaehlen(ORTREF[b.dataset.ref]);
@@ -364,6 +432,68 @@ function zielOrte(z, st) {
   zeichnen();
   setLegende(`<span><i style="border:3px solid var(--gold);width:12px;height:12px"></i>Geheimtipp</span><span>Farbe = Kategorie</span>`);
   grenzenZeigen(z.orte, 9);
+}
+
+// ---------- Reiseinfo: Reisezeit, Wetter, Straßen, Offline ----------
+function regionPunkte(z) {
+  return z.regionen.map(r => { const os = z.orte.filter(o => o.region === r && o.kat !== "anreise"); if (!os.length) return null;
+    return {name: r, lat: os.reduce((a, o) => a + o.lat, 0) / os.length, lng: os.reduce((a, o) => a + o.lng, 0) / os.length}; }).filter(Boolean);
+}
+function zielInfo(z) {
+  const rz = z.reisezeit, ziel = $("tabinhalt"), punkte = regionPunkte(z);
+  ziel.innerHTML = `
+   <section class="block info">
+    <h2>Beste Reisezeit ${tip("Grün = beste Monate. Der umrandete Monat ist der aktuelle. Tippe auf einen Monat für den Hinweis.")}</h2>
+    ${rz ? `${monatsLeiste(rz.monate, rz.hinweise, true)}<p>${esc(rz.text || "")}</p>
+     ${rz.hinweise ? `<dl class="mhinweise">${Object.entries(rz.hinweise).sort((a, b) => a[0] - b[0]).map(([m, h]) => `<dt>${MONATE[m - 1]}</dt><dd>${esc(h)}</dd>`).join("")}</dl>` : ""}`
+     : `<p class="klein">Für dieses Reiseziel gibt es noch keine Angaben.</p>`}
+    <p class="klein">Orte mit eigener Saison (z. B. Hochland, Tierbeobachtung) zeigen sie im Kartenfenster. Im Tab Orte kannst du nach Reisemonat filtern.</p>
+   </section>
+   <section class="block info">
+    <h2>Wetter jetzt ${tip("Aktuelles Wetter und die nächsten drei Tage, je Region gemittelt über die Orte. Bei starken Böen erscheint eine Warnung.")}</h2>
+    <div id="wliste"><p class="klein">Wetter wird geladen …</p></div>
+    <p class="klein">${WQUELLE}. Offizielle Warnungen haben Vorrang.</p>
+   </section>
+   <section class="block info">
+    <h2>Straßenzustand und Warnungen ${tip("Offizielle Seiten der Behörden, dort stehen gesperrte Straßen, Glätte und Warnungen aktuell.")}</h2>
+    ${(z.strassen || []).length ? `<ul class="linkliste">${z.strassen.map(s => sichereUrl(s.url) ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>` : "").join("")}</ul>` : `<p class="klein">Noch keine Links hinterlegt.</p>`}
+   </section>
+   <section class="block info">
+    <h2>Offline nutzen ${tip("Speichert Orte, Hotels und alle Fotos dieses Reiseziels auf dem Gerät. Kartenausschnitte, die du dir einmal angesehen hast, bleiben ebenfalls offline verfügbar.")}</h2>
+    <p class="klein">Ohne Netz funktionieren Orte, Hotels, eigene Reisen, gespeicherte Planer-Routen und bereits angesehene Kartenausschnitte. Zoome vor der Reise in die Gegenden, die du brauchst. Auf dem Handy: im Browser-Menü „Zum Home-Bildschirm“ wählen, dann startet Da mal hin wie eine App.</p>
+    <button class="btn haupt" id="offlineKnopf" type="button">${esc(z.name)} für offline speichern</button>
+    <p id="offlineStatus" class="klein" role="status"></p>
+   </section>`;
+  setLegende(`<span>Wetter je Region</span>`);
+  grenzenZeigen(z.orte, 9);
+  wetterLaden(punkte).then(ws => {
+    if (!$("wliste")) return;
+    $("wliste").innerHTML = punkte.map((p, i) => `<div class="wzeile"><b>${esc(p.name)}</b>${wetterHtml(ws[i])}</div>`).join("");
+    punkte.forEach((p, i) => { const w = ws[i]; if (!w) return;
+      L.marker([p.lat, p.lng], {title: p.name, icon: L.divIcon({className: "", iconSize: [64, 26], iconAnchor: [32, 13], html: `<div class="wpin">${wc(w.c.weather_code)[0]} ${Math.round(w.c.temperature_2m)}°</div>`})})
+        .bindPopup(`<div class="pop"><h3>${esc(p.name)}</h3>${wetterHtml(w)}<span class="klein wq">${WQUELLE}</span></div>`, popOpt).addTo(ebene); });
+  });
+  $("offlineKnopf").onclick = () => offlineSpeichern(z);
+}
+async function offlineSpeichern(z) {
+  const st = $("offlineStatus"), knopf = $("offlineKnopf");
+  if (!("caches" in window)) { st.textContent = "Dieser Browser kann keine Daten offline speichern."; return; }
+  knopf.disabled = true;
+  try {
+    const kern = (await caches.keys()).find(k => k.startsWith("dmh-kern-")) || "dmh-kern-manuell";
+    const c = await caches.open(kern);
+    await Promise.all([`ziele/${z.id}/ziel.js`, `ziele/${z.id}/hotels.js`, "ziele/ziele.js", "index.html", "app/app.js", "app/app.css"].map(u => c.add(u).catch(() => {})));
+    await hotelsLaden(z);
+    const bilder = [...new Set(z.orte.filter(o => o.bild).flatMap(o => [bildUrl(o.bild, 120), bildUrl(o.bild, 640), bildUrl(o.bild, 80)]).concat(titelBild(z) ? [bildUrl(titelBild(z), 800)] : []))];
+    const bc = await caches.open("dmh-bilder"); let fertig = 0, fehler = 0;
+    const naechstes = async () => { while (bilder.length) { const u = bilder.shift();
+      try { if (!(await bc.match(u))) { const r = await fetch(u, {mode: "no-cors"}); await bc.put(u, r); } } catch (e) { fehler++; }
+      fertig++; if (fertig % 10 === 0) st.textContent = `Fotos: ${fertig} gespeichert …`; } };
+    await Promise.all([1, 2, 3, 4].map(naechstes));
+    await wetterLaden(regionPunkte(z));
+    st.textContent = `Fertig: ${z.name} mit ${z.orte.length} Orten und ${fertig - fehler} Fotos ist offline verfügbar.${fehler ? ` ${fehler} Fotos ließen sich nicht laden.` : ""}`;
+  } catch (e) { st.textContent = "Speichern hat nicht geklappt. Bitte mit Netz noch einmal versuchen."; }
+  knopf.disabled = false;
 }
 
 // ---------- Hotels ----------
@@ -850,5 +980,6 @@ rSpeichern();
   await Promise.all((window.DMH_ZIELE || []).map(id => ladeSkript(`ziele/${id}/ziel.js`).catch(() => console.warn("Reiseziel fehlt:", id))));
   addEventListener("hashchange", route);
   route();
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(e => console.warn("Offline-Speicher nicht verfügbar", e));
 })();
 })();
