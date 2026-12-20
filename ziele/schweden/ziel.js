@@ -10,6 +10,7 @@ DMH.ziel({
   16.5
  ],
  "zoom": 5,
+ "hotelAnzahl": 208,
  "waehrung": "EUR",
  "einheit": "km",
  "titelbild": "smogen",
@@ -136,7 +137,12 @@ DMH.ziel({
    "text": "Altstadt auf der Insel Stadsholmen mit Gassen, Königsschloss und dem Stortorget mit seinen bunten Giebelhäusern.",
    "tipp": "Die schmalste Gasse Mårten Trotzigs gränd ist nur 90 cm breit.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Stortorget_i_Gamla_Stan_i_Stockholm-2.JPG",
+    "Øyvind Holmstad",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "vasamuseum",
@@ -148,18 +154,28 @@ DMH.ziel({
    "text": "Das 1628 auf der Jungfernfahrt gesunkene Kriegsschiff Vasa, fast vollständig erhalten.",
    "tipp": "Früh am Morgen kommen, ab Mittag stehen Busgruppen an.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "The_Vasa_from_the_Bow.jpg",
+    "JavierKohen",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "skansen",
    "name": "Skansen",
-   "lat": 59.3262,
-   "lng": 18.1037,
+   "lat": 59.32662,
+   "lng": 18.10528,
    "kat": "kultur",
    "region": "Stockholm & Schären",
    "text": "Ältestes Freilichtmuseum der Welt mit Höfen aus ganz Schweden und nordischen Tieren wie Elch und Bär.",
    "prio": 2,
-   "std": 2.5
+   "std": 2.5,
+   "bild": [
+    "Skansen,_Stockholm_(by_Pudelek)_3.JPG",
+    "Pudelek",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "stadshuset",
@@ -170,19 +186,29 @@ DMH.ziel({
    "region": "Stockholm & Schären",
    "text": "Rathaus am Wasser mit Goldenem Saal, Schauplatz des Nobelbanketts. Turm im Sommer begehbar.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Stockholm_City_Hall_February_2014_02.jpg",
+    "Arild Vågen",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "monteliusvagen",
    "name": "Monteliusvägen",
-   "lat": 59.3204,
-   "lng": 18.064,
+   "lat": 59.32075,
+   "lng": 18.06041,
    "kat": "kultur",
    "region": "Stockholm & Schären",
    "text": "Fußweg an der Felskante von Södermalm mit Blick über Riddarfjärden auf Gamla Stan.",
    "geheim": true,
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Monteliusvägen_2015.jpg",
+    "Esquilo",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "fotografiska",
@@ -193,20 +219,30 @@ DMH.ziel({
    "region": "Stockholm & Schären",
    "text": "Fotomuseum in einem alten Zollgebäude, das Café oben hat Blick über das Wasser.",
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Fotografiska_Stockholm_July_2025_01.jpg",
+    "Arild Vågen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "tunnelbana",
    "name": "Kunst in der Tunnelbana",
-   "lat": 59.3313,
-   "lng": 18.0597,
+   "lat": 59.33189,
+   "lng": 18.06094,
    "kat": "kultur",
    "region": "Stockholm & Schären",
    "text": "Über 90 U-Bahn-Stationen sind künstlerisch gestaltet, viele als bemalte Felsgrotten.",
    "tipp": "Kungsträdgården, Solna Centrum und T-Centralen (blaue Linie) lohnen am meisten.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Kungsträdgården_Metro_station_May_2014_08.jpg",
+    "Arild Vågen",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "drottningholm",
@@ -218,24 +254,34 @@ DMH.ziel({
    "text": "Wohnsitz der Königsfamilie mit Barockgarten und erhaltenem Schlosstheater, UNESCO-Welterbe.",
    "tipp": "Im Sommer mit dem Dampfer ab Stadshuset anreisen.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Drottningholm_Palace_(by_Pudelek)_1.jpg",
+    "Pudelek",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "vaxholm",
    "name": "Vaxholm",
-   "lat": 59.4022,
-   "lng": 18.353,
+   "lat": 59.40406,
+   "lng": 18.33133,
    "kat": "kueste",
    "region": "Stockholm & Schären",
    "text": "Schärenstädtchen mit Holzvillen und Festung, eine Stunde mit dem Boot ab Strömkajen.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Vaxholmsleden_February_2013_02_(crop).jpg",
+    "Arild Vågen",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "grinda",
    "name": "Grinda",
-   "lat": 59.409,
-   "lng": 18.56,
+   "lat": 59.41229,
+   "lng": 18.56432,
    "kat": "kueste",
    "region": "Stockholm & Schären",
    "text": "Schäreninsel mit Wald, Felsbadeplätzen und Wirtshaus, ohne Autos.",
@@ -249,7 +295,12 @@ DMH.ziel({
      7,
      8
     ]
-   }
+   },
+   "bild": [
+    "Grinda_Värdshuset.jpg",
+    "Brion Vibber",
+    "CC BY 2.5"
+   ]
   },
   {
    "id": "sandhamn",
@@ -267,19 +318,29 @@ DMH.ziel({
      7,
      8
     ]
-   }
+   },
+   "bild": [
+    "Sandhamn_February_2013_04.jpg",
+    "Arild Vågen",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "tyresta",
    "name": "Nationalpark Tyresta",
-   "lat": 59.181,
-   "lng": 18.29,
+   "lat": 59.18444,
+   "lng": 18.27272,
    "kat": "natur",
    "region": "Stockholm & Schären",
    "text": "Urwald mit 300 Jahre alten Kiefern und Seen, nur 25 km vom Stockholmer Zentrum.",
    "geheim": true,
    "prio": 3,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Entrance_to_Tyresta_nationalpark_2019.jpg",
+    "abdeaitali",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "sigtuna",
@@ -290,13 +351,18 @@ DMH.ziel({
    "region": "Uppland & Mälartal",
    "text": "Älteste Stadt Schwedens mit Kirchenruinen, Runensteinen und kleiner Holzhaus-Hauptstraße.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Sigtuna_September_2013_04.jpg",
+    "Arild Vågen",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "birka",
    "name": "Birka",
-   "lat": 59.3346,
-   "lng": 17.543,
+   "lat": 59.33273,
+   "lng": 17.54494,
    "kat": "geschichte",
    "region": "Uppland & Mälartal",
    "text": "Wikinger-Handelsplatz auf der Insel Björkö, UNESCO-Welterbe. Museum und rekonstruierte Häuser.",
@@ -311,18 +377,28 @@ DMH.ziel({
      9
     ],
     "text": "Boote ab Stockholm Mai bis September"
-   }
+   },
+   "bild": [
+    "Birka_June_2013.jpg",
+    "Arild Vågen",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "gamla-uppsala",
    "name": "Gamla Uppsala",
-   "lat": 59.8977,
-   "lng": 17.6345,
+   "lat": 59.89657,
+   "lng": 17.62708,
    "kat": "geschichte",
    "region": "Uppland & Mälartal",
    "text": "Drei große Königshügel aus dem 6. Jahrhundert, früher heidnisches Zentrum Schwedens.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Royal_Mounds_of_Gamla_Uppsala_(by_Pudelek).JPG",
+    "Pudelek",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "uppsala-dom",
@@ -333,7 +409,12 @@ DMH.ziel({
    "region": "Uppland & Mälartal",
    "text": "Größte Kirche Skandinaviens, mit dem Grab von Carl von Linné.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Uppsala_domkyrka_February_2026_02.jpg",
+    "Arild Vågen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "gripsholm",
@@ -345,36 +426,51 @@ DMH.ziel({
    "text": "Wasserschloss in Mariefred mit großer Porträtsammlung, bekannt aus Tucholskys Roman.",
    "tipp": "Im Sommer mit dem Dampfer S/S Mariefred ab Stockholm.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Slottsteatern_Gripsholm_2016_01.jpg",
+    "Arild Vågen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "anundshog",
    "name": "Anundshög",
-   "lat": 59.6353,
-   "lng": 16.6021,
+   "lat": 59.6298,
+   "lng": 16.64696,
    "kat": "geschichte",
    "region": "Uppland & Mälartal",
    "text": "Größter Grabhügel Schwedens mit Steinsetzungen in Schiffsform bei Västerås.",
    "geheim": true,
    "prio": 3,
-   "std": 0.75
+   "std": 0.75,
+   "bild": [
+    "Anundshög,_Västerås1004.jpg",
+    "Christer Johansson",
+    "CC BY-SA 2.5"
+   ]
   },
   {
    "id": "sala-silvergruva",
    "name": "Sala Silbergrube",
-   "lat": 59.911,
-   "lng": 16.588,
+   "lat": 59.90572,
+   "lng": 16.5768,
    "kat": "geschichte",
    "region": "Uppland & Mälartal",
    "text": "Ehemalige Silbermine mit Führungen bis 155 Meter tief und einer Hotelsuite unter Tage.",
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Sala_silvergruva_2018-12-01_07.jpg",
+    "Calle Eklund",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "kolmarden",
    "name": "Kolmården",
-   "lat": 58.665,
-   "lng": 16.408,
+   "lat": 58.66386,
+   "lng": 16.45203,
    "kat": "tiere",
    "region": "Östergötland & Småland",
    "text": "Großer Tierpark mit Delfinshow und Seilbahn über das Raubtiergehege.",
@@ -390,7 +486,12 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Bravikenkolmarden.jpg",
+    "Zoostar",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "berg-schleusen",
@@ -411,52 +512,77 @@ DMH.ziel({
      9
     ],
     "text": "Kanalsaison Mai bis September"
-   }
+   },
+   "bild": [
+    "Bergs_slussar.JPG",
+    "Artifex",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "vadstena",
    "name": "Vadstena",
-   "lat": 58.448,
-   "lng": 14.891,
+   "lat": 58.44596,
+   "lng": 14.88264,
    "kat": "geschichte",
    "region": "Östergötland & Småland",
    "text": "Renaissanceschloss und Klosterkirche der heiligen Birgitta am Vättern.",
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "00_1244_Vadstena_(Schweden)_-_Schloss_(Slott).jpg",
+    "W. Bulach",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "omberg",
    "name": "Omberg",
-   "lat": 58.33,
-   "lng": 14.65,
+   "lat": 58.33872,
+   "lng": 14.66941,
    "kat": "natur",
    "region": "Östergötland & Småland",
    "text": "Bewaldeter Berg am Vätternufer mit Orchideenwiesen, Steilküste und Klosterruine Alvastra.",
    "geheim": true,
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Omberg_vaettern.JPG",
+    "Christian Tutte",
+    "Public domain"
+   ]
   },
   {
    "id": "granna",
    "name": "Gränna",
-   "lat": 58.0255,
-   "lng": 14.461,
+   "lat": 58.02506,
+   "lng": 14.46731,
    "kat": "kultur",
    "region": "Östergötland & Småland",
    "text": "Holzstädtchen am Vättern, bekannt für rot-weiße Zuckerstangen. Fähre zur Insel Visingsö.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Campus_Gränna_view.jpg",
+    "CarlJohanO",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "kosta",
    "name": "Glasreich (Kosta)",
-   "lat": 56.844,
-   "lng": 15.406,
+   "lat": 56.84754,
+   "lng": 15.39408,
    "kat": "kultur",
    "region": "Östergötland & Småland",
    "text": "Glashütten im Wald von Småland. In Kosta und Orrefors kann man Glasbläsern zusehen.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "003Kosta_glasbruk.jpg",
+    "Bernt Fransson",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "kalmar",
@@ -467,7 +593,12 @@ DMH.ziel({
    "region": "Östergötland & Småland",
    "text": "Renaissanceschloss am Kalmarsund mit Wassergraben, Ort der Kalmarer Union 1397.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Kalmar_castle_(by_Pudelek).JPG",
+    "Pudelek",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "vimmerby",
@@ -488,26 +619,36 @@ DMH.ziel({
      9
     ],
     "text": "Mai bis September"
-   }
+   },
+   "bild": [
+    "Astrid_Lindgrens_Värld_-_Entré.jpg",
+    "Kigsz",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "sevedstorp",
    "name": "Sevedstorp (Bullerbü)",
-   "lat": 57.543,
-   "lng": 15.94,
+   "lat": 57.61243,
+   "lng": 15.66923,
    "kat": "kultur",
    "region": "Östergötland & Småland",
    "text": "Die drei roten Höfe, die als Bullerbü verfilmt wurden. Kleines Café im Sommer.",
    "tipp": "Hier wohnen Menschen, bitte nur vom Weg aus schauen.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Anger_in_Bullerbü_-_panoramio.jpg",
+    "leineart",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "store-mosse",
    "name": "Nationalpark Store Mosse",
-   "lat": 57.295,
-   "lng": 13.92,
+   "lat": 57.27981,
+   "lng": 13.9074,
    "kat": "natur",
    "region": "Östergötland & Småland",
    "text": "Weites Moor mit Holzstegen und Vogeltürmen. Im Frühjahr balzen Kraniche.",
@@ -523,7 +664,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Store_Mosse_nationalpark_(spång).jpg",
+    "Peter Mattiasson",
+    "CC0"
+   ]
   },
   {
    "id": "visby",
@@ -535,13 +681,18 @@ DMH.ziel({
    "text": "Hansestadt mit 3,4 km langer Ringmauer, Kirchenruinen und Rosen an jeder Hauswand.",
    "tipp": "Fähre ab Nynäshamn oder Oskarshamn, im Sommer früh buchen.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Visby_ringmur_June_2026_01.jpg",
+    "Arild Vågen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "faro",
    "name": "Raukar auf Fårö",
-   "lat": 57.98,
-   "lng": 19.2,
+   "lat": 57.98471,
+   "lng": 19.16318,
    "kat": "kueste",
    "region": "Gotland & Öland",
    "text": "Kalksteinsäulen am Strand von Langhammars, vom Meer geformt. Kurze Fähre ab Fårösund.",
@@ -556,25 +707,35 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Langhammars_July_2025_02.jpg",
+    "Arild Vågen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "holmhallar",
    "name": "Holmhällar",
-   "lat": 57.013,
-   "lng": 18.282,
+   "lat": 56.93415,
+   "lng": 18.28421,
    "kat": "kueste",
    "region": "Gotland & Öland",
    "text": "Raukar-Feld an der Südspitze Gotlands, viel ruhiger als Fårö.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Holmhällar_raukar.jpg",
+    "Tulipasylvestris",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lummelunda",
    "name": "Lummelundagrottan",
-   "lat": 57.735,
-   "lng": 18.435,
+   "lat": 57.73836,
+   "lng": 18.40621,
    "kat": "natur",
    "region": "Gotland & Öland",
    "text": "Tropfsteinhöhle mit unterirdischem Bach nördlich von Visby.",
@@ -588,18 +749,28 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Lummelundagrottans_mynning_inifran.jpg",
+    "Carl von Blixen",
+    "Public domain"
+   ]
   },
   {
    "id": "borgholm",
    "name": "Burgruine Borgholm",
-   "lat": 56.877,
-   "lng": 16.645,
+   "lat": 56.87072,
+   "lng": 16.64468,
    "kat": "geschichte",
    "region": "Gotland & Öland",
    "text": "Mächtige Schlossruine auf der Kante des Öländer Plateaus.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Borgholm_castle_(by_Pudelek).JPG",
+    "Pudelek",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "ismantorp",
@@ -616,20 +787,25 @@ DMH.ziel({
   {
    "id": "trollskogen",
    "name": "Trollskogen",
-   "lat": 57.32,
-   "lng": 17.07,
+   "lat": 57.35271,
+   "lng": 17.12253,
    "kat": "natur",
    "region": "Gotland & Öland",
    "text": "Verwunschener Wald mit verdrehten Eichen und Kiefern an der Nordspitze Ölands.",
    "geheim": true,
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Naturum,_Trollskogen,_Öland.jpg",
+    "Karel Frydrýšek",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lange-jan",
    "name": "Långe Jan und Ottenby",
-   "lat": 56.1975,
-   "lng": 16.399,
+   "lat": 56.19606,
+   "lng": 16.39853,
    "kat": "tiere",
    "region": "Gotland & Öland",
    "text": "Höchster Leuchtturm Schwedens an der Südspitze Ölands, daneben Vogelwarte und Seehunde auf den Steinen.",
@@ -645,7 +821,12 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Långe_Jan_2015_07.JPG",
+    "Jopparn",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "malmo",
@@ -656,7 +837,12 @@ DMH.ziel({
    "region": "Skåne",
    "text": "Hafenstadt mit dem verdrehten Turning Torso und dem Kallbadhus Ribersborg.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Malmö_(S),_Sekundarschule_ProCivitas_und_Turning_Torso_--_2017_--_1662.jpg",
+    "Dietmar Rabich",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lund",
@@ -667,7 +853,12 @@ DMH.ziel({
    "region": "Skåne",
    "text": "Romanischer Dom mit astronomischer Uhr, die mittags spielt.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Lund_domkyrka_-_crypt_(by_Pudelek).JPG",
+    "Pudelek",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "ales-stenar",
@@ -678,7 +869,12 @@ DMH.ziel({
    "region": "Skåne",
    "text": "59 Steine in Schiffsform auf einer Klippe über der Ostsee, wohl um 600 n. Chr. gesetzt.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Ales_stenar_(by_Pudelek).JPG",
+    "Pudelek",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "ystad",
@@ -689,13 +885,18 @@ DMH.ziel({
    "region": "Skåne",
    "text": "Fachwerkstadt, bekannt aus den Wallander-Krimis.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Lilla_Västergatan,_Ystad,_Sweden.jpg",
+    "OleNeitzel",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "stenshuvud",
    "name": "Nationalpark Stenshuvud",
-   "lat": 55.661,
-   "lng": 14.27,
+   "lat": 55.66411,
+   "lng": 14.2726,
    "kat": "natur",
    "region": "Skåne",
    "text": "Waldberg an der Küste mit Sandstrand und Blick über die Hanöbucht.",
@@ -709,18 +910,28 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Stenshuvud_2020-08-12_26.jpg",
+    "Johan Jönsson (Julle)",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "glimmingehus",
    "name": "Glimmingehus",
-   "lat": 55.503,
-   "lng": 14.231,
+   "lat": 55.50091,
+   "lng": 14.23093,
    "kat": "geschichte",
    "region": "Skåne",
    "text": "Besterhaltene mittelalterliche Burg Skandinaviens.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Glimmingehus_c-m_2.jpg",
+    "C-M",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "smygehuk",
@@ -732,7 +943,12 @@ DMH.ziel({
    "text": "Südlichster Punkt Schwedens mit Leuchtturm und kleinem Hafen.",
    "geheim": true,
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Smygehuk2013.JPG",
+    "Khat",
+    "CC0"
+   ]
   },
   {
    "id": "kullaberg",
@@ -744,30 +960,45 @@ DMH.ziel({
    "text": "Felsige Halbinsel mit Leuchtturm, Höhlen und Klippenpfaden.",
    "tipp": "Den Weg zum Kunstwerk Nimis gehen, es ist kurios.",
    "prio": 1,
-   "std": 2.5
+   "std": 2.5,
+   "bild": [
+    "Kullen-1.jpg",
+    "David Castor",
+    "Public domain"
+   ]
   },
   {
    "id": "hovs-hallar",
    "name": "Hovs hallar",
-   "lat": 56.4588,
-   "lng": 12.7031,
+   "lat": 56.46379,
+   "lng": 12.70863,
    "kat": "kueste",
    "region": "Skåne",
    "text": "Rote Klippen mit Steinstränden, Drehort von Bergmans „Das siebente Siegel“.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Hovs_hallar_17_april_2022_(02).jpg",
+    "David Castor",
+    "CC0"
+   ]
   },
   {
    "id": "soderasen",
    "name": "Nationalpark Söderåsen",
-   "lat": 56.035,
-   "lng": 13.235,
+   "lat": 56.02475,
+   "lng": 13.21646,
    "kat": "natur",
    "region": "Skåne",
    "text": "Buchenwälder und tiefe Schluchten, Aussichtspunkt Kopparhatten.",
    "prio": 3,
-   "std": 2.5
+   "std": 2.5,
+   "bild": [
+    "Skäralid_in_Söderåsen_National_Park_121020_01.jpg",
+    "Auquamitzi",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "haga",
@@ -778,7 +1009,12 @@ DMH.ziel({
    "region": "Göteborg & Westküste",
    "text": "Altes Arbeiterviertel mit Holzhäusern und Cafés, bekannt für riesige Zimtschnecken.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Haga_Nygata_Göteborg.JPG",
+    "Gumisza",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "liseberg",
@@ -803,13 +1039,18 @@ DMH.ziel({
      12
     ],
     "text": "April bis Oktober und Advent"
-   }
+   },
+   "bild": [
+    "Aerial_view_of_Liseberg,_February_2022.jpg",
+    "Kigsz",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "vrango",
    "name": "Vrångö",
-   "lat": 57.569,
-   "lng": 11.782,
+   "lat": 57.57262,
+   "lng": 11.78125,
    "kat": "kueste",
    "region": "Göteborg & Westküste",
    "text": "Autofreie Insel im Göteborger Südarchipel mit Badebuchten, erreichbar mit der Straßenbahn-Fahrkarte.",
@@ -822,13 +1063,18 @@ DMH.ziel({
      7,
      8
     ]
-   }
+   },
+   "bild": [
+    "Vrångö_July_2025_02.jpg",
+    "Arild Vågen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "marstrand",
    "name": "Marstrand",
-   "lat": 57.887,
-   "lng": 11.585,
+   "lat": 57.88676,
+   "lng": 11.5888,
    "kat": "kueste",
    "region": "Göteborg & Westküste",
    "text": "Segelstädtchen mit Festung Carlsten auf einer autofreien Insel.",
@@ -838,8 +1084,8 @@ DMH.ziel({
   {
    "id": "pilane",
    "name": "Pilane Skulpturenpark",
-   "lat": 58.041,
-   "lng": 11.679,
+   "lat": 58.0294,
+   "lng": 11.55416,
    "kat": "kultur",
    "region": "Göteborg & Westküste",
    "text": "Skulpturen zwischen Grabfeldern aus der Eisenzeit auf Tjörn.",
@@ -855,29 +1101,44 @@ DMH.ziel({
      9
     ],
     "text": "Mai bis September"
-   }
+   },
+   "bild": [
+    "Pilane_gravfält.JPG",
+    "Carl-Magnus Helgegren",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "smogen",
    "name": "Smögen",
-   "lat": 58.354,
-   "lng": 11.218,
+   "lat": 58.35364,
+   "lng": 11.22612,
    "kat": "kueste",
    "region": "Göteborg & Westküste",
    "text": "Fischerdorf mit langem Holzsteg und Bootshäusern am Hafen.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Smögen_from_Kungshamn.JPG",
+    "Marcusroos",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "nordens-ark",
    "name": "Nordens Ark",
-   "lat": 58.447,
-   "lng": 11.443,
+   "lat": 58.43986,
+   "lng": 11.43319,
    "kat": "tiere",
    "region": "Göteborg & Westküste",
    "text": "Tierpark für bedrohte Arten wie Schneeleopard und Amurtiger in einem Fjordtal.",
    "prio": 3,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "2011-07-14_Nordens_Ark_002.jpg",
+    "Chell Hill",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "fjallbacka",
@@ -889,24 +1150,34 @@ DMH.ziel({
    "text": "Dorf unter dem Felsen Vetteberget, durch die Felsspalte Kungsklyftan geht es hinauf.",
    "tipp": "Im Herbst Hummersafari mit den Fischern buchen.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Fjällbacka_von_oben.jpg",
+    "F.A.E.",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "tanum",
    "name": "Felsritzungen Tanum",
-   "lat": 58.701,
-   "lng": 11.342,
+   "lat": 58.7045,
+   "lng": 11.33481,
    "kat": "geschichte",
    "region": "Göteborg & Westküste",
    "text": "Bronzezeitliche Felsbilder von Schiffen, Jägern und Tieren, UNESCO-Welterbe.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Tanumshede_2005_rock_carvings_7.jpg",
+    "unbekannt",
+    "Public domain"
+   ]
   },
   {
    "id": "kosterhavet",
    "name": "Nationalpark Kosterhavet",
-   "lat": 58.889,
-   "lng": 11.008,
+   "lat": 58.8806,
+   "lng": 11.02696,
    "kat": "kueste",
    "region": "Göteborg & Westküste",
    "text": "Erster Meeresnationalpark Schwedens rund um die Kosterinseln.",
@@ -930,13 +1201,18 @@ DMH.ziel({
    "region": "Göteborg & Westküste",
    "text": "Badehaus im maurischen Stil auf Pfählen, mit Sauna ganzjährig.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Varbergs_kallbadhus_december_2011.JPG",
+    "Wolfgangus Mozart",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "haverud",
    "name": "Aquädukt Håverud",
-   "lat": 58.823,
-   "lng": 12.411,
+   "lat": 58.82148,
+   "lng": 12.41258,
    "kat": "seen",
    "region": "Värmland & Dalsland",
    "text": "Kanalbrücke des Dalsland-Kanals, wo Wasserweg, Straße und Bahn übereinander laufen.",
@@ -950,7 +1226,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Dalsland_Håverud_Aqueduct.jpg",
+    "Kumarpal Jain",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "klaralven",
@@ -975,8 +1256,8 @@ DMH.ziel({
   {
    "id": "glaskogen",
    "name": "Glaskogen",
-   "lat": 59.48,
-   "lng": 12.4,
+   "lat": 59.50075,
+   "lng": 12.41071,
    "kat": "natur",
    "region": "Värmland & Dalsland",
    "text": "Seenreiches Naturreservat mit Kanurouten und Biberrevieren.",
@@ -990,13 +1271,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Glasjöarna.jpg",
+    "Jeremy Karlsson",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "marbacka",
    "name": "Mårbacka",
-   "lat": 59.765,
-   "lng": 13.237,
+   "lat": 59.78092,
+   "lng": 13.23314,
    "kat": "kultur",
    "region": "Värmland & Dalsland",
    "text": "Hof von Selma Lagerlöf, so eingerichtet, wie sie ihn verlassen hat.",
@@ -1011,40 +1297,61 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Selma_Lagerlofs_Marbacka_at_Sunne.jpg",
+    "Joel Torsson",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "falun",
    "name": "Kupferbergwerk Falun",
-   "lat": 60.602,
-   "lng": 15.614,
+   "lat": 60.59931,
+   "lng": 15.61241,
    "kat": "geschichte",
    "region": "Dalarna",
    "text": "Riesige Grube Stora Stöten, über 1.000 Jahre Kupferabbau, UNESCO-Welterbe.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Falu_gruva_(by_Pudelek).JPG",
+    "Pudelek",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "carl-larsson",
    "name": "Carl-Larsson-gården",
-   "lat": 60.656,
-   "lng": 15.771,
+   "lat": 60.65005,
+   "lng": 15.77578,
    "kat": "kultur",
    "region": "Dalarna",
    "text": "Wohnhaus des Malers in Sundborn, Vorbild für den schwedischen Wohnstil.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Frukost_under_stora_björken_av_Carl_Larsson_1896.jpg",
+    "Carl Larsson",
+    "Public domain",
+    "Carl Larsson: Frühstück unter der großen Birke (1896), gemalt im Garten in Sundborn"
+   ]
   },
   {
    "id": "tallberg",
    "name": "Tällberg am Siljan",
-   "lat": 60.8172,
-   "lng": 15,
+   "lat": 60.82564,
+   "lng": 14.99458,
    "kat": "seen",
    "region": "Dalarna",
    "text": "Dorf aus Holzhäusern am Hang über dem Siljansee.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Tällberg_May_2018_13.jpg",
+    "Arild Vågen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "nusnas",
@@ -1066,24 +1373,34 @@ DMH.ziel({
    "region": "Dalarna",
    "text": "Museum am Ziel des Vasalaufs, des größten Skilanglaufs der Welt.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Vasaloppet,_Mora_-_20260710_-_01.jpg",
+    "AleWi",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "rattvik",
    "name": "Långbryggan Rättvik",
-   "lat": 60.886,
-   "lng": 15.11,
+   "lat": 60.88301,
+   "lng": 15.10916,
    "kat": "seen",
    "region": "Dalarna",
    "text": "628 Meter langer Holzsteg in den Siljansee.",
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Rattvik_langbryggan_banner.jpg",
+    "PER9000",
+    "CC BY-SA 2.5"
+   ]
   },
   {
    "id": "dalhalla",
    "name": "Dalhalla",
-   "lat": 60.926,
-   "lng": 15.17,
+   "lat": 60.94815,
+   "lng": 15.10388,
    "kat": "kultur",
    "region": "Dalarna",
    "text": "Freilichtbühne in einem ehemaligen Kalksteinbruch, mit Konzerten im Sommer.",
@@ -1096,7 +1413,12 @@ DMH.ziel({
      7,
      8
     ]
-   }
+   },
+   "bild": [
+    "Dalhalla_från_ovan_(2).JPG",
+    "Calle Eklund",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "orsa-bjornpark",
@@ -1116,13 +1438,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Orsa-rovdjurspark-leopard.jpg",
+    "B jonas",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "fulufjallet",
    "name": "Njupeskär (Fulufjället)",
-   "lat": 61.63,
-   "lng": 12.69,
+   "lat": 61.63398,
+   "lng": 12.68421,
    "kat": "natur",
    "region": "Dalarna",
    "text": "Höchster Wasserfall Schwedens mit 93 m freiem Fall. Ganz in der Nähe wächst Old Tjikko, einer der ältesten Bäume der Welt.",
@@ -1137,46 +1464,66 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Njupeskär_waterfall_banner.jpg",
+    "Silverkey (Mickaël Delcey)",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "halsingegardar",
    "name": "Hälsingehöfe",
-   "lat": 61.528,
-   "lng": 16.378,
+   "lat": 61.53231,
+   "lng": 16.36737,
    "kat": "kultur",
    "region": "Hälsingland & Höga Kusten",
    "text": "Bemalte Bauernhöfe aus dem 19. Jahrhundert, UNESCO-Welterbe. Gästgivars in Vallsta ist zu besichtigen.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Gästgivars_2.jpg",
+    "L.G.foto",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "hoga-kusten-bron",
    "name": "Höga-Kusten-Brücke",
-   "lat": 62.802,
-   "lng": 17.94,
+   "lat": 62.79797,
+   "lng": 17.9384,
    "kat": "kueste",
    "region": "Hälsingland & Höga Kusten",
    "text": "Hängebrücke über den Ångermanälven, Tor zur Hohen Küste.",
    "prio": 2,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Högakustenbron_12_juli_2024_Bild_6.jpg",
+    "David Castor",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "skuleberget",
    "name": "Skuleberget",
-   "lat": 63.095,
-   "lng": 18.371,
+   "lat": 63.07558,
+   "lng": 18.35002,
    "kat": "natur",
    "region": "Hälsingland & Höga Kusten",
    "text": "Berg mit der höchsten bekannten Küstenlinie der Welt (286 m), Höhle und Klettersteig.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Skuleberget_2016_11.jpg",
+    "Jan Ainali",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "slattdalsskrevan",
    "name": "Slåttdalsskrevan",
-   "lat": 63.096,
-   "lng": 18.464,
+   "lat": 63.10821,
+   "lng": 18.5013,
    "kat": "natur",
    "region": "Hälsingland & Höga Kusten",
    "text": "Rund 200 Meter lange Felsspalte im Nationalpark Skuleskogen.",
@@ -1189,7 +1536,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Slåttdalsskrevan_10_juli_2024.jpg",
+    "David Castor",
+    "CC0"
+   ]
   },
   {
    "id": "ulvon",
@@ -1208,7 +1560,12 @@ DMH.ziel({
      7,
      8
     ]
-   }
+   },
+   "bild": [
+    "South_Ulvön_Island_(53467929917).jpg",
+    "David Stanley",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "are",
@@ -1219,47 +1576,67 @@ DMH.ziel({
    "region": "Jämtland & Fjäll",
    "text": "Größtes Skigebiet Schwedens, im Sommer Mountainbike-Revier mit Gondel aufs Åreskutan.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "StationÅre.jpg",
+    "Skistar",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "tannforsen",
    "name": "Tännforsen",
-   "lat": 63.45,
-   "lng": 12.656,
+   "lat": 63.44526,
+   "lng": 12.73963,
    "kat": "natur",
    "region": "Jämtland & Fjäll",
    "text": "Breiter, 32 Meter hoher Wasserfall. Im Winter zu Eis erstarrt.",
    "prio": 1,
-   "std": 0.75
+   "std": 0.75,
+   "bild": [
+    "Tännforsen_July_2021_02.jpg",
+    "Arild Vågen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "ristafallet",
    "name": "Ristafallet",
-   "lat": 63.313,
-   "lng": 13.362,
+   "lat": 63.31252,
+   "lng": 13.35037,
    "kat": "natur",
    "region": "Jämtland & Fjäll",
    "text": "Wasserfall im Wald, aus dem Film „Ronja Räubertochter“.",
    "geheim": true,
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Ristafallet_2019.jpg",
+    "Deryni",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "jamtli",
    "name": "Jamtli (Östersund)",
-   "lat": 63.184,
-   "lng": 14.65,
+   "lat": 63.18714,
+   "lng": 14.63635,
    "kat": "kultur",
    "region": "Jämtland & Fjäll",
    "text": "Freilichtmuseum mit Höfen und Darstellern in historischer Kleidung.",
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Jamtli-P6102612.JPG",
+    "Gunnar1m",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "flatruet",
    "name": "Flatruet",
-   "lat": 62.728,
-   "lng": 12.715,
+   "lat": 62.74004,
+   "lng": 12.74135,
    "kat": "natur",
    "region": "Jämtland & Fjäll",
    "text": "Höchste öffentliche Straße Schwedens (975 m) über ein kahles Fjällplateau, mit Rentieren und Felsbildern.",
@@ -1274,13 +1651,18 @@ DMH.ziel({
      9
     ],
     "text": "Juni bis Oktober"
-   }
+   },
+   "bild": [
+    "Flatruet_02.jpg",
+    "Anders Öquist",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "helags",
    "name": "Helags",
-   "lat": 62.96,
-   "lng": 12.45,
+   "lat": 62.90417,
+   "lng": 12.45262,
    "kat": "natur",
    "region": "Jämtland & Fjäll",
    "text": "Südlichster Gletscher Schwedens, Wanderung ab Ljungdalen zur Fjällstation.",
@@ -1292,13 +1674,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Helags_Mars_2013.jpg",
+    "Arild Vågen",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "stekenjokk",
    "name": "Vildmarksvägen (Stekenjokk)",
-   "lat": 65.069,
-   "lng": 14.451,
+   "lat": 65.09058,
+   "lng": 14.4588,
    "kat": "natur",
    "region": "Jämtland & Fjäll",
    "text": "Wildnisstraße über ein Hochplateau mit Schneefeldern bis in den Sommer.",
@@ -1313,7 +1700,12 @@ DMH.ziel({
      9
     ],
     "text": "Juni bis Oktober"
-   }
+   },
+   "bild": [
+    "Stihkenjohke_in_August_2024.jpg",
+    "Sprucecopse",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "abisko",
@@ -1324,13 +1716,18 @@ DMH.ziel({
    "region": "Lappland & Norrbotten",
    "text": "Nationalpark mit Canyon und Blick auf das Bergtor Lapporten, Start des Kungsleden. Im Winter einer der besten Nordlichtorte.",
    "prio": 1,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Aurora_in_Abisko_near_Torneträsk.jpg",
+    "Pavel Shyshkouski",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "aurora-sky-station",
    "name": "Aurora Sky Station",
-   "lat": 68.357,
-   "lng": 18.777,
+   "lat": 68.36169,
+   "lng": 18.72341,
    "kat": "winter",
    "region": "Lappland & Norrbotten",
    "text": "Station auf dem Nuolja, abends mit dem Sessellift. Im Sommer Mitternachtssonne.",
@@ -1347,7 +1744,12 @@ DMH.ziel({
      3
     ],
     "text": "Nordlicht September bis März"
-   }
+   },
+   "bild": [
+    "Aurora_sky_station_view.jpg",
+    "Mohsen Ramezanimofrad",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "kebnekaise",
@@ -1366,48 +1768,68 @@ DMH.ziel({
      9
     ],
     "text": "Juli bis September"
-   }
+   },
+   "bild": [
+    "Storglaciären_with_Kebnekaise_behind_2022-08-25_18.jpg",
+    "Leonhard Lenz",
+    "CC0"
+   ]
   },
   {
    "id": "icehotel",
    "name": "Icehotel Jukkasjärvi",
-   "lat": 67.849,
-   "lng": 20.594,
+   "lat": 67.8508,
+   "lng": 20.59559,
    "kat": "winter",
    "region": "Lappland & Norrbotten",
    "text": "Hotel aus Eis vom Torneälven, jeden Winter neu gebaut. Teil davon ganzjährig gekühlt.",
    "tipp": "Auch ohne Übernachtung zu besichtigen.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "ICEHOTEL_Main_Hall_(2014)_by_Alessandro_Falca_&_AnnaSofia_Mååg.jpg",
+    "Lars Thulin",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "kiruna",
    "name": "Kiruna",
-   "lat": 67.856,
-   "lng": 20.225,
+   "lat": 67.84961,
+   "lng": 20.30625,
    "kat": "kultur",
    "region": "Lappland & Norrbotten",
    "text": "Bergbaustadt, die wegen der Erzmine Stück für Stück an einen neuen Ort umzieht.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Kiruna_kyrka_September_2017_04.jpg",
+    "Arild Vågen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "jokkmokk",
    "name": "Ájtte (Jokkmokk)",
-   "lat": 66.605,
-   "lng": 19.825,
+   "lat": 66.60399,
+   "lng": 19.8413,
    "kat": "kultur",
    "region": "Lappland & Norrbotten",
    "text": "Museum über das Fjäll und die Samen. Im Februar großer Wintermarkt.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Ájtte,_Svenskt_fjäll_,_Jokkmokk.JPG",
+    "Dove SV",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "storforsen",
    "name": "Storforsen",
-   "lat": 65.86,
-   "lng": 20.99,
+   "lat": 65.85172,
+   "lng": 20.40978,
    "kat": "natur",
    "region": "Lappland & Norrbotten",
    "text": "Größte unregulierte Stromschnelle Europas, Holzstege führen am Wasser entlang.",
@@ -1422,19 +1844,29 @@ DMH.ziel({
      9
     ],
     "text": "Am stärksten im Juni"
-   }
+   },
+   "bild": [
+    "Storforsen_koski_ja_hotelli.JPG",
+    "Tetopa",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "treehotel",
    "name": "Treehotel Harads",
-   "lat": 66.076,
-   "lng": 20.985,
+   "lat": 66.07286,
+   "lng": 20.98187,
    "kat": "kultur",
    "region": "Lappland & Norrbotten",
    "text": "Baumhaus-Hotel mit Spiegelwürfel, UFO und Vogelnest.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "The_cabin_(treehotel).jpg",
+    "Nicolás Boullosa",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "gammelstad",
@@ -1445,13 +1877,18 @@ DMH.ziel({
    "region": "Lappland & Norrbotten",
    "text": "424 rote Kirchhütten um eine Steinkirche, UNESCO-Welterbe.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Street_in_Gammelstad_Church_Town,_Lulea.JPG",
+    "Kola Adebayo",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "kukkolaforsen",
    "name": "Kukkolaforsen",
-   "lat": 65.98,
-   "lng": 24.04,
+   "lat": 65.96184,
+   "lng": 24.04324,
    "kat": "seen",
    "region": "Lappland & Norrbotten",
    "text": "Stromschnelle an der Grenze zu Finnland, wo noch mit Keschern Felchen gefangen werden.",

@@ -10,6 +10,7 @@ DMH.ziel({
   13.5
  ],
  "zoom": 5,
+ "hotelAnzahl": 228,
  "waehrung": "EUR",
  "einheit": "km",
  "titelbild": "geirangerfjord-faehre",
@@ -143,7 +144,12 @@ DMH.ziel({
    "text": "Weißes Opernhaus am Hafen, dessen schräges Marmordach man frei begehen kann. Oben Blick über den Oslofjord und die neue Uferpromenade.",
    "tipp": "Bei Sonnenuntergang auf dem Dach sitzen, danach zum Munch-Museum nebenan.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Oslo_Opera_House_-_2025.jpg",
+    "Pierre Blaché",
+    "CC0"
+   ]
   },
   {
    "id": "munch",
@@ -154,53 +160,78 @@ DMH.ziel({
    "region": "Oslo & Südosten",
    "text": "Museum für Edvard Munch mit wechselnden Fassungen des „Schrei“. Die oberen Etagen haben Panoramafenster über die Stadt.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Munchmuseet_Oslo_JUN2019.jpg",
+    "Annikdance",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "vigelandpark",
    "name": "Vigelandpark",
-   "lat": 59.927,
-   "lng": 10.7006,
+   "lat": 59.92659,
+   "lng": 10.70165,
    "kat": "kultur",
    "region": "Oslo & Südosten",
    "text": "Park mit über 200 Skulpturen von Gustav Vigeland, darunter der Monolith aus 121 Figuren. Frei zugänglich, rund um die Uhr.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Vigeland_Sculpture_Park_-_Granite_sculptures_on_the_staircase,_Oslo,_Norway.jpg",
+    "Christian David",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "akershus",
    "name": "Festung Akershus",
-   "lat": 59.907,
-   "lng": 10.7363,
+   "lat": 59.9076,
+   "lng": 10.73721,
    "kat": "kultur",
    "region": "Oslo & Südosten",
    "text": "Mittelalterliche Burg über dem Hafen. Die Wälle sind frei zugänglich und ein ruhiger Aussichtspunkt.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Akershus_festning.jpg",
+    "Pudelek (Marcin Szala)",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "folkemuseum",
    "name": "Norsk Folkemuseum",
-   "lat": 59.9075,
-   "lng": 10.6849,
+   "lat": 59.90681,
+   "lng": 10.68436,
    "kat": "kultur",
    "region": "Oslo & Südosten",
    "text": "Freilichtmuseum auf Bygdøy mit über 150 historischen Häusern und der Stabkirche von Gol.",
    "tipp": "Im Sommer mit der Fähre ab Rathauskai nach Bygdøy fahren.",
    "prio": 2,
-   "std": 2.5
+   "std": 2.5,
+   "bild": [
+    "Norsk_Folkemuseum_Utstillingsbygning.jpg",
+    "Peulle",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "holmenkollen",
    "name": "Holmenkollen",
-   "lat": 59.9638,
-   "lng": 10.6676,
+   "lat": 59.96445,
+   "lng": 10.66679,
    "kat": "kultur",
    "region": "Oslo & Südosten",
    "text": "Berühmte Skisprungschanze über Oslo mit Skimuseum. Von der Plattform oben weiter Blick über Stadt und Fjord.",
    "tipp": "Mit der U-Bahn-Linie 1 hinauf, die Fahrt ist schon ein Ausflug.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "19-08-25-Oslo_Holmenkollenbakken-RalfR.jpg",
+    "Ralf Roletschek",
+    "CC BY-SA 1.0 fi"
+   ]
   },
   {
    "id": "ekebergparken",
@@ -213,13 +244,18 @@ DMH.ziel({
    "tipp": "Straßenbahn 13 oder 19 bis Ekebergparken.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Tram_in_Oslo_(Ekebergparken).jpg",
+    "MOs810",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "hovedoya",
    "name": "Hovedøya",
-   "lat": 59.8955,
-   "lng": 10.7316,
+   "lat": 59.89512,
+   "lng": 10.7379,
    "kat": "fjord",
    "region": "Oslo & Südosten",
    "text": "Kleine Insel im Oslofjord mit Klosterruine, Badebuchten und Wiesen. Zehn Minuten mit der Fähre vom Zentrum.",
@@ -235,7 +271,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Hovedøya,_0150_Oslo,_Norway_-_panoramio.jpg",
+    "logopop",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "fredrikstad",
@@ -246,7 +287,12 @@ DMH.ziel({
    "region": "Oslo & Südosten",
    "text": "Am besten erhaltene Festungsstadt Nordeuropas mit Wällen, Gräben und Holzhäusern. Kleine Fähre über die Glomma.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Flea_market_on_Torvet,_Gamlebyen,_Fredrikstad,_2006.jpg",
+    "DimiTalen",
+    "CC0"
+   ]
   },
   {
    "id": "heddal",
@@ -258,13 +304,18 @@ DMH.ziel({
    "text": "Größte Stabkirche Norwegens, um 1250 gebaut. Innen bemalt, von außen eindrucksvoll mit ihren gestaffelten Dächern.",
    "tipp": "Innen nur von Mai bis September mit Führung, außen ganzjährig.",
    "prio": 1,
-   "std": 0.75
+   "std": 0.75,
+   "bild": [
+    "Heddal_stave_church,_Heddal,_Telemark,_Norway_-_panoramio.jpg",
+    "trolvag",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "telemarkkanal",
    "name": "Telemarkkanal Vrangfoss",
-   "lat": 59.3417,
-   "lng": 9.2227,
+   "lat": 59.3007,
+   "lng": 9.2032,
    "kat": "kultur",
    "region": "Telemark & Südküste",
    "text": "Größte Schleusentreppe des Kanals: fünf Kammern überwinden 23 Meter. Im Sommer fahren historische Ausflugsschiffe hindurch.",
@@ -285,8 +336,8 @@ DMH.ziel({
   {
    "id": "gaustatoppen",
    "name": "Gaustatoppen",
-   "lat": 59.8517,
-   "lng": 8.6497,
+   "lat": 59.85421,
+   "lng": 8.64926,
    "kat": "berg",
    "region": "Telemark & Südküste",
    "text": "Markanter Gipfel (1.883 m) mit Blick über ein Sechstel Norwegens. Aufstieg ab Stavsro in rund zwei Stunden oder mit der Gaustabanen durch den Berg.",
@@ -300,7 +351,12 @@ DMH.ziel({
      9
     ],
     "text": "Wanderweg meist Mitte Juni bis September schneefrei"
-   }
+   },
+   "bild": [
+    "Gaustatoppen_(2012.10.06).jpg",
+    "Geir Hval (www.MacWhale.eu)",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "vemork",
@@ -311,24 +367,34 @@ DMH.ziel({
    "region": "Telemark & Südküste",
    "text": "Ehemaliges Wasserkraftwerk über der Schlucht, Ziel der Schwerwasser-Sabotage 1943. Heute Industriemuseum.",
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Vemork_nye_kraftstasjon.JPG",
+    "PeltonMan",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "lindesnes",
    "name": "Leuchtturm Lindesnes",
-   "lat": 57.9823,
-   "lng": 7.0477,
+   "lat": 57.9825,
+   "lng": 7.04667,
    "kat": "fjord",
    "region": "Telemark & Südküste",
    "text": "Südspitze des norwegischen Festlands mit ältestem Leuchtturm des Landes. Bei Sturm besonders eindrucksvoll.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Lindesnes_fyr_seen_from_Markoy_fyr.jpg",
+    "Flums",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lyngor",
    "name": "Lyngør",
-   "lat": 58.6356,
-   "lng": 9.1475,
+   "lat": 58.63263,
+   "lng": 9.13015,
    "kat": "kultur",
    "region": "Telemark & Südküste",
    "text": "Autofreies Inseldorf mit weißen Holzhäusern vor der Südküste. Nur mit dem Wassertaxi erreichbar.",
@@ -342,13 +408,18 @@ DMH.ziel({
      7,
      8
     ]
-   }
+   },
+   "bild": [
+    "Lyngør_august_2017_(1).jpg",
+    "Peulle",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "preikestolen",
    "name": "Preikestolen",
-   "lat": 58.9863,
-   "lng": 6.1904,
+   "lat": 58.98645,
+   "lng": 6.18837,
    "kat": "berg",
    "region": "Stavanger & Ryfylke",
    "text": "604 Meter hohe Felskanzel über dem Lysefjord. Der Weg ist rund 4 km lang, steinig, aber gut markiert.",
@@ -366,13 +437,18 @@ DMH.ziel({
      10
     ],
     "text": "Ohne Führer April bis Oktober, im Winter nur mit Guide"
-   }
+   },
+   "bild": [
+    "Panorama_of_Lysefjord.jpg",
+    "Carsten Steger",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "kjeragbolten",
    "name": "Kjeragbolten",
-   "lat": 59.0336,
-   "lng": 6.5935,
+   "lat": 59.03373,
+   "lng": 6.59327,
    "kat": "berg",
    "region": "Stavanger & Ryfylke",
    "text": "Eingeklemmter Felsbrocken zwischen zwei Wänden, 1.000 Meter über dem Lysefjord. Anspruchsvolle Tour mit Ketten, nur bei trockenem Wetter.",
@@ -386,7 +462,12 @@ DMH.ziel({
      9
     ],
     "text": "Juni bis September, vorher Straße nach Lysebotn gesperrt"
-   }
+   },
+   "bild": [
+    "Kjerag_with_rainbow.jpg",
+    "Christer Tjessem",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lysevegen",
@@ -408,7 +489,12 @@ DMH.ziel({
      9
     ],
     "text": "Meist Juni bis Anfang Oktober geöffnet"
-   }
+   },
+   "bild": [
+    "Lake_Lysevegen_03.jpg",
+    "Rémih",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "stavanger",
@@ -419,7 +505,12 @@ DMH.ziel({
    "region": "Stavanger & Ryfylke",
    "text": "Rund 170 weiße Holzhäuser aus dem 18. Jahrhundert, dazu die bunte Øvre Holmegate mit Cafés.",
    "prio": 2,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Gamle_Stavanger_2017_nördlicher_Teil.jpg",
+    "Olaf Meister",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "sverd-i-fjell",
@@ -430,13 +521,18 @@ DMH.ziel({
    "region": "Stavanger & Ryfylke",
    "text": "Drei zehn Meter hohe Bronzeschwerter am Hafrsfjord erinnern an die Schlacht, die Norwegen um 872 einte.",
    "prio": 3,
-   "std": 0.3
+   "std": 0.3,
+   "bild": [
+    "Sverd_i_fjell_-_panoramio_(1).jpg",
+    "TomasEE",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "manafossen",
    "name": "Månafossen",
-   "lat": 58.879,
-   "lng": 6.433,
+   "lat": 58.85784,
+   "lng": 6.38473,
    "kat": "wasserfall",
    "region": "Stavanger & Ryfylke",
    "text": "92 Meter hoher Wasserfall in einer Felsschlucht. Kurzer, steiler Pfad mit Ketten zum Aussichtspunkt.",
@@ -457,8 +553,8 @@ DMH.ziel({
   {
    "id": "svandalsfossen",
    "name": "Svandalsfossen",
-   "lat": 59.6311,
-   "lng": 6.4247,
+   "lat": 59.62505,
+   "lng": 6.29068,
    "kat": "wasserfall",
    "region": "Stavanger & Ryfylke",
    "text": "Wasserfall direkt an der Landschaftsroute Ryfylke. Eine Holztreppe mit über 500 Stufen führt an ihm entlang nach oben.",
@@ -474,13 +570,18 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Svandalsfossen_Sauda.jpg",
+    "Peter Fiskerstrand",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "allmannajuvet",
    "name": "Allmannajuvet",
-   "lat": 59.6487,
-   "lng": 6.3536,
+   "lat": 59.65261,
+   "lng": 6.46858,
    "kat": "kultur",
    "region": "Stavanger & Ryfylke",
    "text": "Alte Zinkmine in einer Schlucht mit Museumsbauten von Peter Zumthor. Architektur und Industriegeschichte in einem.",
@@ -495,7 +596,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Zinkminenmuseum_Sauda_–_Allmannajuvet.jpg",
+    "Knut Rage",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "bryggen",
@@ -506,7 +612,12 @@ DMH.ziel({
    "region": "Hardanger & Bergen",
    "text": "Hanseatische Holzhäuser am Hafen von Bergen, UNESCO-Welterbe. In den engen Gängen dahinter liegen Werkstätten und Läden.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Fassaden_in_Bryggen,_Bergen_N.jpg",
+    "JoachimKohler-HB",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "floyen",
@@ -518,7 +629,12 @@ DMH.ziel({
    "text": "Hausberg von Bergen mit Standseilbahn. Oben Seen, Wanderwege und Blick über Stadt und Hafen.",
    "tipp": "Hinauf mit der Bahn, hinunter zu Fuß in 40 Minuten.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Vista_de_Bergen_desde_la_montaña_Fløyen,_Noruega,_2019-09-08,_DD_27-31_PAN.jpg",
+    "Diego Delso",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "ulriken",
@@ -529,13 +645,18 @@ DMH.ziel({
    "region": "Hardanger & Bergen",
    "text": "Höchster der sieben Stadtberge. Mit der Seilbahn hinauf, die Gratwanderung nach Fløyen dauert rund fünf Stunden.",
    "prio": 3,
-   "std": 3
+   "std": 3,
+   "bild": [
+    "Ulriken_Bergen.jpg",
+    "SureshHARDIYA",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "steinsdalsfossen",
    "name": "Steinsdalsfossen",
-   "lat": 60.3733,
-   "lng": 6.1143,
+   "lat": 60.37079,
+   "lng": 6.10288,
    "kat": "wasserfall",
    "region": "Hardanger & Bergen",
    "text": "Wasserfall bei Norheimsund, hinter dem ein Weg trocken durchführt.",
@@ -551,13 +672,18 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "\"Der_Steinsdalsfossen_gilt_als_einer_der_meistbesuchten_Wasserfälle_Norwegens\"_06.jpg",
+    "Holger Uwe Schmitt",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "voringsfossen",
    "name": "Vøringsfossen",
-   "lat": 60.4249,
-   "lng": 7.2512,
+   "lat": 60.42705,
+   "lng": 7.25088,
    "kat": "wasserfall",
    "region": "Hardanger & Bergen",
    "text": "182 Meter tiefer Fall in die Måbødalen-Schlucht. Eine Brücke mit Treppen führt über die Schlucht.",
@@ -574,13 +700,18 @@ DMH.ziel({
      10
     ],
     "text": "Am meisten Wasser im Juni"
-   }
+   },
+   "bild": [
+    "Måbødalen,_2011_August.jpg",
+    "Ximonic, Simo Räsänen",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "kjeasen",
    "name": "Kjeåsen",
-   "lat": 60.493,
-   "lng": 7.082,
+   "lat": 60.50434,
+   "lng": 7.13038,
    "kat": "berg",
    "region": "Hardanger & Bergen",
    "text": "Bergbauernhof 600 Meter über dem Eidfjord. Die Zufahrt führt durch einen Tunnel mit Wechselverkehr.",
@@ -595,13 +726,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Kjeåsen.jpg",
+    "Sondrekv",
+    "Public domain"
+   ]
   },
   {
    "id": "trolltunga",
    "name": "Trolltunga",
-   "lat": 60.1242,
-   "lng": 6.74,
+   "lat": 60.13296,
+   "lng": 6.754,
    "kat": "berg",
    "region": "Hardanger & Bergen",
    "text": "Felszunge 700 Meter über dem Ringedalsvatnet. Lange Tour mit 28 km hin und zurück, ein ganzer Tag.",
@@ -616,7 +752,12 @@ DMH.ziel({
      9
     ],
     "text": "Ohne Führer Mitte Juni bis September"
-   }
+   },
+   "bild": [
+    "View_of_trolltunga.jpg",
+    "TerjeN",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "latefossen",
@@ -637,13 +778,18 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Låtefossen_2024.jpg",
+    "Wolfgang Hägele",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "langfossen",
    "name": "Langfossen",
-   "lat": 59.8558,
-   "lng": 6.3434,
+   "lat": 59.84409,
+   "lng": 6.33989,
    "kat": "wasserfall",
    "region": "Hardanger & Bergen",
    "text": "612 Meter langer Fall über eine Felswand bis an die E134. Rastplatz direkt am Fuß.",
@@ -658,13 +804,18 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Åkrafjorden_Langfossen_(cropped).jpg",
+    "Randi Hausken",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "buarbreen",
    "name": "Buarbreen",
-   "lat": 60.042,
-   "lng": 6.463,
+   "lat": 60.04456,
+   "lng": 6.47734,
    "kat": "gletscher",
    "region": "Hardanger & Bergen",
    "text": "Gletscherzunge der Folgefonna bei Odda. Wanderung durchs Tal mit Seilen an den Felsen, aufs Eis nur geführt.",
@@ -678,13 +829,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Buerbreen.JPG",
+    "Svein Harkestad",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "bondhusbreen",
    "name": "Bondhusvatnet",
-   "lat": 60.035,
-   "lng": 6.32,
+   "lat": 60.08689,
+   "lng": 6.28667,
    "kat": "gletscher",
    "region": "Hardanger & Bergen",
    "text": "Türkiser Bergsee mit Gletscherzunge dahinter. Bequemer Weg auf einem alten Eistransportweg.",
@@ -699,13 +855,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Bondhusvatnet_-_Kvinnherad,_Norway_2021-07-27_(09).jpg",
+    "Ryan Hodnett",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "hardanger-bluete",
    "name": "Obstgärten Lofthus",
-   "lat": 60.3269,
-   "lng": 6.6578,
+   "lat": 60.32576,
+   "lng": 6.65908,
    "kat": "kultur",
    "region": "Hardanger & Bergen",
    "text": "Obsthöfe entlang des Sørfjords, im Mai blühen hunderttausende Apfel- und Kirschbäume. Im Sommer Hofläden mit Most und Kirschen.",
@@ -718,13 +879,18 @@ DMH.ziel({
      6
     ],
     "text": "Obstblüte meist Mitte bis Ende Mai"
-   }
+   },
+   "bild": [
+    "Fruit_blossom_above_Sørfjorden_in_Hardanger,_Norway,_2024,_tunliweb.jpg",
+    "Svein Magne Tunli",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "tvindefossen",
    "name": "Tvindefossen",
-   "lat": 60.7194,
-   "lng": 6.4817,
+   "lat": 60.7261,
+   "lng": 6.48578,
    "kat": "wasserfall",
    "region": "Hardanger & Bergen",
    "text": "Breiter Fall über Felsstufen direkt an der E16 bei Voss, mit Rastplatz und Campingplatz.",
@@ -739,7 +905,12 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Tvindefossen.jpg",
+    "Alfred Diem",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "naeroyfjord",
@@ -750,7 +921,12 @@ DMH.ziel({
    "region": "Sognefjord & Jostedal",
    "text": "Schmalster Arm des Sognefjords, UNESCO-Welterbe. Am schönsten vom Wasser aus, mit Fähre oder Kajak ab Gudvangen.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Nærøyfjord-Norway-April-2011.jpg",
+    "Acediscovery",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "undredal",
@@ -774,7 +950,12 @@ DMH.ziel({
    "text": "Eine der steilsten Normalspurbahnen der Welt, von Flåm hinauf nach Myrdal. Unterwegs Halt am Kjosfossen.",
    "tipp": "Im Sommer Plätze vorab buchen, links sitzen für die besten Ausblicke bergauf.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    ".00_1230_Flåmsbana_und_Bahnhof_von_Flåm,_Norwegen.jpg",
+    "W. Bulach",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "stegastein",
@@ -785,7 +966,12 @@ DMH.ziel({
    "region": "Sognefjord & Jostedal",
    "text": "Aussichtsplattform, die 650 Meter über dem Aurlandsfjord ins Leere ragt.",
    "prio": 1,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Stegastein_viewpoint_-_panoramio_(1).jpg",
+    "TomasEE",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "snovegen",
@@ -806,7 +992,12 @@ DMH.ziel({
      10
     ],
     "text": "Meist Juni bis Oktober geöffnet"
-   }
+   },
+   "bild": [
+    "00_1185_Auerlandsvegen_(Snøveg).jpg",
+    "W. Bulach",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "borgund",
@@ -817,7 +1008,12 @@ DMH.ziel({
    "region": "Sognefjord & Jostedal",
    "text": "Die am besten erhaltene Stabkirche Norwegens, um 1180 gebaut, mit Drachenköpfen am Dach.",
    "prio": 1,
-   "std": 0.75
+   "std": 0.75,
+   "bild": [
+    "00_5847_Stabkirche_Borgund_-_Lærdal.jpg",
+    "W. Bulach",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "urnes",
@@ -838,7 +1034,12 @@ DMH.ziel({
      9
     ],
     "text": "Innen Mai bis September"
-   }
+   },
+   "bild": [
+    "Urnes_Stave_Church_from_north.jpg",
+    "Bjørn Erik Pedersen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "feigumfoss",
@@ -864,8 +1065,8 @@ DMH.ziel({
   {
    "id": "vettisfossen",
    "name": "Vettisfossen",
-   "lat": 61.3726,
-   "lng": 7.9213,
+   "lat": 61.37983,
+   "lng": 7.946,
    "kat": "wasserfall",
    "region": "Sognefjord & Jostedal",
    "text": "Höchster freier Fall Norwegens (275 m) im Utladalen. Wanderung ab Hjelle über den Hof Vetti.",
@@ -879,13 +1080,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Vettisfossen_02.jpg",
+    "Andreas Pujol",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "nigardsbreen",
    "name": "Nigardsbreen",
-   "lat": 61.69,
-   "lng": 7.2,
+   "lat": 61.68809,
+   "lng": 7.19445,
    "kat": "gletscher",
    "region": "Sognefjord & Jostedal",
    "text": "Gletscherzunge des Jostedalsbreen. Kurzes Boot über den See, dann zu Fuß bis kurz vor das Eis.",
@@ -900,13 +1106,18 @@ DMH.ziel({
      9
     ],
     "text": "Boot und Touren Juni bis September"
-   }
+   },
+   "bild": [
+    "Nigardsbreen_lodowiec.jpg",
+    "Szczepcia20",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "fjaerland",
    "name": "Fjærland",
-   "lat": 61.407,
-   "lng": 6.7614,
+   "lat": 61.40427,
+   "lng": 6.7401,
    "kat": "kultur",
    "region": "Sognefjord & Jostedal",
    "text": "Bücherdorf am Fjord: Antiquariate in alten Ställen, Fährhäusern und Scheunen.",
@@ -922,24 +1133,34 @@ DMH.ziel({
      9
     ],
     "text": "Läden Mai bis September"
-   }
+   },
+   "bild": [
+    "\"Hier_trifft_der_mächtige_Sognefjord_auf_denJostedalsbreen\"._07.jpg",
+    "Holger Uwe Schmitt",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "boyabreen",
    "name": "Bøyabreen",
-   "lat": 61.4847,
-   "lng": 6.73,
+   "lat": 61.48349,
+   "lng": 6.75167,
    "kat": "gletscher",
    "region": "Sognefjord & Jostedal",
    "text": "Gletscherarm, der fast bis an die Straße reicht. Vom Café am Parkplatz in wenigen Minuten am See.",
    "prio": 2,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Bøyabreen_2.jpg",
+    "Eaglestein",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "briksdalsbreen",
    "name": "Briksdalsbreen",
-   "lat": 61.663,
-   "lng": 6.814,
+   "lat": 61.66405,
+   "lng": 6.89153,
    "kat": "gletscher",
    "region": "Sognefjord & Jostedal",
    "text": "Bekannter Gletscherarm im Oldedalen. Rund 3 km Weg vorbei an Wasserfällen bis zum Gletschersee.",
@@ -953,13 +1174,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Briksdalsbreen_in_Briksdalen,_Sogn_og_Fjordane,_Norway,_2013_June_-_2.jpg",
+    "Ximonic (Simo Räsänen)",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "kjenndalsbreen",
    "name": "Kjenndalsbreen",
-   "lat": 61.7178,
-   "lng": 6.9714,
+   "lat": 61.74404,
+   "lng": 7.03492,
    "kat": "gletscher",
    "region": "Sognefjord & Jostedal",
    "text": "Ruhiger Gletscherarm am Ende des Lodalen hinter dem Lovatnet. Schmale Mautstraße.",
@@ -973,13 +1199,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Kjenndalsbreen_Norwegen.JPG",
+    "Hesse1309",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "loen-skylift",
    "name": "Loen Skylift",
-   "lat": 61.8721,
-   "lng": 6.8466,
+   "lat": 61.87507,
+   "lng": 6.83942,
    "kat": "berg",
    "region": "Sognefjord & Jostedal",
    "text": "Seilbahn auf den Hoven, 1.011 m über dem Nordfjord. Oben Restaurant und Klettersteig.",
@@ -994,19 +1225,29 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "LoenSky117BG23.jpg",
+    "Bingar1234",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "kannesteinen",
    "name": "Kannesteinen",
-   "lat": 61.9786,
-   "lng": 5.0844,
+   "lat": 61.97016,
+   "lng": 5.06794,
    "kat": "fjord",
    "region": "Sognefjord & Jostedal",
    "text": "Vom Meer ausgewaschener Felsen in Form eines Löffels an der Küste bei Måløy.",
    "geheim": true,
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Kannesteinen_01.jpg",
+    "C. Hill",
+    "CC BY 2.5"
+   ]
   },
   {
    "id": "geirangerfjord-faehre",
@@ -1029,13 +1270,18 @@ DMH.ziel({
      10
     ],
     "text": "Fähre April bis Oktober"
-   }
+   },
+   "bild": [
+    "Geirangerfjord_Wasserfaelle_I.jpg",
+    "Hofi0006",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "ornesvingen",
    "name": "Ørnesvingen",
-   "lat": 62.1146,
-   "lng": 7.1543,
+   "lat": 62.12625,
+   "lng": 7.16674,
    "kat": "strasse",
    "region": "Geiranger & Ålesund",
    "text": "Aussichtspunkt in der letzten Kehre des Adlerwegs hoch über Geiranger.",
@@ -1050,13 +1296,18 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Geirangerfjord_from_Ørnesvingen,_2013_June.jpg",
+    "Ximonic (Simo Räsänen)",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "flydalsjuvet",
    "name": "Flydalsjuvet",
-   "lat": 62.0932,
-   "lng": 7.2048,
+   "lat": 62.08993,
+   "lng": 7.22286,
    "kat": "fjord",
    "region": "Geiranger & Ålesund",
    "text": "Klassischer Fotopunkt über Geiranger mit Blick auf den ganzen Fjord.",
@@ -1071,13 +1322,18 @@ DMH.ziel({
      9,
      10
     ]
-   }
+   },
+   "bild": [
+    "Fiordo_de_Geiranger_desde_Flydalsjuvet,_Noruega,_2019-09-07,_DD_59.jpg",
+    "Diego Delso",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "dalsnibba",
    "name": "Dalsnibba",
-   "lat": 62.0469,
-   "lng": 7.2795,
+   "lat": 62.04785,
+   "lng": 7.27131,
    "kat": "berg",
    "region": "Geiranger & Ålesund",
    "text": "1.476 m hoher Aussichtsberg mit Mautstraße bis zum Gipfel. Bei klarer Sicht bis hinunter zum Fjord.",
@@ -1091,13 +1347,18 @@ DMH.ziel({
      9
     ],
     "text": "Straße Juni bis September"
-   }
+   },
+   "bild": [
+    "View_of_Dalsnibba_from_the_access_road,_Stranda,_2006.jpg",
+    "DimiTalen",
+    "CC0"
+   ]
   },
   {
    "id": "skagefla",
    "name": "Skageflå",
-   "lat": 62.1163,
-   "lng": 7.1056,
+   "lat": 62.11049,
+   "lng": 7.12108,
    "kat": "berg",
    "region": "Geiranger & Ålesund",
    "text": "Verlassener Bergbauernhof auf einem Felsabsatz über dem Geirangerfjord, gegenüber den Sieben Schwestern.",
@@ -1112,13 +1373,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Skageflå_Farm_on_the_Cliff_-_2013.08.jpg",
+    "rheins",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "oye",
    "name": "Øye am Norangsfjord",
-   "lat": 62.189,
-   "lng": 6.665,
+   "lat": 62.19159,
+   "lng": 6.66191,
    "kat": "fjord",
    "region": "Geiranger & Ålesund",
    "text": "Weiler am Ende des Hjørundfjords, erreichbar durch das wilde Norangsdalen.",
@@ -1133,24 +1399,34 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Øie,_Norangsfjord_-_no-nb_digifoto_20160226_00032_NB_MIT_FNR_06348.jpg",
+    "unbekannt",
+    "Public domain"
+   ]
   },
   {
    "id": "aksla",
    "name": "Aksla (Ålesund)",
-   "lat": 62.4725,
-   "lng": 6.1592,
+   "lat": 62.47416,
+   "lng": 6.16423,
    "kat": "kultur",
    "region": "Geiranger & Ålesund",
    "text": "418 Stufen führen hinauf zum Aussichtspunkt über die Jugendstilstadt Ålesund und die Inseln.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Vista_de_Ålesund_desde_Aksla,_Noruega,_2019-09-01,_DD_16.jpg",
+    "Diego Delso",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "runde",
    "name": "Vogelinsel Runde",
-   "lat": 62.4045,
-   "lng": 5.626,
+   "lat": 62.39844,
+   "lng": 5.63105,
    "kat": "tiere",
    "region": "Geiranger & Ålesund",
    "text": "Brutfelsen mit Papageitauchern, Basstölpeln und Krähenscharben. Wanderweg hinauf zu den Klippen.",
@@ -1166,13 +1442,18 @@ DMH.ziel({
      8
     ],
     "text": "Papageitaucher Mitte April bis Mitte August"
-   }
+   },
+   "bild": [
+    "Papegaaiduiker_-_Atlantic_puffin_-_Fratercula_arctica.jpg",
+    "Bouke ten Cate",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "trollstigen",
    "name": "Trollstigen",
-   "lat": 62.4547,
-   "lng": 7.6658,
+   "lat": 62.45467,
+   "lng": 7.6669,
    "kat": "strasse",
    "region": "Romsdal & Atlantikstraße",
    "text": "Serpentinenstraße mit elf Kehren und Aussichtsplattform am Pass.",
@@ -1187,13 +1468,18 @@ DMH.ziel({
      10
     ],
     "text": "Meist Ende Mai bis Oktober geöffnet"
-   }
+   },
+   "bild": [
+    ".00_7891_Trollstigen_-_Norway.jpg",
+    "W. Bulach",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "rampestreken",
    "name": "Rampestreken",
-   "lat": 62.5612,
-   "lng": 7.6995,
+   "lat": 62.56075,
+   "lng": 7.71242,
    "kat": "berg",
    "region": "Romsdal & Atlantikstraße",
    "text": "Aussichtsplattform am Nesaksla über Åndalsnes. Steiler Weg mit Steinstufen, rund 1,5 Stunden hinauf.",
@@ -1227,13 +1513,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Rauma,_Norway_-_panoramio_(58)_(cropped).jpg",
+    "-Any-",
+    "CC BY 3.0"
+   ]
   },
   {
    "id": "mardalsfossen",
    "name": "Mardalsfossen",
-   "lat": 62.4975,
-   "lng": 8.09,
+   "lat": 62.47149,
+   "lng": 8.11992,
    "kat": "wasserfall",
    "region": "Romsdal & Atlantikstraße",
    "text": "Einer der höchsten Wasserfälle Europas. Wegen Wasserkraft führt er nur vom 20. Juni bis 20. August Wasser.",
@@ -1247,7 +1538,12 @@ DMH.ziel({
      8
     ],
     "text": "Nur 20. Juni bis 20. August"
-   }
+   },
+   "bild": [
+    "Mardalsfossen_01.jpg",
+    "unbekannt",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "atlanterhavsveien",
@@ -1258,13 +1554,18 @@ DMH.ziel({
    "region": "Romsdal & Atlantikstraße",
    "text": "Acht Brücken springen von Schäre zu Schäre über das offene Meer. Bei Sturm schlagen Wellen über die Fahrbahn.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Atlanterhavsveien,_Storseisundet_bru.jpg",
+    "BIL",
+    "Public domain"
+   ]
   },
   {
    "id": "trollkirka",
    "name": "Trollkirka",
-   "lat": 62.9175,
-   "lng": 7.2486,
+   "lat": 62.88901,
+   "lng": 7.26787,
    "kat": "berg",
    "region": "Romsdal & Atlantikstraße",
    "text": "Marmorhöhlen mit unterirdischem Wasserfall. Steiler Waldweg, Stirnlampe nötig.",
@@ -1278,7 +1579,12 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "1985_Fræna_Trollkyrkja_01.JPG",
+    "Frode Inge Helland",
+    "CC BY 2.5"
+   ]
   },
   {
    "id": "sognefjellsvegen",
@@ -1299,13 +1605,18 @@ DMH.ziel({
      10
     ],
     "text": "Meist Mai/Juni bis Oktober"
-   }
+   },
+   "bild": [
+    "Sognefjell_2004_1.jpg",
+    "Aconcagua",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "besseggen",
    "name": "Besseggen",
-   "lat": 61.498,
-   "lng": 8.743,
+   "lat": 61.50415,
+   "lng": 8.73156,
    "kat": "berg",
    "region": "Jotunheimen & Fjell",
    "text": "Berühmte Gratwanderung zwischen Gjende und Bessvatnet. Mit dem Boot ab Gjendesheim nach Memurubu, dann zurück über den Grat.",
@@ -1319,7 +1630,12 @@ DMH.ziel({
      9
     ],
     "text": "Boot ab Mitte Juni"
-   }
+   },
+   "bild": [
+    "Besseggen_ridge3.jpg",
+    "Silverkey (Mickaël Delcey)",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "galdhopiggen",
@@ -1337,24 +1653,34 @@ DMH.ziel({
      8
     ],
     "text": "Juli und August"
-   }
+   },
+   "bild": [
+    "View_from_Galdhøpiggen_to_east.jpg",
+    "Pudelek (Marcin Szala)",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lom",
    "name": "Stabkirche Lom",
-   "lat": 61.838,
-   "lng": 8.5665,
+   "lat": 61.8398,
+   "lng": 8.56605,
    "kat": "kultur",
    "region": "Jotunheimen & Fjell",
    "text": "Große Stabkirche am Ortseingang von Lom, mitten im Fjellgebiet.",
    "prio": 2,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Lom_stavkyrkje_in_Lom,_Innlandet,_Norway,_2025_June.jpg",
+    "Ximonic (Simo Räsänen)",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "valdresflye",
    "name": "Valdresflye",
-   "lat": 61.38,
-   "lng": 9.03,
+   "lat": 61.38866,
+   "lng": 8.81062,
    "kat": "strasse",
    "region": "Jotunheimen & Fjell",
    "text": "Landschaftsroute über die Hochebene mit Blick auf die Jotunheimen-Gipfel.",
@@ -1372,13 +1698,18 @@ DMH.ziel({
      11
     ],
     "text": "Meist Mai bis November"
-   }
+   },
+   "bild": [
+    "Juni_2025_Valdresflye_20.jpg",
+    "Øyvind Holmstad",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "rondane",
    "name": "Rondvassbu (Rondane)",
-   "lat": 61.886,
-   "lng": 9.793,
+   "lat": 61.87875,
+   "lng": 9.79634,
    "kat": "berg",
    "region": "Jotunheimen & Fjell",
    "text": "Ältester Nationalpark Norwegens mit runden Gipfeln über 2.000 m. Ab Spranget zu Fuß oder mit dem Rad zur Hütte am See.",
@@ -1392,13 +1723,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Rondvassbu.jpg",
+    "Ottestad",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "dovrefjell",
    "name": "Moschusochsen Dovrefjell",
-   "lat": 62.295,
-   "lng": 9.59,
+   "lat": 62.30298,
+   "lng": 9.60577,
    "kat": "tiere",
    "region": "Jotunheimen & Fjell",
    "text": "Rund 300 Moschusochsen leben frei im Dovrefjell. Geführte Safaris ab Kongsvoll und Hjerkinn.",
@@ -1423,18 +1759,28 @@ DMH.ziel({
    "region": "Jotunheimen & Fjell",
    "text": "Bergstadt mit Holzhäusern und Schlackenhalden, UNESCO-Welterbe. Im Winter einer der kältesten Orte Norwegens.",
    "prio": 1,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Bergstaden_Røros_Røros_kirke_Bergstadens_Ziir_Hyttklokka_Trøndelag_Norway_(2022.10.01).jpg",
+    "Geir Hval (www.MacWhale.eu)",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "maihaugen",
    "name": "Maihaugen (Lillehammer)",
-   "lat": 61.108,
-   "lng": 10.475,
+   "lat": 61.11172,
+   "lng": 10.47744,
    "kat": "kultur",
    "region": "Jotunheimen & Fjell",
    "text": "Großes Freilichtmuseum mit Bauernhöfen, Stabkirche und Wohnhäusern aus mehreren Jahrhunderten.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "House_in_the_Maihaugen_Open_Air_Museum_Lillehammer_Norway.jpg",
+    "אמא של",
+    "CC0"
+   ]
   },
   {
    "id": "nidarosdom",
@@ -1445,24 +1791,34 @@ DMH.ziel({
    "region": "Trondheim & Trøndelag",
    "text": "Größte mittelalterliche Kirche Skandinaviens, Krönungskirche und Pilgerziel. Turm im Sommer begehbar.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Nidaros_Cathedral_in_Trondheim_detail_8843.jpg",
+    "Sillerkiil",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "bakklandet",
    "name": "Bakklandet",
-   "lat": 63.429,
-   "lng": 10.402,
+   "lat": 63.42802,
+   "lng": 10.40286,
    "kat": "kultur",
    "region": "Trondheim & Trøndelag",
    "text": "Altes Viertel mit bunten Holzhäusern an der Nidelva, erreichbar über die Gamle Bybro.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Bakklandet_in_Trondheim_3.jpg",
+    "HuBar",
+    "CC BY-SA 2.5"
+   ]
   },
   {
    "id": "munkholmen",
    "name": "Munkholmen",
-   "lat": 63.451,
-   "lng": 10.383,
+   "lat": 63.45231,
+   "lng": 10.38378,
    "kat": "kultur",
    "region": "Trondheim & Trøndelag",
    "text": "Inselfestung vor Trondheim, früher Kloster und Gefängnis. Im Sommer Boot ab Ravnkloa, Badestellen.",
@@ -1478,13 +1834,18 @@ DMH.ziel({
      9
     ],
     "text": "Boot Mai bis September"
-   }
+   },
+   "bild": [
+    "Islote_Munkholmen,_Trondheim,_Noruega,_2019-09-06,_DD_13.jpg",
+    "Diego Delso",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "gyldne-omvei",
    "name": "Den Gyldne Omvei",
-   "lat": 63.87,
-   "lng": 11.28,
+   "lat": 63.87159,
+   "lng": 11.29642,
    "kat": "kultur",
    "region": "Trondheim & Trøndelag",
    "text": "Rundweg auf der Halbinsel Inderøy mit Hofläden, Brauerei, Käserei und Kunst.",
@@ -1498,13 +1859,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Inderøy-Sund-Straumen.jpg",
+    "Mahlum",
+    "Public domain"
+   ]
   },
   {
    "id": "torghatten",
    "name": "Torghatten",
-   "lat": 65.3984,
-   "lng": 12.0985,
+   "lat": 65.39834,
+   "lng": 12.09115,
    "kat": "berg",
    "region": "Helgeland & Bodø",
    "text": "Berg mit einem 160 Meter langen Loch, durch das man hindurchgehen kann. Kurzer, steiler Aufstieg.",
@@ -1523,8 +1889,8 @@ DMH.ziel({
   {
    "id": "vega",
    "name": "Vega-Archipel",
-   "lat": 65.67,
-   "lng": 11.93,
+   "lat": 65.67693,
+   "lng": 11.96186,
    "kat": "fjord",
    "region": "Helgeland & Bodø",
    "text": "UNESCO-Welterbe wegen der Eiderenten-Tradition. Flache Inseln, Fahrradwege und Ruhe.",
@@ -1537,13 +1903,18 @@ DMH.ziel({
      7,
      8
     ]
-   }
+   },
+   "bild": [
+    "Muddværet-Vega.JPG",
+    "ZorroIII",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lovund",
    "name": "Lovund",
-   "lat": 66.3676,
-   "lng": 12.3554,
+   "lat": 66.36899,
+   "lng": 12.36435,
    "kat": "tiere",
    "region": "Helgeland & Bodø",
    "text": "Kleine Insel mit einer der größten Papageitaucherkolonien Helgelands. Die Vögel kehren jedes Jahr am 14. April zurück.",
@@ -1558,7 +1929,12 @@ DMH.ziel({
      8
     ],
     "text": "Papageitaucher Mitte April bis Mitte August"
-   }
+   },
+   "bild": [
+    "Lovund1.jpg",
+    "Sondrekv",
+    "Public domain"
+   ]
   },
   {
    "id": "polarkreiszentrum",
@@ -1579,13 +1955,18 @@ DMH.ziel({
      9
     ],
     "text": "Zentrum Mai bis September, Steinmännchen ganzjährig"
-   }
+   },
+   "bild": [
+    "Rana_Arctic_Circle_Centre_lub_2025-07-25_img01.jpg",
+    "Lukas Beck",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "svartisen",
    "name": "Svartisen (Engabreen)",
-   "lat": 66.69,
-   "lng": 13.79,
+   "lat": 66.68239,
+   "lng": 13.7708,
    "kat": "gletscher",
    "region": "Helgeland & Bodø",
    "text": "Gletscherarm, der fast bis zum Meer reicht. Mit der Fähre über den Holandsfjord, dann Rad oder Fußweg.",
@@ -1598,25 +1979,35 @@ DMH.ziel({
      8
     ],
     "text": "Boot Juni bis August"
-   }
+   },
+   "bild": [
+    "Svartisen02.jpeg",
+    "Vberger",
+    "Public domain"
+   ]
   },
   {
    "id": "saltstraumen",
    "name": "Saltstraumen",
-   "lat": 67.2337,
-   "lng": 14.6225,
+   "lat": 67.23214,
+   "lng": 14.61005,
    "kat": "fjord",
    "region": "Helgeland & Bodø",
    "text": "Stärkster Gezeitenstrom der Welt: Bis zu 400 Millionen Kubikmeter Wasser drücken alle sechs Stunden durch die Enge.",
    "tipp": "Gezeitentabelle prüfen, kurz vor dem Kentern ist der Strudel am stärksten.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Saltstraumen_20170722_133203_(cropped).jpg",
+    "Sergei Gussev",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "kjerringoy",
    "name": "Kjerringøy",
-   "lat": 67.5163,
-   "lng": 14.7628,
+   "lat": 67.52078,
+   "lng": 14.76455,
    "kat": "kultur",
    "region": "Helgeland & Bodø",
    "text": "Alter Handelsplatz mit Holzhäusern und weißen Stränden, Kulisse vieler Hamsun-Verfilmungen.",
@@ -1629,7 +2020,12 @@ DMH.ziel({
      7,
      8
     ]
-   }
+   },
+   "bild": [
+    "Kjerringøy_Handelssted.jpg",
+    "Øyvind Nohr Søderbom",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "reine",
@@ -1640,13 +2036,18 @@ DMH.ziel({
    "region": "Lofoten & Vesterålen",
    "text": "Rote Fischerhütten unter steilen Bergen, eines der bekanntesten Motive Norwegens.",
    "prio": 1,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Reine_i_Lofoten_LC0148.jpg",
+    "Jörg Hempel",
+    "CC BY-SA 2.0 de"
+   ]
   },
   {
    "id": "reinebringen",
    "name": "Reinebringen",
-   "lat": 67.9358,
-   "lng": 13.072,
+   "lat": 67.92784,
+   "lng": 13.0714,
    "kat": "berg",
    "region": "Lofoten & Vesterålen",
    "text": "Über 1.900 Steinstufen auf 448 m. Oben der berühmte Blick über Reine und den Reinefjord.",
@@ -1665,24 +2066,34 @@ DMH.ziel({
   {
    "id": "hamnoy",
    "name": "Hamnøy",
-   "lat": 67.9465,
-   "lng": 13.1355,
+   "lat": 67.94639,
+   "lng": 13.13762,
    "kat": "fjord",
    "region": "Lofoten & Vesterålen",
    "text": "Fischerdorf mit Rorbuer auf Holzpfählen. Von der Brücke aus das klassische Foto.",
    "prio": 2,
-   "std": 0.3
+   "std": 0.3,
+   "bild": [
+    "Hamnøy_LC0164.jpg",
+    "Jörg Hempel",
+    "CC BY-SA 2.0 de"
+   ]
   },
   {
    "id": "a-lofoten",
    "name": "Å i Lofoten",
-   "lat": 67.8791,
-   "lng": 12.9792,
+   "lat": 67.87962,
+   "lng": 12.98404,
    "kat": "kultur",
    "region": "Lofoten & Vesterålen",
    "text": "Ende der E10 mit Stockfischmuseum, Bäckerei und Blick auf den Moskenstraumen.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Å_i_Lofoten_III_(perspective_corrected).jpg",
+    "Jules Henze",
+    "CC BY 2.0"
+   ]
   },
   {
    "id": "nusfjord",
@@ -1693,13 +2104,18 @@ DMH.ziel({
    "region": "Lofoten & Vesterålen",
    "text": "Eines der besterhaltenen Fischerdörfer Norwegens in einer engen Felsbucht.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Nusfjord.jpg",
+    "unbekannt",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "kvalvika",
    "name": "Kvalvika",
-   "lat": 68.0765,
-   "lng": 13.042,
+   "lat": 68.07997,
+   "lng": 13.08043,
    "kat": "fjord",
    "region": "Lofoten & Vesterålen",
    "text": "Abgelegener Strand zwischen steilen Bergen, nur zu Fuß über einen Pass erreichbar.",
@@ -1713,64 +2129,94 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Kvalvika_-_view.jpg",
+    "Raf24",
+    "CC BY 4.0"
+   ]
   },
   {
    "id": "ramberg",
    "name": "Rambergstranda",
-   "lat": 68.088,
-   "lng": 13.228,
+   "lat": 68.08991,
+   "lng": 13.22989,
    "kat": "fjord",
    "region": "Lofoten & Vesterålen",
    "text": "Weißer Sandstrand mit karibischem Wasser direkt an der E10.",
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Ramberg_beach_Lofoten_2016_09.jpg",
+    "FredN",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "haukland",
    "name": "Haukland Strand",
-   "lat": 68.1972,
-   "lng": 13.5276,
+   "lat": 68.19799,
+   "lng": 13.52919,
    "kat": "fjord",
    "region": "Lofoten & Vesterålen",
    "text": "Heller Sandstrand mit türkisem Wasser. Der Rundweg um den Mannen beginnt hier.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Haukland_Beach_view.jpg",
+    "Michele Agostini",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "uttakleiv",
    "name": "Uttakleiv",
-   "lat": 68.216,
-   "lng": 13.515,
+   "lat": 68.21227,
+   "lng": 13.52081,
    "kat": "fjord",
    "region": "Lofoten & Vesterålen",
    "text": "Strand mit runden Felsen im Wasser, berühmt für Nordlicht- und Mitternachtssonnenfotos.",
    "geheim": true,
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Rocky_shore_at_Uttakleiv_Beach_(Unsplash).jpg",
+    "Cem Sagisman",
+    "CC0"
+   ]
   },
   {
    "id": "unstad",
    "name": "Unstad",
-   "lat": 68.2681,
-   "lng": 13.5745,
+   "lat": 68.26735,
+   "lng": 13.58749,
    "kat": "fjord",
    "region": "Lofoten & Vesterålen",
    "text": "Surfstrand am Ende einer schmalen Straße, eingerahmt von Bergen. Ganzjährig Surfer, auch im Schnee.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Unstad-10-Strand-2019-gje.jpg",
+    "Gerd Eichmann",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "lofotr",
    "name": "Lofotr Wikingermuseum",
-   "lat": 68.2462,
-   "lng": 13.7805,
+   "lat": 68.24398,
+   "lng": 13.75653,
    "kat": "kultur",
    "region": "Lofoten & Vesterålen",
    "text": "Rekonstruiertes 83 Meter langes Häuptlingshaus auf einem Hügel bei Borg.",
    "prio": 2,
-   "std": 2
+   "std": 2,
+   "bild": [
+    "Lofotr_viking_museum_lofoten_foto_brage_aronsen.jpg",
+    "Brage Aronsen",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "henningsvaer",
@@ -1781,7 +2227,12 @@ DMH.ziel({
    "region": "Lofoten & Vesterålen",
    "text": "Fischerdorf auf Schären mit Galerien, Cafés und dem bekannten Fußballplatz auf einem Felsen.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Henningsvaer-2.jpg",
+    "Michael Haferkamp",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "trollfjord",
@@ -1802,13 +2253,18 @@ DMH.ziel({
      9
     ],
     "text": "Bootstouren Mai bis September"
-   }
+   },
+   "bild": [
+    "Fiordo_de_Troll,_Lofoten,_Noruega,_2019-09-05,_DD_67.jpg",
+    "Diego Delso",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "bleik",
    "name": "Bleik",
-   "lat": 69.2734,
-   "lng": 15.959,
+   "lat": 69.27195,
+   "lng": 15.95601,
    "kat": "fjord",
    "region": "Lofoten & Vesterålen",
    "text": "Langer weißer Strand auf Andøya vor der Vogelinsel Bleiksøya.",
@@ -1821,46 +2277,66 @@ DMH.ziel({
      7,
      8
     ]
-   }
+   },
+   "bild": [
+    "Bleik,_Bleikstranda_og_Bleiksøya_sett_fra_Røyken.jpg",
+    "Wolfgang Hägele",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "andenes",
    "name": "Walsafari Andenes",
-   "lat": 69.322,
-   "lng": 16.13,
+   "lat": 69.32182,
+   "lng": 16.12472,
    "kat": "tiere",
    "region": "Lofoten & Vesterålen",
    "text": "Am Schelfrand vor Andøya jagen Pottwale ganzjährig. Boote ab Andenes mit hoher Sichtungsquote.",
    "prio": 2,
-   "std": 4
+   "std": 4,
+   "bild": [
+    "Andenes,_Norway_2006.jpg",
+    "unbekannt",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "bergsbotn",
    "name": "Bergsbotn",
-   "lat": 69.425,
-   "lng": 17.305,
+   "lat": 69.42296,
+   "lng": 17.50433,
    "kat": "fjord",
    "region": "Senja & Tromsø",
    "text": "Holzplattform über dem Bergsfjord an der Landschaftsroute Senja.",
    "prio": 1,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Bergsbotn_seen_from_lookout_point_at_Moltebærhagen_by_Norwegian_County_Road_862.jpg",
+    "Frankemann",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "tungeneset",
    "name": "Tungeneset",
-   "lat": 69.4783,
-   "lng": 17.3843,
+   "lat": 69.48685,
+   "lng": 17.33297,
    "kat": "fjord",
    "region": "Senja & Tromsø",
    "text": "Steg über die Felsen zu den gezackten Gipfeln der Okshornan. Abends wie im Bilderbuch.",
    "prio": 1,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Okshornan_from_Tungeneset,_2015_September_-_3.jpg",
+    "Ximonic (Simo Räsänen)",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "segla",
    "name": "Segla",
-   "lat": 69.5106,
-   "lng": 17.587,
+   "lat": 69.50737,
+   "lng": 17.59572,
    "kat": "berg",
    "region": "Senja & Tromsø",
    "text": "Senjas bekanntester Gipfel. Der Blick vom Nachbargipfel Hesten auf die Felsnadel lohnt mehr als der Gipfel selbst.",
@@ -1873,19 +2349,29 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "View_from_a_ridge_between_Segla_and_Hesten,_Senja,_Norway,_2014_August.jpg",
+    "Ximonic (Simo Räsänen)",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "husoy",
    "name": "Husøy",
-   "lat": 69.529,
-   "lng": 17.627,
+   "lat": 69.5442,
+   "lng": 17.6637,
    "kat": "kultur",
    "region": "Senja & Tromsø",
    "text": "Fischerdorf auf einer winzigen Insel, nur über einen Damm erreichbar.",
    "geheim": true,
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Husøy_during_overcast_sunset_in_Senja,_Troms_og_Finnmark,_Norway,_2022_August.jpg",
+    "Ximonic (Simo Räsänen)",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "sommaroy",
@@ -1896,13 +2382,18 @@ DMH.ziel({
    "region": "Senja & Tromsø",
    "text": "Inseln mit weißen Stränden westlich von Tromsø, im Winter guter Nordlichtort.",
    "prio": 2,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Sommarøy_kirke_og_Sommarøyveien.jpg",
+    "Harald Groven",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "ersfjordbotn",
    "name": "Ersfjordbotn",
-   "lat": 69.695,
-   "lng": 18.628,
+   "lat": 69.69441,
+   "lng": 18.62083,
    "kat": "fjord",
    "region": "Senja & Tromsø",
    "text": "Fjord mit steilen Wänden, 20 Minuten von Tromsø. Klassischer Platz für Nordlichter.",
@@ -1920,7 +2411,12 @@ DMH.ziel({
      3
     ],
     "text": "Nordlichter September bis März"
-   }
+   },
+   "bild": [
+    "Ersfjordbotn_2012.JPG",
+    "Geanixx",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "eismeerkathedrale",
@@ -1931,29 +2427,44 @@ DMH.ziel({
    "region": "Senja & Tromsø",
    "text": "Markante Dreieckskirche in Tromsø mit großem Glasmosaik.",
    "prio": 1,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "NOR-2016-Tromsø-Arctic_Cathedral_(Ishavskatedralen)_01_front.jpg",
+    "Godot13",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "fjellheisen",
    "name": "Fjellheisen",
-   "lat": 69.636,
-   "lng": 18.996,
+   "lat": 69.63852,
+   "lng": 18.99084,
    "kat": "berg",
    "region": "Senja & Tromsø",
    "text": "Seilbahn auf den Storsteinen über Tromsø, im Winter Nordlicht direkt über der Stadt.",
    "prio": 1,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Fjellheisen_starting_point.jpg",
+    "Netha Hussain",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "polaria",
    "name": "Polaria",
-   "lat": 69.6435,
-   "lng": 18.948,
+   "lat": 69.64368,
+   "lng": 18.9499,
    "kat": "tiere",
    "region": "Senja & Tromsø",
    "text": "Arktisches Aquarium mit Bartrobben und Ausstellung über die Polarregion.",
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Polaria_01.JPG",
+    "Bjoertvedt",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "lyngen",
@@ -1965,7 +2476,12 @@ DMH.ziel({
    "text": "Schroffe Gipfel bis 1.833 m direkt am Fjord. Im Frühjahr Ziel für Skitouren.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight,_2012_March.jpg",
+    "Ximonic (Simo Räsänen)",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "alta-felsbilder",
@@ -1985,24 +2501,34 @@ DMH.ziel({
      9
     ],
     "text": "Freigelände nur ohne Schnee, Museum ganzjährig"
-   }
+   },
+   "bild": [
+    "Alta_banner_Rock_carvings.jpg",
+    "Jensvins",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "nordlichtkathedrale",
    "name": "Nordlichtkathedrale Alta",
-   "lat": 69.9684,
-   "lng": 23.2717,
+   "lat": 69.96609,
+   "lng": 23.26441,
    "kat": "kultur",
    "region": "Finnmark & Nordkap",
    "text": "Spiralförmige Kirche mit Titanfassade, Wahrzeichen von Alta.",
    "prio": 3,
-   "std": 0.5
+   "std": 0.5,
+   "bild": [
+    "Nordlyskatedralen,_Alta,_Northeast_view_20150611_1.jpg",
+    "DXR",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "nordkap",
    "name": "Nordkap",
-   "lat": 71.169,
-   "lng": 25.7838,
+   "lat": 71.16995,
+   "lng": 25.78589,
    "kat": "fjord",
    "region": "Finnmark & Nordkap",
    "text": "Steilklippe 307 Meter über dem Eismeer. Von Mitte Mai bis Ende Juli geht die Sonne nicht unter.",
@@ -2017,13 +2543,18 @@ DMH.ziel({
      8
     ],
     "text": "Mitternachtssonne Mitte Mai bis Ende Juli"
-   }
+   },
+   "bild": [
+    "North_Cape_seen_from_Knivskjelvika.jpg",
+    "Frankemann",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "knivskjellodden",
    "name": "Knivskjellodden",
-   "lat": 71.1859,
-   "lng": 25.6722,
+   "lat": 71.18499,
+   "lng": 25.6765,
    "kat": "berg",
    "region": "Finnmark & Nordkap",
    "text": "Der wirklich nördlichste Punkt Europas. 9 km Wanderung über steiniges Gelände, kaum Menschen.",
@@ -2037,13 +2568,18 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "bild": [
+    "Cabo_Knivskjelodden,_Noruega,_2019-09-03,_DD_27.jpg",
+    "Diego Delso",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "gjesvaer",
    "name": "Vogelfelsen Gjesværstappan",
-   "lat": 71.1,
-   "lng": 25.37,
+   "lat": 71.0984,
+   "lng": 25.37629,
    "kat": "tiere",
    "region": "Finnmark & Nordkap",
    "text": "Bootstouren zu einer der größten Seevogelkolonien Norwegens mit Papageitauchern und Seeadlern.",
@@ -2057,30 +2593,45 @@ DMH.ziel({
      7,
      8
     ]
-   }
+   },
+   "bild": [
+    "Gjesværstappan_natural_reserve-4.jpg",
+    "Fanny Schertzer",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "karasjok",
    "name": "Sápmi Park Karasjok",
-   "lat": 69.471,
-   "lng": 25.511,
+   "lat": 69.4731,
+   "lng": 25.50709,
    "kat": "kultur",
    "region": "Finnmark & Nordkap",
    "text": "Erlebnispark zur Kultur der Samen im Hauptort der norwegischen Samen.",
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "bild": [
+    "Kaarasjoki.jpg",
+    "Miikael Hellman",
+    "Public domain"
+   ]
   },
   {
    "id": "steilneset",
    "name": "Steilneset Vardø",
-   "lat": 70.376,
-   "lng": 31.113,
+   "lat": 70.36881,
+   "lng": 31.09331,
    "kat": "kultur",
    "region": "Finnmark & Nordkap",
    "text": "Gedenkstätte für die Opfer der Hexenprozesse, entworfen von Peter Zumthor und Louise Bourgeois.",
    "geheim": true,
    "prio": 3,
-   "std": 1
+   "std": 1,
+   "bild": [
+    "Steilneset_Memorial_in_Vardø_seen_from_above.jpg",
+    "Frankemann",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "hamningberg",
@@ -2101,7 +2652,12 @@ DMH.ziel({
      9
     ],
     "text": "Straße im Winter gesperrt"
-   }
+   },
+   "bild": [
+    "Hamningberg.jpg",
+    "Ricksulman",
+    "Public domain"
+   ]
   },
   {
    "id": "flughafen-osl",
