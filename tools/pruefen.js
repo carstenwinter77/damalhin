@@ -19,7 +19,7 @@ for (const id of ctx.window.DMH_ZIELE) {
     if (z.regionen && !z.regionen.includes(o.region)) f(`${id}/${o.id}: Region ${o.region} fehlt in regionen`);
     if (o.prio && ![1, 2, 3].includes(o.prio)) f(`${id}/${o.id}: prio muss 1, 2 oder 3 sein`);
   }
-  if (z.orte.filter(o => o.prio).length > 99) f(`${id}: mehr als 99 Planer-Orte`);
+  if (z.orte.filter(o => o.prio).length > 200) f(`${id}: mehr als 200 Planer-Orte`);
   const hs = H[id] || [];
   const hids = new Set(); for (const h of hs) { if (hids.has(h.id)) f(`${id}: doppelte Hotel-id ${h.id}`); hids.add(h.id); if (![1, 2, 3, 4].includes(h.k)) f(`${id}/${h.id}: k fehlt`); }
   console.log(`${id}: ${z.orte.length} Orte (${z.orte.filter(o => o.prio).length} im Planer, ${z.orte.filter(o => o.bild).length} mit Foto), ${hs.length} Hotels`);

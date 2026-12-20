@@ -439,7 +439,7 @@ const OSRM = "https://router.project-osrm.org";
 const MAXFAHRT = {6: 4, 8: 5.5, 10: 7};
 const strassenCache = {};
 function planerDaten(z, start) {
-  const P = z.planer, kand = z.orte.filter(o => o.prio).sort((a, b) => a.prio - b.prio).slice(0, 99);
+  const P = z.planer, kand = z.orte.filter(o => o.prio).sort((a, b) => a.prio - b.prio).slice(0, 200);
   const punkte = [start, ...kand], IX = new Map(punkte.map((p, i) => [p, i]));
   const key = `dmh-strassen-${z.id}-${start.id || start.name}-${punkte.length}`;
   let s = strassenCache[key];
@@ -452,13 +452,22 @@ function planerDaten(z, start) {
 async function strassenLaden(pd) {
   if (pd.geladen || strassenCache[pd.key + "-fehler"]) return false;
   try {
-    const r = await fetch(`${OSRM}/table/v1/driving/${pd.punkte.map(p => p.lng.toFixed(5) + "," + p.lat.toFixed(5)).join(";")}?annotations=distance,duration`);
-    const j = await r.json(); if (j.code !== "Ok") throw new Error(j.code);
-    const n = pd.punkte.length, d = [], t = [];
+    // Der öffentliche OSRM-Server rechnet höchstens 100 Punkte auf einmal: in Gruppen zu 45 abfragen.
+    const P = pd.punkte, n = P.length, G = 45, gruppen = [];
+    for (let i = 0; i < n; i += G) gruppen.push([...Array(Math.min(G, n - i)).keys()].map(k => k + i));
+    const D = [...Array(n)].map(() => Array(n).fill(null)), T = [...Array(n)].map(() => Array(n).fill(null));
+    for (const a of gruppen) for (const b of gruppen) {
+      const gleich = a === b, alle = gleich ? a : [...a, ...b];
+      const quellen = a.map((_, k) => k).join(";"), ziele = (gleich ? a.map((_, k) => k) : b.map((_, k) => k + a.length)).join(";");
+      const r = await fetch(`${OSRM}/table/v1/driving/${alle.map(i => P[i].lng.toFixed(5) + "," + P[i].lat.toFixed(5)).join(";")}?sources=${quellen}&destinations=${ziele}&annotations=distance,duration`);
+      const j = await r.json(); if (j.code !== "Ok") throw new Error(j.code);
+      a.forEach((i, x) => b.forEach((k, y) => { D[i][k] = j.distances[x][y]; T[i][k] = j.durations[x][y]; }));
+    }
+    const d = [], t = [];
     for (let i = 0; i < n; i++) { d.push([]); t.push([]); for (let k = 0; k < n; k++) {
-      const dd = [j.distances[i][k], j.distances[k][i]].filter(x => x != null), tt = [j.durations[i][k], j.durations[k][i]].filter(x => x != null);
-      d[i].push(dd.length ? Math.round(dd.reduce((a, b) => a + b) / dd.length / 100) / 10 : kmZw(pd.punkte[i], pd.punkte[k]) * 1.3);
-      t[i].push(tt.length ? Math.round(tt.reduce((a, b) => a + b) / tt.length / 60) : kmZw(pd.punkte[i], pd.punkte[k]) * 1.3 / 70 * 60);
+      const dd = [D[i][k], D[k][i]].filter(x => x != null), tt = [T[i][k], T[k][i]].filter(x => x != null);
+      d[i].push(dd.length ? Math.round(dd.reduce((a, b) => a + b) / dd.length / 100) / 10 : kmZw(P[i], P[k]) * 1.3);
+      t[i].push(tt.length ? Math.round(tt.reduce((a, b) => a + b) / tt.length / 60) : kmZw(P[i], P[k]) * 1.3 / 70 * 60);
     } }
     const s = {n, d, t}; strassenCache[pd.key] = s;
     try { localStorage.setItem(pd.key, JSON.stringify(s)); } catch (e) {}
@@ -471,7 +480,8 @@ function tageAufteilen(route, start, H, pd) {
   const neu = () => { tage.push(tag); tag = {stopps: [], std: 0, km: 0, fahrt: 0}; cap = H; };
   for (const o of route) {
     const f = pd.t(prev, o), d = pd.d(prev, o);
-    if (tag.stopps.length && (tag.std + f + o.std > cap || tag.fahrt + f > F)) neu();
+    const ganz = o.std >= 8;   // Freizeitparks u. ä.: eigener Tag
+    if (tag.stopps.length && (ganz || tag.stopps.some(x => x.std >= 8) || tag.std + f + o.std > (ganz ? 99 : cap) || tag.fahrt + f > F)) neu();
     tag.stopps.push(o); tag.std += f + o.std; tag.fahrt += f; tag.km += d; prev = o;
   }
   const f = pd.t(prev, start), d = pd.d(prev, start);
@@ -547,7 +557,7 @@ async function zielPlaner(z, st, q) {
         nacht = `<div class="nacht"><b>Übernachten bei ${esc(letzter.name)}</b>${hs.length ? hs.map(x => `<button data-h="${esc(x.h.id)}" class="k${x.h.k}"><i>${KLASSE[x.h.k]}</i> ${esc(x.h.name)} · ${hPreis(z, x.h)} · ${fmtD(x.d)}</button>`).join("") : "Kein Hotel ganz in der Nähe eingetragen, siehe Tab Hotels."}</div>`;
       }
       return `<section class="tag"><h3>Tag ${i + 1}<small>${esc(von)} → ${esc(t.zurueck ? s.name : letzter ? letzter.name : s.name)} · ca. ${fmtD(t.km)} · ${stdFmt(t.fahrt)} Fahrt</small></h3>
-       ${t.stopps.length ? "" : `<p class="hinweis">Rückreisetag.</p>`}<ol>${t.stopps.map(o => `<li><button class="wahl" data-ref="${esc(o.ref)}"><span class="thumb">${o.bild ? `<img src="${bildUrl(o.bild, 80)}" alt="" loading="lazy">` : ""}<i style="--c:${katFarbe(o)}"></i></span><span><b>${esc(o.name)}</b><span class="t">${esc(o.region)} · ca. ${stdFmt(o.std)} vor Ort${o.prio === 1 ? " · Highlight" : ""}</span></span></button></li>`).join("")}</ol>
+       ${t.stopps.length ? "" : `<p class="hinweis">Rückreisetag.</p>`}<ol>${t.stopps.map(o => `<li><button class="wahl" data-ref="${esc(o.ref)}"><span class="thumb">${o.bild ? `<img src="${bildUrl(o.bild, 80)}" alt="" loading="lazy">` : ""}<i style="--c:${katFarbe(o)}"></i></span><span><b>${esc(o.name)}</b><span class="t">${esc(o.region)} · ${o.std >= 8 ? "ganzer Tag" : "ca. " + stdFmt(o.std) + " vor Ort"}${o.prio === 1 ? " · Highlight" : ""}</span></span></button></li>`).join("")}</ol>
        ${t.zurueck ? `<p class="hinweis">Zurück nach ${esc(s.name)}.</p>` : ""}${nacht}</section>`;
     }).join("");
     karte(zoom);

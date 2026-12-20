@@ -1,4 +1,4 @@
 // Liste der Reiseziele in Da mal hin.
 // Neues Reiseziel: Ordner ziele/<id>/ mit ziel.js (und optional hotels.js) anlegen und die id hier eintragen.
 // Reihenfolge = Reihenfolge auf der Startseite. Format siehe CLAUDE.md.
-window.DMH_ZIELE = ["island"];
+window.DMH_ZIELE = ["island", "florida"];

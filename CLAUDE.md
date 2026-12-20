@@ -52,5 +52,5 @@ DMH.hotels("kanada", [
 
 - Ort-ids nie ändern: geteilte Links und gespeicherte Reisen verweisen auf `<ziel-id>:<ort-id>`.
 - Texte kurz und konkret, Deutsch, ohne Werbesprache.
-- Planer-Orte (`prio`) höchstens 99 pro Reiseziel (Grenze des OSRM-Servers).
+- Planer-Orte (`prio`) höchstens 200 pro Reiseziel (der Planer fragt OSRM in Gruppen zu 45 Punkten ab, mehr Orte = mehr Anfragen).
 - Farben, Logo und Favicon kommen aus dem Brand-Kit (`brand/`, `icons/`). Die App-Farben stehen als `--dh-*` in `brand/theme.css`.
