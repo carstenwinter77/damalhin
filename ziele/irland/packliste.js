@@ -30,7 +30,7 @@ DMH.packliste("irland", {
   {
    "g": "Ausrüstung",
    "was": "Gezeiten-App",
-   "warum": "Mehrere Strände und Höhlen sind nur bei Ebbe zugänglich."
+   "warum": "Zum Beispiel für Murder Hole Beach, wo sich der Strand mit den Gezeiten stark verändert."
   },
   {
    "g": "Ausrüstung",

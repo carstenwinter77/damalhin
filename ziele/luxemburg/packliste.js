@@ -5,17 +5,12 @@ DMH.packliste("luxemburg", {
   {
    "g": "Kleidung",
    "was": "Feste Schuhe mit gutem Profil",
-   "warum": "Die Sandsteinstufen im Müllerthal sind oft feucht und rutschig."
-  },
-  {
-   "g": "Ausrüstung",
-   "was": "Taschenlampe",
-   "warum": "Für die Felsspalten und Höhlen am Mullerthal Trail."
+   "warum": "Für die Felsenwege im Müllerthal."
   },
   {
    "g": "Ausrüstung",
    "was": "Badesachen",
-   "warum": "Für den Obersauer-Stausee und die Weiher bei Remerschen.",
+   "warum": "Für die Badeseen bei Remerschen.",
    "monate": [
     6,
     7,
@@ -26,7 +21,7 @@ DMH.packliste("luxemburg", {
   {
    "g": "Ausrüstung",
    "was": "Badesachen für die Therme",
-   "warum": "Mondorf hat das ganze Jahr geöffnet.",
+   "warum": "Für das Thermalbad in Mondorf.",
    "monate": [
     11,
     12,
@@ -52,12 +47,12 @@ DMH.packliste("luxemburg", {
   {
    "g": "Foto und Tiere",
    "was": "Stativ",
-   "warum": "Für den Schiessentümpel mit langer Belichtung und die Altstadt am Abend."
+   "warum": "Für den Schiessentümpel und die Altstadt am Abend."
   },
   {
    "g": "Foto und Tiere",
    "was": "Fernglas",
-   "warum": "Für die Beobachtungshütten im Haff Réimech."
+   "warum": "Für die Vögel im Haff Réimech."
   }
  ]
 });

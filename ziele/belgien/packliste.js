@@ -1,6 +1,6 @@
 // Packliste für belgien: Dinge, die man für diese Gegend leicht vergisst. Format siehe CLAUDE.md.
 DMH.packliste("belgien", {
- "hinweis": "Kopfsteinpflaster, wechselhaftes Wetter und Moore, die im Sommer gesperrt sein können.",
+ "hinweis": "Kopfsteinpflaster in den Städten, Moore und Wälder in den Ardennen.",
  "dinge": [
   {
    "g": "Dokumente und Geld",
@@ -20,12 +20,12 @@ DMH.packliste("belgien", {
   {
    "g": "Kleidung",
    "was": "Wasserdichte Schuhe",
-   "warum": "Im Hohen Venn stehen Wege oft unter Wasser."
+   "warum": "Für die Moorwege im Hohen Venn."
   },
   {
    "g": "Ausrüstung",
    "was": "Windschutz für den Strand",
-   "warum": "An der Küste weht fast immer Wind.",
+   "warum": "Für windige Tage an der Nordsee.",
    "monate": [
     6,
     7,
