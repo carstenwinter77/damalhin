@@ -603,7 +603,8 @@ const uhr = (d, tz) => d && !isNaN(d) ? d.toLocaleTimeString("de-DE", {timeZone:
 const datumPlus = (datum, n) => { const d = new Date(datum + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 // ================= Fotoplaner: Sonne, goldene und blaue Stunde, Mond =================
-if (window.SunCalc) { SunCalc.addTime(-4, "blauEndeMorgens", "blauAnfangAbends"); SunCalc.addTime(-8, "blauAnfangMorgens", "blauEndeAbends"); }
+let sunZeiten = false;
+const sunBereit = () => { if (!window.SunCalc) return false; if (!sunZeiten) { SunCalc.addTime(-4, "blauEndeMorgens", "blauAnfangAbends"); SunCalc.addTime(-8, "blauAnfangMorgens", "blauEndeAbends"); sunZeiten = true; } return true; };
 const RICHTUNG = ["N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
 const grad = rad => rad * 180 / Math.PI;
 const kompass = az => (grad(az) + 180 + 360) % 360;   // SunCalc: Azimut ab Süden → Grad ab Norden
@@ -677,7 +678,7 @@ function fotoplanerBlock(o) {
    <div class="gez" data-gez hidden></div>`;
 }
 async function fotoplanerZeigen(pop) {
-  const d = pop.querySelector("[data-foto]"); if (!d || !window.SunCalc) return;
+  const d = pop.querySelector("[data-foto]"); if (!d || !sunBereit()) return;
   const o = ORTREF[d.dataset.foto], tz = zone(o, o.ziel.id), datum = pop.dataset.datum || heuteIn(tz);
   const f = fotoplanerHtml(o, datum, tz);
   d.querySelector(".fpinhalt").innerHTML = `<label class="fdatum">Datum <input type="date" class="feld" data-fdatum value="${datum}"></label>${f.html}
@@ -777,7 +778,7 @@ async function wolkenLaden(punkte) {
 // Für jeden Punkt die nächsten drei Nächte bewerten: dunkle Stunden, höchster Kp, Wolken
 async function nordlichtNaechte(punkte, zielId) {
   const [kp, wolken] = await Promise.all([kpLaden(), wolkenLaden(punkte)]);
-  if (!kp || !window.SunCalc) return punkte.map(() => null);
+  if (!kp || !sunBereit()) return punkte.map(() => null);
   return punkte.map((p, i) => {
     const tz = zone(p, zielId || (p.ziel && p.ziel.id)), bedarf = kpBedarf(p), w = wolken[i], start = heuteIn(tz), naechte = [];
     for (let n = 0; n < 3; n++) {
@@ -1791,6 +1792,7 @@ einstAnwenden();
 rSpeichern();
 (async () => {
   try { await ladeSkript("ziele/ziele.js"); } catch (e) {}
+  if (!window.SunCalc) await ladeSkript("vendor/suncalc/suncalc.js").catch(() => {});   // falls eine ältere index.html ohne SunCalc geladen wurde
   await Promise.all((window.DMH_ZIELE || []).map(id => ladeSkript(`ziele/${id}/ziel.js`).catch(() => console.warn("Reiseziel fehlt:", id))));
   addEventListener("hashchange", route);
   route(); kopfZahlen(); artenlisteFuellen();
