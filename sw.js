@@ -2,11 +2,11 @@
 // App-Dateien und Reiseziele: Netz zuerst, nach 3 Sekunden oder offline aus dem Speicher.
 // Kartenkacheln und Fotos: einmal geladen, danach aus dem Speicher. Wetter: Netz zuerst, offline der letzte Stand.
 // Nach Änderungen an App-Dateien VERSION erhöhen.
-const VERSION = "2026-12-21-7";
+const VERSION = "2026-12-21-8";
 const KERN = "dmh-kern-" + VERSION, KACHELN = "dmh-kacheln", BILDER = "dmh-bilder", EXTRA = "dmh-extra";
 const MAX_KACHELN = 6000, MAX_BILDER = 1500;
 const DATEIEN = [
-  "./", "index.html", "manifest.webmanifest", "app/app.js", "app/app.css",
+  "./", "index.html", "manifest.webmanifest", "app/app.js", "app/app.css", "app/feinschliff.css",
   "brand/theme.css", "brand/theme-assets.js", "brand/logo-light.svg", "brand/logo-dark.svg", "brand/symbol-light.svg", "brand/symbol-dark.svg",
   "icons/favicon-light.svg", "icons/favicon-dark.svg", "icons/favicon.ico", "icons/apple-touch-icon.png",
   "icons/app-icon-light-192.png", "icons/app-icon-light-512.png", "icons/maskable-light-512.png",
