@@ -31,9 +31,10 @@ const stdFmt = h => { const m = Math.round(h * 4) / 4; const g = Math.floor(m), 
 // ================= Reisezeit =================
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const MK = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
-const monateText = m => { const s = [...m].sort((a, b) => a - b); if (s.length === 12) return "ganzjährig";
+const monateText = m => { let s = [...m].sort((a, b) => a - b); if (s.length === 12) return "ganzjährig";
+  if (s.includes(1) && s.includes(12)) { const i = s.findIndex((x, k) => k && x !== s[k - 1] + 1); if (i > 0) s = [...s.slice(i), ...s.slice(0, i)]; }   // über den Jahreswechsel: November bis März
   const teile = []; let a = s[0], b = s[0];
-  for (const x of s.slice(1).concat(99)) { if (x === b + 1) b = x; else { teile.push(a === b ? MONATE[a - 1] : `${MONATE[a - 1]} bis ${MONATE[b - 1]}`); a = b = x; } }
+  for (const x of s.slice(1).concat(99)) { if (x === b + 1 || (b === 12 && x === 1)) b = x; else { teile.push(a === b ? MONATE[a - 1] : `${MONATE[a - 1]} bis ${MONATE[b - 1]}`); a = b = x; } }
   return teile.join(", "); };
 function monatsLeiste(monate, hinweise = {}, gross = false) {
   const set = new Set(monate || []), jetzt = new Date().getMonth() + 1;
@@ -59,7 +60,7 @@ async function wetterLaden(punkte) {
       + `&timezone=auto&forecast_days=3${mi ? "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch" : ""}`;
     try {
       let j = await (await fetch(url)).json(); if (!Array.isArray(j)) j = [j];
-      teil.forEach((p, k) => { if (j[k] && j[k].current) WETTER[wSchluessel(p)] = {t: Date.now(), c: j[k].current, d: j[k].daily}; });
+      teil.forEach((p, k) => { if (j[k] && j[k].current) { WETTER[wSchluessel(p)] = {t: Date.now(), c: j[k].current, d: j[k].daily}; tzMerken(p, j[k].timezone); } });
     } catch (e) { /* offline: alter Stand bleibt */ }
   }
   for (const k of Object.keys(WETTER)) if (WETTER[k].t < Date.now() - 3 * 864e5) delete WETTER[k];
@@ -293,16 +294,16 @@ function grenzenZeigen(pts, max = 12) {
   if (mobil()) { const u = Math.min(blattHoehe(), $("haupt").clientHeight * .62); map.fitBounds(ansichtGrenzen, {paddingTopLeft: [28, 28], paddingBottomRight: [28, u + 28], maxZoom: max, animate: !reduce}); }
   else map.fitBounds(ansichtGrenzen, {padding: [36, 36], maxZoom: max, animate: !reduce});
 }
-const popOpt = {maxWidth: 300, autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [10, 30]};
-const pinIcon = (o, an) => L.divIcon({className: "", iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -10], html: `<div class="pin${o.geheim ? " g" : ""}${an ? " an" : ""}" style="--c:${katFarbe(o)}"></div>`});
+const popOpt = {maxWidth: 300, maxHeight: Math.max(320, Math.min(560, innerHeight - 170)), autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [10, 30]};
+const pinIcon = (o, an) => { const x = MO[o.ref] || {}; return L.divIcon({className: "", iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -10], html: `<div class="pin${o.geheim ? " g" : ""}${an ? " an" : ""}${x.m ? " m" : ""}${x.w ? " w" : ""}" style="--c:${katFarbe(o)}"></div>`}); };
 const nrIcon = (n, eigen, an) => L.divIcon({className: "", iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -13], html: `<div class="npin${eigen ? " e" : ""}${an ? " an" : ""}">${n}</div>`});
 const hIcon = (h, an) => L.divIcon({className: "", iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -10], html: `<div class="hpin k${h.k}${an ? " an" : ""}"></div>`});
 const linie = (pts, opt = {}) => L.polyline(pts.map(p => [p.lat, p.lng]), Object.assign({color: "#F4A55C", weight: 4, opacity: .9, dashArray: "6 8"}, opt));
 
 // Ort-Popup
 function ortPopup(o) {
-  const r = aktiveReise(), an = inReise(r, o.ref), ll = `${o.lat},${o.lng}`;
-  return `<div class="pop">${o.bild ? `<figure><img src="${bildUrl(o.bild, 640)}" alt="${esc(o.name)}"><figcaption>${credit(o.bild)}</figcaption></figure>` : ""}
+  const r = aktiveReise(), an = inReise(r, o.ref);
+  return `<div class="pop" data-ref="${esc(o.ref)}">${o.bild ? `<figure><img src="${bildUrl(o.bild, 640)}" alt="${esc(o.name)}"><figcaption>${credit(o.bild)}</figcaption></figure>` : ""}
   <h3>${esc(o.name)}</h3>
   <div class="k">${esc(katName(o))} · ${esc(o.region)}${o.geheim ? " · <b>Geheimtipp</b>" : ""}${o.eigen && o.ziel.eigenLabel ? " · " + esc(o.ziel.eigenLabel) : ""}</div>
   <p>${esc(o.text)}</p>${o.tipp ? `<p class="tipp">${esc(o.tipp)}</p>` : ""}
@@ -310,10 +311,12 @@ function ortPopup(o) {
   ${o.schauspiel ? `<div class="extra s"><b>Naturschauspiel</b>${o.schauspiel.text ? `<p>${esc(o.schauspiel.text)}</p>` : ""}${o.schauspiel.monate ? `<span class="klein">Beste Zeit: ${esc(monateText(o.schauspiel.monate))}</span>${monatsLeiste(o.schauspiel.monate)}` : ""}</div>` : ""}
   ${o.reisezeit ? `<div class="rz"><span class="klein">Beste Zeit: ${esc(monateText(o.reisezeit.monate))}</span>${monatsLeiste(o.reisezeit.monate)}${o.reisezeit.text ? `<span class="klein">${esc(o.reisezeit.text)}</span>` : ""}</div>` : ""}
   <div class="wetter" data-wlat="${o.lat}" data-wlng="${o.lng}" data-monat="${(zStatus[o.ziel.id] || {}).monat || 0}"><span class="klein">Wetter wird geladen …</span></div>
+  ${fotoplanerBlock(o)}
+  ${meinBlock(o)}
+  ${naviMenue(o.lat, o.lng)}
   <div class="links">
    <button data-fav="${esc(o.ref)}" aria-pressed="${an}">${an ? "★ In der Reise" : "☆ Zur Reise"}</button>
-   <a class="haupt" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">Route</a>
-   <a href="https://maps.apple.com/?daddr=${ll}" target="_blank" rel="noopener">Apple Karten</a>
+   <a class="haupt" href="${naviHaupt(o.lat, o.lng)}" target="_blank" rel="noopener" title="Navigation zu diesem Ort starten">▶ Navigation</a>
    <button data-link="${esc(o.ref)}" title="Link zu diesem Ort kopieren">Link</button>
   </div></div>`;
 }
@@ -387,6 +390,8 @@ map.on("popupopen", async e => {
     wurzel = detail;
     requestAnimationFrame(() => inSicht(e.popup.getLatLng(), detail.offsetHeight));
   }
+  const pop = wurzel && wurzel.querySelector(".pop[data-ref]");
+  if (pop) { gezeitenZeigen(pop); const fp = pop.querySelector("[data-foto]"); if (fp && fp.open) fotoplanerZeigen(pop); const nz = pop.querySelector("[data-notizen]"); if (nz && nz.open) fotosZeigen(nz.querySelector("[data-ofotos]"), mo(nz.dataset.notizen).f, "data-fotoweg"); }
   const w = wurzel && wurzel.querySelector(".wetter[data-wlat]"); if (!w) return;
   const pt = {lat: +w.dataset.wlat, lng: +w.dataset.wlng}, mon = +w.dataset.monat;
   if (mon) {
@@ -400,6 +405,572 @@ map.on("popupopen", async e => {
 });
 let nachSammeln = () => {};
 const basisUrl = () => location.href.split("#")[0];
+
+// ================= Meine Orte: Merkliste, „War ich schon“, Notizen und Fotos =================
+// Alles bleibt im Browser: Merk- und Besuchsdaten im localStorage, Fotos in IndexedDB.
+const MKEY = "dmh-meine-orte-v1", SKEY = "dmh-sichtungen-v1", PKEY = "dmh-packliste-v1";
+const ladeJson = (k, leer) => { try { return JSON.parse(localStorage.getItem(k)) || leer; } catch (e) { return leer; } };
+let MO = ladeJson(MKEY, {});          // {ref: {m: Datum gemerkt, w: Datum besucht, n: Notiz, f: [Foto-ids]}}
+let SI = ladeJson(SKEY, []);          // [{id, art, n, d, ref, lat, lng, ort, notiz, f}]
+let PK = ladeJson(PKEY, {});          // {zielId: {h: {was: true}, e: ["eigener Eintrag"]}}
+const moSpeichern = () => { try { localStorage.setItem(MKEY, JSON.stringify(MO)); } catch (e) { toast("Speicher voll: Notiz konnte nicht gesichert werden."); } };
+const siSpeichern = () => { try { localStorage.setItem(SKEY, JSON.stringify(SI)); } catch (e) { toast("Speicher voll: Sichtung konnte nicht gesichert werden."); } };
+const pkSpeichern = () => { try { localStorage.setItem(PKEY, JSON.stringify(PK)); } catch (e) {} };
+const mo = ref => MO[ref] || {};
+function moSetzen(ref, feld, wert) {
+  const x = Object.assign({}, MO[ref]);
+  if (wert === undefined || wert === null || wert === "" || wert === false || (Array.isArray(wert) && !wert.length)) delete x[feld]; else x[feld] = wert;
+  if (Object.keys(x).length) MO[ref] = x; else delete MO[ref];
+  moSpeichern();
+}
+const heute = () => new Date().toLocaleDateString("sv-SE");   // JJJJ-MM-TT in Ortszeit des Geräts
+const datumDe = d => d ? new Date(d + "T12:00").toLocaleDateString("de-DE", {day: "numeric", month: "short", year: "numeric"}) : "";
+
+// Fotos in IndexedDB (verkleinert auf höchstens 1600 Pixel)
+const fotoDb = (() => {
+  let p = null;
+  const db = () => p = p || new Promise((ok, fehler) => { const r = indexedDB.open("damalhin", 1); r.onupgradeneeded = () => r.result.createObjectStore("fotos"); r.onsuccess = () => ok(r.result); r.onerror = () => fehler(r.error); });
+  const tx = async (modus, fn) => { const d = await db(); return new Promise((ok, fehler) => { const t = d.transaction("fotos", modus), r = fn(t.objectStore("fotos")); t.oncomplete = () => ok(r && r.result); t.onerror = () => fehler(t.error); }); };
+  return {get: k => tx("readonly", s => s.get(k)), put: (k, v) => tx("readwrite", s => s.put(v, k)), del: k => tx("readwrite", s => s.delete(k))};
+})();
+async function fotoVerkleinern(datei, max = 1600) {
+  let bild;
+  try { bild = await createImageBitmap(datei, {imageOrientation: "from-image"}); }
+  catch (e) { bild = await new Promise((ok, fehler) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fehler; i.src = URL.createObjectURL(datei); }); }
+  const f = Math.min(1, max / Math.max(bild.width, bild.height)), c = document.createElement("canvas");
+  c.width = Math.round(bild.width * f); c.height = Math.round(bild.height * f);
+  c.getContext("2d").drawImage(bild, 0, 0, c.width, c.height);
+  return new Promise(ok => c.toBlob(ok, "image/jpeg", .85));
+}
+async function fotosHinzu(dateien) {
+  const ids = [];
+  for (const d of dateien) { if (!/^image\//.test(d.type)) continue;
+    try { const blob = await fotoVerkleinern(d); const id = "f" + uid(); await fotoDb.put(id, blob); ids.push(id); } catch (e) { toast("Ein Foto ließ sich nicht speichern."); } }
+  return ids;
+}
+const fotoUrls = {};
+async function fotoUrl(id) { if (fotoUrls[id]) return fotoUrls[id]; const b = await fotoDb.get(id).catch(() => null); return b ? fotoUrls[id] = URL.createObjectURL(b) : ""; }
+async function fotosZeigen(el, ids, loeschAttr) {
+  if (!el) return;
+  const urls = await Promise.all((ids || []).map(fotoUrl));
+  el.innerHTML = (ids || []).map((id, i) => urls[i] ? `<span class="foto"><a href="${urls[i]}" target="_blank" rel="noopener"><img src="${urls[i]}" alt="Eigenes Foto"></a>${loeschAttr ? `<button type="button" ${loeschAttr}="${esc(id)}" aria-label="Foto löschen" title="Foto löschen">✕</button>` : ""}</span>` : "").join("");
+}
+
+// Pins und Liste nach einer Änderung auffrischen
+function ortStatusNeu(ref) {
+  const o = ORTREF[ref]; if (o && ortMarker[ref]) ortMarker[ref].setIcon(pinIcon(o, ortAktuell === ref));
+  nachSammeln(); kopfZahlen();
+}
+function kopfZahlen() { const n = Object.values(MO).filter(x => x.m).length; $("meineZahl").textContent = n || ""; }
+
+// Block im Ort-Fenster: Merken, War ich schon, Notiz, Fotos, Sichtung
+function meinKnoepfe(o) {
+  const x = mo(o.ref);
+  return `<button type="button" data-merk="${esc(o.ref)}" aria-pressed="${!!x.m}">${x.m ? "♥ Gemerkt" : "♡ Merken"}</button>
+   <button type="button" data-war="${esc(o.ref)}" aria-pressed="${!!x.w}">${x.w ? "✓ Besucht" : "War ich schon"}</button>
+   ${x.w ? `<label class="wardatum">am <input type="date" data-wardatum="${esc(o.ref)}" value="${esc(x.w)}" max="${heute()}" aria-label="Besucht am"></label>` : ""}`;
+}
+function meinBlock(o) {
+  const x = mo(o.ref), nf = (x.f || []).length, ns = SI.filter(s => s.ref === o.ref).length;
+  const arten = artenVon(o).filter(Boolean).slice(0, 8);
+  return `<div class="mein">
+   <div class="mknoepfe" data-mk="${esc(o.ref)}">${meinKnoepfe(o)}</div>
+   <details class="aufklapp" data-notizen="${esc(o.ref)}"><summary>Meine Notiz und Fotos <small data-nfz>${x.n || nf ? `(${[x.n ? "Notiz" : "", nf ? nf + " Foto" + (nf > 1 ? "s" : "") : ""].filter(Boolean).join(", ")})` : ""}</small></summary>
+    <textarea data-onotiz="${esc(o.ref)}" placeholder="Eigene Notiz, z. B. beste Uhrzeit, Parkplatz, mit wem …" aria-label="Eigene Notiz zu ${esc(o.name)}">${esc(x.n || "")}</textarea>
+    <div class="fotos" data-ofotos="${esc(o.ref)}"></div>
+    <label class="btn sek klein">+ Foto hinzufügen<input type="file" accept="image/*" multiple data-fotoin="${esc(o.ref)}" hidden></label>
+    <span class="klein">Notizen und Fotos bleiben nur auf diesem Gerät. Mit der Sicherung in den Einstellungen nimmst du sie mit.</span>
+   </details>
+   <details class="aufklapp" data-sicht="${esc(o.ref)}"><summary>Sichtung eintragen <small>${ns ? `(${ns} hier)` : ""}</small></summary>
+    ${sichtForm(o.ref, arten)}
+   </details></div>`;
+}
+function sichtForm(ref, vorschlaege = []) {
+  return `<form class="sform" data-sform="${esc(ref || "")}">
+    ${vorschlaege.length ? `<div class="vorschlag">${vorschlaege.map(a => `<button type="button" data-artvor="${esc(a)}">${esc(a)}</button>`).join("")}</div>` : ""}
+    <input class="feld" name="art" list="artenliste" required maxlength="80" placeholder="Art, z. B. Seeadler" aria-label="Art" autocomplete="off">
+    <div class="felder"><label class="feldname">Anzahl<input class="feld" name="n" type="number" min="1" max="99999" value="1"></label>
+     <label class="feldname">Datum<input class="feld" name="d" type="date" value="${heute()}" max="${heute()}"></label></div>
+    <input class="feld" name="notiz" maxlength="300" placeholder="Notiz, z. B. Verhalten, Licht, Entfernung" aria-label="Notiz zur Sichtung">
+    <label class="btn sek klein">Foto dazu<input type="file" accept="image/*" name="foto" hidden></label>
+    <button class="btn klein" type="submit">Sichtung speichern</button>
+   </form>`;
+}
+
+// Gemeinsame Ereignisse für Ort-Fenster (Karte, Detailblatt) und Seiten im Panel
+async function meinKlick(e) {
+  const t = e.target;
+  const m = t.closest("[data-merk]");
+  if (m) { const ref = m.dataset.merk; moSetzen(ref, "m", mo(ref).m ? null : heute()); m.closest("[data-mk]").innerHTML = meinKnoepfe(ORTREF[ref]); toast(mo(ref).m ? `„${ORTREF[ref].name}“ gemerkt.` : "Von der Merkliste genommen."); ortStatusNeu(ref); return true; }
+  const w = t.closest("[data-war]");
+  if (w) { const ref = w.dataset.war; moSetzen(ref, "w", mo(ref).w ? null : heute()); w.closest("[data-mk]").innerHTML = meinKnoepfe(ORTREF[ref]); if (mo(ref).w) toast(`„${ORTREF[ref].name}“ als besucht markiert. Datum lässt sich ändern.`); ortStatusNeu(ref); return true; }
+  const v = t.closest("[data-artvor]");
+  if (v) { const f = v.closest("form"); f.art.value = v.dataset.artvor; f.n.focus(); return true; }
+  const fl = t.closest("[data-fotoweg]");
+  if (fl) { bestaetigen(fl, "?", async () => { const id = fl.dataset.fotoweg, box = fl.closest("[data-ofotos]"), ref = box && box.dataset.ofotos;
+      if (ref) moSetzen(ref, "f", (mo(ref).f || []).filter(x => x !== id));
+      await fotoDb.del(id).catch(() => {}); fl.parentElement.remove(); toast("Foto gelöscht."); });
+    return true; }
+  return false;
+}
+async function meinAenderung(e) {
+  const t = e.target;
+  if (t.dataset.onotiz != null && e.type === "input") { moSetzen(t.dataset.onotiz, "n", t.value.trim() ? t.value : null); return; }
+  if (t.dataset.wardatum != null && e.type === "change" && t.value) { moSetzen(t.dataset.wardatum, "w", t.value); return; }
+  if (t.dataset.fotoin != null && e.type === "change") {
+    const ref = t.dataset.fotoin, ids = await fotosHinzu([...t.files]); t.value = "";
+    if (!ids.length) return;
+    moSetzen(ref, "f", [...(mo(ref).f || []), ...ids]);
+    const box = t.closest(".aufklapp").querySelector("[data-ofotos]"); fotosZeigen(box, mo(ref).f, "data-fotoweg");
+    toast(ids.length === 1 ? "Foto gespeichert." : `${ids.length} Fotos gespeichert.`); return;
+  }
+  if (t.dataset.fdatum != null && e.type === "change" && t.value) { const pop = t.closest(".pop"); pop.dataset.datum = t.value; fotoplanerZeigen(pop); gezeitenZeigen(pop); }
+}
+async function sichtSpeichern(e) {
+  const f = e.target.closest("form[data-sform]"); if (!f) return; e.preventDefault();
+  const art = f.art.value.trim(); if (!art) return;
+  const ref = f.dataset.sform || f.dataset.ref || "", o = ORTREF[ref];
+  const s = {id: uid(), art, n: Math.max(1, +f.n.value || 1), d: f.d.value || heute()};
+  if (o) Object.assign(s, {ref, lat: o.lat, lng: o.lng, ort: o.name});
+  else if (f.dataset.lat) Object.assign(s, {lat: +f.dataset.lat, lng: +f.dataset.lng, ort: f.dataset.ortname || "Eigener Standort"});
+  if (f.notiz.value.trim()) s.notiz = f.notiz.value.trim();
+  if (f.foto && f.foto.files.length) { const ids = await fotosHinzu([...f.foto.files]); if (ids.length) s.f = ids; }
+  SI.unshift(s); siSpeichern(); artenlisteFuellen();
+  const neuArt = SI.filter(x => norm(x.art) === norm(art)).length === 1;
+  toast(neuArt ? `Neue Art in deiner Liste: ${art}!` : `Sichtung gespeichert: ${art}.`);
+  f.reset(); f.d.value = heute();
+  if (aktuelleAnsicht.startsWith("meine")) meineAnsicht("sichtungen");
+  else { const sum = f.closest("details") && f.closest("details").querySelector("summary small"); if (sum) sum.textContent = `(${SI.filter(x => x.ref === ref).length} hier)`; }
+}
+["karte", "detail", "panel"].forEach(id => {
+  $(id).addEventListener("click", meinKlick);
+  $(id).addEventListener("input", meinAenderung);
+  $(id).addEventListener("change", meinAenderung);
+  $(id).addEventListener("submit", sichtSpeichern);
+});
+// Fotoplaner öffnen: Inhalt erst beim Aufklappen berechnen
+const aufToggle = e => { const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.open) return; const pop = d.closest(".pop"); if (!pop) return;
+  if (d.matches("[data-foto]")) fotoplanerZeigen(pop);
+  if (d.matches("[data-notizen]")) fotosZeigen(d.querySelector("[data-ofotos]"), mo(d.dataset.notizen).f, "data-fotoweg"); };
+["karte", "detail"].forEach(id => $(id).addEventListener("toggle", aufToggle, true));
+
+// Artenliste für die Eingabe: Arten aus allen Reisezielen, eigene Sichtungen und häufige Tiere
+const TIERE = ["Papageitaucher", "Basstölpel", "Eissturmvogel", "Trottellumme", "Tordalk", "Dreizehenmöwe", "Küstenseeschwalbe", "Eiderente", "Singschwan", "Kranich", "Schwarzstorch", "Weißstorch", "Graureiher", "Silberreiher", "Löffler", "Austernfischer", "Großer Brachvogel", "Uferschnepfe", "Goldregenpfeifer", "Odinshühnchen", "Prachttaucher", "Sterntaucher", "Eistaucher", "Moorschneehuhn", "Alpenschneehuhn", "Auerhuhn", "Birkhuhn", "Eisvogel", "Rosalöffler", "Waldstorch", "Kanadakranich", "Amerikanischer Schlangenhalsvogel", "Brauner Pelikan", "Nashornpelikan",
+  "Buckelwal", "Pottwal", "Schwertwal", "Zwergwal", "Finnwal", "Blauwal", "Grindwal", "Weißschnauzendelfin", "Schweinswal", "Großer Tümmler", "Seehund", "Kegelrobbe", "Walross", "Rundschwanzseekuh", "Elch", "Rentier", "Moschusochse", "Polarfuchs", "Rotfuchs", "Fischotter", "Biber", "Schwarzbär", "Grizzlybär", "Eisbär", "Wolf", "Luchs", "Vielfraß", "Rothirsch", "Wapiti", "Dickhornschaf", "Schneeziege", "Weißwedelhirsch", "Alligator", "Amerikanisches Krokodil", "Unechte Karettschildkröte", "Gopherschildkröte", "Florida-Panther", "Rotluchs", "Waschbär"];
+function artenlisteFuellen() {
+  let dl = $("artenliste"); if (!dl) { dl = document.createElement("datalist"); dl.id = "artenliste"; document.body.appendChild(dl); }
+  const alle = new Set([...SI.map(s => s.art), ...GREIFARTEN, ...EULENARTEN, ...TIERE]);
+  for (const z of zielListe()) for (const o of z.orte) artenVon(o).forEach(a => a && a.length < 40 && alle.add(a));
+  dl.innerHTML = [...alle].sort((a, b) => a.localeCompare(b, "de")).map(a => `<option value="${esc(a)}">`).join("");
+}
+
+// ================= Zeitzonen (für Sonne, Mond, Gezeiten in Ortszeit) =================
+const TZKEY = "dmh-zeitzonen", TZC = ladeJson(TZKEY, {});
+const tzSchluessel = p => `${(+p.lat).toFixed(1)},${(+p.lng).toFixed(1)}`;
+const tzMerken = (p, tz) => { if (!tz || TZC[tzSchluessel(p)] === tz) return; TZC[tzSchluessel(p)] = tz; try { localStorage.setItem(TZKEY, JSON.stringify(TZC)); } catch (e) {} };
+const ZONEN = {island: "Atlantic/Reykjavik", norwegen: "Europe/Oslo", schweden: "Europe/Stockholm", schottland: "Europe/London", deutschland: "Europe/Berlin"};
+function zoneSchaetzen(p, zielId) {
+  if (ZONEN[zielId]) return ZONEN[zielId];
+  if (zielId === "florida") return p.lng < -85.05 ? "America/Chicago" : "America/New_York";
+  if (zielId === "kanada") {
+    if (p.lng < -123.5) return p.lat > 60 ? "America/Whitehorse" : "America/Vancouver";
+    if (p.lng < -110) return p.lat > 60 ? "America/Yellowknife" : (p.lng < -120 ? "America/Vancouver" : "America/Edmonton");
+    if (p.lng < -102) return "America/Regina";
+    if (p.lng < -89) return "America/Winnipeg";
+    if (p.lng > -60 && p.lat > 46.5) return "America/St_Johns";
+    if (p.lng > -69 && p.lat < 48.1) return "America/Halifax";
+    return "America/Toronto";
+  }
+  return Intl.DateTimeFormat().resolvedOptions().timeZone;
+}
+const zone = (p, zielId) => TZC[tzSchluessel(p)] || zoneSchaetzen(p, zielId);
+function tzVersatz(tz, t) {   // Minuten, um die die Ortszeit vor UTC liegt
+  const p = new Intl.DateTimeFormat("en-US", {timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit"}).formatToParts(t);
+  const g = n => +p.find(x => x.type === n).value;
+  return (Date.UTC(g("year"), g("month") - 1, g("day"), g("hour") % 24, g("minute"), g("second")) - Math.floor(t.getTime() / 1000) * 1000) / 60000;
+}
+function ortsZeit(datum, stunde, tz) {   // Zeitpunkt „datum, stunde Uhr“ in der Zeitzone tz
+  const [y, m, d] = datum.split("-").map(Number), roh = Date.UTC(y, m - 1, d, stunde);
+  let t = roh - tzVersatz(tz, new Date(roh)) * 6e4; t = roh - tzVersatz(tz, new Date(t)) * 6e4;
+  return new Date(t);
+}
+const heuteIn = tz => new Date().toLocaleDateString("sv-SE", {timeZone: tz});
+const uhr = (d, tz) => d && !isNaN(d) ? d.toLocaleTimeString("de-DE", {timeZone: tz, hour: "2-digit", minute: "2-digit"}) : "–";
+const datumPlus = (datum, n) => { const d = new Date(datum + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+
+// ================= Fotoplaner: Sonne, goldene und blaue Stunde, Mond =================
+if (window.SunCalc) { SunCalc.addTime(-4, "blauEndeMorgens", "blauAnfangAbends"); SunCalc.addTime(-8, "blauAnfangMorgens", "blauEndeAbends"); }
+const RICHTUNG = ["N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+const grad = rad => rad * 180 / Math.PI;
+const kompass = az => (grad(az) + 180 + 360) % 360;   // SunCalc: Azimut ab Süden → Grad ab Norden
+const richtung = g => `${RICHTUNG[Math.round(g / 22.5) % 16]} (${Math.round(g)}°)`;
+function mondPhase(p) {
+  const namen = [[.03, "Neumond"], [.22, "zunehmende Sichel"], [.28, "erstes Viertel"], [.47, "zunehmender Mond"], [.53, "Vollmond"], [.72, "abnehmender Mond"], [.78, "letztes Viertel"], [.97, "abnehmende Sichel"], [1.01, "Neumond"]];
+  return {name: namen.find(n => p < n[0])[1], zeichen: ["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"][Math.round(p * 8) % 8]};
+}
+function mondZeiten(start, lat, lng) {   // Auf- und Untergang innerhalb von 24 Stunden ab start
+  const h = s => grad(SunCalc.getMoonPosition(new Date(start.getTime() + s * 36e5), lat, lng).altitude) - .133;
+  const fein = (a, b, auf) => { for (let i = 0; i < 18; i++) { const m = (a + b) / 2; if ((h(m) >= 0) === auf) b = m; else a = m; } return new Date(start.getTime() + b * 36e5); };
+  let auf = null, unter = null, vor = h(0);
+  for (let s = 1; s <= 24; s++) { const jetzt = h(s); if (vor < 0 && jetzt >= 0 && !auf) auf = fein(s - 1, s, true); if (vor >= 0 && jetzt < 0 && !unter) unter = fein(s - 1, s, false); vor = jetzt; }
+  return {auf, unter, immer: !auf && !unter ? (vor >= 0 ? "oben" : "unten") : ""};
+}
+function naechstePhasen(ab) {   // nächster Voll- und Neumond
+  let voll = null, neu = null, vor = SunCalc.getMoonIllumination(ab).phase;
+  for (let s = 6; s < 24 * 32 && (!voll || !neu); s += 3) {
+    const t = new Date(ab.getTime() + s * 36e5), p = SunCalc.getMoonIllumination(t).phase;
+    if (!voll && vor < .5 && p >= .5) voll = t; if (!neu && vor > .8 && p < .2) neu = t; vor = p;
+  }
+  return {voll, neu};
+}
+function sonnenTag(p, datum, tz) {
+  const mittag = ortsZeit(datum, 12, tz), t = SunCalc.getTimes(mittag, p.lat, p.lng);
+  const hoch = SunCalc.getPosition(t.solarNoon, p.lat, p.lng).altitude;
+  const gueltig = d => d && !isNaN(d) && Math.abs(d - mittag) < 20 * 36e5;
+  const az = d => gueltig(d) ? kompass(SunCalc.getPosition(d, p.lat, p.lng).azimuth) : null;
+  Object.keys(t).forEach(k => { if (!gueltig(t[k])) t[k] = null; });
+  return {t, hoch: grad(hoch), azAuf: az(t.sunrise), azUnter: az(t.sunset), polar: !t.sunrise && !t.sunset ? (hoch > 0 ? "Mitternachtssonne: Die Sonne geht nicht unter." : "Polarnacht: Die Sonne geht nicht auf.") : ""};
+}
+const spanne = (a, b, tz) => a || b ? `${uhr(a, tz)} – ${uhr(b, tz)}` : "–";
+function fotoplanerHtml(p, datum, tz) {
+  const s = sonnenTag(p, datum, tz), t = s.t, start = ortsZeit(datum, 0, tz);
+  const mz = mondZeiten(start, p.lat, p.lng), mi = SunCalc.getMoonIllumination(ortsZeit(datum, 22, tz)), ph = mondPhase(mi.phase), np = naechstePhasen(start);
+  const mAz = d => d ? richtung(kompass(SunCalc.getMoonPosition(d, p.lat, p.lng).azimuth)) : "";
+  const tagLaenge = t.sunrise && t.sunset ? (t.sunset - t.sunrise) / 36e5 : s.hoch > 0 ? 24 : 0;
+  const dKurz = d => d ? d.toLocaleDateString("de-DE", {timeZone: tz, day: "numeric", month: "short"}) : "";
+  const zeilen = [
+    s.polar ? `<tr><td colspan="2"><b>${s.polar}</b></td></tr>` : "",
+    [`<i class="fb b"></i>Blaue Stunde morgens`, spanne(t.blauAnfangMorgens, t.blauEndeMorgens, tz)],
+    !t.goldenHourEnd && t.sunrise ? [`<i class="fb g"></i>Goldene Stunde`, `den ganzen Tag (Sonne bleibt unter 6°)`] : [`<i class="fb g"></i>Goldene Stunde morgens`, spanne(t.blauEndeMorgens, t.goldenHourEnd, tz)],
+    [`🌅 Sonnenaufgang`, t.sunrise ? `${uhr(t.sunrise, tz)} · ${richtung(s.azAuf)}` : "–"],
+    [`☀️ Höchster Stand`, `${uhr(t.solarNoon, tz)} · ${Math.round(s.hoch)}° hoch`],
+    [`🌇 Sonnenuntergang`, t.sunset ? `${uhr(t.sunset, tz)} · ${richtung(s.azUnter)}` : "–"],
+    !t.goldenHour && t.sunrise ? "" : [`<i class="fb g"></i>Goldene Stunde abends`, spanne(t.goldenHour, t.blauAnfangAbends, tz)],
+    [`<i class="fb b"></i>Blaue Stunde abends`, spanne(t.blauAnfangAbends, t.blauEndeAbends, tz)],
+    [`🌌 Richtig dunkel`, t.night ? `${uhr(t.night, tz)} – ${uhr(SunCalc.getTimes(ortsZeit(datumPlus(datum, 1), 12, tz), p.lat, p.lng).nightEnd, tz)}` : "nicht (helle Nacht)"],
+    [`⏱️ Tageslicht`, stdFmt(tagLaenge)]
+  ].map(z => typeof z === "string" ? z : `<tr><th>${z[0]}</th><td>${z[1]}</td></tr>`).join("");
+  const mond = `<tr><th>${ph.zeichen} Mond</th><td>${esc(ph.name)}, ${Math.round(mi.fraction * 100)} % beleuchtet</td></tr>
+    <tr><th>Mondaufgang</th><td>${mz.auf ? `${uhr(mz.auf, tz)} · ${mAz(mz.auf)}` : mz.immer === "oben" ? "ganztägig über dem Horizont" : "–"}</td></tr>
+    <tr><th>Monduntergang</th><td>${mz.unter ? `${uhr(mz.unter, tz)} · ${mAz(mz.unter)}` : mz.immer === "unten" ? "geht heute nicht auf" : "–"}</td></tr>
+    <tr><th>Nächster Vollmond</th><td>${dKurz(np.voll)} · Neumond ${dKurz(np.neu)}</td></tr>`;
+  return {html: `<table class="ftab">${zeilen}${mond}</table>`, linien: [[s.azAuf, "#F4A55C", "Sonnenaufgang"], [s.azUnter, "#d9480f", "Sonnenuntergang"], [mz.auf ? kompass(SunCalc.getMoonPosition(mz.auf, p.lat, p.lng).azimuth) : null, "#6c8ebf", "Mondaufgang"]]};
+}
+// Richtungslinien auf der Karte
+const fotoEbene = L.layerGroup().addTo(map);
+map.on("popupclose", () => fotoEbene.clearLayers());
+function richtungsLinien(p, linien) {
+  fotoEbene.clearLayers();
+  const z = map.getZoom(), meter = 170 * 156543 * Math.cos(p.lat * Math.PI / 180) / 2 ** z;
+  for (const [az, farbe, name] of linien) { if (az === null || az === undefined) continue;
+    const r = az * Math.PI / 180, dLat = meter * Math.cos(r) / 111320, dLng = meter * Math.sin(r) / (111320 * Math.cos(p.lat * Math.PI / 180));
+    L.polyline([[p.lat, p.lng], [p.lat + dLat, p.lng + dLng]], {color: farbe, weight: 4, opacity: .95, interactive: false}).addTo(fotoEbene);
+    L.circleMarker([p.lat + dLat, p.lng + dLng], {radius: 5, weight: 0, fillColor: farbe, fillOpacity: 1}).bindTooltip(name).addTo(fotoEbene);
+  }
+}
+function fotoplanerBlock(o) {
+  return `<details class="aufklapp fp" data-foto="${esc(o.ref)}"><summary>📷 Fotoplaner: Sonne, Mond${nlZiel(o.ziel) ? ", Nordlicht" : ""}</summary><div class="fpinhalt"></div></details>
+   <div class="gez" data-gez hidden></div>`;
+}
+async function fotoplanerZeigen(pop) {
+  const d = pop.querySelector("[data-foto]"); if (!d || !window.SunCalc) return;
+  const o = ORTREF[d.dataset.foto], tz = zone(o, o.ziel.id), datum = pop.dataset.datum || heuteIn(tz);
+  const f = fotoplanerHtml(o, datum, tz);
+  d.querySelector(".fpinhalt").innerHTML = `<label class="fdatum">Datum <input type="date" class="feld" data-fdatum value="${datum}"></label>${f.html}
+   ${nlZiel(o.ziel) ? `<div class="nlzeile" data-nl><span class="klein">Nordlicht-Aussichten werden geladen …</span></div>` : ""}
+   <p class="klein">Auf der Karte: Richtung von Sonnenaufgang (orange), Sonnenuntergang (rot) und Mondaufgang (blau). Zeiten in Ortszeit (${esc(tz.split("/").pop().replace(/_/g, " "))}). Goldene Stunde: Sonne zwischen −4° und 6°, blaue Stunde zwischen −8° und −4°.</p>`;
+  if (d.open) richtungsLinien(o, f.linien);
+  if (nlZiel(o.ziel)) { const el = d.querySelector("[data-nl]"), [n] = await nordlichtNaechte([o]), nacht = n && n.find(x => x.datum === datum);
+    if (el.isConnected) el.innerHTML = nacht ? `<b>Nordlicht in dieser Nacht:</b> ${nlText(nacht, n.bedarf)}` : n ? `<span class="klein">Nordlicht-Vorhersage gibt es nur für die nächsten drei Nächte. Hier reicht meist Kp ${kpFmt(n.bedarf)}.</span>` : `<span class="klein">Nordlicht-Vorhersage gerade nicht abrufbar.</span>`; }
+}
+
+// ================= Gezeiten (Open-Meteo Marine, Modellwerte) =================
+const GKEY = "dmh-gezeiten", GEZ = ladeJson(GKEY, {});
+const GEZ_LINKS = {florida: ["NOAA Tides & Currents", "https://tidesandcurrents.noaa.gov/"], kanada: ["Fischerei und Ozeane Kanada: Gezeiten", "https://www.tides.gc.ca/en"],
+  norwegen: ["Kartverket: Se havnivå", "https://www.kartverket.no/til-sjos/se-havniva"], schottland: ["UKHO EasyTide", "https://easytide.admiralty.co.uk/"], deutschland: ["BSH Gezeitenvorausberechnung", "https://gezeiten.bsh.de/"]};
+async function gezeitenLaden(p) {
+  const k = `${(+p.lat).toFixed(3)},${(+p.lng).toFixed(3)}`, alt = GEZ[k];
+  if (alt && (alt.leer ? alt.t > Date.now() - 30 * 864e5 : alt.t > Date.now() - 6 * 36e5)) return alt;
+  try {
+    const j = await (await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${p.lat.toFixed(3)}&longitude=${p.lng.toFixed(3)}&hourly=sea_level_height_msl&timezone=auto&forecast_days=8`)).json();
+    const v = j.hourly && j.hourly.sea_level_height_msl;
+    tzMerken(p, j.timezone);
+    const gut = v && v.filter(x => x !== null).length > 48;
+    const lauf = gut ? Math.max(...v.filter(x => x !== null)) - Math.min(...v.filter(x => x !== null)) : 0;
+    GEZ[k] = gut && lauf >= .25 ? {t: Date.now(), zeit: j.hourly.time, h: v, tz: j.timezone} : {t: Date.now(), leer: 1, klein: gut ? 1 : 0};
+    for (const x of Object.keys(GEZ)) if (GEZ[x].t < Date.now() - 31 * 864e5) delete GEZ[x];
+    try { localStorage.setItem(GKEY, JSON.stringify(GEZ)); } catch (e) {}
+    return GEZ[k];
+  } catch (e) { return alt || null; }
+}
+function gezeitenExtreme(g) {   // Hoch- und Niedrigwasser mit Feinbestimmung (Parabel durch drei Stunden)
+  const aus = [], h = g.h;
+  for (let i = 1; i < h.length - 1; i++) {
+    const a = h[i - 1], b = h[i], c = h[i + 1]; if (a === null || b === null || c === null) continue;
+    const hoch = b > a && b >= c, tief = b < a && b <= c; if (!hoch && !tief) continue;
+    const nenner = a - 2 * b + c, dx = nenner ? (a - c) / (2 * nenner) : 0, wert = b - (a - c) * dx / 4;
+    const t = new Date(Date.parse(g.zeit[i] + ":00Z") + dx * 36e5);   // Ortszeit, als UTC gelesen
+    aus.push({hoch, wert, zeit: t, datum: t.toISOString().slice(0, 10), uhr: t.toISOString().slice(11, 16)});
+  }
+  return aus;
+}
+async function gezeitenZeigen(pop) {
+  const el = pop.querySelector("[data-gez]"), d = pop.querySelector("[data-foto]"); if (!el || !d) return;
+  const o = ORTREF[d.dataset.foto], g = await gezeitenLaden(o);
+  if (!el.isConnected) return;
+  if (!g || g.leer) { el.hidden = true; return; }
+  const datum = pop.dataset.datum || heuteIn(g.tz), tag = gezeitenExtreme(g).filter(x => x.datum === datum);
+  const i0 = g.zeit.findIndex(z => z.startsWith(datum)), werte = i0 >= 0 ? g.h.slice(i0, i0 + 25) : [];
+  const m = x => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(1).replace(".", ",") + " m";
+  let kurve = "";
+  if (werte.length > 12 && werte.every(x => x !== null)) {
+    const lo = Math.min(...werte), hi = Math.max(...werte), y = v => 44 - (v - lo) / ((hi - lo) || 1) * 38;
+    const jetztX = datum === heuteIn(g.tz) ? (Date.parse(new Date().toLocaleString("sv-SE", {timeZone: g.tz}).replace(" ", "T") + "Z") - Date.parse(datum + "T00:00Z")) / 36e5 * 10 : -1;
+    kurve = `<svg class="gkurve" viewBox="0 0 240 50" role="img" aria-label="Wasserstand im Tagesverlauf"><path d="M${werte.map((v, i) => `${i * 10},${y(v).toFixed(1)}`).join(" L")}" />${jetztX >= 0 ? `<line x1="${jetztX.toFixed(1)}" x2="${jetztX.toFixed(1)}" y1="0" y2="50"/>` : ""}<text x="0" y="50">0 Uhr</text><text x="112" y="50">12</text><text x="222" y="50">24</text></svg>`;
+  }
+  const link = GEZ_LINKS[o.ziel.id];
+  el.hidden = false;
+  el.innerHTML = `<b>🌊 Gezeiten ${datum === heuteIn(g.tz) ? "heute" : "am " + datumDe(datum)}</b>
+   ${tag.length ? `<div class="gliste">${tag.map(x => `<span class="${x.hoch ? "hw" : "nw"}">${x.hoch ? "Hochwasser" : "Niedrigwasser"} <b>${x.uhr}</b> ${m(x.wert)}</span>`).join("")}</div>${kurve}`
+     : `<p class="klein">Für dieses Datum gibt es keine Vorhersage (nur die nächsten 7 Tage).</p>`}
+   <span class="klein">Modellwerte von Open-Meteo, in Buchten und Fjorden ungenauer. Nicht zur Navigation.${link ? ` Offizielle Tabellen: <a href="${link[1]}" target="_blank" rel="noopener">${esc(link[0])}</a>.` : ""}</span>`;
+}
+
+// ================= Nordlicht-Vorhersage (NOAA SWPC Kp-Index, Bewölkung von Open-Meteo) =================
+const NL_ZIELE = new Set(["island", "norwegen", "schweden", "schottland", "kanada"]);
+const nlZiel = z => !!z && (NL_ZIELE.has(z.id) || z.orte.reduce((a, o) => a + o.lat, 0) / z.orte.length >= 58);
+const kpFmt = k => String(Math.round(k * 10) / 10).replace(".", ",");
+function kpBedarf(p) {   // Kp, ab dem Nordlicht an diesem Ort meist zu sehen ist (geomagnetische Breite, Dipol-Näherung)
+  const r = Math.PI / 180, pl = 80.8 * r, plo = -72.7 * r;
+  const mb = Math.asin(Math.sin(p.lat * r) * Math.sin(pl) + Math.cos(p.lat * r) * Math.cos(pl) * Math.cos(p.lng * r - plo)) / r;
+  return Math.max(1, Math.min(9, Math.round((67.5 - mb) * 2) / 4));
+}
+let KPC = null;
+async function kpLaden() {
+  if (KPC && KPC.t > Date.now() - 30 * 6e4) return KPC.d;
+  const alt = ladeJson("dmh-kp", null);
+  try {
+    const j = await (await fetch("https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json")).json();
+    const zeilen = Array.isArray(j[0]) ? j.slice(1).map(z => ({time_tag: z[0], kp: z[1], observed: z[2]})) : j;
+    const d = zeilen.map(z => ({t: Date.parse(String(z.time_tag).replace(" ", "T") + (/Z$/.test(z.time_tag) ? "" : "Z")), kp: +z.kp, art: z.observed})).filter(z => isFinite(z.t) && isFinite(z.kp));
+    KPC = {t: Date.now(), d}; try { localStorage.setItem("dmh-kp", JSON.stringify(KPC)); } catch (e) {}
+    return d;
+  } catch (e) { return alt && alt.t > Date.now() - 2 * 864e5 ? (KPC = alt).d : null; }
+}
+const WOLKEN = {};
+async function wolkenLaden(punkte) {
+  const fehlt = punkte.filter(p => !(WOLKEN[tzSchluessel(p)] && WOLKEN[tzSchluessel(p)].t > Date.now() - 60 * 6e4));
+  for (let i = 0; i < fehlt.length; i += 50) {
+    const teil = fehlt.slice(i, i + 50);
+    try {
+      let j = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${teil.map(p => p.lat.toFixed(2)).join(",")}&longitude=${teil.map(p => p.lng.toFixed(2)).join(",")}&hourly=cloud_cover&forecast_days=4&timezone=GMT`)).json();
+      if (!Array.isArray(j)) j = [j];
+      teil.forEach((p, k) => { const h = j[k] && j[k].hourly; if (h) WOLKEN[tzSchluessel(p)] = {t: Date.now(), zeit: h.time.map(x => Date.parse(x + ":00Z")), w: h.cloud_cover}; });
+    } catch (e) {}
+  }
+  return punkte.map(p => WOLKEN[tzSchluessel(p)] || null);
+}
+// Für jeden Punkt die nächsten drei Nächte bewerten: dunkle Stunden, höchster Kp, Wolken
+async function nordlichtNaechte(punkte, zielId) {
+  const [kp, wolken] = await Promise.all([kpLaden(), wolkenLaden(punkte)]);
+  if (!kp || !window.SunCalc) return punkte.map(() => null);
+  return punkte.map((p, i) => {
+    const tz = zone(p, zielId || (p.ziel && p.ziel.id)), bedarf = kpBedarf(p), w = wolken[i], start = heuteIn(tz), naechte = [];
+    for (let n = 0; n < 3; n++) {
+      const datum = datumPlus(start, n), von = ortsZeit(datum, 16, tz).getTime(), stunden = [];
+      for (let s = 0; s < 16; s++) {
+        const t = von + s * 36e5; if (t < Date.now() - 36e5) continue;
+        if (grad(SunCalc.getPosition(new Date(t), p.lat, p.lng).altitude) > -10) continue;
+        const slot = kp.find(k => t >= k.t && t < k.t + 3 * 36e5); if (!slot) continue;
+        const wi = w ? w.zeit.indexOf(Math.floor(t / 36e5) * 36e5) : -1;
+        stunden.push({t, kp: slot.kp, wolken: wi >= 0 ? w.w[wi] : null});
+      }
+      if (!stunden.length) { const hell = grad(SunCalc.getPosition(new Date(ortsZeit(datum, 24, tz)), p.lat, p.lng).altitude) > -10; naechte.push({datum, hell, leer: !hell}); continue; }
+      const kpMax = Math.max(...stunden.map(s => s.kp)), mitW = stunden.filter(s => s.wolken !== null);
+      const passend = stunden.filter(s => s.kp >= bedarf - .34), klar = passend.filter(s => s.wolken !== null && s.wolken < 50);
+      const wolkenMin = mitW.length ? Math.min(...mitW.map(s => s.wolken)) : null;
+      const beste = klar.sort((a, b) => b.kp - a.kp || a.wolken - b.wolken)[0] || null;
+      const stufe = !passend.length ? (kpMax >= bedarf - 1.2 ? 1 : 0) : klar.length ? (beste.wolken < 25 ? 3 : 2) : (wolkenMin === null ? 2 : 1);
+      naechte.push({datum, kpMax, wolkenMin, beste, stufe, dunkelVon: stunden[0].t, tz});
+    }
+    naechte.bedarf = bedarf;
+    return naechte;
+  });
+}
+const NL_STUFE = ["unwahrscheinlich", "knapp", "gute Chance", "sehr gute Chance"];
+function nlText(n, bedarf) {
+  if (n.hell) return "Zu hell, die Nacht wird nicht dunkel genug.";
+  if (n.leer) return "Keine Vorhersage mehr für diese Nacht.";
+  const uhrB = n.beste ? uhr(new Date(n.beste.t), n.tz) : "";
+  const wolken = n.wolkenMin === null ? "" : n.wolkenMin < 25 ? ", meist klar" : n.wolkenMin < 60 ? `, Wolkenlücken (ab ${Math.round(n.wolkenMin)} % Bewölkung)` : `, stark bewölkt (mindestens ${Math.round(n.wolkenMin)} %)`;
+  const grund = n.stufe >= 2 ? (n.beste ? ` Am besten um ${uhrB}.` : "") : n.kpMax < bedarf - .34 ? " Die Aktivität reicht hier wohl nicht." : " Wolken verdecken wahrscheinlich die Sicht.";
+  return `<span class="nlstufe s${n.stufe}">${NL_STUFE[n.stufe]}</span> Kp bis ${kpFmt(n.kpMax)} (hier ab etwa ${kpFmt(bedarf)})${wolken}.${grund}`;
+}
+function kpBalken(kp) {   // Balken je drei Stunden für die nächsten drei Tage
+  const ab = Date.now() - 3 * 36e5, d = kp.filter(k => k.t >= ab).slice(0, 24); if (!d.length) return "";
+  const farbe = k => k >= 7 ? "#c2255c" : k >= 5 ? "#e8590c" : k >= 4 ? "#f4a55c" : k >= 3 ? "#80c9ad" : "#9aa9a2";
+  return `<svg class="kpbalken" viewBox="0 0 ${d.length * 12} 62" role="img" aria-label="Kp-Vorhersage für die nächsten Tage">${d.map((k, i) => { const h = Math.max(2, k.kp / 9 * 46);
+    return `<rect x="${i * 12 + 1}" y="${48 - h}" width="10" height="${h}" fill="${farbe(k.kp)}"${k.art === "predicted" ? "" : ' opacity=".55"'}><title>${new Date(k.t).toLocaleString("de-DE", {weekday: "short", hour: "2-digit", minute: "2-digit"})}: Kp ${kpFmt(k.kp)}</title></rect>`; }).join("")}
+    ${d.map((k, i) => new Date(k.t).getHours() < 3 ? `<text x="${i * 12 + 1}" y="60">${TAG[new Date(k.t).getDay()]}</text>` : "").join("")}</svg>`;
+}
+
+// ================= Navigation starten =================
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const naviUrls = (lat, lng) => ({
+  google: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving&dir_action=navigate`,
+  apple: `https://maps.apple.com/?daddr=${lat},${lng}&dirflg=d`,
+  waze: `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`
+});
+const naviHaupt = (lat, lng) => naviUrls(lat, lng)[IOS ? "apple" : "google"];
+function naviMenue(lat, lng) {
+  const u = naviUrls(lat, lng), a = (k, n) => `<a href="${u[k]}" target="_blank" rel="noopener">${n}</a>`;
+  return `<span class="navi-auch">Navigation mit: ${IOS ? a("apple", "Apple Karten") + a("google", "Google Maps") : a("google", "Google Maps") + a("apple", "Apple Karten")}${a("waze", "Waze")}</span>`;
+}
+
+// ================= KML-Export (Google My Maps, Google Earth, Organic Maps, OsmAnd) =================
+// gruppen: [{name, farbe, orte: [{name, lat, lng, text, region}]}] – jede Gruppe wird ein Ordner und steht zusätzlich in der Spalte „Gruppe“,
+// denn Google My Maps legt beim Import alles in eine Ebene; dort lässt sich dann nach „Gruppe“ einfärben.
+function kmlExport(titel, gruppen) {
+  const x = s => esc(s || ""), farbe = c => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c || "") || [, "24", "64", "51"]; return "ff" + m[3] + m[2] + m[1]; };
+  gruppen = gruppen.filter(g => g.orte.length);
+  const kml = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${x(titel)}</name><description>Erstellt mit Da mal hin (damalhin.pages.dev). Karten-Daten © OpenStreetMap-Mitwirkende.</description>
+${gruppen.map((g, i) => `<Style id="s${i}"><IconStyle><color>${farbe(g.farbe)}</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style>`).join("\n")}
+${gruppen.map((g, i) => `<Folder><name>${x(g.name)}</name>
+${g.orte.map(o => `<Placemark><name>${x(o.name)}</name><description>${x(o.text)}</description><styleUrl>#s${i}</styleUrl><ExtendedData><Data name="Gruppe"><value>${x(g.name)}</value></Data>${o.region ? `<Data name="Region"><value>${x(o.region)}</value></Data>` : ""}</ExtendedData><Point><coordinates>${(+o.lng).toFixed(6)},${(+o.lat).toFixed(6)},0</coordinates></Point></Placemark>`).join("\n")}
+</Folder>`).join("\n")}
+</Document></kml>
+`;
+  herunterladen(dateiname(titel) + ".kml", kml, "application/vnd.google-earth.kml+xml");
+  const n = gruppen.reduce((a, g) => a + g.orte.length, 0);
+  toast(n > 2000 ? `${n} Orte als KML gespeichert. Google My Maps nimmt nur 2000 Orte je Datei, bitte vorher filtern.` : `${n} Orte als KML gespeichert. In Google My Maps: Ebene hinzufügen, dann „Importieren“.`, 6000);
+}
+const kmlText = o => [o.text, o.tipp ? "Tipp: " + o.tipp : "", o.vogel && o.vogel.arten ? "Vögel: " + o.vogel.arten : "", mo(o.ref).n ? "Meine Notiz: " + mo(o.ref).n : ""].filter(Boolean).join("\n\n");
+const kmlHilfe = `KML-Datei für Google My Maps (mymaps.google.com: Neue Karte, „Importieren“, Datei wählen), Google Earth, Organic Maps oder OsmAnd. In My Maps danach beim Stil „Gruppieren nach: Gruppe“ wählen, dann bekommt jede Kategorie eine eigene Farbe. Höchstens 2000 Orte je Datei.`;
+
+// ================= Meine Orte: Merkliste, Besucht, Sichtungen =================
+function meineAnsicht(tab) {
+  if (!["merkliste", "besucht", "sichtungen"].includes(tab)) tab = "merkliste";
+  pfad([["Start", "#/"], ["Meine Orte"]]);
+  const gemerkt = Object.keys(MO).filter(r => MO[r].m && ORTREF[r]), besucht = Object.keys(MO).filter(r => MO[r].w && ORTREF[r]);
+  const arten = new Set(SI.map(s => norm(s.art)));
+  panel.innerHTML = `<div class="titel"><h1>Meine Orte</h1><p>Was du dir merkst, wo du schon warst und welche Tiere du gesehen hast. ${tip("Alles bleibt nur in diesem Browser. Mit „Sicherung herunterladen“ in den Einstellungen nimmst du es samt Fotos auf ein anderes Gerät mit.")}</p></div>
+   <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="${tab === "merkliste"}" data-mtab="merkliste">Merkliste <small>${gemerkt.length}</small></button>
+    <button role="tab" aria-selected="${tab === "besucht"}" data-mtab="besucht">Besucht <small>${besucht.length}</small></button>
+    <button role="tab" aria-selected="${tab === "sichtungen"}" data-mtab="sichtungen">Sichtungen <small>${arten.size}</small></button>
+   </div><div id="minhalt"></div>`;
+  panel.querySelector(".tabs").onclick = e => { const b = e.target.closest("[data-mtab]"); if (b) location.hash = "#/meine/" + b.dataset.mtab; };
+  ebene.clearLayers(); ebene2.clearLayers();
+  if (tab === "sichtungen") return sichtungenAnsicht();
+  const refs = tab === "merkliste" ? gemerkt : besucht, ziel = $("minhalt");
+  const nachZiel = zielListe().map(z => ({z, orte: refs.map(r => ORTREF[r]).filter(o => o.ziel === z)})).filter(g => g.orte.length);
+  const zeile = o => { const x = mo(o.ref); return `<div class="ort" data-ref="${esc(o.ref)}"><button class="wahl" data-zeig="${esc(o.ref)}"><span class="thumb">${o.bild ? `<img src="${bildUrl(o.bild, 120)}" alt="" loading="lazy">` : ""}<i style="--c:${katFarbe(o)}"></i></span>
+     <span><b>${esc(o.name)}</b>${x.w ? `<span class="badge p">✓ ${esc(datumDe(x.w))}</span>` : ""}${x.f && x.f.length ? `<span class="badge l">📷 ${x.f.length}</span>` : ""}<span class="t">${esc(x.n || o.text)}</span></span></button>
+     <a class="stern" href="#/ziel/${esc(o.ziel.id)}/ort/${esc(o.id)}" title="Im Reiseziel zeigen" aria-label="${esc(o.name)} im Reiseziel zeigen">›</a></div>`; };
+  ziel.innerHTML = refs.length ? `
+    ${tab === "besucht" ? `<div class="block fortschritt">${zielListe().map(z => { const n = besucht.filter(r => ORTREF[r].ziel === z).length; return n ? `<div><span>${esc(z.flagge || "")} ${esc(z.name)}</span><b>${n} von ${z.orte.length}</b><i style="--p:${(n / z.orte.length * 100).toFixed(1)}%"></i></div>` : ""; }).join("")}</div>` : ""}
+    <div class="block knoepfe" style="padding-top:8px"><button class="btn sek klein" id="mkml">Als KML exportieren</button>${tip(kmlHilfe)}<button class="btn sek klein" id="mreise">Als Reise anlegen</button>${tip("Legt eine neue Reise mit diesen Orten an. Dort kannst du sortieren, teilen und als PDF sichern.")}</div>
+    ${nachZiel.map(g => `<div class="gruppe">${esc(g.z.flagge || "")} ${esc(g.z.name)} · ${g.orte.length}</div>` + g.orte.map(zeile).join("")).join("")}`
+    : `<p class="leer">${tab === "merkliste" ? "Noch nichts gemerkt. Öffne einen Ort und tippe auf ♡ Merken." : "Noch keine besuchten Orte. Öffne einen Ort und tippe auf „War ich schon“."}</p>`;
+  const marker = {};
+  refs.forEach(r => { const o = ORTREF[r]; marker[r] = L.marker([o.lat, o.lng], {icon: pinIcon(o), title: o.name}).bindPopup(() => ortPopup(o), popOpt).addTo(ebene); });
+  ziel.onclick = e => { const b = e.target.closest("[data-zeig]"); if (!b) return; const o = ORTREF[b.dataset.zeig];
+    map.flyTo([o.lat, o.lng], Math.max(map.getZoom(), 10), {duration: reduce ? 0 : .8}); map.once("moveend", () => marker[o.ref].openPopup()); };
+  if ($("mkml")) $("mkml").onclick = () => kmlExport(tab === "merkliste" ? "Meine Merkliste" : "Besuchte Orte", nachZiel.map(g => ({name: `${g.z.name}`, farbe: tab === "merkliste" ? "#e0457b" : "#246451", orte: g.orte.map(o => ({name: o.name, lat: o.lat, lng: o.lng, text: kmlText(o)}))})));
+  if ($("mreise")) $("mreise").onclick = () => { const r = neueReise(tab === "merkliste" ? "Aus meiner Merkliste" : "Besuchte Orte", refs.map(ref => ({ref}))); location.hash = `#/reise/${r.id}`; };
+  setLegende(refs.length ? `<span>${tab === "merkliste" ? "♥ Gemerkt" : "✓ Besucht"}</span><span>Farbe = Kategorie</span>` : "");
+  grenzenZeigen(refs.length ? refs.map(r => ORTREF[r]) : zielListe().flatMap(z => z.orte), 9);
+}
+function sichtungenAnsicht() {
+  const ziel = $("minhalt");
+  const gruppen = {}; for (const s of SI) { const k = norm(s.art); (gruppen[k] = gruppen[k] || {art: s.art, n: 0, mal: 0, erst: s.d, letzt: s.d, orte: new Set()}); const g = gruppen[k]; g.n += s.n; g.mal++; if (s.d < g.erst) g.erst = s.d; if (s.d > g.letzt) g.letzt = s.d; if (s.ort) g.orte.add(s.ort); }
+  const arten = Object.values(gruppen).sort((a, b) => a.art.localeCompare(b.art, "de"));
+  const ortsListe = zielListe().flatMap(z => z.orte.map(o => `<option value="${esc(o.name + " · " + z.name)}">`)).join("");
+  ziel.innerHTML = `<section class="block info"><h2>Neue Sichtung ${tip("Trag ein, welches Tier du gesehen hast. Den Ort wählst du aus den Reisezielen oder nimmst deinen Standort. Direkt am Ort geht es auch im Ortsfenster unter „Sichtung eintragen“.")}</h2>
+     ${sichtForm("")}
+     <div class="sort"><input class="feld" id="sort" list="ortsliste" placeholder="Ort aus einem Reiseziel (optional)" aria-label="Ort der Sichtung" autocomplete="off"><datalist id="ortsliste">${ortsListe}</datalist>
+      <button class="btn sek klein" type="button" id="sgps">📍 Mein Standort</button></div><p class="klein" id="sortinfo"></p></section>
+   <div class="abschnitt">Meine Artenliste · ${arten.length} ${arten.length === 1 ? "Art" : "Arten"} ${tip("Jede Art, die du mindestens einmal eingetragen hast, mit Anzahl der Sichtungen und dem Datum der ersten Beobachtung.", "rechts")}</div>
+   ${arten.length ? `<div class="artenliste">${arten.map(a => `<div><b>${esc(a.art)}</b><span>${a.mal}× gesehen${a.n > a.mal ? `, ${a.n} Tiere` : ""} · zuerst ${esc(datumDe(a.erst))}${a.orte.size ? " · " + esc([...a.orte].slice(0, 3).join(", ")) : ""}</span></div>`).join("")}</div>` : `<p class="leer">Noch keine Sichtungen.</p>`}
+   ${SI.length ? `<div class="abschnitt">Tagebuch · ${SI.length} <span class="rechts knoepfe"><button class="btn sek klein" id="scsv">CSV</button><button class="btn sek klein" id="skml">KML</button></span></div>
+   <div class="tagebuch">${SI.map(s => `<div class="sicht" data-sid="${esc(s.id)}"><span class="sd">${esc(datumDe(s.d))}</span><span><b>${esc(s.art)}</b>${s.n > 1 ? ` · ${s.n} Tiere` : ""}${s.ort ? `<span class="klein"> · ${esc(s.ort)}</span>` : ""}${s.notiz ? `<span class="t">${esc(s.notiz)}</span>` : ""}<span class="fotos" data-sfotos="${esc(s.id)}"></span></span>
+     <span class="ctl">${s.lat ? `<button data-szeig="${esc(s.id)}" title="Auf der Karte zeigen" aria-label="Auf der Karte zeigen">◎</button>` : ""}<button data-sweg="${esc(s.id)}" title="Löschen" aria-label="Sichtung löschen">✕</button></span></div>`).join("")}</div>` : ""}`;
+  const form = ziel.querySelector("form[data-sform]");
+  $("sort").onchange = () => { const v = $("sort").value, o = zielListe().flatMap(z => z.orte).find(o => v === o.name + " · " + o.ziel.name);
+    if (o) { form.dataset.sform = o.ref; delete form.dataset.lat; $("sortinfo").textContent = `Ort: ${o.name}`; } else { form.dataset.sform = ""; $("sortinfo").textContent = v ? "Unbekannter Ort, die Sichtung wird ohne Ort gespeichert." : ""; } };
+  $("sgps").onclick = () => { if (!navigator.geolocation) return toast("Dein Browser kann den Standort nicht bestimmen.");
+    $("sortinfo").textContent = "Standort wird bestimmt …";
+    navigator.geolocation.getCurrentPosition(p => { form.dataset.sform = ""; form.dataset.lat = p.coords.latitude.toFixed(5); form.dataset.lng = p.coords.longitude.toFixed(5); form.dataset.ortname = "Eigener Standort"; $("sort").value = "";
+      $("sortinfo").textContent = `Standort: ${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)}`; }, () => { $("sortinfo").textContent = "Standort nicht verfügbar."; }, {enableHighAccuracy: true, timeout: 12000}); };
+  const mk = {};
+  SI.filter(s => s.lat).forEach(s => { mk[s.id] = L.circleMarker([s.lat, s.lng], {radius: 7, weight: 2, color: "#fff", fillColor: "#8e5bb5", fillOpacity: 1}).bindPopup(`<div class="pop"><h3>${esc(s.art)}</h3><div class="k">${esc(datumDe(s.d))}${s.ort ? " · " + esc(s.ort) : ""}${s.n > 1 ? ` · ${s.n} Tiere` : ""}</div>${s.notiz ? `<p>${esc(s.notiz)}</p>` : ""}</div>`, popOpt).addTo(ebene); });
+  SI.filter(s => s.f).forEach(s => fotosZeigen(ziel.querySelector(`[data-sfotos="${CSS.escape(s.id)}"]`), s.f));
+  ziel.onclick = e => {
+    const z = e.target.closest("[data-szeig]"); if (z) { const s = SI.find(x => x.id === z.dataset.szeig); map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), 11), {duration: reduce ? 0 : .8}); map.once("moveend", () => mk[s.id].openPopup()); return; }
+    const w = e.target.closest("[data-sweg]"); if (w) bestaetigen(w, "?", () => { const s = SI.find(x => x.id === w.dataset.sweg); (s.f || []).forEach(id => fotoDb.del(id).catch(() => {})); SI = SI.filter(x => x !== s); siSpeichern(); toast("Sichtung gelöscht."); meineAnsicht("sichtungen"); });
+  };
+  if ($("scsv")) $("scsv").onclick = () => { const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    herunterladen(`sichtungen-${heute()}.csv`, "\ufeffDatum;Art;Anzahl;Ort;Breite;Länge;Notiz\n" + SI.map(s => [s.d, s.art, s.n, s.ort, s.lat, s.lng, s.notiz].map(q).join(";")).join("\n"), "text/csv"); };
+  if ($("skml")) $("skml").onclick = () => kmlExport("Meine Sichtungen", arten.map(a => ({name: a.art, farbe: "#8e5bb5", orte: SI.filter(s => s.lat && norm(s.art) === norm(a.art)).map(s => ({name: `${s.art} (${datumDe(s.d)})`, lat: s.lat, lng: s.lng, text: [s.n > 1 ? s.n + " Tiere" : "", s.notiz].filter(Boolean).join(". ")}))})).slice(0, 40));
+  setLegende(SI.some(s => s.lat) ? `<span><i style="background:#8e5bb5"></i>Sichtung</span>` : "");
+  const pts = SI.filter(s => s.lat); grenzenZeigen(pts.length ? pts : zielListe().flatMap(z => z.orte), 10);
+}
+
+// ================= Packliste je Reiseziel =================
+const PACKLISTEN = {};
+window.DMH.packliste = (id, p) => { PACKLISTEN[id] = p; };
+async function packlisteLaden(z) {
+  if (PACKLISTEN[z.id] || z.ohnePackliste) return PACKLISTEN[z.id] || null;
+  try { await ladeSkript(`ziele/${z.id}/packliste.js`); } catch (e) { z.ohnePackliste = true; }
+  return PACKLISTEN[z.id] || null;
+}
+async function packlisteZeigen(z, monat) {
+  const el = $("packliste"); if (!el) return;
+  const p = await packlisteLaden(z); if (!el.isConnected) return;
+  if (!p) { el.closest("section").hidden = true; return; }
+  const st = PK[z.id] = PK[z.id] || {h: {}, e: []};
+  const passt = d => !monat || !d.monate || d.monate.includes(monat);
+  const dinge = p.dinge.filter(passt), spaeter = p.dinge.filter(d => !passt(d));
+  const gruppen = [...new Set(dinge.map(d => d.g))];
+  const zeile = (d, aus) => `<label class="pzeile${aus ? " aus" : ""}"><input type="checkbox" data-pack="${esc(d.was)}" ${st.h[d.was] ? "checked" : ""}><span><b>${esc(d.was)}</b>${d.warum ? `<span class="klein">${esc(d.warum)}</span>` : ""}${d.monate && d.monate.length < 12 ? `<span class="pmon">${esc(monateText(d.monate))}</span>` : ""}</span></label>`;
+  const alle = [...dinge.map(d => d.was), ...st.e], fertig = alle.filter(w => st.h[w]).length;
+  el.innerHTML = `${p.hinweis ? `<p>${esc(p.hinweis)}</p>` : ""}
+   <p class="klein">${monat ? `Passend für ${MONATE[monat - 1]}. ` : ""}${fertig} von ${alle.length} eingepackt.</p>
+   ${gruppen.map(g => `<div class="pgruppe">${esc(g)}</div>` + dinge.filter(d => d.g === g).map(d => zeile(d)).join("")).join("")}
+   <div class="pgruppe">Eigene Dinge</div>
+   ${st.e.map(w => `<label class="pzeile"><input type="checkbox" data-pack="${esc(w)}" ${st.h[w] ? "checked" : ""}><span><b>${esc(w)}</b></span><button type="button" class="pweg" data-packweg="${esc(w)}" aria-label="${esc(w)} entfernen">✕</button></label>`).join("")}
+   <form class="pneu" id="packNeu"><input class="feld" name="w" maxlength="80" placeholder="Eigenes hinzufügen, z. B. Ladekabel Drohne" aria-label="Eigenes Ding für die Packliste"><button class="btn sek klein" type="submit">+</button></form>
+   ${spaeter.length ? `<details class="aufklapp"><summary>Nicht nötig im ${MONATE[monat - 1]} (${spaeter.length})</summary>${spaeter.map(d => zeile(d, true)).join("")}</details>` : ""}
+   <div class="knoepfe" style="margin-top:8px"><button class="btn sek klein" type="button" id="packReset">Haken zurücksetzen</button><button class="btn sek klein" type="button" id="packDruck">Drucken</button></div>`;
+  el.onchange = e => { const w = e.target.dataset.pack; if (w == null) return; if (e.target.checked) st.h[w] = 1; else delete st.h[w]; pkSpeichern(); packlisteZeigen(z, monat); };
+  el.onclick = e => { const w = e.target.closest("[data-packweg]"); if (w) { e.preventDefault(); st.e = st.e.filter(x => x !== w.dataset.packweg); delete st.h[w.dataset.packweg]; pkSpeichern(); packlisteZeigen(z, monat); } };
+  $("packNeu").onsubmit = e => { e.preventDefault(); const w = e.target.w.value.trim(); if (w && !st.e.includes(w)) { st.e.push(w); pkSpeichern(); } packlisteZeigen(z, monat); };
+  $("packReset").onclick = e => bestaetigen(e.target, "Wirklich alle Haken weg?", () => { st.h = {}; pkSpeichern(); packlisteZeigen(z, monat); });
+  $("packDruck").onclick = () => {
+    $("druckkopf").innerHTML = `<div class="dk"><img src="brand/logo-light.svg" alt="damalhin"><div><h1>Packliste ${esc(z.name)}</h1><p>${monat ? MONATE[monat - 1] + " · " : ""}Dinge, an die man sonst nicht denkt</p></div></div>`;
+    $("druck").innerHTML = `<div class="druckpack">${gruppen.map(g => `<h2>${esc(g)}</h2><ul>${dinge.filter(d => d.g === g).map(d => `<li>☐ <b>${esc(d.was)}</b>${d.warum ? ` – ${esc(d.warum)}` : ""}</li>`).join("")}</ul>`).join("")}${st.e.length ? `<h2>Eigene Dinge</h2><ul>${st.e.map(w => `<li>☐ ${esc(w)}</li>`).join("")}</ul>` : ""}</div>`;
+    document.documentElement.classList.add("nurtext"); window.print();
+  };
+}
+addEventListener("afterprint", () => document.documentElement.classList.remove("nurtext"));
+
+// ================= Nordlicht im Tab Reiseinfo =================
+async function nordlichtZeigen(z, punkte) {
+  const el = $("nordlicht"); if (!el) return;
+  const [kp, naechte] = await Promise.all([kpLaden(), nordlichtNaechte(punkte, z.id)]);
+  if (!el.isConnected) return;
+  if (!kp) { el.innerHTML = `<p class="klein">Die Nordlicht-Vorhersage ist gerade nicht abrufbar.</p>`; return; }
+  const jetzt = kp.filter(k => k.t <= Date.now()).at(-1), titel = ["Heute Nacht", "Morgen", "Übermorgen"];
+  const kopf = naechte.find(Boolean) || [];
+  el.innerHTML = `<p>Aktueller Kp-Index: <b>${jetzt ? kpFmt(jetzt.kp) : "–"}</b>${jetzt && jetzt.kp >= 5 ? " · geomagnetischer Sturm!" : ""}. Je höher der Kp, desto weiter südlich sieht man Nordlicht.</p>
+   ${kpBalken(kp)}
+   <div class="nltab" role="table"><div role="row"><span role="columnheader">Region</span>${titel.map((t, i) => `<span role="columnheader">${t}${kopf[i] ? `<small>${datumDe(kopf[i].datum).replace(/ \d{4}$/, "")}</small>` : ""}</span>`).join("")}</div>
+    ${punkte.map((p, i) => { const n = naechte[i]; return `<div role="row"><span role="rowheader"><b>${esc(p.name)}</b><small>ab Kp ${n ? kpFmt(n.bedarf) : "?"}</small></span>${[0, 1, 2].map(k => { const x = n && n[k];
+      return `<span role="cell" class="nlzelle ${x ? (x.hell ? "hell" : x.leer ? "" : "s" + x.stufe) : ""}" title="${x ? esc(nlText(x, n.bedarf).replace(/<[^>]+>/g, "")) : ""}">${x ? (x.hell ? "zu hell" : x.leer ? "–" : `${NL_STUFE[x.stufe]}<small>Kp ${kpFmt(x.kpMax)}${x.wolkenMin !== null ? ` · ☁ ${Math.round(x.wolkenMin)} %` : ""}</small>`) : "–"}</span>`; }).join("")}</div>`; }).join("")}</div>
+   <p class="klein">Bewertet nur dunkle Stunden (Sonne mehr als 10° unter dem Horizont): höchster vorhergesagter Kp gegen den Kp, den die Region braucht, und die geringste Bewölkung. Vorhersagen über Tage sind unsicher, kurzfristig zählt der aktuelle Wert.
+   Quellen: <a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener">NOAA SWPC</a> (Kp-Vorhersage), Bewölkung: Open-Meteo.${z.id === "island" ? ` Island: <a href="https://en.vedur.is/weather/forecasts/aurora/" target="_blank" rel="noopener">Veðurstofa Nordlicht-Karte</a>.` : z.id === "schottland" ? ` Großbritannien: <a href="https://aurorawatch.lancs.ac.uk/" target="_blank" rel="noopener">AuroraWatch UK</a>.` : z.id === "kanada" ? ` Kanada: <a href="https://www.spaceweather.gc.ca/" target="_blank" rel="noopener">Space Weather Canada</a>.` : ""}</p>`;
+}
 
 // ================= Router =================
 const panel = $("panel");
@@ -426,6 +997,7 @@ async function route() {
   if (t[0] === "ziel" && ZIELE[t[1]]) return zielAnsicht(ZIELE[t[1]], t[2] || "orte", t, q, gleicheAnsicht);
   if (t[0] === "reise" && reiseById(t[1])) return reiseAnsicht(reiseById(t[1]));
   if (t[0] === "reisen") return reisenAnsicht();
+  if (t[0] === "meine") return meineAnsicht(t[1]);
   if (t[0] === "teilen" && t[1]) return teilenAnsicht(t[1]);
   // Alte Island-Links (#tour=… / #ortname) weiterleiten
   return startAnsicht();
@@ -444,6 +1016,9 @@ function startAnsicht() {
      <span class="txt"><h3><span aria-hidden="true">${esc(z.flagge || "")}</span>${esc(z.name)}</h3><p>${esc(z.untertitel || "")}</p>
      <span class="zahlen"><span>${z.orte.length} Orte</span>${z.orte.some(o => o.geheim) ? `<span>${z.orte.filter(o => o.geheim).length} Geheimtipps</span>` : ""}${z.hotelAnzahl ? `<span>${z.hotelAnzahl} Hotels</span>` : ""}</span></span></a>`; }).join("")}</div>
    <p class="neu-ziel">Bald mehr: Weitere Reiseziele werden laufend ergänzt. ${tip("Neue Reiseziele pflegt der Betreiber der Seite ein. Eigene Orte kannst du jederzeit in deinen Reisen anlegen.")}</p>
+   ${(() => { const m = Object.values(MO).filter(x => x.m).length, w = Object.values(MO).filter(x => x.w).length, a = new Set(SI.map(s => norm(s.art))).size;
+     return `<div class="abschnitt">Meine Orte ${tip("Merkliste, besuchte Orte und dein Sichtungs-Tagebuch. Merken und „War ich schon“ findest du in jedem Ortsfenster.", "rechts")}</div>
+     <div class="meinekacheln"><a href="#/meine/merkliste"><b>${m}</b><span>♥ gemerkt</span></a><a href="#/meine/besucht"><b>${w}</b><span>✓ besucht</span></a><a href="#/meine/sichtungen"><b>${a}</b><span>${a === 1 ? "Art" : "Arten"} gesichtet</span></a></div>`; })()}
    <div class="abschnitt">Meine Reisen ${tip("Eine Reise ist deine eigene Sammlung von Orten, auch aus mehreren Reisezielen. Sie bleibt in diesem Browser gespeichert und lässt sich teilen und als PDF sichern.", "rechts")}<a class="rechts btn klein sek" href="#/reisen">Alle</a></div>
    <div class="reisen">${reisen.length ? reisen.map(reiseZeile).join("") : `<p class="leer" style="padding:0 0 4px">Noch keine Reise. Öffne ein Reiseziel und tippe auf ☆, oder leg direkt los.</p>`}
     <button class="btn" id="neueReise">+ Neue Reise</button></div>
@@ -491,7 +1066,7 @@ function reisenAnsicht() {
 const zStatus = {};   // Filter je Reiseziel merken
 function zielAnsicht(z, tab, t, q, gleich) {
   pfad([["Start", "#/"], [z.name]]);
-  const st = zStatus[z.id] = zStatus[z.id] || {kat: new Set(Object.keys(z.kategorien)), geheim: false, eigen: false, fav: false, vogel: false, greif: false, eule: false, schau: false, art: "", suche: "", hk: new Set([1, 2, 3, 4]), hregion: "", hsort: "preis", hsuche: "", tage: z.planer ? z.planer.standardTage || 7 : 7, tempo: 8, start: 0, monat: 0};
+  const st = zStatus[z.id] = zStatus[z.id] || {kat: new Set(Object.keys(z.kategorien)), geheim: false, eigen: false, fav: false, merk: false, war: false, offen: false, vogel: false, greif: false, eule: false, schau: false, art: "", suche: "", hk: new Set([1, 2, 3, 4]), hregion: "", hsort: "preis", hsuche: "", tage: z.planer ? z.planer.standardTage || 7 : 7, tempo: 8, start: 0, monat: 0};
   if (!["orte", "hotels", "planer", "ort", "info"].includes(tab)) tab = "orte";
   const ortId = tab === "ort" ? t[3] : null;
   if (tab === "ort") tab = "orte";
@@ -559,17 +1134,21 @@ function zielOrte(z, st) {
     ${z.orte.some(o => o.geheim) ? `<button class="chip flag" data-f="geheim" aria-pressed="${st.geheim}">Geheimtipps <small>${z.orte.filter(o => o.geheim).length}</small></button>` : ""}
     ${eigeneZahl ? `<button class="chip flag" data-f="eigen" aria-pressed="${st.eigen}">${esc(z.eigenLabel || "Eigene")} <small>${eigeneZahl}</small></button>` : ""}
     <button class="chip flag" data-f="fav" aria-pressed="${st.fav}">★ In meiner Reise</button>
+    <button class="chip flag" data-f="merk" aria-pressed="${st.merk}">♥ Gemerkt</button>
+    <button class="chip flag" data-f="war" aria-pressed="${st.war}">✓ Besucht</button>
+    <button class="chip flag" data-f="offen" aria-pressed="${st.offen}">Noch nicht besucht</button>
     ${[["vogel", "Vögel", o => o.vogel], ["greif", "Greifvögel", o => o.vogel && o.vogel.greif], ["eule", "Eulen", o => o.vogel && o.vogel.eule], ["schau", "Naturschauspiele", o => o.schauspiel]].map(([f, n, t]) => { const zahl = z.orte.filter(t).length; return zahl ? `<button class="chip flag" data-f="${f}" aria-pressed="${st[f]}">${n} <small>${zahl}</small></button>` : ""; }).join("")}
     ${z.orte.some(o => o.vogel || o.schauspiel) ? tip("Vögel: gute Orte für Vogelfotografie, Greifvögel und Eulen extra. Naturschauspiele: hohe Wellen, Gezeiten, Strudel, Vulkane und Ähnliches. Mit Reisemonat zusammen zählt dann die beste Zeit für Vögel bzw. das Naturschauspiel.", "links unten") : ""}
     ${Object.entries(z.kategorien).filter(([k]) => z.orte.some(o => o.kat === k)).map(([k, v]) => `<button class="chip" data-k="${esc(k)}" aria-pressed="${st.kat.has(k)}" style="--c:${esc(v.c)}"><i></i>${esc(v.name)} <small>${z.orte.filter(o => o.kat === k).length}</small></button>`).join("")}
    </div>
+   <div class="block knoepfe" style="padding:4px 16px 0"><span class="klein" id="ozahl"></span><button class="btn sek klein" id="okml" style="margin-left:auto">Als KML exportieren</button>${tip(kmlHilfe + " Exportiert werden die Orte, die gerade angezeigt werden. Mit den Filtern oben wählst du aus.", "links")}</div>
    <div id="oliste"></div>
    <p class="klein block">${esc(z.quellen || "")}</p>`;
   ortMarker = {}; ortAktuell = null;
   for (const o of z.orte) ortMarker[o.ref] = L.marker([o.lat, o.lng], {icon: pinIcon(o), title: o.name}).bindPopup(() => ortPopup(o), popOpt).on("click", () => ortWaehlen(o, false));
   const vogelFilter = () => st.vogel || st.greif || st.eule || st.art;
   const monatOk = o => { const rz = vogelFilter() && o.vogel && o.vogel.monate ? o.vogel : st.schau && o.schauspiel && o.schauspiel.monate ? o.schauspiel : o.reisezeit; return !rz || rz.monate.includes(st.monat); };
-  const sichtbar = o => st.kat.has(o.kat) && (!st.geheim || o.geheim) && (!st.eigen || o.eigen) && (!st.fav || inReise(aktiveReise(), o.ref))
+  const sichtbar = o => st.kat.has(o.kat) && (!st.geheim || o.geheim) && (!st.eigen || o.eigen) && (!st.fav || inReise(aktiveReise(), o.ref)) && (!st.merk || mo(o.ref).m) && (!st.war || mo(o.ref).w) && (!st.offen || !mo(o.ref).w)
     && (!st.vogel || o.vogel) && (!st.greif || (o.vogel && o.vogel.greif)) && (!st.eule || (o.vogel && o.vogel.eule)) && (!st.schau || o.schauspiel) && (!st.art || artenVon(o).includes(st.art))
     && (!st.monat || monatOk(o)) && (!st.suche || norm(o.name + " " + o.region + " " + o.text + " " + katName(o) + (o.vogel ? " vogel " + (o.vogel.arten || "") : "")).includes(st.suche));
   const zeichnen = () => {
@@ -578,10 +1157,11 @@ function zielOrte(z, st) {
       const os = sicht.filter(o => o.region === reg); if (!os.length) return "";
       return `<div class="gruppe">${esc(reg)} · ${os.length}</div>` + os.map(o => { const an = inReise(r, o.ref); return `<div class="ort${o.ref === ortAktuell ? " an" : ""}" data-ref="${esc(o.ref)}">
         <button class="wahl" data-ref="${esc(o.ref)}"><span class="thumb">${o.bild ? `<img src="${bildUrl(o.bild, 120)}" alt="" loading="lazy" decoding="async">` : ""}<i style="--c:${katFarbe(o)}"></i></span>
-        <span><b>${esc(o.name)}</b>${o.geheim ? `<span class="badge">Geheimtipp</span>` : ""}${o.eigen ? `<span class="badge p">${esc(z.eigenLabel || "Eigen")}</span>` : ""}${o.vogel ? `<span class="badge v" title="${esc(o.vogel.arten || "Vogelfotografie")}">${o.vogel.greif ? "Greifvögel" : o.vogel.eule ? "Eulen" : "Vögel"}</span>` : ""}${o.schauspiel ? `<span class="badge s">Naturschauspiel</span>` : ""}<span class="t">${esc(o.text)}</span></span></button>
+        <span><b>${esc(o.name)}</b>${o.geheim ? `<span class="badge">Geheimtipp</span>` : ""}${o.eigen ? `<span class="badge p">${esc(z.eigenLabel || "Eigen")}</span>` : ""}${o.vogel ? `<span class="badge v" title="${esc(o.vogel.arten || "Vogelfotografie")}">${o.vogel.greif ? "Greifvögel" : o.vogel.eule ? "Eulen" : "Vögel"}</span>` : ""}${o.schauspiel ? `<span class="badge s">Naturschauspiel</span>` : ""}${mo(o.ref).m ? `<span class="badge h" title="Gemerkt">♥</span>` : ""}${mo(o.ref).w ? `<span class="badge p" title="Besucht">✓</span>` : ""}<span class="t">${esc(o.text)}</span></span></button>
         <button class="stern" data-stern="${esc(o.ref)}" aria-pressed="${an}" aria-label="${esc(o.name)}: ${an ? "aus der Reise entfernen" : "zur Reise hinzufügen"}" title="${an ? "Aus der Reise entfernen" : "Zur Reise hinzufügen"}">${an ? "★" : "☆"}</button></div>`; }).join("");
     }).join("") : `<p class="leer">Keine Orte für diese Filter.</p>`;
     for (const o of z.orte) sichtbar(o) ? ortMarker[o.ref].addTo(ebene) : ortMarker[o.ref].remove();
+    $("ozahl").textContent = sicht.length === z.orte.length ? `${sicht.length} Orte` : `${sicht.length} von ${z.orte.length} Orten`; zeichnen.sicht = sicht;
     ansichtGrenzen = sicht.length ? L.latLngBounds(sicht.map(o => [o.lat, o.lng])) : ansichtGrenzen;
   };
   nachSammeln = () => { zeichnen(); const s = $("sammelIn"); if (s) s.outerHTML = sammelLeiste(z).match(/<select[\s\S]*<\/select>/)[0]; sammelLeisteBinden(z, nachSammeln); };
@@ -602,6 +1182,8 @@ function zielOrte(z, st) {
   const monatHinweis = () => { const m = st.monat, rz = z.reisezeit; $("monathinweis").textContent = !m || !rz ? "" : `${MONATE[m - 1]}: ${(rz.hinweise || {})[m] || (rz.monate.includes(m) ? "gute Reisezeit" : "Nebensaison")}${rz.monate.includes(m) ? "" : " (beste Zeit: " + monateText(rz.monate) + ")"}`; };
   $("omonat").onchange = e => { st.monat = +e.target.value; monatHinweis(); zeichnen(); };
   if ($("oart")) $("oart").onchange = e => { st.art = e.target.value; zeichnen(); };
+  $("okml").onclick = () => { const sicht = zeichnen.sicht || [];
+    kmlExport(`${z.name} – Da mal hin`, Object.entries(z.kategorien).map(([k, v]) => ({name: v.name, farbe: v.c, orte: sicht.filter(o => o.kat === k).map(o => ({name: o.name + (o.geheim ? " (Geheimtipp)" : ""), lat: o.lat, lng: o.lng, region: o.region, text: kmlText(o)}))}))); };
   monatHinweis();
   $("oliste").onclick = e => {
     const s = e.target.closest("[data-stern]"); if (s) { umschalten(s.dataset.stern); return nachSammeln(); }
@@ -636,6 +1218,14 @@ function zielInfo(z) {
     <div id="wliste"><p class="klein">Wetter wird geladen …</p></div>
     <p class="klein" id="wquelle">${WQUELLE}. Offizielle Warnungen haben Vorrang.</p>
    </section>
+   ${nlZiel(z) ? `<section class="block info">
+    <h2>Nordlicht-Vorhersage ${tip("Kp-Index von NOAA (geomagnetische Aktivität, 0 bis 9) für die nächsten drei Tage, kombiniert mit Dunkelheit und Bewölkung je Region. Am besten: Kp über dem Bedarf der Region, klarer Himmel, weg von Ortslicht.")}</h2>
+    <div id="nordlicht"><p class="klein">Vorhersage wird geladen …</p></div>
+   </section>` : ""}
+   <section class="block info">
+    <h2>Packliste ${tip("Dinge, die man für diese Gegend leicht vergisst. Wählst du oben beim Wetter einen Reisemonat, passt sich die Liste an. Deine Haken und eigenen Einträge bleiben in diesem Browser.")}</h2>
+    <div id="packliste"><p class="klein">Packliste wird geladen …</p></div>
+   </section>
    <section class="block info">
     <h2>Straßenzustand und Warnungen ${tip("Offizielle Seiten der Behörden, dort stehen gesperrte Straßen, Glätte und Warnungen aktuell.")}</h2>
     ${(z.strassen || []).length ? `<ul class="linkliste">${z.strassen.map(s => sichereUrl(s.url) ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>` : "").join("")}</ul>` : `<p class="klein">Noch keine Links hinterlegt.</p>`}
@@ -653,6 +1243,7 @@ function zielInfo(z) {
   const wetterZeigen = async m => {
     const lauf = ++wLauf;
     $("wmonat").value = String(m); panel.querySelector("[data-wm]").setAttribute("aria-pressed", !m);
+    packlisteZeigen(z, m);
     $("wliste").innerHTML = m ? ladeBalken(`Typisches Wetter im ${MONATE[m - 1]} wird berechnet`) : `<p class="klein">Wetter wird geladen …</p>`;
     ebene.clearLayers();
     const ws = m ? await klimaLaden(punkte, m, (n, g) => { if (lauf === wLauf) ladeStand($("wliste"), n, g); }) : await wetterLaden(punkte);
@@ -674,6 +1265,7 @@ function zielInfo(z) {
     const waehle = () => { st.monat = i + 1; wetterZeigen(i + 1); $("wetterTitel").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}); };
     sp.onclick = waehle; sp.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); waehle(); } }; });
   wetterZeigen(st.monat || 0);
+  if (nlZiel(z)) nordlichtZeigen(z, punkte);
   $("offlineKnopf").onclick = () => offlineSpeichern(z);
 }
 async function offlineSpeichern(z) {
@@ -683,7 +1275,7 @@ async function offlineSpeichern(z) {
   try {
     const kern = (await caches.keys()).find(k => k.startsWith("dmh-kern-")) || "dmh-kern-manuell";
     const c = await caches.open(kern);
-    await Promise.all([`ziele/${z.id}/ziel.js`, `ziele/${z.id}/hotels.js`, "ziele/ziele.js", "index.html", "app/app.js", "app/app.css"].map(u => c.add(u).catch(() => {})));
+    await Promise.all([`ziele/${z.id}/ziel.js`, `ziele/${z.id}/hotels.js`, `ziele/${z.id}/packliste.js`, "vendor/suncalc/suncalc.js", "ziele/ziele.js", "index.html", "app/app.js", "app/app.css"].map(u => c.add(u).catch(() => {})));
     await hotelsLaden(z);
     const bilder = [...new Set(z.orte.filter(o => o.bild).flatMap(o => [bildUrl(o.bild, 120), bildUrl(o.bild, 640), bildUrl(o.bild, 80)]).concat(titelBild(z) ? [bildUrl(titelBild(z), 800)] : []))];
     const bc = await caches.open("dmh-bilder"); let fertig = 0, fehler = 0;
@@ -949,6 +1541,7 @@ function reiseAnsicht(r) {
      <button class="btn sek klein" id="roptim">Reihenfolge optimieren</button>${tip("Sortiert die Orte nach kürzester Strecke. Der erste Ort bleibt der Start.")}
      <button class="btn sek klein" id="rgmaps">Google Maps</button>
      <button class="btn sek klein" id="rgpx">GPX</button>${tip("GPX-Datei für Navi-Apps wie OsmAnd, Komoot oder Garmin.")}
+     <button class="btn sek klein" id="rkml">KML</button>${tip(kmlHilfe + " Hat die Reise Tage, wird jeder Tag eine eigene Gruppe.")}
      <button class="btn sek klein" id="rjson">Als Datei sichern</button>
     </div>
     <label class="schalter"><input type="checkbox" id="raktiv" ${R.aktiv === r.id ? "checked" : ""}> In diese Reise sammeln (☆ in den Reisezielen) ${tip("Ist der Haken gesetzt, landen Orte, die du in einem Reiseziel mit ☆ markierst, in dieser Reise.")}</label>
@@ -977,12 +1570,12 @@ function reiseAnsicht(r) {
       return kopf + `<div class="stopp"><span class="nr${x.i.eigen ? " e" : ""}">${k + 1}</span>
         <span class="thumb">${x.i.bild ? `<img src="${bildUrl(x.i.bild, 100)}" alt="" loading="lazy">` : ""}<i style="--c:${x.i.farbe}"></i></span>
         <button class="wahl" data-zeige="${k}"><b>${esc(x.i.name)}</b><span class="m">${esc(x.i.meta)}</span></button>
-        <span class="ctl"><button data-hoch="${idx}" ${idx ? "" : "disabled"} aria-label="nach oben" title="Nach oben">↑</button><button data-runter="${idx}" ${idx < r.stopps.length - 1 ? "" : "disabled"} aria-label="nach unten" title="Nach unten">↓</button><button data-weg="${idx}" aria-label="entfernen" title="Entfernen">✕</button></span>
+        <span class="ctl"><a href="${naviHaupt(x.i.lat, x.i.lng)}" target="_blank" rel="noopener" aria-label="Navigation zu ${esc(x.i.name)} starten" title="Navigation starten">▶</a><button data-hoch="${idx}" ${idx ? "" : "disabled"} aria-label="nach oben" title="Nach oben">↑</button><button data-runter="${idx}" ${idx < r.stopps.length - 1 ? "" : "disabled"} aria-label="nach unten" title="Nach unten">↓</button><button data-weg="${idx}" aria-label="entfernen" title="Entfernen">✕</button></span>
         <input class="feld notiz" data-notiz="${idx}" value="${esc(x.s.notiz || "")}" placeholder="Notiz …" aria-label="Notiz zu ${esc(x.i.name)}"></div>` + (d ? `<div class="weg">↓ ca. ${fmtD(d)} Luftlinie</div>` : "");
     }).join("") : `<p class="leer">Noch keine Stationen. Öffne ein Reiseziel und tippe auf ☆, oder füge oben einen eigenen Ort hinzu.</p>`;
     $("ranz").textContent = liste.length ? `· ${liste.length}` : "";
     $("rsumme").textContent = liste.length ? `${liste.length} ${liste.length === 1 ? "Ort" : "Orte"} · ca. ${fmtD(summe)} Luftlinie (auf der Straße meist mehr)` : "Noch leer";
-    ["rpdf", "rteilen", "rgmaps", "rgpx"].forEach(b => $(b).disabled = !liste.length);
+    ["rpdf", "rteilen", "rgmaps", "rgpx", "rkml"].forEach(b => $(b).disabled = !liste.length);
     $("roptim").disabled = liste.length < 3;
     // Karte
     ebene.clearLayers(); ebene2.clearLayers();
@@ -1040,6 +1633,12 @@ function reiseAnsicht(r) {
       pts.map(p => `<wpt lat="${p.lat}" lon="${p.lng}"><name>${x(p.name)}</name><desc>${x(p.text || "")}</desc></wpt>`).join("\n") +
       `\n<rte><name>${x(r.name)}</name>\n` + pts.map(p => `<rtept lat="${p.lat}" lon="${p.lng}"><name>${x(p.name)}</name></rtept>`).join("\n") + `\n</rte>\n</gpx>\n`;
     herunterladen(dateiname(r.name) + ".gpx", gpx, "application/gpx+xml");
+  };
+  $("rkml").onclick = () => {
+    const liste = zeichnen.liste, mitTagen = r.stopps.some(s => s.tag), gruppen = [];
+    liste.forEach((x, k) => { const t = mitTagen ? (x.s.tag ? "Tag " + x.s.tag : "Ohne Tag") : r.name; if (!gruppen.length || gruppen.at(-1).name !== t) gruppen.push({name: t, farbe: ["#246451", "#F4A55C", "#1f6fa8", "#8e5bb5", "#d9480f"][gruppen.length % 5], orte: []});
+      gruppen.at(-1).orte.push({name: `${k + 1}. ${x.i.name}`, lat: x.i.lat, lng: x.i.lng, text: [x.i.ort ? kmlText(x.i.ort) : x.i.text, x.s.notiz ? "Notiz: " + x.s.notiz : ""].filter(Boolean).join("\n\n")}); });
+    kmlExport(r.name, gruppen);
   };
   $("rjson").onclick = () => herunterladen(dateiname(r.name) + ".json", JSON.stringify({app: "damalhin", version: 1, name: r.name, notiz: r.notiz, stopps: r.stopps}, null, 1), "application/json");
   $("rteilen").onclick = async () => teilenOderKopieren(r.name, basisUrl() + "#/teilen/" + await kodieren(r));
@@ -1160,12 +1759,23 @@ form.addEventListener("change", e => {
 });
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 $("themaKnopf").onclick = () => { E.theme = dunkel() ? "light" : "dark"; einstSpeichern(); einstAnwenden(); toast(E.theme === "dark" ? "Dunkler Modus" : "Heller Modus", 1500); };
-$("sichern").onclick = () => herunterladen(`damalhin-sicherung-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({app: "damalhin", version: 1, ...R}, null, 1), "application/json");
+$("sichern").onclick = async () => {
+  const ids = [...Object.values(MO).flatMap(x => x.f || []), ...SI.flatMap(s => s.f || [])], fotos = {};
+  for (const id of ids) { const b = await fotoDb.get(id).catch(() => null); if (b) fotos[id] = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }); }
+  herunterladen(`damalhin-sicherung-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({app: "damalhin", version: 2, ...R, meineOrte: MO, sichtungen: SI, packliste: PK, fotos}), "application/json");
+};
 $("laden").onchange = async e => {
   try { const j = JSON.parse(await e.target.files[0].text()); const liste = (j.reisen || [j]).filter(r => r && Array.isArray(r.stopps));
     const vorhanden = new Set(R.reisen.map(r => r.id));
     for (const r of liste) { if (!r.id || vorhanden.has(r.id)) r.id = uid(); r.name = String(r.name || "Reise"); R.reisen.push(r); }
-    rSpeichern(); $("einstMeldung").textContent = `${liste.length} ${liste.length === 1 ? "Reise" : "Reisen"} geladen.`; aktuelleAnsicht = ""; route();
+    rSpeichern();
+    let extra = 0;
+    if (j.meineOrte && typeof j.meineOrte === "object") for (const [ref, x] of Object.entries(j.meineOrte)) { if (!x || typeof x !== "object") continue; const alt = MO[ref] || {}; MO[ref] = Object.assign({}, x, alt, {f: [...new Set([...(alt.f || []), ...(Array.isArray(x.f) ? x.f : [])])]}); if (!MO[ref].f.length) delete MO[ref].f; extra++; }
+    if (Array.isArray(j.sichtungen)) { const da = new Set(SI.map(s => s.id)); for (const s of j.sichtungen) if (s && s.art && !da.has(s.id)) { SI.push(s); extra++; } SI.sort((a, b) => String(b.d).localeCompare(String(a.d))); }
+    if (j.packliste && typeof j.packliste === "object") for (const [z, x] of Object.entries(j.packliste)) if (!PK[z] && x) PK[z] = x;
+    if (j.fotos && typeof j.fotos === "object") for (const [id, url] of Object.entries(j.fotos)) if (/^data:image\//.test(url)) await fotoDb.put(id, await (await fetch(url)).blob()).catch(() => {});
+    moSpeichern(); siSpeichern(); pkSpeichern(); kopfZahlen(); artenlisteFuellen();
+    $("einstMeldung").textContent = `${liste.length} ${liste.length === 1 ? "Reise" : "Reisen"}${extra ? ` und ${extra} eigene Orte und Sichtungen` : ""} geladen.`; aktuelleAnsicht = ""; route();
   } catch (err) { $("einstMeldung").textContent = "Die Datei konnte nicht gelesen werden."; }
   e.target.value = "";
 };
@@ -1179,7 +1789,7 @@ rSpeichern();
   try { await ladeSkript("ziele/ziele.js"); } catch (e) {}
   await Promise.all((window.DMH_ZIELE || []).map(id => ladeSkript(`ziele/${id}/ziel.js`).catch(() => console.warn("Reiseziel fehlt:", id))));
   addEventListener("hashchange", route);
-  route();
+  route(); kopfZahlen(); artenlisteFuellen();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(e => console.warn("Offline-Speicher nicht verfügbar", e));
 })();
 })();

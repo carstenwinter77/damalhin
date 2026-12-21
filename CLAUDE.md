@@ -54,10 +54,30 @@ DMH.hotels("kanada", [
 ```
 `k` ist die Preisklasse 1 bis 4 (einfach, Mittelklasse, gehoben, Luxus), Preise in `waehrung` pro Nacht im Doppelzimmer.
 
-4. id in `ziele/ziele.js` eintragen (Reihenfolge = Startseite).
-5. Prüfen: `node tools/pruefen.js` (Pflichtfelder, doppelte ids, Koordinaten, Kategorien, Regionen).
-6. Wetter braucht keine Daten: die App holt es per Koordinaten von Open-Meteo (Vorhersage) und das typische Wetter je Monat aus dem Open-Meteo-Archiv (Mittel der letzten 10 Jahre, im Browser zwischengespeichert).
-7. Koordinaten immer mit OpenStreetMap (Nominatim) abgleichen, Fotos nur von Wikimedia Commons mit Urheber und Lizenz.
+4. Optional `ziele/<id>/packliste.js` (Tab „Reiseinfo“): nur Dinge, die man für diese Gegend leicht vergisst.
+
+```js
+DMH.packliste("kanada", {
+ hinweis: "Ein Satz über die Gegend",
+ dinge: [
+  {g: "Gesundheit", was: "Zeckenzange", warum: "Warum gerade hier", monate: [4, 5, 6, 7, 8, 9, 10]}   // monate optional: nur dann wichtig
+ ]
+});
+```
+Gruppen (`g`) erscheinen in der Reihenfolge ihres ersten Eintrags. Keine Preise oder Gebühren nennen, die sich ändern.
+
+5. id in `ziele/ziele.js` eintragen (Reihenfolge = Startseite).
+6. Prüfen: `node tools/pruefen.js` (Pflichtfelder, doppelte ids, Koordinaten, Kategorien, Regionen).
+7. Wetter braucht keine Daten: die App holt es per Koordinaten von Open-Meteo (Vorhersage) und das typische Wetter je Monat aus dem Open-Meteo-Archiv (Mittel der letzten 10 Jahre, im Browser zwischengespeichert).
+8. Koordinaten immer mit OpenStreetMap (Nominatim) abgleichen, Fotos nur von Wikimedia Commons mit Urheber und Lizenz.
+
+## Funktionen ohne eigene Daten
+
+- Fotoplaner (Sonne, goldene/blaue Stunde, Mond) rechnet mit `vendor/suncalc` im Browser. Zeitzone kommt von Open-Meteo, sonst `zoneSchaetzen` in app.js (bei einem neuen Ziel dort eintragen).
+- Gezeiten: Open-Meteo Marine (`sea_level_height_msl`), nur angezeigt, wo Werte kommen und der Hub über 25 cm liegt. Offizielle Tabellen je Ziel in `GEZ_LINKS`.
+- Nordlicht: Kp-Vorhersage von NOAA SWPC, Bewölkung von Open-Meteo. Welche Ziele: `NL_ZIELE` in app.js (oder mittlere Breite ab 58°).
+- Merkliste, „War ich schon“, Notizen, Sichtungen und Packlisten-Haken liegen im localStorage, Fotos in IndexedDB. Die Sicherung in den Einstellungen enthält alles samt Fotos.
+- KML-Export (Orte-Tab, Meine Orte, Reisen) für Google My Maps, Google Earth, Organic Maps.
 
 ## Regeln
 
