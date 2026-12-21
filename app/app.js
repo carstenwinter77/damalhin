@@ -134,12 +134,22 @@ function klimaHtml(k, m, kurz = false) {
   return kopf + `<div class="wtage">${werte.map(w => `<span>${w}</span>`).join("")}</div>`;
 }
 const ladeBalken = text => `<div class="laden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="${esc(text)}">
-  <div class="laden-kopf"><span class="kreisel" aria-hidden="true"></span><span>${esc(text)}</span><b class="laden-zahl"></b></div><div class="balken"><i></i></div></div>`;
+  <div class="laden-kopf"><span class="kreisel" aria-hidden="true"></span><span>${esc(text)}</span><b class="laden-zahl"></b></div><div class="balken"><i></i></div>
+  <span class="klein">Beim ersten Mal bis zu einer halben Minute, danach sofort.</span></div>`;
+// Balken bewegt sich auch zwischen zwei Antworten langsam weiter, damit nichts eingefroren wirkt
 function ladeStand(el, n, g) {
   const b = el && el.querySelector(".laden"); if (!b) return;
-  const pz = g ? Math.round(n / g * 100) : 0;
-  b.setAttribute("aria-valuenow", pz); b.querySelector(".balken i").style.width = Math.max(4, pz) + "%";
+  b._ist = g ? n / g : 0; b._ziel = g ? Math.min(1, (n + .92) / g) : .9;
+  b.setAttribute("aria-valuenow", Math.round(b._ist * 100));
   b.querySelector(".laden-zahl").textContent = g > 1 ? `${n} von ${g} Jahren` : "";
+  if (b._zeit) return;
+  b._anz = Math.max(.04, b._ist);
+  const schritt = () => {
+    if (!b.isConnected) return clearInterval(b._zeit);
+    b._anz = Math.max(b._ist, b._anz + (b._ziel - b._anz) * .04);
+    b.querySelector(".balken i").style.width = (b._anz * 100).toFixed(1) + "%";
+  };
+  b._zeit = setInterval(schritt, 250); schritt();
 }
 const KQUELLE = n => `Typisches Wetter: Mittel der Jahre ${n.bis - n.j + 1} bis ${n.bis} (ERA5 über <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, CC BY 4.0). Einzelne Jahre weichen ab.`;
 

@@ -435,6 +435,7 @@ legend+*{clear:both}
 .laden-kopf{display:flex;align-items:center;gap:8px;font-weight:700}
 .laden-zahl{margin-left:auto;font-weight:600;color:var(--dh-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .kreisel{width:16px;height:16px;flex:none;border-radius:50%;border:2.5px solid var(--dh-border);border-top-color:var(--dh-primary);animation:dreh .8s linear infinite}
+.laden .klein{display:block;margin-top:6px}
 .balken{position:relative;height:6px;margin-top:8px;border-radius:3px;background:var(--dh-border);overflow:hidden}
 .balken i{position:absolute;inset:0 auto 0 0;width:4%;border-radius:3px;background:var(--dh-primary);transition:width .35s ease;overflow:hidden}
 .balken i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:glanz 1.2s linear infinite;transform:translateX(-100%)}
