@@ -5,17 +5,17 @@ DMH.packliste("niederlande", {
   {
    "g": "Dokumente und Geld",
    "was": "Debit- oder Kreditkarte",
-   "warum": "Viele Cafés und Parkautomaten nehmen kein Bargeld."
+   "warum": "Falls Bargeld nicht angenommen wird."
   },
   {
    "g": "Dokumente und Geld",
    "was": "Vorab gebuchte Museumskarten",
-   "warum": "Anne-Frank-Haus und Van Gogh Museum gibt es nur mit Zeitfenster."
+   "warum": "Anne-Frank-Haus und Van Gogh Museum vorab online buchen."
   },
   {
    "g": "Kleidung",
    "was": "Regenjacke",
-   "warum": "Schauer kommen schnell, Regenschirme überleben den Wind selten."
+   "warum": "Für Wind und Schauer an der Küste."
   },
   {
    "g": "Kleidung",
@@ -32,7 +32,7 @@ DMH.packliste("niederlande", {
   {
    "g": "Ausrüstung",
    "was": "Gutes Fahrradschloss",
-   "warum": "In den Städten verschwinden viele Räder."
+   "warum": "Für das Rad in der Stadt."
   },
   {
    "g": "Ausrüstung",
@@ -51,7 +51,7 @@ DMH.packliste("niederlande", {
   {
    "g": "Gesundheit",
    "was": "Zeckenzange",
-   "warum": "Veluwe und Dünengebiete haben viele Zecken.",
+   "warum": "Für Heide, Wald und Dünen.",
    "monate": [
     4,
     5,
@@ -75,12 +75,12 @@ DMH.packliste("niederlande", {
   {
    "g": "Foto und Tiere",
    "was": "Spektiv oder langes Tele",
-   "warum": "In den Poldern sitzen die Vögel oft weit weg."
+   "warum": "Für Vögel auf den weiten Wasserflächen."
   },
   {
    "g": "Foto und Tiere",
    "was": "Graufilter",
-   "warum": "Für lange Belichtungen an Mühlen, Pfahlreihen und Sperrwerken."
+   "warum": "Für lange Belichtungen am Wasser."
   }
  ]
 });

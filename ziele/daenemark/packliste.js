@@ -5,12 +5,12 @@ DMH.packliste("daenemark", {
   {
    "g": "Dokumente und Geld",
    "was": "Kreditkarte",
-   "warum": "Viele Läden, Fähren und Parkautomaten nehmen kein Bargeld."
+   "warum": "Kartenzahlung ist in Dänemark der Normalfall."
   },
   {
    "g": "Kleidung",
    "was": "Winddichte Jacke",
-   "warum": "An der Nordsee weht auch im Sommer meist kräftiger Wind."
+   "warum": "Für die windige Nordseeküste."
   },
   {
    "g": "Kleidung",
@@ -20,12 +20,12 @@ DMH.packliste("daenemark", {
   {
    "g": "Ausrüstung",
    "was": "Strandmuschel oder Windschutz",
-   "warum": "Ohne Windschutz fliegt an der Westküste der Sand."
+   "warum": "Für windige Tage an der Westküste."
   },
   {
    "g": "Ausrüstung",
    "was": "Gezeitentabelle",
-   "warum": "Der Weg nach Mandø und das Watt stehen zweimal am Tag unter Wasser."
+   "warum": "Der Weg nach Mandø ist bei Hochwasser überflutet."
   },
   {
    "g": "Ausrüstung",
@@ -69,18 +69,6 @@ DMH.packliste("daenemark", {
     4,
     9,
     10
-   ]
-  },
-  {
-   "g": "Foto und Tiere",
-   "was": "UV-Taschenlampe",
-   "warum": "Bernstein leuchtet im Dunkeln am Strand, am besten nach Stürmen.",
-   "monate": [
-    11,
-    12,
-    1,
-    2,
-    3
    ]
   }
  ]

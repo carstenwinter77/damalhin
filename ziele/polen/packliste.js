@@ -5,7 +5,7 @@ DMH.packliste("polen", {
   {
    "g": "Dokumente und Geld",
    "was": "Etwas Bargeld in Złoty",
-   "warum": "Polen hat keinen Euro. Karte geht fast überall, auf Märkten und kleinen Parkplätzen nicht immer."
+   "warum": "Polen hat keinen Euro. Für kleine Beträge."
   },
   {
    "g": "Kleidung",
@@ -15,7 +15,7 @@ DMH.packliste("polen", {
   {
    "g": "Kleidung",
    "was": "Gummistiefel",
-   "warum": "Die Biebrza-Sümpfe stehen im Frühjahr unter Wasser.",
+   "warum": "Für die Moore an der Biebrza.",
    "monate": [
     3,
     4,
@@ -25,17 +25,17 @@ DMH.packliste("polen", {
   {
    "g": "Ausrüstung",
    "was": "Feste Bergschuhe",
-   "warum": "Granitstufen und Ketten in der Tatra."
+   "warum": "Für die Wege in der Tatra."
   },
   {
    "g": "Ausrüstung",
    "was": "Warme Jacke",
-   "warum": "Im Salzbergwerk Wieliczka sind es das ganze Jahr rund 17 Grad."
+   "warum": "Im Salzbergwerk Wieliczka ist es auch im Sommer kühl."
   },
   {
    "g": "Gesundheit",
    "was": "Zeckenschutz und Zeckenzange",
-   "warum": "Im Nordosten ist das FSME-Risiko hoch, Impfung vorher besprechen.",
+   "warum": "In Polen gibt es FSME, Impfung vorher besprechen.",
    "monate": [
     4,
     5,
@@ -60,7 +60,7 @@ DMH.packliste("polen", {
   {
    "g": "Winter",
    "was": "Grödel oder Steigeisen",
-   "warum": "Tatra-Wege sind bis in den Mai vereist.",
+   "warum": "Für vereiste Wege in der Tatra.",
    "monate": [
     11,
     12,
