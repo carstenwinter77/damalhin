@@ -795,21 +795,22 @@ async function nordlichtNaechte(punkte, zielId) {
       const passend = stunden.filter(s => s.kp >= bedarf - .34), klar = passend.filter(s => s.wolken !== null && s.wolken < 50);
       const wolkenMin = mitW.length ? Math.min(...mitW.map(s => s.wolken)) : null;
       const beste = klar.sort((a, b) => b.kp - a.kp || a.wolken - b.wolken)[0] || null;
-      const stufe = !passend.length ? (kpMax >= bedarf - 1.2 ? 1 : 0) : klar.length ? (beste.wolken < 25 ? 3 : 2) : (wolkenMin === null ? 2 : 1);
-      naechte.push({datum, kpMax, wolkenMin, beste, stufe, dunkelVon: stunden[0].t, tz});
+      const stufe = !passend.length ? (kpMax >= bedarf - 1.2 ? 1 : 0) : klar.length ? (klar.some(s => s.wolken < 25) ? 3 : 2) : (wolkenMin === null ? 2 : 1);
+      naechte.push({datum, kpMax, wolkenMin, beste, stufe, wolkig: !!passend.length && !klar.length && wolkenMin !== null, dunkelVon: stunden[0].t, tz});
     }
     naechte.bedarf = bedarf;
     return naechte;
   });
 }
 const NL_STUFE = ["unwahrscheinlich", "knapp", "gute Chance", "sehr gute Chance"];
+const nlLabel = n => n.wolkig ? "bewölkt" : NL_STUFE[n.stufe];
 function nlText(n, bedarf) {
   if (n.hell) return "Zu hell, die Nacht wird nicht dunkel genug.";
   if (n.leer) return "Keine Vorhersage mehr für diese Nacht.";
   const uhrB = n.beste ? uhr(new Date(n.beste.t), n.tz) : "";
   const wolken = n.wolkenMin === null ? "" : n.wolkenMin < 25 ? ", meist klar" : n.wolkenMin < 60 ? `, Wolkenlücken (ab ${Math.round(n.wolkenMin)} % Bewölkung)` : `, stark bewölkt (mindestens ${Math.round(n.wolkenMin)} %)`;
   const grund = n.stufe >= 2 ? (n.beste ? ` Am besten um ${uhrB}.` : "") : n.kpMax < bedarf - .34 ? " Die Aktivität reicht hier wohl nicht." : " Wolken verdecken wahrscheinlich die Sicht.";
-  return `<span class="nlstufe s${n.stufe}">${NL_STUFE[n.stufe]}</span> Kp bis ${kpFmt(n.kpMax)} (hier ab etwa ${kpFmt(bedarf)})${wolken}.${grund}`;
+  return `<span class="nlstufe s${n.stufe}">${nlLabel(n)}</span> Kp bis ${kpFmt(n.kpMax)} (hier ab etwa ${kpFmt(bedarf)})${wolken}.${grund}`;
 }
 function kpBalken(kp) {   // Balken je drei Stunden für die nächsten drei Tage
   const ab = Date.now() - 3 * 36e5, d = kp.filter(k => k.t >= ab).slice(0, 24); if (!d.length) return "";
@@ -972,7 +973,7 @@ async function nordlichtZeigen(z, punkte) {
    ${kpBalken(kp)}
    <div class="nltab" role="table"><div role="row"><span role="columnheader">Region</span>${titel.map((t, i) => `<span role="columnheader">${t}${kopf[i] ? `<small>${datumDe(kopf[i].datum).replace(/ \d{4}$/, "")}</small>` : ""}</span>`).join("")}</div>
     ${punkte.map((p, i) => { const n = naechte[i]; return `<div role="row"><span role="rowheader"><b>${esc(p.name)}</b><small>ab Kp ${n ? kpFmt(n.bedarf) : "?"}</small></span>${[0, 1, 2].map(k => { const x = n && n[k];
-      return `<span role="cell" class="nlzelle ${x ? (x.hell ? "hell" : x.leer ? "" : "s" + x.stufe) : ""}" title="${x ? esc(nlText(x, n.bedarf).replace(/<[^>]+>/g, "")) : ""}">${x ? (x.hell ? "zu hell" : x.leer ? "–" : `${NL_STUFE[x.stufe]}<small>Kp ${kpFmt(x.kpMax)}${x.wolkenMin !== null ? ` · ☁ ${Math.round(x.wolkenMin)} %` : ""}</small>`) : "–"}</span>`; }).join("")}</div>`; }).join("")}</div>
+      return `<span role="cell" class="nlzelle ${x ? (x.hell ? "hell" : x.leer ? "" : "s" + x.stufe) : ""}" title="${x ? esc(nlText(x, n.bedarf).replace(/<[^>]+>/g, "")) : ""}">${x ? (x.hell ? "zu hell" : x.leer ? "–" : `${nlLabel(x)}<small>Kp ${kpFmt(x.kpMax)}${x.wolkenMin !== null ? ` · ☁ ${Math.round(x.wolkenMin)} %` : ""}</small>`) : "–"}</span>`; }).join("")}</div>`; }).join("")}</div>
    <p class="klein">Bewertet nur dunkle Stunden (Sonne mehr als 10° unter dem Horizont): höchster vorhergesagter Kp gegen den Kp, den die Region braucht, und die geringste Bewölkung. Vorhersagen über Tage sind unsicher, kurzfristig zählt der aktuelle Wert.
    Quellen: <a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener">NOAA SWPC</a> (Kp-Vorhersage), Bewölkung: Open-Meteo.${z.id === "island" ? ` Island: <a href="https://en.vedur.is/weather/forecasts/aurora/" target="_blank" rel="noopener">Veðurstofa Nordlicht-Karte</a>.` : z.id === "schottland" ? ` Großbritannien: <a href="https://aurorawatch.lancs.ac.uk/" target="_blank" rel="noopener">AuroraWatch UK</a>.` : z.id === "kanada" ? ` Kanada: <a href="https://www.spaceweather.gc.ca/" target="_blank" rel="noopener">Space Weather Canada</a>.` : ""}</p>`;
 }
