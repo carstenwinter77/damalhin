@@ -291,6 +291,23 @@ DMH.ziel({
    ]
   },
   {
+   "id": "kuku-campers",
+   "name": "KúKú Campers",
+   "lat": 63.95965,
+   "lng": -22.57998,
+   "kat": "anreise",
+   "region": "Reykjanes & Ankunft",
+   "text": "Camper-Vermietung in Ásbrú (Klettatröð 19), wenige Minuten vom Flughafen Keflavík, mit Shuttle zum Terminal.",
+   "eigen": true,
+   "bild": [
+    "Ásbrú.jpg",
+    "Steinninn",
+    "CC BY 4.0",
+    "Ásbrú"
+   ],
+   "tipp": "Website: kukucampers.is"
+  },
+  {
    "id": "bonus",
    "name": "Bónus",
    "lat": 63.97264,
