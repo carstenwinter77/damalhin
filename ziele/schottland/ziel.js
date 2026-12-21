@@ -3509,6 +3509,28 @@ DMH.ziel({
     "Andrew Wood",
     "CC BY-SA 2.0"
    ]
+  },
+  {
+   "id": "cruachan",
+   "name": "Cruachan-Staudamm",
+   "lat": 56.40639,
+   "lng": -5.11306,
+   "kat": "kultur",
+   "region": "Argyll & Inseln",
+   "text": "Pumpspeicherkraftwerk im Berg Ben Cruachan: Das Wasser pendelt zwischen dem Cruachan-Stausee und Loch Awe, 396 m Höhenunterschied.",
+   "film": [
+    {
+     "titel": "Andor (Star-Wars-Serie)",
+     "text": "In Folge 6 („The Eye“) ist das Kraftwerk der imperiale Versorgungsstützpunkt auf dem Planeten Aldhani. Rund 500 Crewmitglieder reisten dafür nach Oban."
+    }
+   ],
+   "prio": 3,
+   "std": 1,
+   "bild": [
+    "Cruachan_Dam_(13982486186).jpg",
+    "Tom Parnell",
+    "CC BY-SA 2.0"
+   ]
   }
  ]
 });

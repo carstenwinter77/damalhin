@@ -3766,6 +3766,30 @@ DMH.ziel({
     "Katrine Lunke",
     "CC BY-SA 4.0"
    ]
+  },
+  {
+   "id": "finse",
+   "name": "Finse und Hardangerjøkulen",
+   "lat": 60.60168,
+   "lng": 7.5041,
+   "kat": "gletscher",
+   "region": "Hardanger & Bergen",
+   "text": "Weiler am See Finsevatnet um den höchsten Bahnhof Norwegens (1.222 m) an der Bergensbahn, ohne Straßenanschluss. Etwa 5 km südlich liegt der Gletscher Hardangerjøkulen, bis 1.863 m hoch.",
+   "tipp": "Finse erreicht man nur mit der Bahn.",
+   "film": [
+    {
+     "titel": "Star Wars: Episode V – Das Imperium schlägt zurück",
+     "text": "Im März 1979 begannen hier die Dreharbeiten: Auf dem Hardangerjøkulen entstanden die Außenszenen der Schlacht auf dem Eisplaneten Hoth, im schlimmsten Schneesturm seit einem halben Jahrhundert. Das Hotel in Finse beherbergte die Filmcrew."
+    }
+   ],
+   "prio": 3,
+   "std": 3,
+   "bild": [
+    "Finse_og_Hardangerjøkulen_-_Bergensbanen_(5573181593).jpg",
+    "Anders Beer Wilse / Riksarkivet",
+    "Keine bekannten Einschränkungen",
+    "Historische Aufnahme"
+   ]
   }
  ]
 });

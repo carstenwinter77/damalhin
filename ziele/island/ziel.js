@@ -1082,13 +1082,6 @@ DMH.ziel({
    "region": "Vík & Umgebung",
    "text": "Schwarzer Sandstrand mit Basaltsäulen und den Felsnadeln Reynisdrangar. Achtung: unberechenbare Wellen, Abstand zum Wasser halten.",
    "eigen": true,
-   "prio": 1,
-   "std": 1,
-   "bild": [
-    "Reynisfjara_and_Reynisdrangar,_Iceland.jpg",
-    "Martin Falbisoner",
-    "CC BY-SA 4.0"
-   ],
    "vogel": {
     "arten": "Papageitaucher, Eissturmvogel",
     "text": "In der Steilwand am Westende des Strands brüten Papageitaucher, gut mit langem Tele vom Strand aus.",
@@ -1104,7 +1097,20 @@ DMH.ziel({
    "foto": {
     "zeit": "Sonnenuntergang",
     "text": "Basaltsäulen und Reynisdrangar. Abstand zu den Wellen halten."
-   }
+   },
+   "film": [
+    {
+     "titel": "Rogue One: A Star Wars Story",
+     "text": "Der Strand ist der Planet Lah'mu mit dem Haus der Familie Erso."
+    }
+   ],
+   "prio": 1,
+   "std": 1,
+   "bild": [
+    "Reynisfjara_and_Reynisdrangar,_Iceland.jpg",
+    "Martin Falbisoner",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "vik-camping",
@@ -3579,6 +3585,51 @@ DMH.ziel({
    "bild": [
     "Paisaje_desde_Skálholt,_Suðurland,_Islandia,_2014-08-16,_DD_137.JPG",
     "Diego Delso",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "eyjafjallajokull-gletscher",
+   "name": "Eyjafjallajökull",
+   "lat": 63.62,
+   "lng": -19.61333,
+   "kat": "gletscher",
+   "region": "Südküste",
+   "text": "Kleine Eiskappe nördlich von Skógar über einem 1.651 m hohen Vulkan. Sein Ausbruch 2010 störte eine Woche lang den Flugverkehr in Nord- und Westeuropa.",
+   "film": [
+    {
+     "titel": "Star Wars: Das Erwachen der Macht",
+     "text": "Schneeszenen auf der Oberfläche der Starkiller-Basis."
+    }
+   ],
+   "prio": 3,
+   "std": 0.5,
+   "bild": [
+    "Eyjafjallajökull_Glacier_-_29.8.09.jpg",
+    "Remy Osman",
+    "CC BY-SA 3.0",
+    "Vom Ringweg aus"
+   ]
+  },
+  {
+   "id": "hjorleifshofdi",
+   "name": "Hjörleifshöfði",
+   "lat": 63.4167,
+   "lng": -18.7667,
+   "kat": "natur",
+   "region": "Vík & Umgebung",
+   "text": "221 m hoher Inselberg aus Palagonit auf der Schwemmebene Mýrdalssandur, etwa 15 km östlich von Vík; früher eine Insel im Meer.",
+   "film": [
+    {
+     "titel": "Rogue One: A Star Wars Story",
+     "text": "Die Berge Hjörleifshöfði und Hafursey auf dem Mýrdalssandur sind im Film die imperiale Forschungsanlage auf dem Planeten Eadu."
+    }
+   ],
+   "prio": 3,
+   "std": 1,
+   "bild": [
+    "Hjörleifshöfði_(cropped).jpg",
+    "Patrick Reijnders",
     "CC BY-SA 4.0"
    ]
   }

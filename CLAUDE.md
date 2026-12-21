@@ -47,6 +47,7 @@ DMH.ziel({
      nacht: {text: "Warum dunkel, was zu sehen", monate: [9, 10, 11, 12, 1, 2, 3]},   // optional: Nordlicht- und Sternenort
      tiere: {arten: "Buckelwal, Orca", text: "Wo und wie", monate: [6, 7, 8]},   // optional: Wildtiere außer Vögeln
      baden: {typ: "heiß", text: "optional"},  // optional: heiße Quelle (typ "heiß") oder Badeplatz (typ "Meer", "See", "Quelle")
+     film: [{titel: "Star Wars: Das Erwachen der Macht", text: "Welche Szene hier gedreht wurde"}],   // optional: belegter Filmdrehort (Filter „Filmdrehorte“), mehrere Filme möglich
      prio: 1, std: 1.5,                      // für den Planer: 1 Muss, 2 lohnt sich, 3 wenn Zeit ist; Stunden vor Ort
      bild: ["Datei.jpg", "Urheber", "CC BY-SA 4.0", "optionale Bildunterschrift"]}   // Wikimedia-Commons-Dateiname
   ]
