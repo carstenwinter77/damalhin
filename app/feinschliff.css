@@ -330,3 +330,30 @@ legend{font-size:13.5px}
  .zielkarte:hover,.zielkarte:hover .bild,.ort:hover .thumb img{transform:none}
 }
 @media print{.kopf{-webkit-backdrop-filter:none;backdrop-filter:none}#karte{margin:0!important;border-radius:0!important;box-shadow:none!important;height:auto}}
+
+/* ---------- Einklappbare Seitenleiste (Desktop, app/leiste.js) ---------- */
+.leiste-knopf,.leiste-rand,.leiste-pin{display:none}
+.leiste-knopf .pfeil{transition:transform .3s var(--ease-out);transform-origin:14.5px 12px}
+@media (min-width:801px){
+ .leiste-knopf{display:grid;flex:none;margin-left:-6px}
+ .leiste-knopf[aria-expanded=false] .pfeil{transform:scaleX(-1)}
+ main.eingeklappt{grid-template-columns:minmax(0,1fr)}
+ main.eingeklappt #karte{margin-left:12px}
+ main.eingeklappt #blatt{position:absolute;z-index:1001;left:12px;top:12px;bottom:12px;width:400px;border-radius:var(--r-xl);overflow:hidden;
+  background:var(--dh-bg);box-shadow:var(--e3),0 0 0 1px var(--linie);
+  transform:translateX(calc(-100% - 24px));opacity:0;visibility:hidden;
+  transition:transform .34s var(--ease-out),opacity .22s,visibility 0s .34s}
+ main.eingeklappt.schwebt #blatt{transform:none;opacity:1;visibility:visible;transition:transform .34s var(--ease-out),opacity .18s}
+ main.eingeklappt .leiste-rand{display:block;position:absolute;z-index:1000;left:0;top:0;bottom:0;width:14px}
+ main.eingeklappt .leiste-rand::after{content:"";position:absolute;left:4px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:2px;background:var(--linie-stark);transition:background-color .2s,height .2s}
+ main.eingeklappt.schwebt .leiste-rand::after{opacity:0}
+ main.eingeklappt .leiste-rand:hover::after{background:var(--dh-primary);height:64px;margin-top:-32px}
+ main.eingeklappt .tabs{border-radius:0}
+ main.eingeklappt .leiste-pin{display:inline-flex;align-items:center;gap:6px;position:absolute;z-index:1002;left:424px;top:24px;height:36px;padding:0 13px 0 10px;border:0;border-radius:12px;
+  background:var(--glas);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:var(--e2);color:var(--dh-text);font-weight:700;font-size:13px;
+  opacity:0;visibility:hidden;transform:translateX(-8px);transition:opacity .2s,transform .3s var(--ease-out),visibility 0s .3s,background-color .15s}
+ main.eingeklappt.schwebt .leiste-pin{opacity:1;visibility:visible;transform:none;transition:opacity .2s .08s,transform .3s var(--ease-out) .08s,background-color .15s}
+ .leiste-pin:hover{background:var(--dh-surface)}
+ .leiste-pin svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+}
+@media print{.leiste-knopf,.leiste-rand,.leiste-pin{display:none!important}}
