@@ -165,7 +165,7 @@ function ladeStand(el, n, g) {
 const KQUELLE = n => `Typisches Wetter: Mittel der Jahre ${n.bis - n.j + 1} bis ${n.bis} (ERA5 über <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, CC BY 4.0). Einzelne Jahre weichen ab.`;
 
 // ================= Reiseziele =================
-const ZIELE = {}, HOTELS = {}, ORTREF = {};
+const ZIELE = {}, ORTREF = {};
 window.DMH = {
   ziel(z) {
     z.byId = {};
@@ -173,8 +173,7 @@ window.DMH = {
     z.regionen = z.regionen || [...new Set(z.orte.map(o => o.region))];
     z.kategorien = z.kategorien || {};
     ZIELE[z.id] = z;
-  },
-  hotels(id, liste) { HOTELS[id] = liste; }
+  }
 };
 const zielListe = () => (window.DMH_ZIELE || []).map(id => ZIELE[id]).filter(Boolean);
 const katFarbe = o => (o.ziel && o.ziel.kategorien[o.kat] || {}).c || "#246451";
@@ -184,12 +183,6 @@ const GREIFARTEN = ["Seeadler", "Weißkopfseeadler", "Fischadler", "Steinadler",
 const EULENARTEN = ["Uhu", "Virginia-Uhu", "Schneeeule", "Bartkauz", "Habichtskauz", "Sperlingskauz", "Raufußkauz", "Sumpfohreule", "Waldohreule", "Schleiereule", "Waldkauz", "Streifenkauz", "Kaninchenkauz", "Sägekauz", "Sperbereule", "Steinkauz"];
 const artenVon = o => o.vogel ? (o.vogel.arten || "").split(",").map(a => a.replace(/\(.*?\)/g, "").trim()) : [];
 const titelBild = z => { const o = z.byId[z.titelbild] || z.orte.find(x => x.bild); return o && o.bild; };
-async function hotelsLaden(z) {
-  if (HOTELS[z.id] || z.ohneHotels) return HOTELS[z.id] || [];
-  try { await ladeSkript(`ziele/${z.id}/hotels.js`); } catch (e) { z.ohneHotels = true; }
-  return HOTELS[z.id] || [];
-}
-const geld = (z, n) => new Intl.NumberFormat("de-DE", {style: "currency", currency: z.waehrung || "EUR", maximumFractionDigits: 0}).format(n);
 
 // ================= Eigene Reisen =================
 const RKEY = "dmh-reisen-v1";
@@ -267,7 +260,7 @@ function karteStil() {
   massstab = L.control.scale({imperial: E.einheit === "mi", metric: E.einheit !== "mi", position: "bottomright"}).addTo(map);
 }
 const ebene = L.layerGroup().addTo(map);     // alles, was die aktuelle Ansicht zeigt
-const ebene2 = L.layerGroup().addTo(map);    // Zusatz (Hotels, Linien)
+const ebene2 = L.layerGroup().addTo(map);    // Zusatz (Linien)
 let ansichtGrenzen = null;
 const allesKnopf = L.control({position: "topright"});
 allesKnopf.onAdd = () => { const b = L.DomUtil.create("button", "karte-knopf"); b.type = "button"; b.textContent = "Alles zeigen"; b.title = "Karte auf alle angezeigten Orte zoomen"; L.DomEvent.disableClickPropagation(b); b.onclick = () => grenzenZeigen(); return b; };
@@ -307,7 +300,6 @@ function grenzenZeigen(pts, max = 12) {
 const popOpt = {maxWidth: 300, maxHeight: Math.max(320, Math.min(560, innerHeight - 170)), autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [10, 30]};
 const pinIcon = (o, an) => { const x = MO[o.ref] || {}; return L.divIcon({className: "", iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -10], html: `<div class="pin${o.geheim ? " g" : ""}${an ? " an" : ""}${x.m ? " m" : ""}${x.w ? " w" : ""}" style="--c:${katFarbe(o)}"></div>`}); };
 const nrIcon = (n, eigen, an) => L.divIcon({className: "", iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -13], html: `<div class="npin${eigen ? " e" : ""}${an ? " an" : ""}">${n}</div>`});
-const hIcon = (h, an) => L.divIcon({className: "", iconSize: [18, 18], iconAnchor: [9, 9], popupAnchor: [0, -10], html: `<div class="hpin k${h.k}${an ? " an" : ""}"></div>`});
 const linie = (pts, opt = {}) => L.polyline(pts.map(p => [p.lat, p.lng]), Object.assign({color: "#F4A55C", weight: 4, opacity: .9, dashArray: "6 8"}, opt));
 
 // Ort-Popup
@@ -1029,10 +1021,10 @@ function startAnsicht() {
   const karteHtml = z => { const b = titelBild(z); return `<a class="zielkarte" href="#/ziel/${esc(z.id)}">
      <span class="bild" style="background-image:url('${esc(bildUrl(b, 300))}')"></span>
      <span class="txt"><h3><span aria-hidden="true">${esc(z.flagge || "")}</span>${esc(z.name)}</h3><p>${esc(z.untertitel || "")}</p>
-     <span class="zahlen"><span>${z.orte.length} Orte</span>${z.orte.some(o => o.geheim) ? `<span>${z.orte.filter(o => o.geheim).length} Geheimtipps</span>` : ""}${z.hotelAnzahl ? `<span>${z.hotelAnzahl} Hotels</span>` : ""}</span></span></a>`; };
+     <span class="zahlen"><span>${z.orte.length} Orte</span>${z.orte.some(o => o.geheim) ? `<span>${z.orte.filter(o => o.geheim).length} Geheimtipps</span>` : ""}</span></span></a>`; };
   panel.innerHTML = `
    <div class="titel"><h1>Wohin geht's?</h1><p>Besondere Orte. Geteilte Entdeckungen. Wähle ein Reiseziel, sammle deine Lieblingsorte und plane daraus deine eigene Reise.</p></div>
-   <div class="abschnitt">Reiseziele ${tip("Jedes Reiseziel hat eigene Orte, Geheimtipps, Hotels und einen Reiseplaner. Du kannst es einzeln öffnen.", "rechts")}</div>
+   <div class="abschnitt">Reiseziele ${tip("Jedes Reiseziel hat eigene Orte, Geheimtipps und einen Reiseplaner. Du kannst es einzeln öffnen.", "rechts")}</div>
    <div class="block" style="padding-bottom:0"><div class="suche"><input id="zsuche" class="feld" type="search" placeholder="Land oder Ort suchen …" aria-label="Reiseziele und Orte durchsuchen" autocomplete="off"></div></div>
    <div id="zliste">${gruppen.map(([name, liste]) => `<h2 class="kontinent">${esc(name)} <span>${liste.length}</span></h2><div class="ziele${liste.length > 8 ? " dicht" : ""}">${liste.map(karteHtml).join("")}</div>`).join("")}</div>
    <div id="ztreffer" hidden></div>
@@ -1098,8 +1090,8 @@ function reisenAnsicht() {
 const zStatus = {};   // Filter je Reiseziel merken
 function zielAnsicht(z, tab, t, q, gleich) {
   pfad([["Start", "#/"], [z.name]]);
-  const st = zStatus[z.id] = zStatus[z.id] || {kat: new Set(Object.keys(z.kategorien)), geheim: false, eigen: false, fav: false, merk: false, war: false, offen: false, vogel: false, greif: false, eule: false, schau: false, art: "", museum: false, foto: false, nacht: false, wild: false, baden: false, suche: "", hk: new Set([1, 2, 3, 4]), hregion: "", hsort: "preis", hsuche: "", tage: z.planer ? z.planer.standardTage || 7 : 7, tempo: 8, start: 0, monat: 0};
-  if (!["orte", "hotels", "planer", "ort", "info"].includes(tab)) tab = "orte";
+  const st = zStatus[z.id] = zStatus[z.id] || {kat: new Set(Object.keys(z.kategorien)), geheim: false, eigen: false, fav: false, merk: false, war: false, offen: false, vogel: false, greif: false, eule: false, schau: false, art: "", museum: false, foto: false, nacht: false, wild: false, baden: false, suche: "", tage: z.planer ? z.planer.standardTage || 7 : 7, tempo: 8, start: 0, monat: 0};
+  if (!["orte", "planer", "ort", "info"].includes(tab)) tab = "orte";
   const ortId = tab === "ort" ? t[3] : null;
   if (tab === "ort") tab = "orte";
   if (!gleich || panel.dataset.tab !== tab || panel.dataset.ziel !== z.id) {
@@ -1110,14 +1102,12 @@ function zielAnsicht(z, tab, t, q, gleich) {
      <div class="zielkopf" style="background-image:url('${esc(bildUrl(b, 800))}')">${b ? `<span class="credit">${credit(b)}</span>` : ""}<h1>${esc(z.flagge || "")} ${esc(z.name)}</h1><p>${esc(z.untertitel || "")}</p></div>
      <div class="tabs" role="tablist">
       <button role="tab" aria-selected="${tab === "orte"}" data-tab="orte">Orte <small>${z.orte.length}</small></button>
-      ${z.hotelAnzahl !== 0 ? `<button role="tab" aria-selected="${tab === "hotels"}" data-tab="hotels">Hotels</button>` : ""}
       ${z.planer ? `<button role="tab" aria-selected="${tab === "planer"}" data-tab="planer">Planer</button>` : ""}
       <button role="tab" aria-selected="${tab === "info"}" data-tab="info">Reiseinfo</button>
      </div>
      <div id="tabinhalt"></div>`;
     panel.querySelector(".tabs").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) location.hash = `#/ziel/${z.id}${b.dataset.tab === "orte" ? "" : "/" + b.dataset.tab}`; };
     if (tab === "orte") zielOrte(z, st);
-    else if (tab === "hotels") zielHotels(z, st);
     else if (tab === "info") zielInfo(z);
     else zielPlaner(z, st, q);
   }
@@ -1263,8 +1253,8 @@ function zielInfo(z) {
     ${(z.strassen || []).length ? `<ul class="linkliste">${z.strassen.map(s => sichereUrl(s.url) ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>` : "").join("")}</ul>` : `<p class="klein">Noch keine Links hinterlegt.</p>`}
    </section>
    <section class="block info">
-    <h2>Offline nutzen ${tip("Speichert Orte, Hotels und alle Fotos dieses Reiseziels auf dem Gerät. Kartenausschnitte, die du dir einmal angesehen hast, bleiben ebenfalls offline verfügbar.")}</h2>
-    <p class="klein">Ohne Netz funktionieren Orte, Hotels, eigene Reisen, gespeicherte Planer-Routen und bereits angesehene Kartenausschnitte. Zoome vor der Reise in die Gegenden, die du brauchst. Auf dem Handy: im Browser-Menü „Zum Home-Bildschirm“ wählen, dann startet Da mal hin wie eine App.</p>
+    <h2>Offline nutzen ${tip("Speichert Orte und alle Fotos dieses Reiseziels auf dem Gerät. Kartenausschnitte, die du dir einmal angesehen hast, bleiben ebenfalls offline verfügbar.")}</h2>
+    <p class="klein">Ohne Netz funktionieren Orte, eigene Reisen, gespeicherte Planer-Routen und bereits angesehene Kartenausschnitte. Zoome vor der Reise in die Gegenden, die du brauchst. Auf dem Handy: im Browser-Menü „Zum Home-Bildschirm“ wählen, dann startet Da mal hin wie eine App.</p>
     <button class="btn haupt" id="offlineKnopf" type="button">${esc(z.name)} für offline speichern</button>
     <p id="offlineStatus" class="klein" role="status"></p>
    </section>`;
@@ -1307,8 +1297,7 @@ async function offlineSpeichern(z) {
   try {
     const kern = (await caches.keys()).find(k => k.startsWith("dmh-kern-")) || "dmh-kern-manuell";
     const c = await caches.open(kern);
-    await Promise.all([`ziele/${z.id}/ziel.js`, `ziele/${z.id}/hotels.js`, `ziele/${z.id}/packliste.js`, "vendor/suncalc/suncalc.js", "ziele/ziele.js", "index.html", "app/app.js", "app/app.css"].map(u => c.add(u).catch(() => {})));
-    await hotelsLaden(z);
+    await Promise.all([`ziele/${z.id}/ziel.js`, `ziele/${z.id}/packliste.js`, "vendor/suncalc/suncalc.js", "ziele/ziele.js", "index.html", "app/app.js", "app/app.css"].map(u => c.add(u).catch(() => {})));
     const bilder = [...new Set(z.orte.filter(o => o.bild).flatMap(o => [bildUrl(o.bild, 120), bildUrl(o.bild, 640), bildUrl(o.bild, 80)]).concat(titelBild(z) ? [bildUrl(titelBild(z), 800)] : []))];
     const bc = await caches.open("dmh-bilder"); let fertig = 0, fehler = 0;
     const naechstes = async () => { while (bilder.length) { const u = bilder.shift();
@@ -1319,72 +1308,6 @@ async function offlineSpeichern(z) {
     st.textContent = `Fertig: ${z.name} mit ${z.orte.length} Orten und ${fertig - fehler} Fotos ist offline verfügbar.${fehler ? ` ${fehler} Fotos ließen sich nicht laden.` : ""}`;
   } catch (e) { st.textContent = "Speichern hat nicht geklappt. Bitte mit Netz noch einmal versuchen."; }
   knopf.disabled = false;
-}
-
-// ---------- Hotels ----------
-const KLASSE = {1: "€", 2: "€€", 3: "€€€", 4: "€€€€"}, KLNAME = {1: "Einfach", 2: "Mittelklasse", 3: "Gehoben", 4: "Luxus"};
-const hPreis = (z, h) => h.k === 4 ? `ab ${geld(z, h.von)}` : `ca. ${geld(z, h.preis)}`;
-function hotelPopup(z, h) {
-  const ll = `${h.lat},${h.lng}`, booking = "https://www.booking.com/searchresults.de.html?ss=" + encodeURIComponent(h.name + ", " + (h.ort || z.land || z.name));
-  const web = sichereUrl(h.web);
-  return `<div class="pop"><h3>${esc(h.name)}</h3>
-   <div class="k">${esc(h.typ || "Unterkunft")}${h.sterne ? " · " + "★".repeat(Math.floor(h.sterne)) : ""} · ${esc(h.ort || h.region || "")}</div>
-   <p class="preiszeile"><b>${hPreis(z, h)}</b> pro Nacht · ${KLASSE[h.k]} ${KLNAME[h.k]}</p>
-   <p class="klein">Geschätzter Richtwert${h.von && h.bis && h.k !== 4 ? ` (typisch ${geld(z, h.von)}–${geld(z, h.bis)})` : ""}. Der echte Preis hängt von Datum und Verfügbarkeit ab.</p>
-   <div class="links"><a class="haupt" href="${booking}" target="_blank" rel="noopener">Preise prüfen</a>${web ? `<a href="${esc(web)}" target="_blank" rel="noopener">Website</a>` : ""}
-   <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + " " + ll)}" target="_blank" rel="noopener">Google Maps</a></div></div>`;
-}
-async function zielHotels(z, st) {
-  const ziel = $("tabinhalt");
-  ziel.innerHTML = `<p class="leer">Hotels werden geladen …</p>`;
-  const hotels = await hotelsLaden(z);
-  if (panel.dataset.tab !== "hotels" || panel.dataset.ziel !== z.id) return;
-  if (!hotels.length) { ziel.innerHTML = `<p class="leer">Für ${esc(z.name)} sind noch keine Hotels eingetragen.</p>`; return; }
-  const regionen = [...new Set([...z.regionen, ...hotels.map(h => h.region)])].filter(r => hotels.some(h => h.region === r));
-  ziel.innerHTML = `<div class="block" style="display:grid;gap:10px">
-    <div class="suche"><input id="hsuche" class="feld" type="search" placeholder="Hotel oder Ort suchen …" aria-label="Hotels durchsuchen" autocomplete="off" value="${esc(st.hsuche)}"></div>
-    <div class="felder"><label class="feldname">Sortieren<select id="hsort"><option value="preis">Preis aufsteigend</option><option value="preis-ab">Preis absteigend</option><option value="region">Nach Region</option><option value="name">Name A–Z</option></select></label>
-     <label class="feldname">Region<select id="hregion"><option value="">Alle Regionen</option>${regionen.map(r => `<option>${esc(r)}</option>`).join("")}</select></label></div>
-    <div class="klassen" role="group" aria-label="Preisklassen">${[1, 2, 3, 4].map(k => `<button class="kl k${k}" data-k="${k}" aria-pressed="${st.hk.has(k)}">${KLASSE[k]} ${KLNAME[k]} <small>${hotels.filter(h => h.k === k).length}</small></button>`).join("")}
-     ${tip("Preisklassen nach geschätztem Preis pro Nacht im Doppelzimmer. Ein Klick zeigt nur diese Klasse, weitere Klicks kombinieren.", "links")}</div>
-    <div class="klein" id="hsumme"></div>
-    <p class="hinweis">${esc((z.planer && z.planer.hotelHinweis) || "Preise sind geschätzte Richtwerte pro Nacht, keine Live-Preise.")} Aktuelle Preise zeigt „Preise prüfen“. Hotelliste: OpenStreetMap.</p>
-   </div><div id="hliste"></div>`;
-  $("hsort").value = st.hsort; $("hregion").value = st.hregion;
-  const hm = {}; let hAkt = null;
-  for (const h of hotels) hm[h.id] = L.marker([h.lat, h.lng], {icon: hIcon(h), title: h.name}).bindPopup(() => hotelPopup(z, h), popOpt).on("click", () => waehle(h, false));
-  const sichtbar = h => st.hk.has(h.k) && (!st.hregion || h.region === st.hregion) && (!st.hsuche || norm(h.name + " " + (h.ort || "") + " " + h.region + " " + (h.typ || "")).includes(st.hsuche));
-  function waehle(h, fliegen = true) {
-    if (hAkt && hm[hAkt]) hm[hAkt].setIcon(hIcon(hotels.find(x => x.id === hAkt)));
-    hAkt = h.id; hm[h.id].setIcon(hIcon(h, true));
-    document.querySelectorAll(".hotel").forEach(b => b.classList.toggle("an", b.dataset.h === h.id));
-    if (fliegen) { map.flyTo([h.lat, h.lng], Math.max(map.getZoom(), 12), {duration: reduce ? 0 : .8}); map.once("moveend", () => hm[h.id].openPopup()); }
-    else hm[h.id].openPopup();
-  }
-  const zeile = h => `<button class="hotel${h.id === hAkt ? " an" : ""}" data-h="${esc(h.id)}"><span class="preis k${h.k}"><strong>${KLASSE[h.k]}</strong>${hPreis(z, h)}</span><span><b>${esc(h.name)}</b><span>${esc(h.typ || "")}${h.sterne ? " " + "★".repeat(Math.floor(h.sterne)) : ""} · ${esc(h.ort || h.region || "")}</span></span></button>`;
-  const zeichnen = (zoom) => {
-    const sicht = hotels.filter(sichtbar), reg = r => regionen.indexOf(r);
-    const sorten = {preis: (a, b) => a.preis - b.preis, "preis-ab": (a, b) => b.preis - a.preis, name: (a, b) => a.name.localeCompare(b.name, "de"), region: (a, b) => reg(a.region) - reg(b.region) || a.preis - b.preis};
-    sicht.sort(sorten[st.hsort]);
-    $("hsumme").textContent = `${sicht.length} von ${hotels.length} Unterkünften`;
-    $("hliste").innerHTML = !sicht.length ? `<p class="leer">Keine Hotels für diese Filter.</p>` : st.hsort === "region"
-      ? regionen.map(r => { const hs = sicht.filter(h => h.region === r); return hs.length ? `<div class="gruppe" style="top:0">${esc(r)} · ${hs.length}</div>` + hs.map(zeile).join("") : ""; }).join("")
-      : sicht.slice(0, 400).map(zeile).join("");
-    const ids = new Set(sicht.map(h => h.id));
-    for (const h of hotels) ids.has(h.id) ? hm[h.id].addTo(ebene) : hm[h.id].remove();
-    if (sicht.length) { ansichtGrenzen = L.latLngBounds(sicht.map(h => [h.lat, h.lng])); if (zoom) grenzenZeigen(); }
-  };
-  ziel.querySelector(".klassen").onclick = e => {
-    const b = e.target.closest(".kl"); if (!b) return; const k = +b.dataset.k;
-    if (st.hk.size === 4) { st.hk.clear(); st.hk.add(k); } else if (st.hk.has(k)) { st.hk.delete(k); if (!st.hk.size) [1, 2, 3, 4].forEach(x => st.hk.add(x)); } else st.hk.add(k);
-    ziel.querySelectorAll(".kl").forEach(c => c.setAttribute("aria-pressed", st.hk.has(+c.dataset.k))); zeichnen(true);
-  };
-  $("hsort").onchange = e => { st.hsort = e.target.value; zeichnen(); };
-  $("hregion").onchange = e => { st.hregion = e.target.value; zeichnen(true); };
-  $("hsuche").oninput = e => { st.hsuche = norm(e.target.value.trim()); zeichnen(); };
-  $("hliste").onclick = e => { const b = e.target.closest("[data-h]"); if (b) waehle(hotels.find(h => h.id === b.dataset.h)); };
-  setLegende([1, 2, 3, 4].map(k => `<span><i class="hpin k${k}" style="border-radius:2px;width:10px;height:10px"></i>${KLASSE[k]}</span>`).join(""));
-  zeichnen(true);
 }
 
 // ---------- Reiseplaner ----------
@@ -1476,8 +1399,6 @@ function planen(z, start, D, H, pd) {
 }
 async function zielPlaner(z, st, q) {
   const P = z.planer, ziel = $("tabinhalt");
-  const hotels = await hotelsLaden(z);
-  if (panel.dataset.tab !== "planer" || panel.dataset.ziel !== z.id) return;
   if (q.get("tage")) st.tage = Math.min(P.maxTage || 21, Math.max(P.minTage || 2, +q.get("tage") || st.tage));
   if ([6, 8, 10].includes(+q.get("tempo"))) st.tempo = +q.get("tempo");
   if (q.get("start")) { const i = P.starts.findIndex(s => s.id === q.get("start")); if (i >= 0) st.start = i; }
@@ -1494,7 +1415,6 @@ async function zielPlaner(z, st, q) {
   if ($("pstart")) { $("pstart").value = st.start; $("pstart").onchange = e => { st.start = +e.target.value; neu(true); }; }
   let plan, pd, linienNr = 0;
   const start = () => P.starts[st.start] || P.starts[0];
-  const naechste = (pt, n = 3) => hotels.map(h => ({h, d: kmZw(pt, h)})).filter(x => x.d < 40).sort((a, b) => a.d - b.d).slice(0, n);
   function neu(zoom) {
     const s = start(); pd = planerDaten(z, s);
     $("ptageW").textContent = st.tage + " Tage";
@@ -1503,14 +1423,9 @@ async function zielPlaner(z, st, q) {
     const kmSum = plan.tage.reduce((a, t) => a + t.km, 0), fSum = plan.tage.reduce((a, t) => a + t.fahrt, 0), frei = st.tage - plan.tage.length;
     $("psumme").innerHTML = `<b>${plan.route.length} Orte in ${plan.tage.length} Tagen</b><br>ca. ${fmtD(kmSum)} · ca. ${Math.round(fSum)} Std. reine Fahrzeit${pd.geladen ? "" : " (vorläufig geschätzt, Straßendaten laden …)"}${frei > 0 ? `<br>${frei} ${frei === 1 ? "Tag" : "Tage"} Puffer für Wetter oder Ausflüge` : ""}`;
     const ende = plan.tage.length - 1;
-    plan.naechte = [];
     $("ptageListe").innerHTML = plan.tage.map((t, i) => {
       const letzter = t.stopps[t.stopps.length - 1], von = i === 0 ? s.name : plan.tage[i - 1].stopps.at(-1)?.name || s.name;
-      let nacht = "";
-      if (i < ende && letzter) {
-        const hs = naechste(letzter); plan.naechte[i] = hs.map(x => x.h);
-        nacht = `<div class="nacht"><b>Übernachten bei ${esc(letzter.name)}</b>${hs.length ? hs.map(x => `<button data-h="${esc(x.h.id)}" class="k${x.h.k}"><i>${KLASSE[x.h.k]}</i> ${esc(x.h.name)} · ${hPreis(z, x.h)} · ${fmtD(x.d)}</button>`).join("") : "Kein Hotel ganz in der Nähe eingetragen, siehe Tab Hotels."}</div>`;
-      }
+      const nacht = i < ende && letzter ? `<div class="nacht">Übernachten bei <b>${esc(letzter.name)}</b></div>` : "";
       return `<section class="tag"><h3>Tag ${i + 1}<small>${esc(von)} → ${esc(t.zurueck ? s.name : letzter ? letzter.name : s.name)} · ca. ${fmtD(t.km)} · ${stdFmt(t.fahrt)} Fahrt</small></h3>
        ${t.stopps.length ? "" : `<p class="hinweis">Rückreisetag.</p>`}<ol>${t.stopps.map(o => `<li><button class="wahl" data-ref="${esc(o.ref)}"><span class="thumb">${o.bild ? `<img src="${bildUrl(o.bild, 80)}" alt="" loading="lazy">` : ""}<i style="--c:${katFarbe(o)}"></i></span><span><b>${esc(o.name)}</b><span class="t">${esc(o.region)} · ${o.std >= 8 ? "ganzer Tag" : "ca. " + stdFmt(o.std) + " vor Ort"}${o.prio === 1 ? " · Highlight" : ""}</span></span></button></li>`).join("")}</ol>
        ${t.zurueck ? `<p class="hinweis">Zurück nach ${esc(s.name)}.</p>` : ""}${nacht}</section>`;
@@ -1522,7 +1437,6 @@ async function zielPlaner(z, st, q) {
     const s = start();
     L.marker([s.lat, s.lng], {title: s.name, icon: L.divIcon({className: "", iconSize: [26, 26], iconAnchor: [13, 13], html: `<div class="npin e">★</div>`})}).bindTooltip(esc(s.name)).addTo(ebene);
     plan.tage.forEach((t, ti) => t.stopps.forEach(o => L.marker([o.lat, o.lng], {title: o.name, icon: nrIcon(ti + 1)}).bindPopup(() => ortPopup(o), popOpt).addTo(ebene)));
-    (plan.naechte || []).flat().forEach(h => L.marker([h.lat, h.lng], {icon: hIcon(h), title: h.name, zIndexOffset: -100}).bindPopup(() => hotelPopup(z, h), popOpt).addTo(ebene));
     const pts = [s, ...plan.route, s];
     const nr = ++linienNr;
     const ersatz = linie(pts, {color: "#246451", opacity: .6}).addTo(ebene2);
@@ -1530,12 +1444,11 @@ async function zielPlaner(z, st, q) {
       .then(r => r.json()).then(j => { if (nr !== linienNr || j.code !== "Ok") return; ersatz.remove(); L.polyline(j.routes[0].geometry.coordinates.map(c => [c[1], c[0]]), {color: "#246451", weight: 4, opacity: .85}).addTo(ebene2); }).catch(() => {});
     ansichtGrenzen = L.latLngBounds(pts.map(p => [p.lat, p.lng]));
     if (zoom) grenzenZeigen();
-    setLegende(`<span><i class="npin" style="display:inline-grid;width:16px;height:16px;font-size:9px;border-width:1px">3</i>Zahl = Reisetag</span><span><i class="hpin k2" style="border-radius:2px;width:9px;height:9px"></i>Hotel-Vorschlag</span>`);
+    setLegende(`<span><i class="npin" style="display:inline-grid;width:16px;height:16px;font-size:9px;border-width:1px">3</i>Zahl = Reisetag</span>`);
   }
   let tz; $("ptage").oninput = e => { st.tage = +e.target.value; $("ptageW").textContent = st.tage + " Tage"; clearTimeout(tz); tz = setTimeout(() => neu(true), 120); };
   $("ptempo").onclick = e => { const b = e.target.closest("button"); if (b) { st.tempo = +b.dataset.t; neu(true); } };
   $("ptageListe").onclick = e => {
-    const h = e.target.closest("[data-h]"); if (h) { const ho = hotels.find(x => x.id === h.dataset.h); map.flyTo([ho.lat, ho.lng], 13, {duration: reduce ? 0 : .8}); map.once("moveend", () => L.popup(popOpt).setLatLng([ho.lat, ho.lng]).setContent(hotelPopup(z, ho)).openOn(map)); return; }
     const b = e.target.closest("[data-ref]"); if (!b) return; const o = ORTREF[b.dataset.ref];
     map.flyTo([o.lat, o.lng], Math.max(map.getZoom(), 10), {duration: reduce ? 0 : .8});
     map.once("moveend", () => L.popup(popOpt).setLatLng([o.lat, o.lng]).setContent(ortPopup(o)).openOn(map));
@@ -1549,7 +1462,7 @@ async function zielPlaner(z, st, q) {
   $("ppdf").onclick = () => {
     const s = start();
     druck(`${z.name} in ${st.tage} Tagen`, `Rundreise ab ${s.name} · ${plan.route.length} Orte · ca. ${fmtD(plan.tage.reduce((a, t) => a + t.km, 0))}`,
-      plan.tage.map((t, i) => ({titel: `Tag ${i + 1} · ca. ${fmtD(t.km)}, ${stdFmt(t.fahrt)} Fahrt`, stopps: t.stopps.map(o => ({info: stoppInfo({ref: o.ref})})), nacht: (plan.naechte[i] || []).map(h => `${h.name} (${hPreis(z, h)})`)})), [s, ...plan.route]);
+      plan.tage.map((t, i) => ({titel: `Tag ${i + 1} · ca. ${fmtD(t.km)}, ${stdFmt(t.fahrt)} Fahrt`, stopps: t.stopps.map(o => ({info: stoppInfo({ref: o.ref})}))})), [s, ...plan.route]);
   };
   neu(true);
   if (await strassenLaden(pd)) { if (panel.dataset.tab === "planer" && panel.dataset.ziel === z.id) neu(false); }
@@ -1582,7 +1495,7 @@ function reiseAnsicht(r) {
    <div class="abschnitt">Orte hinzufügen ${tip("Orte aus den Reisezielen sammelst du dort mit ☆. Eigene Orte findest du über die Suche oder per Tipp auf die Karte.", "rechts")}</div>
    <div class="block" style="display:grid;gap:8px;padding-top:0">
     <div class="knoepfe">${ziele.map(z => `<a class="btn sek klein" href="#/ziel/${esc(z.id)}" data-sammeln>${esc(z.flagge || "")} ${esc(z.name)} durchstöbern</a>`).join("")}</div>
-    <form id="rsucheForm" class="suche" role="search"><input id="rsuche" class="feld" type="search" placeholder="Eigenen Ort suchen, z. B. Hotel oder Adresse" aria-label="Eigenen Ort suchen" autocomplete="off"></form>
+    <form id="rsucheForm" class="suche" role="search"><input id="rsuche" class="feld" type="search" placeholder="Eigenen Ort suchen, z. B. Café oder Adresse" aria-label="Eigenen Ort suchen" autocomplete="off"></form>
     <div class="treffer" id="rtreffer"></div>
     <button class="btn sek klein" id="rklick" type="button">Ort auf der Karte antippen</button>
    </div>
@@ -1755,7 +1668,7 @@ function druck(titel, unter, gruppen, punkte, notiz) {
   $("druckkopf").innerHTML = `<div class="dk"><img src="brand/logo-light.svg" alt="damalhin"><div><h1>${esc(titel)}</h1><p>${esc(unter)} · erstellt am ${heute}</p></div></div>`;
   $("druck").innerHTML = `${notiz ? `<p class="notiz">${esc(notiz).replace(/\n/g, "<br>")}</p>` : ""}` +
    gruppen.map(g => `${g.titel ? `<h2>${esc(g.titel)}</h2>` : ""}<ol>${g.stopps.map(s => { const i = s.info; n++; if (i.bild) fotos.push(i.bild);
-     return `<li><span class="nr${i.eigen ? " e" : ""}">${n}</span><div><h3>${esc(i.name)}</h3><p class="m">${esc(i.meta)}${i.ziel ? " · " + esc(i.ziel) : ""} · GPS ${i.lat.toFixed(5)}, ${i.lng.toFixed(5)}</p>${i.text ? `<p>${esc(i.text)}</p>` : ""}${i.tipp ? `<p><b>Tipp:</b> ${esc(i.tipp)}</p>` : ""}${s.notiz ? `<p class="notiz">${esc(s.notiz)}</p>` : ""}</div>${i.bild ? `<img src="${bildUrl(i.bild, 400)}" alt="">` : "<span></span>"}</li>`; }).join("")}</ol>${g.nacht && g.nacht.length ? `<p class="m">Übernachten, Vorschläge: ${g.nacht.map(esc).join(" · ")}</p>` : ""}`).join("") +
+     return `<li><span class="nr${i.eigen ? " e" : ""}">${n}</span><div><h3>${esc(i.name)}</h3><p class="m">${esc(i.meta)}${i.ziel ? " · " + esc(i.ziel) : ""} · GPS ${i.lat.toFixed(5)}, ${i.lng.toFixed(5)}</p>${i.text ? `<p>${esc(i.text)}</p>` : ""}${i.tipp ? `<p><b>Tipp:</b> ${esc(i.tipp)}</p>` : ""}${s.notiz ? `<p class="notiz">${esc(s.notiz)}</p>` : ""}</div>${i.bild ? `<img src="${bildUrl(i.bild, 400)}" alt="">` : "<span></span>"}</li>`; }).join("")}</ol>`).join("") +
    `<p class="q">Erstellt mit Da mal hin. Karte © OpenStreetMap-Mitwirkende. Fotos: Wikimedia Commons – ${[...new Set(fotos.map(b => `${b[1]} (${b[2]})`))].map(esc).join(", ")}.</p>`;
   const el = $("karte"); vorDruck = el.style.cssText;
   el.style.cssText = "height:110mm;width:182mm";

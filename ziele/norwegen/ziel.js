@@ -10,8 +10,6 @@ DMH.ziel({
   13.5
  ],
  "zoom": 5,
- "hotelAnzahl": 228,
- "waehrung": "EUR",
  "einheit": "km",
  "titelbild": "geirangerfjord-faehre",
  "kategorien": {
@@ -103,8 +101,7 @@ DMH.ziel({
   "standardTage": 14,
   "kmh": 60,
   "umwegFaktor": 1.4,
-  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. Fähren und enge Fjordstraßen kosten Zeit: rechne lieber mit weniger Orten pro Tag. Von Süd- bis Nordnorwegen sind es über 1.500 km, für Lofoten und Nordkap besser ab Tromsø starten.",
-  "hotelHinweis": "Geschätzte Richtwerte pro Nacht im Doppelzimmer in der Hochsaison (Juni bis August), umgerechnet in Euro. Außerhalb der Saison oft 20–40 % günstiger."
+  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. Fähren und enge Fjordstraßen kosten Zeit: rechne lieber mit weniger Orten pro Tag. Von Süd- bis Nordnorwegen sind es über 1.500 km, für Lofoten und Nordkap besser ab Tromsø starten."
  },
  "reisezeit": {
   "monate": [
@@ -140,7 +137,7 @@ DMH.ziel({
    "url": "https://www.varsom.no/en/"
   }
  ],
- "quellen": "Orte, Texte und Geheimtipps: eigene Recherche, Dezember 2026. Hotels: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Orte, Texte und Geheimtipps: eigene Recherche, Dezember 2026. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {
    "id": "oslo-oper",

@@ -54,8 +54,7 @@ DMH.ziel({
   "standardTage": 10,
   "kmh": 70,
   "umwegFaktor": 1.3,
-  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. Bornholm, Ærø und Mandø plant er nicht ein, die sind gute Extratage. Die Brücken über den Großen Belt und den Öresund kosten Maut.",
-  "hotelHinweis": "Geschätzte Richtwerte pro Nacht im Doppelzimmer in der Hochsaison (Juli und August), umgerechnet in Euro. Außerhalb der Saison oft günstiger."
+  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. Bornholm, Ærø und Mandø plant er nicht ein, die sind gute Extratage. Die Brücken über den Großen Belt und den Öresund kosten Maut."
  },
  "reisezeit": {
   "monate": [
@@ -89,8 +88,6 @@ DMH.ziel({
   "DMI: Wasserstand",
   "https://www.dmi.dk/vandstand"
  ],
- "hotelAnzahl": 75,
- "waehrung": "EUR",
  "einheit": "km",
  "kategorien": {
   "kueste": {
@@ -114,7 +111,7 @@ DMH.ziel({
    "c": "#a61e4d"
   }
  },
- "quellen": "Orte, Texte und Geheimtipps: eigene Recherche. Koordinaten und Hotels: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Orte, Texte und Geheimtipps: eigene Recherche. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {"id":"nyhavn","name":"Nyhavn","lat":55.67974,"lng":12.59089,"kat":"kultur","region":"Kopenhagen & Nordseeland","text":"Hafenkanal von 1673 mit bunten Giebelhäusern und alten Holzschiffen. Hans Christian Andersen wohnte hier in drei Häusern.","foto":{"zeit":"Morgens","text":"Von der Nyhavnsbroen nach Westen, die Sonnenseite liegt im Norden"},"prio":1,"std":1,"bild":["Kopenhagen_(DK),_Nyhavn_--_2017_--_1711.jpg","Dietmar Rabich","CC BY-SA 4.0"]},
   {"id":"tivoli","name":"Tivoli","lat":55.67342,"lng":12.56918,"kat":"kultur","region":"Kopenhagen & Nordseeland","text":"Vergnügungspark von 1843 mitten in der Stadt, mit alter Holzachterbahn, Gärten und Abendbeleuchtung.","tipp":"Am schönsten ab der Dämmerung, wenn die Lampen angehen.","prio":1,"std":3,"bild":["Fountain_in_Tivoli_Gardens,_Copenhagen,_20220618_1307_7156.jpg","Jakub Hałun","CC BY-SA 4.0"]},

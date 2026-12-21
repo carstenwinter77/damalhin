@@ -54,8 +54,7 @@ DMH.ziel({
   "standardTage": 7,
   "kmh": 75,
   "umwegFaktor": 1.3,
-  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. Für Amsterdam und andere Altstädte besser am Stadtrand parken. Terschelling, Schiermonnikoog und Marker Wadden plant er nicht ein, die sind gute Extratage mit der Fähre.",
-  "hotelHinweis": "Geschätzte Richtwerte pro Nacht im Doppelzimmer. In Amsterdam deutlich teurer, dazu kommt meist eine Touristensteuer."
+  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. Für Amsterdam und andere Altstädte besser am Stadtrand parken. Terschelling, Schiermonnikoog und Marker Wadden plant er nicht ein, die sind gute Extratage mit der Fähre."
  },
  "reisezeit": {
   "monate": [
@@ -90,8 +89,6 @@ DMH.ziel({
   "Rijkswaterstaat: Waterinfo",
   "https://waterinfo.rws.nl/"
  ],
- "hotelAnzahl": 75,
- "waehrung": "EUR",
  "einheit": "km",
  "kategorien": {
   "kueste": {
@@ -123,7 +120,7 @@ DMH.ziel({
    "c": "#0c8fb5"
   }
  },
- "quellen": "Orte, Texte und Geheimtipps: eigene Recherche. Koordinaten und Hotels: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Orte, Texte und Geheimtipps: eigene Recherche. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {"id":"grachtengurtel","name":"Grachtengürtel Amsterdam","lat":52.36462,"lng":4.89589,"kat":"kultur","region":"Amsterdam & Nordholland","text":"Kanäle aus dem 17. Jahrhundert mit Giebelhäusern und über tausend Hausbooten rundherum. UNESCO-Welterbe.","foto":{"zeit":"Blaue Stunde","text":"Reguliersgracht Ecke Herengracht, sieben Brücken hintereinander"},"prio":1,"std":3,"bild":["KeizersgrachtReguliersgrachtAmsterdam.jpg","Massimo Catarinella","CC BY-SA 3.0"]},
   {"id":"rijksmuseum","name":"Rijksmuseum","lat":52.35984,"lng":4.88504,"kat":"kultur","region":"Amsterdam & Nordholland","text":"Rembrandts „Nachtwache“, Vermeer und 800 Jahre niederländische Geschichte.","museum":true,"prio":1,"std":3,"bild":["Rijksmuseum_in_Amsterdam.jpg","Marco Almbauer","CC BY-SA 3.0"]},

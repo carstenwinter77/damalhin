@@ -5,13 +5,11 @@ DMH.ziel({
  "land": "Island",
  "flagge": "🇮🇸",
  "untertitel": "Wasserfälle, Hot Pots, Gletscher und Geheimtipps rund um die Ringstraße",
- "hotelAnzahl": 302,
  "zentrum": [
   64.9,
   -18.6
  ],
  "zoom": 6,
- "waehrung": "EUR",
  "einheit": "km",
  "titelbild": "skogafoss",
  "eigenLabel": "Unsere Liste 2018",
@@ -94,8 +92,7 @@ DMH.ziel({
   "standardTage": 7,
   "kmh": 70,
   "umwegFaktor": 1.3,
-  "hinweis": "Rundreise ab Flughafen Keflavík mit Mietwagen. Hochlandziele mit F-Straßen plant der Planer nicht ein.",
-  "hotelHinweis": "Geschätzte Richtwerte pro Nacht im Doppelzimmer in der Hochsaison (Juni bis August). Im Winter oft 30–40 % günstiger."
+  "hinweis": "Rundreise ab Flughafen Keflavík mit Mietwagen. Hochlandziele mit F-Straßen plant der Planer nicht ein."
  },
  "reisezeit": {
   "monate": [
@@ -137,7 +134,7 @@ DMH.ziel({
    "url": "https://en.vedur.is/earthquakes-and-volcanism/"
   }
  ],
- "quellen": "Orte: eigene Google-Maps-Liste „2018 – Islandroute“ plus ergänzte Highlights. Hotels: © OpenStreetMap-Mitwirkende (ODbL), Stand Dezember 2026. Fotos: Wikimedia Commons.",
+ "quellen": "Orte: eigene Google-Maps-Liste „2018 – Islandroute“ plus ergänzte Highlights. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL), Stand Dezember 2026. Fotos: Wikimedia Commons.",
  "orte": [
   {
    "id": "hallgrimskirkja",

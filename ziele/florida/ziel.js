@@ -11,9 +11,7 @@ DMH.ziel({
   -82.6
  ],
  "zoom": 6,
- "waehrung": "EUR",
  "einheit": "km",
- "hotelAnzahl": 434,
  "titelbild": "key-west",
  "kategorien": {
   "strand": {
@@ -92,8 +90,7 @@ DMH.ziel({
   "standardTage": 14,
   "kmh": 80,
   "umwegFaktor": 1.25,
-  "hinweis": "Rundreise mit dem Mietwagen ab dem gewählten Flughafen und zurück. Freizeitparks plant der Planer als ganze Tage ein. Ziele nur per Boot oder Fähre (Dry Tortugas, Cayo Costa, Indian Key, Looe Key, Peanut Island) plant er nicht ein, die sind gute Extratage.",
-  "hotelHinweis": "Geschätzte Richtwerte pro Nacht im Doppelzimmer in der Hauptsaison (Januar bis April), ohne Hotelsteuer von 11–13 % und ohne Resort-Fee. Von Juni bis Oktober oft 30–40 % günstiger, um Weihnachten und Ostern teurer."
+  "hinweis": "Rundreise mit dem Mietwagen ab dem gewählten Flughafen und zurück. Freizeitparks plant der Planer als ganze Tage ein. Ziele nur per Boot oder Fähre (Dry Tortugas, Cayo Costa, Indian Key, Looe Key, Peanut Island) plant er nicht ein, die sind gute Extratage."
  },
  "reisezeit": {
   "monate": [
@@ -138,7 +135,7 @@ DMH.ziel({
    "url": "https://www.floridastateparks.org/"
   }
  ],
- "quellen": "Orte und Geheimtipps aus Reiseblogs, Reiseführern und Empfehlungen von Einheimischen, Koordinaten mit OpenStreetMap abgeglichen. Hotels: © OpenStreetMap-Mitwirkende (ODbL), Stand Dezember 2026. Fotos: Wikimedia Commons.",
+ "quellen": "Orte und Geheimtipps aus Reiseblogs, Reiseführern und Empfehlungen von Einheimischen, Koordinaten mit OpenStreetMap abgeglichen. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL), Stand Dezember 2026. Fotos: Wikimedia Commons.",
  "orte": [
   {
    "id": "pennekamp",

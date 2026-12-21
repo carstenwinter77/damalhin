@@ -54,8 +54,7 @@ DMH.ziel({
   "standardTage": 9,
   "kmh": 65,
   "umwegFaktor": 1.4,
-  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. Für Autobahnen braucht man eine Vignette. Zermatt und Mürren sind autofrei, viele Gipfel erreicht man nur mit Bergbahnen. Pässe sind meist von Juni bis Oktober offen.",
-  "hotelHinweis": "Geschätzte Richtwerte pro Nacht im Doppelzimmer, umgerechnet in Euro. In Skiorten ist der Winter teurer."
+  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. Für Autobahnen braucht man eine Vignette. Zermatt und Mürren sind autofrei, viele Gipfel erreicht man nur mit Bergbahnen. Pässe sind meist von Juni bis Oktober offen."
  },
  "reisezeit": {
   "monate": [
@@ -91,8 +90,6 @@ DMH.ziel({
    "url": "https://www.naturgefahren.ch/"
   }
  ],
- "hotelAnzahl": 90,
- "waehrung": "EUR",
  "einheit": "km",
  "kategorien": {
   "wasserfall": {
@@ -128,7 +125,7 @@ DMH.ziel({
    "c": "#0c8fb5"
   }
  },
- "quellen": "Orte, Texte und Geheimtipps: eigene Recherche. Koordinaten und Hotels: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Orte, Texte und Geheimtipps: eigene Recherche. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {"id":"zuerich-altstadt","name":"Zürich Altstadt","lat":47.37012,"lng":8.54391,"kat":"kultur","region":"Zürich & Ostschweiz","text":"Gassen an der Limmat, Grossmünster und im Fraumünster die Fenster von Marc Chagall.","foto":{"zeit":"Blaue Stunde","text":"Von der Quaibrücke oder dem Lindenhof"},"prio":1,"std":3,"bild":["View_of_Limmatquai_and_Grossmünster,_Zürich_20120626_1.jpg","DXR","CC BY-SA 4.0"]},
   {"id":"landesmuseum","name":"Landesmuseum Zürich","lat":47.37919,"lng":8.54073,"kat":"kultur","region":"Zürich & Ostschweiz","text":"Schweizer Geschichte in einem Märchenschloss mit kantigem Neubau, direkt am Hauptbahnhof.","museum":true,"prio":2,"std":2,"bild":["Landesmuseum_Zürich,_2017.jpg","Burkhard Mücke","CC BY-SA 4.0"]},
