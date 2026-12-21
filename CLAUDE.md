@@ -56,7 +56,7 @@ DMH.hotels("kanada", [
 
 4. id in `ziele/ziele.js` eintragen (Reihenfolge = Startseite).
 5. Prüfen: `node tools/pruefen.js` (Pflichtfelder, doppelte ids, Koordinaten, Kategorien, Regionen).
-6. Wetter braucht keine Daten: die App holt es per Koordinaten von Open-Meteo.
+6. Wetter braucht keine Daten: die App holt es per Koordinaten von Open-Meteo (Vorhersage) und das typische Wetter je Monat aus dem Open-Meteo-Archiv (Mittel der letzten 10 Jahre, im Browser zwischengespeichert).
 7. Koordinaten immer mit OpenStreetMap (Nominatim) abgleichen, Fotos nur von Wikimedia Commons mit Urheber und Lizenz.
 
 ## Regeln

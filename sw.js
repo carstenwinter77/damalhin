@@ -2,7 +2,7 @@
 // App-Dateien und Reiseziele: Netz zuerst, nach 3 Sekunden oder offline aus dem Speicher.
 // Kartenkacheln und Fotos: einmal geladen, danach aus dem Speicher. Wetter: Netz zuerst, offline der letzte Stand.
 // Nach Änderungen an App-Dateien VERSION erhöhen.
-const VERSION = "2026-12-21-2";
+const VERSION = "2026-12-21-3";
 const KERN = "dmh-kern-" + VERSION, KACHELN = "dmh-kacheln", BILDER = "dmh-bilder", EXTRA = "dmh-extra";
 const MAX_KACHELN = 6000, MAX_BILDER = 1500;
 const DATEIEN = [
@@ -79,5 +79,5 @@ self.addEventListener("fetch", e => {
   if (/(^|\.)tile\.openstreetmap\.de$|(^|\.)tile\.opentopomap\.org$/.test(u.hostname)) return e.respondWith(speicherZuerst(req, KACHELN, MAX_KACHELN));
   if (u.hostname === "commons.wikimedia.org" && u.pathname.startsWith("/wiki/Special:FilePath/") || u.hostname === "upload.wikimedia.org") return e.respondWith(speicherZuerst(req, BILDER, MAX_BILDER));
   if (u.hostname === "fonts.googleapis.com" || u.hostname === "fonts.gstatic.com") return e.respondWith(speicherZuerst(req, EXTRA, 200));
-  if (u.hostname === "api.open-meteo.com") return e.respondWith(netzZuerst(req, EXTRA));
+  if (u.hostname === "api.open-meteo.com" || u.hostname === "archive-api.open-meteo.com") return e.respondWith(netzZuerst(req, EXTRA));
 });

@@ -81,6 +81,57 @@ function wetterHtml(w, kurz = false) {
 }
 const WQUELLE = `Wetter: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)`;
 
+// ---------- Klima: typisches Wetter in einem Monat (Mittel der letzten 10 Jahre, ERA5 über Open-Meteo) ----------
+const KKEY = "dmh-klima", KLIMA = (() => { try { return JSON.parse(localStorage.getItem(KKEY)) || {}; } catch (e) { return {}; } })();
+const KJAHRE = 10;
+const kSchluessel = (p, m) => `${p.lat.toFixed(2)},${p.lng.toFixed(2)},${m}`;
+async function klimaLaden(punkte, m) {
+  const fehlt = punkte.filter(p => !KLIMA[kSchluessel(p, m)]);
+  if (fehlt.length) {
+    const bis = new Date().getFullYear() - 1, mm = String(m).padStart(2, "0"), ende = new Date(Date.UTC(2001, m, 0)).getUTCDate();
+    const jahre = [...Array(KJAHRE)].map((_, i) => bis - i);
+    const roh = fehlt.map(() => ({tx: [], tn: [], pr: [], sn: [], gu: [], dl: [], su: [], jahre: 0}));
+    for (let i = 0; i < fehlt.length; i += 25) {
+      const teil = fehlt.slice(i, i + 25);
+      const antworten = await Promise.all(jahre.map(async y => {
+        const letzter = m === 2 && y % 4 === 0 ? 29 : ende;
+        const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${teil.map(p => p.lat.toFixed(2)).join(",")}&longitude=${teil.map(p => p.lng.toFixed(2)).join(",")}`
+          + `&start_date=${y}-${mm}-01&end_date=${y}-${mm}-${letzter}&timezone=auto`
+          + "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max,daylight_duration,sunshine_duration";
+        try { const j = await (await fetch(url)).json(); return Array.isArray(j) ? j : j && j.daily ? [j] : null; } catch (e) { return null; }
+      }));
+      antworten.forEach(a => { if (a) teil.forEach((p, k) => { const d = a[k] && a[k].daily; if (!d) return; const r = roh[i + k]; r.jahre++;
+        const zahl = x => x.filter(v => v !== null && v !== undefined);
+        r.tx.push(...zahl(d.temperature_2m_max)); r.tn.push(...zahl(d.temperature_2m_min)); r.pr.push(...zahl(d.precipitation_sum)); r.sn.push(...zahl(d.snowfall_sum || []));
+        r.gu.push(...zahl(d.wind_gusts_10m_max)); r.dl.push(...zahl(d.daylight_duration)); r.su.push(...zahl(d.sunshine_duration || [])); }); });
+    }
+    const mw = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+    const quantil = (a, q) => { if (!a.length) return null; const b = [...a].sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(q * b.length))]; };
+    fehlt.forEach((p, k) => { const r = roh[k]; if (r.jahre < 3 || !r.tx.length) return;
+      const proMonat = n => n / r.jahre;   // Anzahl Tage pro Monat im Mittel
+      KLIMA[kSchluessel(p, m)] = {j: r.jahre, bis, tx: mw(r.tx), tn: mw(r.tn), tx90: quantil(r.tx, .9), tn10: quantil(r.tn, .1),
+        pr: proMonat(r.pr.reduce((x, y) => x + y, 0)), rt: proMonat(r.pr.filter(v => v >= 1).length), st: proMonat(r.sn.filter(v => v >= 1).length),
+        sb: proMonat(r.gu.filter(v => v >= 75).length), dl: mw(r.dl) / 3600, su: r.su.length ? mw(r.su) / 3600 : null};
+    });
+    try { localStorage.setItem(KKEY, JSON.stringify(KLIMA)); } catch (e) {}
+  }
+  return punkte.map(p => KLIMA[kSchluessel(p, m)] || null);
+}
+const tFmt = c => E.einheit === "mi" ? Math.round(c * 9 / 5 + 32) : Math.round(c);
+const prFmt = mm => E.einheit === "mi" ? `${(mm / 25.4).toFixed(1).replace(".", ",")} in` : `${Math.round(mm)} mm`;
+const tageFmt = n => n < .5 ? "kaum" : `${Math.round(n)} ${Math.round(n) === 1 ? "Tag" : "Tagen"}`;
+function klimaHtml(k, m, kurz = false) {
+  if (!k) return `<span class="klein">Klimadaten gerade nicht abrufbar.</span>`;
+  const u = wEinheit();
+  const kopf = `<span class="wj">🌡️ <b>${tFmt(k.tx)}°/${tFmt(k.tn)}${u.t}</b> im Mittel · meist ${tFmt(k.tn10)}° bis ${tFmt(k.tx90)}°</span>`;
+  const werte = [`🌧️ Regen an ${tageFmt(k.rt)} (${prFmt(k.pr)})`, k.st >= .5 ? `🌨️ Schnee an ${tageFmt(k.st)}` : "",
+    `🌅 ${String(Math.round(k.dl * 10) / 10).replace(".", ",")} Std. Tageslicht`, k.su !== null ? `☀️ ${String(Math.round(k.su * 10) / 10).replace(".", ",")} Std. Sonne/Tag` : "",
+    k.sb >= .5 ? `💨 Sturmböen an ${tageFmt(k.sb)}` : ""].filter(Boolean);
+  if (kurz) return kopf + `<div class="wtage">${werte.map(w => `<span>${w}</span>`).join("")}</div>`;
+  return kopf + `<div class="wtage">${werte.map(w => `<span>${w}</span>`).join("")}</div>`;
+}
+const KQUELLE = n => `Typisches Wetter: Mittel der Jahre ${n.bis - n.j + 1} bis ${n.bis} (ERA5 über <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, CC BY 4.0). Einzelne Jahre weichen ab.`;
+
 // ================= Reiseziele =================
 const ZIELE = {}, HOTELS = {}, ORTREF = {};
 window.DMH = {
@@ -233,7 +284,7 @@ function ortPopup(o) {
   ${o.vogel ? `<div class="extra v"><b>Vogelfotografie${o.vogel.greif ? " · Greifvögel" : ""}${o.vogel.eule ? " · Eulen" : ""}</b>${o.vogel.arten ? `<span class="klein">${esc(o.vogel.arten)}</span>` : ""}${o.vogel.text ? `<p>${esc(o.vogel.text)}</p>` : ""}${o.vogel.monate ? `<span class="klein">Beste Zeit: ${esc(monateText(o.vogel.monate))}</span>${monatsLeiste(o.vogel.monate)}` : ""}</div>` : ""}
   ${o.schauspiel ? `<div class="extra s"><b>Naturschauspiel</b>${o.schauspiel.text ? `<p>${esc(o.schauspiel.text)}</p>` : ""}${o.schauspiel.monate ? `<span class="klein">Beste Zeit: ${esc(monateText(o.schauspiel.monate))}</span>${monatsLeiste(o.schauspiel.monate)}` : ""}</div>` : ""}
   ${o.reisezeit ? `<div class="rz"><span class="klein">Beste Zeit: ${esc(monateText(o.reisezeit.monate))}</span>${monatsLeiste(o.reisezeit.monate)}${o.reisezeit.text ? `<span class="klein">${esc(o.reisezeit.text)}</span>` : ""}</div>` : ""}
-  <div class="wetter" data-wlat="${o.lat}" data-wlng="${o.lng}"><span class="klein">Wetter wird geladen …</span></div>
+  <div class="wetter" data-wlat="${o.lat}" data-wlng="${o.lng}" data-monat="${(zStatus[o.ziel.id] || {}).monat || 0}"><span class="klein">Wetter wird geladen …</span></div>
   <div class="links">
    <button data-fav="${esc(o.ref)}" aria-pressed="${an}">${an ? "★ In der Reise" : "☆ Zur Reise"}</button>
    <a class="haupt" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">Route</a>
@@ -312,7 +363,14 @@ map.on("popupopen", async e => {
     requestAnimationFrame(() => inSicht(e.popup.getLatLng(), detail.offsetHeight));
   }
   const w = wurzel && wurzel.querySelector(".wetter[data-wlat]"); if (!w) return;
-  const [x] = await wetterLaden([{lat: +w.dataset.wlat, lng: +w.dataset.wlng}]);
+  const pt = {lat: +w.dataset.wlat, lng: +w.dataset.wlng}, mon = +w.dataset.monat;
+  if (mon) {
+    w.innerHTML = `<span class="klein">Typisches Wetter im ${MONATE[mon - 1]} wird geladen …</span>`;
+    const [k] = await klimaLaden([pt], mon);
+    w.innerHTML = `<b class="wtitel">Typisch im ${MONATE[mon - 1]}</b>${klimaHtml(k, mon, true)}<span class="klein wq">${k ? KQUELLE(k) : WQUELLE}</span>`;
+    return;
+  }
+  const [x] = await wetterLaden([pt]);
   w.innerHTML = wetterHtml(x, true) + `<span class="klein wq">${WQUELLE}</span>`;
 });
 let nachSammeln = () => {};
@@ -535,16 +593,20 @@ function zielInfo(z) {
   const rz = z.reisezeit, ziel = $("tabinhalt"), punkte = regionPunkte(z);
   ziel.innerHTML = `
    <section class="block info">
-    <h2>Beste Reisezeit ${tip("Grün = beste Monate. Der umrandete Monat ist der aktuelle. Tippe auf einen Monat für den Hinweis.")}</h2>
+    <h2>Beste Reisezeit ${tip("Grün = beste Monate. Der umrandete Monat ist der aktuelle. Tippe auf einen Monat, um unten das typische Wetter dafür zu sehen.")}</h2>
     ${rz ? `${monatsLeiste(rz.monate, rz.hinweise, true)}<p>${esc(rz.text || "")}</p>
      ${rz.hinweise ? `<dl class="mhinweise">${Object.entries(rz.hinweise).sort((a, b) => a[0] - b[0]).map(([m, h]) => `<dt>${MONATE[m - 1]}</dt><dd>${esc(h)}</dd>`).join("")}</dl>` : ""}`
      : `<p class="klein">Für dieses Reiseziel gibt es noch keine Angaben.</p>`}
     <p class="klein">Orte mit eigener Saison (z. B. Hochland, Tierbeobachtung) zeigen sie im Kartenfenster. Im Tab Orte kannst du nach Reisemonat filtern.</p>
    </section>
    <section class="block info">
-    <h2>Wetter jetzt ${tip("Aktuelles Wetter und die nächsten drei Tage, je Region gemittelt über die Orte. Bei starken Böen erscheint eine Warnung.")}</h2>
+    <h2 id="wetterTitel">Wetter ${tip("„Jetzt“ zeigt das aktuelle Wetter und die nächsten drei Tage. Wählst du einen Monat, siehst du das typische Wetter dann: Mittelwerte der letzten zehn Jahre je Region, mit Regen- und Sturmtagen, Tageslicht und Sonnenstunden.")}</h2>
+    <div class="seg wwahl" role="radiogroup" aria-label="Zeitraum fürs Wetter">
+     <button type="button" data-wm="0" aria-pressed="true">Jetzt</button>
+     <select id="wmonat" class="feld" aria-label="Reisemonat fürs typische Wetter"><option value="0">Reisemonat …</option>${MONATE.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("")}</select>
+    </div>
     <div id="wliste"><p class="klein">Wetter wird geladen …</p></div>
-    <p class="klein">${WQUELLE}. Offizielle Warnungen haben Vorrang.</p>
+    <p class="klein" id="wquelle">${WQUELLE}. Offizielle Warnungen haben Vorrang.</p>
    </section>
    <section class="block info">
     <h2>Straßenzustand und Warnungen ${tip("Offizielle Seiten der Behörden, dort stehen gesperrte Straßen, Glätte und Warnungen aktuell.")}</h2>
@@ -558,13 +620,32 @@ function zielInfo(z) {
    </section>`;
   setLegende(`<span>Wetter je Region</span>`);
   grenzenZeigen(z.orte, 9);
-  wetterLaden(punkte).then(ws => {
-    if (!$("wliste")) return;
-    $("wliste").innerHTML = punkte.map((p, i) => `<div class="wzeile"><b>${esc(p.name)}</b>${wetterHtml(ws[i])}</div>`).join("");
+  const st = zStatus[z.id] || {};
+  let wLauf = 0;
+  const wetterZeigen = async m => {
+    const lauf = ++wLauf;
+    $("wmonat").value = String(m); panel.querySelector("[data-wm]").setAttribute("aria-pressed", !m);
+    $("wliste").innerHTML = `<p class="klein">${m ? `Typisches Wetter im ${MONATE[m - 1]} wird berechnet …` : "Wetter wird geladen …"}</p>`;
+    ebene.clearLayers();
+    const ws = m ? await klimaLaden(punkte, m) : await wetterLaden(punkte);
+    if (lauf !== wLauf || !$("wliste")) return;
+    const hinweis = m && rz ? `<p class="mhin">${rz.monate.includes(m) ? "✓ Gute Reisezeit" : "Nebensaison"}${(rz.hinweise || {})[m] ? ": " + esc(rz.hinweise[m]) : ""}</p>` : "";
+    $("wliste").innerHTML = hinweis + punkte.map((p, i) => `<div class="wzeile"><b>${esc(p.name)}</b>${m ? klimaHtml(ws[i], m) : wetterHtml(ws[i])}</div>`).join("");
+    const k0 = m && ws.find(Boolean);
+    $("wquelle").innerHTML = m ? (k0 ? KQUELLE(k0) : WQUELLE) : `${WQUELLE}. Offizielle Warnungen haben Vorrang.`;
     punkte.forEach((p, i) => { const w = ws[i]; if (!w) return;
-      L.marker([p.lat, p.lng], {title: p.name, icon: L.divIcon({className: "", iconSize: [64, 26], iconAnchor: [32, 13], html: `<div class="wpin">${wc(w.c.weather_code)[0]} ${Math.round(w.c.temperature_2m)}°</div>`})})
-        .bindPopup(`<div class="pop"><h3>${esc(p.name)}</h3>${wetterHtml(w)}<span class="klein wq">${WQUELLE}</span></div>`, popOpt).addTo(ebene); });
-  });
+      const pin = m ? `${tFmt(w.tx)}°/${tFmt(w.tn)}°` : `${wc(w.c.weather_code)[0]} ${Math.round(w.c.temperature_2m)}°`;
+      L.marker([p.lat, p.lng], {title: p.name, icon: L.divIcon({className: "", iconSize: [m ? 76 : 64, 26], iconAnchor: [m ? 38 : 32, 13], html: `<div class="wpin">${pin}</div>`})})
+        .bindPopup(`<div class="pop"><h3>${esc(p.name)}</h3>${m ? `<b class="wtitel">Typisch im ${MONATE[m - 1]}</b>${klimaHtml(w, m)}<span class="klein wq">${KQUELLE(w)}</span>` : `${wetterHtml(w)}<span class="klein wq">${WQUELLE}</span>`}</div>`, popOpt).addTo(ebene); });
+    setLegende(`<span>${m ? `Typisch im ${MONATE[m - 1]}: Ø Höchst-/Tiefstwert` : "Wetter je Region"}</span>`);
+  };
+  panel.querySelector("[data-wm]").onclick = () => { st.monat = 0; wetterZeigen(0); };
+  $("wmonat").onchange = e => { st.monat = +e.target.value; wetterZeigen(st.monat); };
+  const leiste = panel.querySelector(".info .monate.gross");
+  if (leiste) [...leiste.children].forEach((sp, i) => { sp.tabIndex = 0; sp.setAttribute("role", "button"); sp.style.cursor = "pointer";
+    const waehle = () => { st.monat = i + 1; wetterZeigen(i + 1); $("wetterTitel").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}); };
+    sp.onclick = waehle; sp.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); waehle(); } }; });
+  wetterZeigen(st.monat || 0);
   $("offlineKnopf").onclick = () => offlineSpeichern(z);
 }
 async function offlineSpeichern(z) {
