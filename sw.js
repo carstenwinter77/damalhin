@@ -1,8 +1,8 @@
 // Da mal hin – Service Worker für die Offline-Nutzung.
 // App-Dateien und Reiseziele: Netz zuerst, nach 3 Sekunden oder offline aus dem Speicher.
-// Kartenkacheln und Fotos: einmal geladen, danach aus dem Speicher. Wetter: Netz zuerst, offline der letzte Stand.
+// Kartenkacheln und Fotos: einmal geladen, danach aus dem Speicher. Wetter, Gezeiten, Kp-Index: Netz zuerst, offline der letzte Stand.
 // Nach Änderungen an App-Dateien VERSION erhöhen.
-const VERSION = "2026-12-21-8";
+const VERSION = "2026-12-21-9";
 const KERN = "dmh-kern-" + VERSION, KACHELN = "dmh-kacheln", BILDER = "dmh-bilder", EXTRA = "dmh-extra";
 const MAX_KACHELN = 6000, MAX_BILDER = 1500;
 const DATEIEN = [
@@ -10,7 +10,7 @@ const DATEIEN = [
   "brand/theme.css", "brand/theme-assets.js", "brand/logo-light.svg", "brand/logo-dark.svg", "brand/symbol-light.svg", "brand/symbol-dark.svg",
   "icons/favicon-light.svg", "icons/favicon-dark.svg", "icons/favicon.ico", "icons/apple-touch-icon.png",
   "icons/app-icon-light-192.png", "icons/app-icon-light-512.png", "icons/maskable-light-512.png",
-  "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "ziele/ziele.js"
+  "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "vendor/suncalc/suncalc.js", "ziele/ziele.js"
 ];
 
 // Alle Reiseziele aus ziele/ziele.js mit in den Speicher legen
@@ -18,7 +18,7 @@ async function zieleSichern(cache) {
   try {
     const text = await (await fetch("ziele/ziele.js", {cache: "no-cache"})).text();
     const ids = (text.match(/DMH_ZIELE\s*=\s*\[([^\]]*)\]/) || [, ""])[1].match(/[a-z0-9-]+/g) || [];
-    await Promise.all(ids.flatMap(id => [`ziele/${id}/ziel.js`, `ziele/${id}/hotels.js`].map(u => cache.add(u).catch(() => {}))));
+    await Promise.all(ids.flatMap(id => [`ziele/${id}/ziel.js`, `ziele/${id}/hotels.js`, `ziele/${id}/packliste.js`].map(u => cache.add(u).catch(() => {}))));
   } catch (e) {}
 }
 
@@ -79,5 +79,5 @@ self.addEventListener("fetch", e => {
   if (/(^|\.)tile\.openstreetmap\.de$|(^|\.)tile\.opentopomap\.org$/.test(u.hostname)) return e.respondWith(speicherZuerst(req, KACHELN, MAX_KACHELN));
   if (u.hostname === "commons.wikimedia.org" && u.pathname.startsWith("/wiki/Special:FilePath/") || u.hostname === "upload.wikimedia.org") return e.respondWith(speicherZuerst(req, BILDER, MAX_BILDER));
   if (u.hostname === "fonts.googleapis.com" || u.hostname === "fonts.gstatic.com") return e.respondWith(speicherZuerst(req, EXTRA, 200));
-  if (u.hostname === "api.open-meteo.com" || u.hostname === "archive-api.open-meteo.com") return e.respondWith(netzZuerst(req, EXTRA));
+  if (["api.open-meteo.com", "archive-api.open-meteo.com", "marine-api.open-meteo.com", "services.swpc.noaa.gov"].includes(u.hostname)) return e.respondWith(netzZuerst(req, EXTRA));
 });

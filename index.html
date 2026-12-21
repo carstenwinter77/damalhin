@@ -33,6 +33,7 @@ try { const t = JSON.parse(localStorage.getItem("dmh-einstellungen") || "{}").th
  </a>
  <nav class="pfad" id="pfad" aria-label="Brotkrumen"></nav>
  <div class="kopf-rechts">
+  <a class="knopf-icon" href="#/meine" title="Meine Orte: Merkliste, besucht, Sichtungen" aria-label="Meine Orte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span class="zahl" id="meineZahl"></span></a>
   <a class="knopf-icon" href="#/reisen" title="Meine Reisen" aria-label="Meine Reisen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg><span class="zahl" id="reisenZahl"></span></a>
   <button class="knopf-icon" id="themaKnopf" title="Hell / Dunkel umschalten" aria-label="Hell oder dunkel umschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A8.5 8.5 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5Z"/></svg></button>
   <button class="knopf-icon" id="einstKnopf" title="Einstellungen" aria-label="Einstellungen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
@@ -84,7 +85,7 @@ try { const t = JSON.parse(localStorage.getItem("dmh-einstellungen") || "{}").th
    <label class="schalter"><input type="checkbox" name="hilfe"> Fragezeichen-Hilfen anzeigen</label>
   </fieldset>
   <fieldset>
-   <legend>Meine Daten <span class="tip" tabindex="0" role="note" aria-label="Hilfe"><span>Deine Reisen liegen nur in diesem Browser. Mit einer Sicherung nimmst du sie auf ein anderes Gerät mit.</span></span></legend>
+   <legend>Meine Daten <span class="tip" tabindex="0" role="note" aria-label="Hilfe"><span>Deine Reisen, Merkliste, besuchten Orte, Sichtungen, Notizen und Fotos liegen nur in diesem Browser. Mit einer Sicherung nimmst du alles auf ein anderes Gerät mit.</span></span></legend>
    <div class="knoepfe">
     <button type="button" class="btn sek" id="sichern">Sicherung herunterladen</button>
     <label class="btn sek">Sicherung laden<input type="file" id="laden" accept="application/json,.json" hidden></label>
@@ -92,11 +93,12 @@ try { const t = JSON.parse(localStorage.getItem("dmh-einstellungen") || "{}").th
    </div>
    <p class="meldung" id="einstMeldung" role="status"></p>
   </fieldset>
-  <p class="klein">Da mal hin · Karten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende · Fotos: Wikimedia Commons · Routen: OSRM</p>
+  <p class="klein">Da mal hin · Karten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende · Fotos: Wikimedia Commons · Routen: OSRM · Wetter, Bewölkung, Gezeiten: Open-Meteo · Kp-Index: NOAA SWPC · Sonne und Mond: SunCalc (BSD-Lizenz)</p>
  </form>
 </dialog>
 
 <script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/suncalc/suncalc.js"></script>
 <script src="brand/theme-assets.js" type="module"></script>
 <script src="app/app.js"></script>
 </body>
