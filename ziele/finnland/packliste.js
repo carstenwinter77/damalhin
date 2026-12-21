@@ -1,6 +1,6 @@
 // Packliste für finnland: Dinge, die man für diese Gegend leicht vergisst. Format siehe CLAUDE.md.
 DMH.packliste("finnland", {
- "hinweis": "Im Sommer hell und mückenreich, im Winter bis unter minus 30 Grad.",
+ "hinweis": "Im Sommer hell und mückenreich, im Winter sehr kalt.",
  "dinge": [
   {
    "g": "Kleidung",
@@ -10,7 +10,7 @@ DMH.packliste("finnland", {
   {
    "g": "Kleidung",
    "was": "Zwiebelschichten aus Wolle",
-   "warum": "In Lappland sind im Winter unter minus 20 Grad normal.",
+   "warum": "Für den kalten Winter in Lappland.",
    "monate": [
     11,
     12,
@@ -75,7 +75,7 @@ DMH.packliste("finnland", {
   {
    "g": "Winter",
    "was": "Schuhspikes",
-   "warum": "Gehwege sind monatelang vereist.",
+   "warum": "Für vereiste Gehwege im Winter.",
    "monate": [
     11,
     12,
@@ -87,7 +87,7 @@ DMH.packliste("finnland", {
   {
    "g": "Foto und Tiere",
    "was": "Geräuscharme Kleidung und Proviant",
-   "warum": "Im Bärenansitz sitzt man die ganze Nacht still.",
+   "warum": "Für die Tierbeobachtung aus der Hütte.",
    "monate": [
     5,
     6,

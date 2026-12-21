@@ -5,12 +5,12 @@ DMH.packliste("frankreich", {
   {
    "g": "Dokumente und Geld",
    "was": "Umweltplakette Crit'Air",
-   "warum": "In vielen Großstädten nötig, vorab online bestellen."
+   "warum": "Für Umweltzonen in manchen Städten, vorher prüfen."
   },
   {
    "g": "Dokumente und Geld",
    "was": "Kreditkarte für Maut und Automatentankstellen",
-   "warum": "Kleine Tankstellen sind nachts und sonntags nur Automaten."
+   "warum": "Für Autobahnmaut und Tankautomaten."
   },
   {
    "g": "Auto",
@@ -20,7 +20,7 @@ DMH.packliste("frankreich", {
   {
    "g": "Auto",
    "was": "Winterreifen oder Schneeketten",
-   "warum": "In den Bergregionen von November bis März Pflicht.",
+   "warum": "In den Bergen auf ausgeschilderten Strecken Pflicht.",
    "monate": [
     11,
     12,
@@ -32,17 +32,17 @@ DMH.packliste("frankreich", {
   {
    "g": "Kleidung",
    "was": "Winterjacke",
-   "warum": "Auf der Aiguille du Midi friert es auch im August."
+   "warum": "Für die Aiguille du Midi auf 3.842 Metern."
   },
   {
    "g": "Kleidung",
    "was": "Enge Badehose",
-   "warum": "In vielen Schwimmbädern sind Badeshorts verboten."
+   "warum": "In manchen Schwimmbädern sind weite Badeshorts nicht erlaubt."
   },
   {
    "g": "Ausrüstung",
    "was": "Viel Wasser und Sonnenschutz",
-   "warum": "In den Calanques und im Verdon gibt es kaum Schatten.",
+   "warum": "Für die Calanques und den Verdon.",
    "monate": [
     5,
     6,
@@ -77,7 +77,7 @@ DMH.packliste("frankreich", {
   {
    "g": "Gesundheit",
    "was": "Zeckenzange",
-   "warum": "Im Elsass, in den Vogesen und im Zentralmassiv.",
+   "warum": "Für Wald und Wiesen.",
    "monate": [
     4,
     5,
@@ -96,7 +96,7 @@ DMH.packliste("frankreich", {
   {
    "g": "Foto und Tiere",
    "was": "Mittel gegen beschlagene Linsen",
-   "warum": "Morgens am Lac du Der bei den Kranichen.",
+   "warum": "Für kalte Morgen am Lac du Der.",
    "monate": [
     11,
     12,

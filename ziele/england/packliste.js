@@ -10,7 +10,7 @@ DMH.packliste("england", {
   {
    "g": "Dokumente und Geld",
    "was": "Kontaktlose Karte",
-   "warum": "In Bussen, U-Bahn und vielen Läden wird fast nur noch mit Karte gezahlt."
+   "warum": "Für Bus, U-Bahn und Läden."
   },
   {
    "g": "Technik",
@@ -25,12 +25,12 @@ DMH.packliste("england", {
   {
    "g": "Kleidung",
    "was": "Feste, wasserdichte Schuhe",
-   "warum": "Viele Wege führen über nasse Schafweiden."
+   "warum": "Für nasse Wege auf dem Land."
   },
   {
    "g": "Kleidung",
    "was": "Mütze oder Kappe",
-   "warum": "Auf den Farne Islands hacken Küstenseeschwalben nach dem Kopf.",
+   "warum": "Küstenseeschwalben auf den Farne Islands verteidigen ihre Nester.",
    "monate": [
     5,
     6,
@@ -40,17 +40,17 @@ DMH.packliste("england", {
   {
    "g": "Ausrüstung",
    "was": "Gezeitentabelle",
-   "warum": "Für Holy Island, St Michael's Mount, Kynance Cove und die Seven Sisters."
+   "warum": "Für Holy Island, St Michael's Mount und Ynys Llanddwyn."
   },
   {
    "g": "Ausrüstung",
    "was": "Kleiner Hammer und Schutzbrille",
-   "warum": "Für die Fossiliensuche in Charmouth, nur an losen Steinen."
+   "warum": "Für die Fossiliensuche in Charmouth."
   },
   {
    "g": "Gesundheit",
    "was": "Zeckenzange",
-   "warum": "In Exmoor, New Forest und im Lake District.",
+   "warum": "Für Heide, Wald und Moor.",
    "monate": [
     4,
     5,

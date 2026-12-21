@@ -10,32 +10,32 @@ DMH.packliste("schweiz", {
   {
    "g": "Dokumente und Geld",
    "was": "Halbtax oder Swiss Travel Pass prüfen",
-   "warum": "Bergbahnen sind teuer, ein Abo lohnt oft schon nach wenigen Fahrten."
+   "warum": "Für mehrere Fahrten mit Bahn und Bergbahn."
   },
   {
    "g": "Ausrüstung",
    "was": "Reiseadapter Typ J",
-   "warum": "Schweizer Steckdosen sind sechseckig, runde Schukostecker passen nicht."
+   "warum": "Schuko-Stecker passen nicht in Schweizer Steckdosen."
   },
   {
    "g": "Ausrüstung",
    "was": "Trinkflasche",
-   "warum": "Aus fast allen Dorfbrunnen fließt Trinkwasser."
+   "warum": "Für Wanderungen."
   },
   {
    "g": "Ausrüstung",
    "was": "Picknick",
-   "warum": "Essen im Restaurant und auf dem Berg ist teuer."
+   "warum": "Für unterwegs auf dem Berg."
   },
   {
    "g": "Kleidung",
    "was": "Mütze und Handschuhe",
-   "warum": "Auf Jungfraujoch und Gornergrat ist es auch im Juli um null Grad."
+   "warum": "Für Jungfraujoch und Gornergrat, auch im Sommer."
   },
   {
    "g": "Gesundheit",
    "was": "Zeckenzange",
-   "warum": "Fast die ganze Schweiz ist FSME-Gebiet, Impfung vorher besprechen.",
+   "warum": "In der Schweiz gibt es FSME, Impfung vorher besprechen.",
    "monate": [
     4,
     5,
@@ -54,7 +54,7 @@ DMH.packliste("schweiz", {
   {
    "g": "Winter",
    "was": "Schneeschuhe oder Grödel",
-   "warum": "Winterwanderwege sind oft vereist.",
+   "warum": "Für Winterwanderungen.",
    "monate": [
     12,
     1,
@@ -66,12 +66,12 @@ DMH.packliste("schweiz", {
   {
    "g": "Foto und Tiere",
    "was": "Teleobjektiv ab 400 mm",
-   "warum": "Für Bartgeier am Gemmipass und Steinböcke am Niederhorn."
+   "warum": "Für Greifvögel am Gemmipass und Steinböcke am Niederhorn."
   },
   {
    "g": "Foto und Tiere",
    "was": "Stativ",
-   "warum": "Bergseen im Morgenlicht und Sternenhimmel.",
+   "warum": "Für Aufnahmen im Morgenlicht und bei Nacht.",
    "monate": [
     4,
     5,

@@ -10,17 +10,17 @@ DMH.packliste("oesterreich", {
   {
    "g": "Dokumente und Geld",
    "was": "Etwas Bargeld",
-   "warum": "Viele Hütten und kleine Gasthäuser nehmen keine Karten."
+   "warum": "Für Hütten und kleine Gasthäuser."
   },
   {
    "g": "Kleidung",
    "was": "Warme Schicht auch im Hochsommer",
-   "warum": "In der Eisriesenwelt hat es um null Grad, auf der Glocknerstraße kann es im Juli schneien."
+   "warum": "Für die Eisriesenwelt und die Hochalpenstraßen."
   },
   {
    "g": "Ausrüstung",
    "was": "Wanderstöcke und feste Schuhe",
-   "warum": "Viele Schluchten und Gipfelwege sind steil und nass.",
+   "warum": "Für Schluchten und Gipfelwege.",
    "monate": [
     5,
     6,
@@ -33,17 +33,17 @@ DMH.packliste("oesterreich", {
   {
    "g": "Ausrüstung",
    "was": "Warnwesten",
-   "warum": "Mindestens eine muss griffbereit im Auto liegen, bei einer Panne trägt man sie draußen."
+   "warum": "Im Auto Pflicht, bei einer Panne trägt man sie draußen."
   },
   {
    "g": "Ausrüstung",
    "was": "Badesachen",
-   "warum": "Badeseen und Thermen liegen fast an jeder Strecke."
+   "warum": "Für Seen und Thermen."
   },
   {
    "g": "Gesundheit",
    "was": "Zeckenzange",
-   "warum": "Fast ganz Österreich ist FSME-Gebiet, Impfung vorher besprechen.",
+   "warum": "In Österreich gibt es FSME, Impfung vorher besprechen.",
    "monate": [
     4,
     5,
@@ -80,7 +80,7 @@ DMH.packliste("oesterreich", {
   {
    "g": "Foto und Tiere",
    "was": "Polfilter",
-   "warum": "Nimmt Spiegelungen von Bergseen, die Farben werden satter.",
+   "warum": "Nimmt Spiegelungen von Bergseen.",
    "monate": [
     4,
     5,
