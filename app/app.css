@@ -32,7 +32,7 @@ button{cursor:pointer}
 /* Layout */
 main{display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr);min-height:0;position:relative}
 #blatt{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--dh-border);background:var(--dh-bg)}
-#panel{overflow-y:auto;background:var(--dh-bg);display:flex;flex-direction:column;min-height:0;flex:1}
+#panel{overflow-x:hidden;overflow-y:auto;background:var(--dh-bg);display:flex;flex-direction:column;min-height:0;flex:1}
 .griff{display:none}
 .detail{display:none}
 #karte{min-height:0;height:100%;background:#aad3df}
@@ -55,6 +55,12 @@ main{display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr);min-he
 .tip>span{position:absolute;z-index:2000;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:260px;padding:8px 10px;border-radius:8px;background:var(--dh-text);color:var(--dh-bg);font:500 13px/1.4 Manrope,system-ui,sans-serif;box-shadow:var(--schatten);opacity:0;visibility:hidden;transition:opacity .12s;pointer-events:none;text-align:left;white-space:normal}
 .tip>span::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--dh-text)}
 .tip:hover>span,.tip:focus>span,.tip:focus-within>span{opacity:1;visibility:visible}
+/* Geschlossene Hilfe nimmt keinen Platz ein, sonst lässt sich das Blatt am Handy seitlich verschieben. --dx setzt app.js, damit offene Hilfen im Bild bleiben */
+.tip>span{translate:var(--dx,0px)}
+.tip>span::after{translate:calc(-1*var(--dx,0px))}
+.tip:not(:hover,:focus,:focus-within)>span{display:none}
+.tip:is(:hover,:focus,:focus-within)>span{animation:tip-auf .16s}
+@keyframes tip-auf{from{opacity:0}}
 .tip.unten>span{bottom:auto;top:calc(100% + 8px)}
 .tip.unten>span::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--dh-text)}
 .tip.links>span{left:auto;right:-8px;transform:none}
@@ -102,7 +108,7 @@ textarea{padding:10px 12px;min-height:70px;resize:vertical}
 .reise b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .reise span{font-size:13px;color:var(--dh-muted)}
 .reise.aktiv{border-color:var(--dh-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--dh-accent) 35%,transparent)}
-.badge{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--dh-accent);color:#2b1700;vertical-align:2px;margin-left:6px;white-space:nowrap}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--dh-accent);color:#2b1700;vertical-align:2px;margin-left:6px;white-space:nowrap}
 .badge.p{background:var(--dh-primary);color:var(--dh-on-primary)}
 .badge.v{background:#8e5bb5;color:#fff}
 .badge.s{background:#1f6fa8;color:#fff}
@@ -307,7 +313,7 @@ legend+*{clear:both}
  .leaflet-popup{display:none}
  /* Detailblatt für Orte und Hotels */
  .detail{display:block;position:absolute;left:0;right:0;bottom:0;z-index:1003;max-height:min(64%,560px);background:var(--dh-surface);color:var(--dh-text);
-  border-radius:20px 20px 0 0;box-shadow:0 -4px 28px rgba(0,0,0,.28);overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(16px + env(safe-area-inset-bottom));
+  border-radius:20px 20px 0 0;box-shadow:0 -4px 28px rgba(0,0,0,.28);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(16px + env(safe-area-inset-bottom));
   animation:hoch .28s cubic-bezier(.2,.9,.25,1)}
  .detail[hidden]{display:none!important}
  .detail .griff{position:sticky;top:0;z-index:3;margin:0 -16px;background:transparent}
