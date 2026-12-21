@@ -10,17 +10,7 @@ DMH.packliste("groenland", {
   {
    "g": "Dokumente und Geld",
    "was": "Puffertage einplanen",
-   "warum": "Flüge fallen bei Wind und Nebel oft aus, besonders vor dem Rückflug nach Europa."
-  },
-  {
-   "g": "Ausrüstung",
-   "was": "Mückennetz für den Kopf",
-   "warum": "In der Tundra um Kangerlussuaq und im Süden im Hochsommer sehr viele Mücken.",
-   "monate": [
-    6,
-    7,
-    8
-   ]
+   "warum": "Wind und Nebel können Flüge und Boote verzögern; vor dem Rückflug Zeit einplanen."
   },
   {
    "g": "Ausrüstung",
@@ -45,7 +35,7 @@ DMH.packliste("groenland", {
   {
    "g": "Kleidung",
    "was": "Sehr warme Winterkleidung",
-   "warum": "Im Winter oft minus 20 bis 30 °C, vor allem beim Hundeschlitten.",
+   "warum": "Im Winter sehr kalt, vor allem auf dem Hundeschlitten.",
    "monate": [
     12,
     1,

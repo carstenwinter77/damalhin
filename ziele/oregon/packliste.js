@@ -13,18 +13,6 @@ DMH.packliste("oregon", {
    "warum": "Mietwagenfirmen verlangen eine echte Kreditkarte für die Kaution."
   },
   {
-   "g": "Dokumente und Geld",
-   "was": "Zeitfenster für Multnomah Falls und Parkpässe",
-   "warum": "Im Sommer braucht man für den Historic Columbia River Highway ein Zeitfenster, für State Parks und Nationalwälder oft einen Parkpass.",
-   "monate": [
-    5,
-    6,
-    7,
-    8,
-    9
-   ]
-  },
-  {
    "g": "Ausrüstung",
    "was": "Steckdosenadapter Typ A",
    "warum": "Amerikanische Flachstecker, 120 Volt."
@@ -32,12 +20,12 @@ DMH.packliste("oregon", {
   {
    "g": "Ausrüstung",
    "was": "Gezeitentabelle",
-   "warum": "Hug Point, Secret Beach und die Gezeitentümpel erreicht man nur bei Ebbe; die Flut schneidet Wege ab."
+   "warum": "Um Hug Point und zu den Gezeitentümpeln am Haystack Rock kommt man nur bei Ebbe."
   },
   {
    "g": "Ausrüstung",
    "was": "Fernglas",
-   "warum": "Für Grauwale, Seelöwen und Adler an der Küste und in den Schutzgebieten."
+   "warum": "Für Seelöwen, Wale und Vögel an der Küste und in den Schutzgebieten."
   },
   {
    "g": "Kleidung",
@@ -47,21 +35,12 @@ DMH.packliste("oregon", {
   {
    "g": "Kleidung",
    "was": "Sonnenschutz und viel Wasser",
-   "warum": "In der Hochwüste im Osten wird es im Sommer sehr heiß, Tankstellen liegen weit auseinander.",
+   "warum": "In der Hochwüste im Osten wird es im Sommer sehr heiß, und die Orte liegen weit auseinander.",
    "monate": [
     6,
     7,
     8,
     9
-   ]
-  },
-  {
-   "g": "Gesundheit",
-   "was": "Mückenschutz",
-   "warum": "An den Seen der Kaskaden im Frühsommer viele Mücken.",
-   "monate": [
-    6,
-    7
    ]
   }
  ]

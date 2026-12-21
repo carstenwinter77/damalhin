@@ -9,24 +9,13 @@ DMH.packliste("faeroeer", {
   },
   {
    "g": "Dokumente und Geld",
-   "was": "Wandergebühren vorab buchen",
-   "warum": "Für viele beliebte Wanderungen über Privatland (Trælanípa, Kallur, Mykines) zahlt man eine Gebühr, oft mit Zeitfenster."
-  },
-  {
-   "g": "Dokumente und Geld",
-   "was": "Fähre nach Mykines reservieren",
-   "warum": "Wenige Plätze, im Sommer schnell ausgebucht.",
-   "monate": [
-    5,
-    6,
-    7,
-    8
-   ]
+   "was": "Gebühren einplanen",
+   "warum": "Für manche Orte zahlt man Eintritt, etwa für die Papageitaucherkolonie auf Mykines und die Lagune von Saksun."
   },
   {
    "g": "Kleidung",
    "was": "Wasserdichte Jacke und Hose",
-   "warum": "Es regnet an über 250 Tagen im Jahr, oft mit starkem Wind."
+   "warum": "Das Wetter wechselt ständig, Regen und Wind sind häufig."
   },
   {
    "g": "Kleidung",
@@ -36,12 +25,12 @@ DMH.packliste("faeroeer", {
   {
    "g": "Ausrüstung",
    "was": "Offline-Karte",
-   "warum": "Bei Nebel verliert man an Klippen schnell die Orientierung; Mobilnetz fehlt stellenweise."
+   "warum": "Bei Nebel verliert man an Klippen schnell die Orientierung."
   },
   {
    "g": "Gesundheit",
    "was": "Tabletten gegen Seekrankheit",
-   "warum": "Fähren nach Suðuroy und Mykines und die Bootsfahrt in Vestmanna schaukeln oft."
+   "warum": "Für Fähren und die Bootsfahrt zu den Vogelklippen bei Vestmanna."
   }
  ]
 });
