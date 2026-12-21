@@ -193,7 +193,11 @@ DMH.ziel({
     "Edinburgh_Calton_Hill.jpg",
     "Saffron Blaze",
     "CC BY 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Edinburgh mit dem Dugald Stewart Monument."
+   }
   },
   {
    "id": "holyrood",
@@ -260,7 +264,8 @@ DMH.ziel({
     "The_National_Museum_of_Scotland_-_geograph.org.uk_-_6323362.jpg",
     "Des Colhoun",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "rosslyn-chapel",
@@ -384,7 +389,8 @@ DMH.ziel({
     "Kelvingrove_Art_Gallery_and_Museum_1.jpg",
     "Zhi Yong Lee",
     "CC BY 2.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "riverside-museum",
@@ -400,7 +406,8 @@ DMH.ziel({
     "Riverside_Museum_Glasgow_EC2018.jpg",
     "Cutkiller2018",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "culzean",
@@ -563,7 +570,19 @@ DMH.ziel({
     "Galloway_Forest_Park_(48271404186).jpg",
     "caroline legg",
     "CC BY 2.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Dark Sky Park mit Sternwarte.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "stirling-castle",
@@ -611,7 +630,11 @@ DMH.ziel({
     "The_Kelpies_at_The_Helix_in_Falkirk,_Scotland,_June_2014.jpg",
     "Steven Straiton",
     "CC BY 2.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Blaue Stunde",
+    "text": "Beleuchtete Pferdeköpfe."
+   }
   },
   {
    "id": "falkirk-wheel",
@@ -841,7 +864,11 @@ DMH.ziel({
     "Kilchurn_Castle_at_sunrise.jpg",
     "MHoser",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Ruine am Loch Awe."
+   }
   },
   {
    "id": "inveraray",
@@ -885,7 +912,11 @@ DMH.ziel({
     "Castle_stalker2.jpg",
     "Gil Cavalcanti",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Burg auf der Insel vom Aussichtspunkt an der A828."
+   }
   },
   {
    "id": "kilmartin",
@@ -967,7 +998,11 @@ DMH.ziel({
     "Calgary_Bay,_Mull_-_geograph.org.uk_-_3343188.jpg",
     "Peter Evans",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer",
+    "text": "Strand auf Mull."
+   }
   },
   {
    "id": "iona",
@@ -1034,6 +1069,15 @@ DMH.ziel({
      6,
      7
     ]
+   },
+   "tiere": {
+    "arten": "Riesenhai, Delfine",
+    "text": "Im Sommer Riesenhaie auf der Überfahrt.",
+    "monate": [
+     6,
+     7,
+     8
+    ]
    }
   },
   {
@@ -1088,6 +1132,10 @@ DMH.ziel({
      9,
      10
     ]
+   },
+   "tiere": {
+    "arten": "Rothirsch",
+    "text": "Rothirsche am Parkplatz Kingshouse."
    }
   },
   {
@@ -1104,7 +1152,11 @@ DMH.ziel({
     "Buachaille_Etive_Mòr_01.jpg",
     "Spike",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Morgen",
+    "text": "Am Wasserfall des River Coupall."
+   }
   },
   {
    "id": "lost-valley",
@@ -1149,7 +1201,11 @@ DMH.ziel({
     "Jacobite_on_Glenfinnan_Viaduct_2_20211024.jpg",
     "Daniel Kraft",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Vormittag",
+    "text": "Der Dampfzug Jacobite fährt im Sommer gegen 10:45 und 15:00 über das Viadukt."
+   }
   },
   {
    "id": "ben-nevis",
@@ -1224,7 +1280,11 @@ DMH.ziel({
     "Beach,_Camusdarach_-_geograph.org.uk_-_4975524.jpg",
     "Richard Webb",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer",
+    "text": "Sandstrand mit Blick auf Eigg und Rum."
+   }
   },
   {
    "id": "ardnamurchan",
@@ -1317,7 +1377,11 @@ DMH.ziel({
     "Reindeer_on_Cairngorm_-_geograph.org.uk_-_5287394.jpg",
     "Alan Reid",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Rentier",
+    "text": "Einzige frei laufende Rentierherde Großbritanniens, mit Führung."
+   }
   },
   {
    "id": "wildlife-park",
@@ -1408,7 +1472,11 @@ DMH.ziel({
     "Dunnottar_Castle_2013.JPG",
     "Mimihitam",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Burg auf dem Felsen."
+   }
   },
   {
    "id": "craigievar",
@@ -1484,7 +1552,11 @@ DMH.ziel({
     "Bow_Fiddle_Rock_East.jpg",
     "Lucas Kendall",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Felsbogen im Gegenlicht."
+   }
   },
   {
    "id": "crovie",
@@ -1621,7 +1693,18 @@ DMH.ziel({
     "Chanonry_Point-Lighthouse-B.JPG",
     "Vcarceler",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Großer Tümmler",
+    "text": "Delfine jagen Lachse bei steigender Flut ganz nah am Ufer.",
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "plodda-falls",
@@ -1649,7 +1732,11 @@ DMH.ziel({
     "Eilean_Donan_at_Dusk.jpg",
     "Syxaxis Photography",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Blaue Stunde",
+    "text": "Von der Brücke oder vom Ufer gegenüber."
+   }
   },
   {
    "id": "old-man-of-storr",
@@ -1666,7 +1753,11 @@ DMH.ziel({
     "Old_Man_of_Storr_-_geograph.org.uk_-_2391779.jpg",
     "John Allan",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Vom Pfad oberhalb nach Osten, oft Nebel im Tal."
+   }
   },
   {
    "id": "quiraing",
@@ -1682,7 +1773,11 @@ DMH.ziel({
     "Quiraing,_Isle_of_Skye,_Scotland_-_Diliff.jpg",
     "Diliff",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Morgen",
+    "text": "Vom Parkplatz nach Norden."
+   }
   },
   {
    "id": "kilt-rock",
@@ -1791,7 +1886,19 @@ DMH.ziel({
     "Dunvegan_Castle_in_the_mist01editcrop_2007-08-22.jpg",
     "Klaus with K",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Seehund",
+    "text": "Bootsfahrt zu den Seehunden vor der Burg.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "coral-beach",
@@ -1808,7 +1915,11 @@ DMH.ziel({
     "Claigan_Coral_Beaches,_Isle_of_Skye.jpg",
     "JoachimKohler-HB",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer",
+    "text": "Weißer Muschelstrand, Wasser kalt."
+   }
   },
   {
    "id": "neist-point",
@@ -1824,7 +1935,11 @@ DMH.ziel({
     "Neist_Point_Lighthouse_20140624_182526_P1110708.jpg",
     "Lionel Ulmer",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Leuchtturm von den Klippen im Norden."
+   }
   },
   {
    "id": "talisker",
@@ -1932,7 +2047,11 @@ DMH.ziel({
     "Beinn_Eighe_-_geograph.org.uk_-_2674258.jpg",
     "Dave Marley",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Rothirsch, Baummarder",
+    "text": "Im Wald am Loch Maree."
+   }
   },
   {
    "id": "inverewe",
@@ -2013,7 +2132,11 @@ DMH.ziel({
     "Achmelvich_Beach_-_geograph.org.uk_-_6996464.jpg",
     "Graeme Yuill",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer",
+    "text": "Weiße Bucht im Nordwesten."
+   }
   },
   {
    "id": "ardvreck",
@@ -2101,6 +2224,18 @@ DMH.ziel({
    },
    "schauspiel": {
     "text": "Im Pentland Firth fließt einer der stärksten Gezeitenströme Europas; man sieht Strudel und stehende Wellen von den Klippen."
+   },
+   "nacht": {
+    "text": "Nordostspitze des Festlands.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -2169,6 +2304,14 @@ DMH.ziel({
      6,
      7
     ]
+   },
+   "foto": {
+    "zeit": "Mittag",
+    "text": "Türkises Wasser bei Sonne und Ebbe."
+   },
+   "baden": {
+    "typ": "Meer",
+    "text": "Karibisch aussehender Strand, 13 Grad Wasser."
    }
   },
   {
@@ -2248,7 +2391,8 @@ DMH.ziel({
     "The_Gearrannan_Blackhouses_6.JPG",
     "Dorothea Witter-Rieder",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "butt-of-lewis",
@@ -2268,6 +2412,18 @@ DMH.ziel({
    "schauspiel": {
     "text": "Eine der stürmischsten Stellen Großbritanniens; im Winter auch Nordlichter.",
     "monate": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "nacht": {
+    "text": "Dunkle Nordspitze der Hebriden.",
+    "monate": [
+     9,
      10,
      11,
      12,
@@ -2341,7 +2497,19 @@ DMH.ziel({
     "Yesnaby_11.jpg",
     "Syrio",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Nordlicht über dem Atlantik auf Orkney.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "kirkwall",
@@ -2442,6 +2610,16 @@ DMH.ziel({
      7,
      8
     ]
+   },
+   "tiere": {
+    "arten": "Orca",
+    "text": "Orcas jagen vor der Küste, meist Mai bis August.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
    }
   },
   {
@@ -2496,6 +2674,18 @@ DMH.ziel({
    "schauspiel": {
     "text": "Bei Atlantikstürmen schleudert die Brandung Gischt über die 60 m hohen Klippen; Nordlichter (Mirrie Dancers) im Winter.",
     "monate": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "nacht": {
+    "text": "Nordlicht (Mirrie Dancers) über den Klippen.",
+    "monate": [
+     9,
      10,
      11,
      12,
@@ -2566,7 +2756,11 @@ DMH.ziel({
     "White-tailed_eagle_(Haliaeetus_albicilla)_in_flight_3.jpg",
     "Charles J. Sharp",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Fischotter",
+    "text": "Otter am Loch na Keal bei Ebbe."
+   }
   },
   {
    "id": "north-harris-eagle",
@@ -2796,7 +2990,16 @@ DMH.ziel({
     "Isle_of_May_panorama.jpg",
     "SeanDLangton",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Kegelrobbe",
+    "text": "Im Herbst bekommen hunderte Kegelrobben ihre Jungen.",
+    "monate": [
+     10,
+     11,
+     12
+    ]
+   }
   },
   {
    "id": "handa-island",
@@ -3097,6 +3300,217 @@ DMH.ziel({
     "Portree_harbour_front_2016.jpg",
     "DeFacto",
     "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "national-gallery",
+   "name": "Scottish National Gallery",
+   "lat": 55.9509,
+   "lng": -3.1959,
+   "kat": "kultur",
+   "region": "Edinburgh & Lothians",
+   "text": "Gemäldegalerie an den Princes Street Gardens mit Werken von Vermeer bis Monet. Eintritt frei.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "National_Gallery_of_Scotland_2005-08-07.jpg",
+    "Klaus with K",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "britannia",
+   "name": "Royal Yacht Britannia",
+   "lat": 55.9822,
+   "lng": -3.1773,
+   "kat": "kultur",
+   "region": "Edinburgh & Lothians",
+   "text": "Die frühere Jacht der Königsfamilie im Hafen Leith, mit Staatsräumen und Maschinenraum.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "The_bow_of_the_Royal_Yacht_Britannia_-_geograph.org.uk_-_6305734.jpg",
+    "Chris Holifield",
+    "CC BY-SA 2.0"
+   ]
+  },
+  {
+   "id": "mary-kings-close",
+   "name": "The Real Mary King's Close",
+   "lat": 55.9498,
+   "lng": -3.1903,
+   "kat": "kultur",
+   "region": "Edinburgh & Lothians",
+   "text": "Verschüttete Gassen aus dem 17. Jahrhundert unter der Royal Mile, nur mit Führung.",
+   "prio": 3,
+   "std": 1.5,
+   "museum": true
+  },
+  {
+   "id": "burrell",
+   "name": "Burrell Collection",
+   "lat": 55.8306,
+   "lng": -4.3065,
+   "kat": "kultur",
+   "region": "Glasgow & Ayrshire",
+   "text": "Sammlung eines Reeders mit Kunst aus 6000 Jahren im Pollok Country Park. Eintritt frei.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Courtyard,_The_Burrell_Collection_-_geograph.org.uk_-_7349798.jpg",
+    "Richard Sutcliffe",
+    "CC BY-SA 2.0"
+   ]
+  },
+  {
+   "id": "va-dundee",
+   "name": "V&A Dundee",
+   "lat": 56.4572,
+   "lng": -2.9671,
+   "kat": "kultur",
+   "region": "Stirling, Fife & Perthshire",
+   "text": "Designmuseum am Tay in einem Bau von Kengo Kuma, der an Klippen erinnert.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "V&A_Dundee_during_opening_week.jpg",
+    "Disde",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "rrs-discovery",
+   "name": "RRS Discovery",
+   "lat": 56.4566,
+   "lng": -2.969,
+   "kat": "kultur",
+   "region": "Stirling, Fife & Perthshire",
+   "text": "Das Expeditionsschiff von Robert Falcon Scott neben dem V&A in Dundee.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "1901_wurde_die_RRS_Discovery_in_Dundee_vom_Stapel_gelassen._04.jpg",
+    "Holger Uwe Schmitt",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "fisheries-museum",
+   "name": "Scottish Fisheries Museum",
+   "lat": 56.2224,
+   "lng": -2.6969,
+   "kat": "kultur",
+   "region": "Stirling, Fife & Perthshire",
+   "text": "Fischereimuseum im Hafen von Anstruther mit alten Booten.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "geheim": true,
+   "bild": [
+    "Fife_-_Scottish_Fisheries_Museum_-_20210902182113.jpg",
+    "Dbrooke1829",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "highland-folk-museum",
+   "name": "Highland Folk Museum",
+   "lat": 57.0687,
+   "lng": -4.10445,
+   "kat": "kultur",
+   "region": "Cairngorms & Nordosten",
+   "text": "Freilichtmuseum in Newtonmore mit Dorf aus dem 18. Jahrhundert. Eintritt frei.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "2011_Inverness-shire_Highland_Folk_Museum_28-05-2011_16-54-22.jpg",
+    "Paul Hermans",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "skye-island-life",
+   "name": "Skye Museum of Island Life",
+   "lat": 57.66022,
+   "lng": -6.36894,
+   "kat": "kultur",
+   "region": "Isle of Skye & Kintail",
+   "text": "Kleine reetgedeckte Häuser am Nordende von Skye, nahe dem Grab von Flora MacDonald.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "geheim": true,
+   "bild": [
+    "Skye_Museum_of_Island_Life_-_visitor_reception.jpg",
+    "DeFacto",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "shetland-museum",
+   "name": "Shetland Museum",
+   "lat": 60.1597,
+   "lng": -1.1466,
+   "kat": "kultur",
+   "region": "Orkney & Shetland",
+   "text": "Museum am Hafen von Lerwick mit Booten, Strickmustern und Wikingerfunden.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Shetlandmuseum_Lerwick.jpg",
+    "Clemensfranz",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "abbotsford",
+   "name": "Abbotsford",
+   "lat": 55.5995,
+   "lng": -2.782,
+   "kat": "kultur",
+   "region": "Borders & Galloway",
+   "text": "Landsitz des Dichters Walter Scott am Tweed mit seiner Bibliothek.",
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Abbotsford_House_Study_Room.jpg",
+    "Michael D Beckwith",
+    "CC0"
+   ]
+  },
+  {
+   "id": "tomintoul",
+   "name": "Tomintoul und Glenlivet Dark Sky Park",
+   "lat": 57.25,
+   "lng": -3.37,
+   "kat": "natur",
+   "region": "Cairngorms & Nordosten",
+   "text": "Nördlichster Dark Sky Park der Welt im Cairngorms-Nationalpark.",
+   "nacht": {
+    "text": "Sternbeobachtung am Blairfindy Moor, im Winter Nordlicht möglich.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Tomintoul_Peat_-_geograph.org.uk_-_1775534.jpg",
+    "Andrew Wood",
+    "CC BY-SA 2.0"
    ]
   }
  ]

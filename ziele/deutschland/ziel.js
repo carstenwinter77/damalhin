@@ -22,6 +22,14 @@ DMH.ziel({
   "greifpark": {
    "name": "Greifvogelparks & Gehege",
    "c": "#b5651d"
+  },
+  "kultur": {
+   "name": "Museen & Sehenswürdigkeiten",
+   "c": "#a61e4d"
+  },
+  "natur": {
+   "name": "Natur & Tiere",
+   "c": "#1b998b"
   }
  },
  "regionen": [
@@ -88,7 +96,29 @@ DMH.ziel({
     "Helgoland_-_Blick_vom_Lummenfelsen_zur_Langen_Anna.jpg",
     "Jörg Braukmann",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Abend",
+    "text": "Lange Anna im Abendlicht vom Klippenrandweg."
+   },
+   "tiere": {
+    "arten": "Kegelrobbe, Seehund",
+    "text": "Auf der Düne liegen ganzjährig Kegelrobben am Strand, im Winter mit Jungen.",
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
   },
   {
    "id": "westerhever",
@@ -117,7 +147,11 @@ DMH.ziel({
     "Westerhever_Nordostblick.jpg",
     "Richard Bartz",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Leuchtturm zwischen den Warften."
+   }
   },
   {
    "id": "beltringharder-koog",
@@ -331,7 +365,11 @@ DMH.ziel({
     "Nationalpark-Jasmund_Königsstuhl-Skywalk_20240905_135207.jpg",
     "Rigorius",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Morgen",
+    "text": "Kreideküste von der Victoriasicht."
+   }
   },
   {
    "id": "anklamer-stadtbruch",
@@ -442,6 +480,10 @@ DMH.ziel({
      10,
      11
     ]
+   },
+   "foto": {
+    "zeit": "Abend",
+    "text": "Kraniche im Gegenlicht vor dem Sonnenuntergang."
    }
   },
   {
@@ -490,7 +532,21 @@ DMH.ziel({
     "Blick_ins_Havelländisches_Luch_bei_Garlitz.jpg",
     "Tumoscheit",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Sternenpark Westhavelland, einer der dunkelsten Orte Deutschlands.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
   },
   {
    "id": "unteres-odertal",
@@ -521,7 +577,11 @@ DMH.ziel({
     "Die_Oder_im_Nationalpark_Unteres_Odertal_am_Ort_Criewen_01.jpg",
     "Wali55",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Biber, Fischotter",
+    "text": "Biber an den Poldern in der Dämmerung."
+   }
   },
   {
    "id": "blumberger-muehle",
@@ -630,7 +690,11 @@ DMH.ziel({
     "Biosphärenreservat_Mittelelbe_Wörlitz.jpg",
     "Jungsystems",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Elbebiber",
+    "text": "Biberburgen an den Altwassern."
+   }
   },
   {
    "id": "elbtalaue",
@@ -736,7 +800,11 @@ DMH.ziel({
     "Biosphärenreservat_Oberlausitzer_Heide-_und_Teichlandschaft_-_Tauerwiesenteich.jpg",
     "s.melzig",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Wolf, Fischotter",
+    "text": "Wölfe leben in der Region, sind aber selten zu sehen."
+   }
   },
   {
    "id": "bastei",
@@ -762,7 +830,11 @@ DMH.ziel({
     "Elbsandsteingebirge_(066)_Bastei_(21880988642).jpg",
     "Rüdiger Stehn",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Basteibrücke im Nebel über dem Elbtal."
+   }
   },
   {
    "id": "duemmer",
@@ -1237,6 +1309,10 @@ DMH.ziel({
      11,
      12
     ]
+   },
+   "tiere": {
+    "arten": "Wolf, Luchs, Wisent, Bär (Gehege)",
+    "text": "Große naturnahe Gehege."
    }
   },
   {
@@ -1462,6 +1538,404 @@ DMH.ziel({
     "Loveearthandfeelit",
     "CC BY-SA 4.0"
    ]
+  },
+  {
+   "id": "ozeaneum",
+   "name": "Ozeaneum Stralsund",
+   "lat": 54.3155,
+   "lng": 13.0973,
+   "kat": "kultur",
+   "region": "Ostsee & Mecklenburg",
+   "text": "Meeresmuseum am Hafen mit Becken für Nord- und Ostsee und lebensgroßen Walmodellen.",
+   "museum": true,
+   "bild": [
+    "Ozeaneum,_Stralsund_(OW1A0005).jpg",
+    "Matti Blume",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "kranich-zentrum",
+   "name": "Kranich-Informationszentrum Groß Mohrdorf",
+   "lat": 54.3561,
+   "lng": 13.0601,
+   "kat": "kultur",
+   "region": "Ostsee & Mecklenburg",
+   "text": "Ausstellung zu den Kranichen mit aktuellen Rastzahlen und Tipps für Beobachtungsplätze.",
+   "museum": true
+  },
+  {
+   "id": "mueritzeum",
+   "name": "Müritzeum Waren",
+   "lat": 53.51487,
+   "lng": 12.68325,
+   "kat": "kultur",
+   "region": "Ostsee & Mecklenburg",
+   "text": "Naturkundemuseum mit großem Süßwasseraquarium und Ausstellung zu den Seeadlern der Region.",
+   "museum": true,
+   "bild": [
+    "Waren_Muritzeum_2.jpg",
+    "MitsDan",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "multimar",
+   "name": "Multimar Wattforum Tönning",
+   "lat": 54.3157,
+   "lng": 8.953,
+   "kat": "kultur",
+   "region": "Nordsee & Wattenmeer",
+   "text": "Besucherzentrum des Nationalparks Wattenmeer mit Pottwalskelett und Aquarien.",
+   "museum": true,
+   "bild": [
+    "MultimarWattforumBecken.JPG",
+    "Helfmann",
+    "CC BY-SA 3.0 de"
+   ]
+  },
+  {
+   "id": "museumsinsel",
+   "name": "Museumsinsel Berlin",
+   "lat": 52.5211,
+   "lng": 13.3967,
+   "kat": "kultur",
+   "region": "Brandenburg & Berlin",
+   "text": "Fünf Museen auf der Spreeinsel, darunter Pergamon- und Neues Museum mit der Nofretete. UNESCO-Welterbe.",
+   "museum": true,
+   "bild": [
+    "Berlin,_Museumsinsel_2016_NIK_4366.jpg",
+    "Nightflyer",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "naturkunde-berlin",
+   "name": "Museum für Naturkunde Berlin",
+   "lat": 52.5302,
+   "lng": 13.3794,
+   "kat": "kultur",
+   "region": "Brandenburg & Berlin",
+   "text": "Mit dem größten aufgestellten Dinosaurierskelett der Welt und einer großen Vogelsammlung.",
+   "museum": true,
+   "bild": [
+    "Berlin_-_Museum_für_Naturkunde_6906.jpg",
+    "Phyrexian",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "bauhaus-dessau",
+   "name": "Bauhaus Dessau",
+   "lat": 51.8392,
+   "lng": 12.2272,
+   "kat": "kultur",
+   "region": "Elbe & Mitteldeutschland",
+   "text": "Das Schulgebäude von Walter Gropius und die Meisterhäuser, UNESCO-Welterbe.",
+   "museum": true,
+   "bild": [
+    "Außenansichten_des_Bauhaus-Gebäudes_in_Dessau_07.jpg",
+    "JensKunstfreund",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "woerlitz",
+   "name": "Gartenreich Dessau-Wörlitz",
+   "lat": 51.84797,
+   "lng": 12.4249,
+   "kat": "kultur",
+   "region": "Elbe & Mitteldeutschland",
+   "text": "Englischer Landschaftspark aus dem 18. Jahrhundert mit Schlössern und Gondelfahrten, direkt im Biosphärenreservat Mittelelbe.",
+   "bild": [
+    "Wörlitzer_Park,_Herme_(September_2023).jpg",
+    "Romzig",
+    "CC0"
+   ]
+  },
+  {
+   "id": "quedlinburg",
+   "name": "Quedlinburg",
+   "lat": 51.78554,
+   "lng": 11.15199,
+   "kat": "kultur",
+   "region": "Elbe & Mitteldeutschland",
+   "text": "Altstadt mit über 2000 Fachwerkhäusern und Stiftskirche, UNESCO-Welterbe, nahe Bodetal und Hakel.",
+   "bild": [
+    "Quedlinburg,_Schlossberg_(November_2022)_5.jpg",
+    "Romzig",
+    "CC0"
+   ]
+  },
+  {
+   "id": "festung-koenigstein",
+   "name": "Festung Königstein",
+   "lat": 50.91917,
+   "lng": 14.05802,
+   "kat": "kultur",
+   "region": "Elbe & Mitteldeutschland",
+   "text": "Bergfestung auf einem Tafelberg über der Elbe mit Museum und Blick ins Elbsandsteingebirge.",
+   "museum": true,
+   "bild": [
+    "Festung_Königstein,_Georgenbastion_(Juni_2026).jpg",
+    "Romzig",
+    "CC0"
+   ]
+  },
+  {
+   "id": "frauenkirche-dresden",
+   "name": "Frauenkirche und Zwinger Dresden",
+   "lat": 51.0519,
+   "lng": 13.7417,
+   "kat": "kultur",
+   "region": "Elbe & Mitteldeutschland",
+   "text": "Wiederaufgebaute Frauenkirche und Zwinger mit Gemäldegalerie Alte Meister.",
+   "bild": [
+    "Frauenkirche_Dresden_Detail.jpg",
+    "J. Strauß",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "externsteine",
+   "name": "Externsteine",
+   "lat": 51.8687,
+   "lng": 8.9172,
+   "kat": "kultur",
+   "region": "Niedersachsen & Westfalen",
+   "text": "Sandsteinfelsen im Teutoburger Wald mit Treppen und Felsenkammern, nahe der Adlerwarte Berlebeck.",
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Felsen spiegeln sich im Teich."
+   },
+   "bild": [
+    "Externsteine_von_Westen.jpg",
+    "Jörg Braukmann",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "senckenberg",
+   "name": "Senckenberg Naturmuseum Frankfurt",
+   "lat": 50.1176,
+   "lng": 8.6518,
+   "kat": "kultur",
+   "region": "Hessen & Pfalz",
+   "text": "Großes Naturkundemuseum mit Dinosauriern und Messel-Fossilien.",
+   "museum": true,
+   "bild": [
+    "Senckenberg_Museum_Frankfurt_am_Main.jpg",
+    "Ugureisberg",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "pfahlbauten",
+   "name": "Pfahlbauten Unteruhldingen",
+   "lat": 47.72546,
+   "lng": 9.22884,
+   "kat": "kultur",
+   "region": "Baden-Württemberg & Bodensee",
+   "text": "Nachgebaute Pfahlbaudörfer aus Stein- und Bronzezeit im Bodensee, UNESCO-Welterbe.",
+   "museum": true,
+   "bild": [
+    "Pfahlbaumuseum_Unteruhldingen_Bronzezeitdorf_Unteruhldingen_SO_2010_04_10.jpg",
+    "Andreas F. Borchert",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "mainau",
+   "name": "Insel Mainau",
+   "lat": 47.70625,
+   "lng": 9.19156,
+   "kat": "kultur",
+   "region": "Baden-Württemberg & Bodensee",
+   "text": "Blumeninsel im Bodensee mit Schloss, Schmetterlingshaus und Arboretum.",
+   "bild": [
+    "Insel_Mainau_im_Bodensee.jpg",
+    "Rizzo",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "federseemuseum",
+   "name": "Federseemuseum Bad Buchau",
+   "lat": 48.0698,
+   "lng": 9.61106,
+   "kat": "kultur",
+   "region": "Baden-Württemberg & Bodensee",
+   "text": "Archäologiemuseum mit Moorfunden und Freigelände, direkt am Federsee-Steg.",
+   "museum": true,
+   "bild": [
+    "Bad_Buchau,_Federseemuseum_(2)_(Foto_Norbert_Kaiser).jpg",
+    "Norbert Kaiser",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "deutsches-museum",
+   "name": "Deutsches Museum München",
+   "lat": 48.1299,
+   "lng": 11.5834,
+   "kat": "kultur",
+   "region": "Bayern & Alpen",
+   "text": "Eines der größten Technikmuseen der Welt auf der Museumsinsel in der Isar.",
+   "museum": true,
+   "bild": [
+    "Aerial_image_of_the_Deutsches_Museum_Munich.jpg",
+    "Carsten Steger",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "neuschwanstein",
+   "name": "Schloss Neuschwanstein",
+   "lat": 47.5576,
+   "lng": 10.7498,
+   "kat": "kultur",
+   "region": "Bayern & Alpen",
+   "text": "Märchenschloss König Ludwigs II. über Hohenschwangau. Karten vorher online buchen.",
+   "foto": {
+    "zeit": "Vormittag",
+    "text": "Von der Marienbrücke."
+   },
+   "bild": [
+    "Schloss_Neuschwanstein_2013.jpg",
+    "Thomas Wolf, www.foto-tw.de",
+    "CC BY-SA 3.0 de"
+   ]
+  },
+  {
+   "id": "koenigssee",
+   "name": "Königssee und St. Bartholomä",
+   "lat": 47.54476,
+   "lng": 12.97251,
+   "kat": "kultur",
+   "region": "Bayern & Alpen",
+   "text": "Bootsfahrt über den fjordartigen See zur Wallfahrtskirche, Steinadler über der Watzmann-Ostwand.",
+   "foto": {
+    "zeit": "Morgen",
+    "text": "St. Bartholomä vom Boot oder vom Malerwinkel."
+   },
+   "bild": [
+    "Koenigssee_-_St._Bartholomew's_Church_02.jpg",
+    "Martin Falbisoner",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "seehundstation-friedrichskoog",
+   "name": "Seehundstation Friedrichskoog",
+   "lat": 54.00104,
+   "lng": 8.87588,
+   "kat": "natur",
+   "region": "Nordsee & Wattenmeer",
+   "text": "Aufzuchtstation für junge Seehunde und Kegelrobben am Wattenmeer.",
+   "tiere": {
+    "arten": "Seehund, Kegelrobbe",
+    "text": "Fütterungen mehrmals am Tag. Wilde Seehunde auf Sandbänken mit Ausflugsbooten ab Büsum.",
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "bild": [
+    "Friedrichskoog_Seehundstation.jpg",
+    "Stefan Didam",
+    "CC BY 2.5"
+   ]
+  },
+  {
+   "id": "doeberitzer-heide",
+   "name": "Döberitzer Heide",
+   "lat": 52.49777,
+   "lng": 13.07115,
+   "kat": "natur",
+   "region": "Brandenburg & Berlin",
+   "text": "Ehemaliger Truppenübungsplatz bei Potsdam mit Wildnisgebiet und Rundweg.",
+   "tiere": {
+    "arten": "Wisent, Przewalski-Pferd, Rothirsch",
+    "text": "Die Tiere leben in einem großen eingezäunten Gebiet, vom Aussichtsturm oder Zaun aus zu sehen."
+   },
+   "bild": [
+    "NSG_Döberitzer_Heide_Przewalski-Pferde.jpg",
+    "Ar Herrmann",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "wisent-wildnis",
+   "name": "Wisent-Wildnis am Rothaarsteig",
+   "lat": 51.08462,
+   "lng": 8.26445,
+   "kat": "natur",
+   "region": "Niedersachsen & Westfalen",
+   "text": "Die einzige frei lebende Wisentherde Westeuropas im Rothaargebirge, mit Schaugehege bei Bad Berleburg.",
+   "tiere": {
+    "arten": "Wisent",
+    "text": "Im Schaugehege sicher, die freie Herde nur mit Glück und Abstand."
+   },
+   "bild": [
+    "Wisent-Wildnis_am_Rothaarsteig_3.JPG",
+    "Martin Lindner",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "winklmoosalm",
+   "name": "Sternenpark Winklmoosalm",
+   "lat": 47.65765,
+   "lng": 12.58228,
+   "kat": "natur",
+   "region": "Bayern & Alpen",
+   "text": "Hochalm bei Reit im Winkl, erster Sternenpark der deutschen Alpen.",
+   "nacht": {
+    "text": "Kaum Licht ringsum, Milchstraße über den Chiemgauer Bergen.",
+    "monate": [
+     1,
+     2,
+     3,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "bild": [
+    "J35_659_Winklmoosalm,_Zahmer_Kaiser.jpg",
+    "Falk2",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "eifel-sternenpark",
+   "name": "Sternenpark Nationalpark Eifel",
+   "lat": 50.584,
+   "lng": 6.439,
+   "kat": "natur",
+   "region": "Rheinland & Eifel",
+   "text": "Dark Sky Park um Vogelsang mit Sternwarte und Führungen.",
+   "nacht": {
+    "text": "Sternführungen ab Vogelsang IP.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
   }
  ]
 });

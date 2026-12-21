@@ -441,3 +441,7 @@ legend+*{clear:both}
 .balken i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:glanz 1.2s linear infinite;transform:translateX(-100%)}
 @keyframes glanz{to{transform:translateX(100%)}}
 @media (prefers-reduced-motion:reduce){.kreisel,.balken i::after{animation:none}}
+.pop .extra.f{border-left-color:#d9822b;background:color-mix(in srgb,#d9822b 12%,transparent)}
+.pop .extra.n{border-left-color:#3b4cc0;background:color-mix(in srgb,#3b4cc0 12%,transparent)}
+.pop .extra.t{border-left-color:#5c940d;background:color-mix(in srgb,#5c940d 12%,transparent)}
+.pop .extra.b{border-left-color:#0c8fb5;background:color-mix(in srgb,#0c8fb5 12%,transparent)}

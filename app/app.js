@@ -308,6 +308,10 @@ function ortPopup(o) {
   <p>${esc(o.text)}</p>${o.tipp ? `<p class="tipp">${esc(o.tipp)}</p>` : ""}
   ${o.vogel ? `<div class="extra v"><b>Vogelfotografie${o.vogel.greif ? " · Greifvögel" : ""}${o.vogel.eule ? " · Eulen" : ""}</b>${o.vogel.arten ? `<span class="klein">${esc(o.vogel.arten)}</span>` : ""}${o.vogel.text ? `<p>${esc(o.vogel.text)}</p>` : ""}${o.vogel.monate ? `<span class="klein">Beste Zeit: ${esc(monateText(o.vogel.monate))}</span>${monatsLeiste(o.vogel.monate)}` : ""}</div>` : ""}
   ${o.schauspiel ? `<div class="extra s"><b>Naturschauspiel</b>${o.schauspiel.text ? `<p>${esc(o.schauspiel.text)}</p>` : ""}${o.schauspiel.monate ? `<span class="klein">Beste Zeit: ${esc(monateText(o.schauspiel.monate))}</span>${monatsLeiste(o.schauspiel.monate)}` : ""}</div>` : ""}
+  ${o.foto ? `<div class="extra f"><b>Fotospot · ${esc(o.foto.zeit)}</b>${o.foto.text ? `<p>${esc(o.foto.text)}</p>` : ""}</div>` : ""}
+  ${o.nacht ? `<div class="extra n"><b>Nordlicht & Sterne</b>${o.nacht.text ? `<p>${esc(o.nacht.text)}</p>` : ""}${o.nacht.monate ? `<span class="klein">Beste Zeit: ${esc(monateText(o.nacht.monate))}</span>${monatsLeiste(o.nacht.monate)}` : ""}</div>` : ""}
+  ${o.tiere ? `<div class="extra t"><b>Wildtiere</b><span class="klein">${esc(o.tiere.arten)}</span>${o.tiere.text ? `<p>${esc(o.tiere.text)}</p>` : ""}${o.tiere.monate ? `<span class="klein">Beste Zeit: ${esc(monateText(o.tiere.monate))}</span>${monatsLeiste(o.tiere.monate)}` : ""}</div>` : ""}
+  ${o.baden ? `<div class="extra b"><b>${o.baden.typ === "heiß" ? "Heiße Quelle" : "Baden · " + esc(o.baden.typ)}</b>${o.baden.text ? `<p>${esc(o.baden.text)}</p>` : ""}</div>` : ""}
   ${o.reisezeit ? `<div class="rz"><span class="klein">Beste Zeit: ${esc(monateText(o.reisezeit.monate))}</span>${monatsLeiste(o.reisezeit.monate)}${o.reisezeit.text ? `<span class="klein">${esc(o.reisezeit.text)}</span>` : ""}</div>` : ""}
   <div class="wetter" data-wlat="${o.lat}" data-wlng="${o.lng}" data-monat="${(zStatus[o.ziel.id] || {}).monat || 0}"><span class="klein">Wetter wird geladen …</span></div>
   <div class="links">
@@ -491,7 +495,7 @@ function reisenAnsicht() {
 const zStatus = {};   // Filter je Reiseziel merken
 function zielAnsicht(z, tab, t, q, gleich) {
   pfad([["Start", "#/"], [z.name]]);
-  const st = zStatus[z.id] = zStatus[z.id] || {kat: new Set(Object.keys(z.kategorien)), geheim: false, eigen: false, fav: false, vogel: false, greif: false, eule: false, schau: false, art: "", suche: "", hk: new Set([1, 2, 3, 4]), hregion: "", hsort: "preis", hsuche: "", tage: z.planer ? z.planer.standardTage || 7 : 7, tempo: 8, start: 0, monat: 0};
+  const st = zStatus[z.id] = zStatus[z.id] || {kat: new Set(Object.keys(z.kategorien)), geheim: false, eigen: false, fav: false, vogel: false, greif: false, eule: false, schau: false, art: "", museum: false, foto: false, nacht: false, wild: false, baden: false, suche: "", hk: new Set([1, 2, 3, 4]), hregion: "", hsort: "preis", hsuche: "", tage: z.planer ? z.planer.standardTage || 7 : 7, tempo: 8, start: 0, monat: 0};
   if (!["orte", "hotels", "planer", "ort", "info"].includes(tab)) tab = "orte";
   const ortId = tab === "ort" ? t[3] : null;
   if (tab === "ort") tab = "orte";
@@ -559,8 +563,8 @@ function zielOrte(z, st) {
     ${z.orte.some(o => o.geheim) ? `<button class="chip flag" data-f="geheim" aria-pressed="${st.geheim}">Geheimtipps <small>${z.orte.filter(o => o.geheim).length}</small></button>` : ""}
     ${eigeneZahl ? `<button class="chip flag" data-f="eigen" aria-pressed="${st.eigen}">${esc(z.eigenLabel || "Eigene")} <small>${eigeneZahl}</small></button>` : ""}
     <button class="chip flag" data-f="fav" aria-pressed="${st.fav}">★ In meiner Reise</button>
-    ${[["vogel", "Vögel", o => o.vogel], ["greif", "Greifvögel", o => o.vogel && o.vogel.greif], ["eule", "Eulen", o => o.vogel && o.vogel.eule], ["schau", "Naturschauspiele", o => o.schauspiel]].map(([f, n, t]) => { const zahl = z.orte.filter(t).length; return zahl ? `<button class="chip flag" data-f="${f}" aria-pressed="${st[f]}">${n} <small>${zahl}</small></button>` : ""; }).join("")}
-    ${z.orte.some(o => o.vogel || o.schauspiel) ? tip("Vögel: gute Orte für Vogelfotografie, Greifvögel und Eulen extra. Naturschauspiele: hohe Wellen, Gezeiten, Strudel, Vulkane und Ähnliches. Mit Reisemonat zusammen zählt dann die beste Zeit für Vögel bzw. das Naturschauspiel.", "links unten") : ""}
+    ${[["vogel", "Vögel", o => o.vogel], ["greif", "Greifvögel", o => o.vogel && o.vogel.greif], ["eule", "Eulen", o => o.vogel && o.vogel.eule], ["schau", "Naturschauspiele", o => o.schauspiel], ["museum", "Museen", o => o.museum], ["foto", "Fotospots", o => o.foto], ["nacht", "Nordlicht & Sterne", o => o.nacht], ["wild", "Wildtiere", o => o.tiere], ["baden", "Heiße Quellen & Baden", o => o.baden]].map(([f, n, t]) => { const zahl = z.orte.filter(t).length; return zahl ? `<button class="chip flag" data-f="${f}" aria-pressed="${st[f]}">${n} <small>${zahl}</small></button>` : ""; }).join("")}
+    ${z.orte.some(o => o.vogel || o.schauspiel || o.foto || o.nacht || o.tiere) ? tip("Vögel: gute Orte für Vogelfotografie, Greifvögel und Eulen extra. Naturschauspiele: hohe Wellen, Gezeiten, Strudel, Vulkane und Ähnliches. Fotospots mit bester Tageszeit, Nordlicht & Sterne: dunkle Orte, Wildtiere: Säugetiere, Wale, Reptilien. Mit Reisemonat zusammen zählt dann die beste Zeit für Vögel bzw. das Naturschauspiel.", "links unten") : ""}
     ${Object.entries(z.kategorien).filter(([k]) => z.orte.some(o => o.kat === k)).map(([k, v]) => `<button class="chip" data-k="${esc(k)}" aria-pressed="${st.kat.has(k)}" style="--c:${esc(v.c)}"><i></i>${esc(v.name)} <small>${z.orte.filter(o => o.kat === k).length}</small></button>`).join("")}
    </div>
    <div id="oliste"></div>
@@ -568,17 +572,17 @@ function zielOrte(z, st) {
   ortMarker = {}; ortAktuell = null;
   for (const o of z.orte) ortMarker[o.ref] = L.marker([o.lat, o.lng], {icon: pinIcon(o), title: o.name}).bindPopup(() => ortPopup(o), popOpt).on("click", () => ortWaehlen(o, false));
   const vogelFilter = () => st.vogel || st.greif || st.eule || st.art;
-  const monatOk = o => { const rz = vogelFilter() && o.vogel && o.vogel.monate ? o.vogel : st.schau && o.schauspiel && o.schauspiel.monate ? o.schauspiel : o.reisezeit; return !rz || rz.monate.includes(st.monat); };
+  const monatOk = o => { const rz = vogelFilter() && o.vogel && o.vogel.monate ? o.vogel : st.schau && o.schauspiel && o.schauspiel.monate ? o.schauspiel : st.nacht && o.nacht && o.nacht.monate ? o.nacht : st.wild && o.tiere && o.tiere.monate ? o.tiere : o.reisezeit; return !rz || rz.monate.includes(st.monat); };
   const sichtbar = o => st.kat.has(o.kat) && (!st.geheim || o.geheim) && (!st.eigen || o.eigen) && (!st.fav || inReise(aktiveReise(), o.ref))
-    && (!st.vogel || o.vogel) && (!st.greif || (o.vogel && o.vogel.greif)) && (!st.eule || (o.vogel && o.vogel.eule)) && (!st.schau || o.schauspiel) && (!st.art || artenVon(o).includes(st.art))
-    && (!st.monat || monatOk(o)) && (!st.suche || norm(o.name + " " + o.region + " " + o.text + " " + katName(o) + (o.vogel ? " vogel " + (o.vogel.arten || "") : "")).includes(st.suche));
+    && (!st.vogel || o.vogel) && (!st.greif || (o.vogel && o.vogel.greif)) && (!st.eule || (o.vogel && o.vogel.eule)) && (!st.schau || o.schauspiel) && (!st.art || artenVon(o).includes(st.art)) && (!st.museum || o.museum) && (!st.foto || o.foto) && (!st.nacht || o.nacht) && (!st.wild || o.tiere) && (!st.baden || o.baden)
+    && (!st.monat || monatOk(o)) && (!st.suche || norm(o.name + " " + o.region + " " + o.text + " " + katName(o) + (o.vogel ? " vogel " + (o.vogel.arten || "") : "") + (o.tiere ? " " + o.tiere.arten : "") + (o.museum ? " museum" : "")).includes(st.suche));
   const zeichnen = () => {
     const r = aktiveReise(), sicht = z.orte.filter(sichtbar);
     $("oliste").innerHTML = sicht.length ? z.regionen.map(reg => {
       const os = sicht.filter(o => o.region === reg); if (!os.length) return "";
       return `<div class="gruppe">${esc(reg)} · ${os.length}</div>` + os.map(o => { const an = inReise(r, o.ref); return `<div class="ort${o.ref === ortAktuell ? " an" : ""}" data-ref="${esc(o.ref)}">
         <button class="wahl" data-ref="${esc(o.ref)}"><span class="thumb">${o.bild ? `<img src="${bildUrl(o.bild, 120)}" alt="" loading="lazy" decoding="async">` : ""}<i style="--c:${katFarbe(o)}"></i></span>
-        <span><b>${esc(o.name)}</b>${o.geheim ? `<span class="badge">Geheimtipp</span>` : ""}${o.eigen ? `<span class="badge p">${esc(z.eigenLabel || "Eigen")}</span>` : ""}${o.vogel ? `<span class="badge v" title="${esc(o.vogel.arten || "Vogelfotografie")}">${o.vogel.greif ? "Greifvögel" : o.vogel.eule ? "Eulen" : "Vögel"}</span>` : ""}${o.schauspiel ? `<span class="badge s">Naturschauspiel</span>` : ""}<span class="t">${esc(o.text)}</span></span></button>
+        <span><b>${esc(o.name)}</b>${o.geheim ? `<span class="badge">Geheimtipp</span>` : ""}${o.eigen ? `<span class="badge p">${esc(z.eigenLabel || "Eigen")}</span>` : ""}${o.vogel ? `<span class="badge v" title="${esc(o.vogel.arten || "Vogelfotografie")}">${o.vogel.greif ? "Greifvögel" : o.vogel.eule ? "Eulen" : "Vögel"}</span>` : ""}${o.schauspiel ? `<span class="badge s">Naturschauspiel</span>` : ""}${o.museum ? `<span class="badge l">Museum</span>` : ""}${o.foto ? `<span class="badge l" title="${esc(o.foto.zeit)}">Fotospot</span>` : ""}${o.nacht ? `<span class="badge l">Nachthimmel</span>` : ""}${o.tiere ? `<span class="badge l" title="${esc(o.tiere.arten)}">Wildtiere</span>` : ""}${o.baden ? `<span class="badge l">${o.baden.typ === "heiß" ? "Heiße Quelle" : "Baden"}</span>` : ""}<span class="t">${esc(o.text)}</span></span></button>
         <button class="stern" data-stern="${esc(o.ref)}" aria-pressed="${an}" aria-label="${esc(o.name)}: ${an ? "aus der Reise entfernen" : "zur Reise hinzufügen"}" title="${an ? "Aus der Reise entfernen" : "Zur Reise hinzufügen"}">${an ? "★" : "☆"}</button></div>`; }).join("");
     }).join("") : `<p class="leer">Keine Orte für diese Filter.</p>`;
     for (const o of z.orte) sichtbar(o) ? ortMarker[o.ref].addTo(ebene) : ortMarker[o.ref].remove();

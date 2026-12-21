@@ -50,6 +50,10 @@ DMH.ziel({
   "voegel": {
    "name": "Vögel",
    "c": "#8e5bb5"
+  },
+  "baden": {
+   "name": "Baden",
+   "c": "#0c8fb5"
   }
  },
  "regionen": [
@@ -169,7 +173,8 @@ DMH.ziel({
     "Munchmuseet_Oslo_JUN2019.jpg",
     "Annikdance",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "vigelandpark",
@@ -218,7 +223,8 @@ DMH.ziel({
     "Norsk_Folkemuseum_Utstillingsbygning.jpg",
     "Peulle",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "holmenkollen",
@@ -235,7 +241,8 @@ DMH.ziel({
     "19-08-25-Oslo_Holmenkollenbakken-RalfR.jpg",
     "Ralf Roletschek",
     "CC BY-SA 1.0 fi"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "ekebergparken",
@@ -381,7 +388,8 @@ DMH.ziel({
     "Vemork_nye_kraftstasjon.JPG",
     "PeltonMan",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "lindesnes",
@@ -451,7 +459,11 @@ DMH.ziel({
     "Panorama_of_Lysefjord.jpg",
     "Carsten Steger",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Lysefjord im Morgenlicht, vor den Menschenmassen."
+   }
   },
   {
    "id": "kjeragbolten",
@@ -631,7 +643,11 @@ DMH.ziel({
     "Fassaden_in_Bryggen,_Bergen_N.jpg",
     "JoachimKohler-HB",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Blaue Stunde",
+    "text": "Vom gegenüberliegenden Hafenufer."
+   }
   },
   {
    "id": "floyen",
@@ -997,7 +1013,11 @@ DMH.ziel({
     "Stegastein_viewpoint_-_panoramio_(1).jpg",
     "TomasEE",
     "CC BY 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Abend",
+    "text": "Aurlandsfjord mit Sonne von Westen."
+   }
   },
   {
    "id": "snovegen",
@@ -1327,7 +1347,11 @@ DMH.ziel({
     "Geirangerfjord_from_Ørnesvingen,_2013_June.jpg",
     "Ximonic (Simo Räsänen)",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Nachmittag",
+    "text": "Geirangerfjord mit dem Wasserfall Sieben Schwestern."
+   }
   },
   {
    "id": "flydalsjuvet",
@@ -1353,7 +1377,11 @@ DMH.ziel({
     "Fiordo_de_Geiranger_desde_Flydalsjuvet,_Noruega,_2019-09-07,_DD_59.jpg",
     "Diego Delso",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Vormittag",
+    "text": "Klassischer Blick über Geiranger."
+   }
   },
   {
    "id": "dalsnibba",
@@ -1511,7 +1539,11 @@ DMH.ziel({
     ".00_7891_Trollstigen_-_Norway.jpg",
     "W. Bulach",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Nachmittag",
+    "text": "Von der Aussichtsplattform oben auf die Serpentinen."
+   }
   },
   {
    "id": "rampestreken",
@@ -1607,6 +1639,10 @@ DMH.ziel({
      1,
      2
     ]
+   },
+   "foto": {
+    "zeit": "Sturm oder Sonnenuntergang",
+    "text": "Storseisundet-Brücke von den Rastplätzen im Westen."
    }
   },
   {
@@ -1812,7 +1848,17 @@ DMH.ziel({
     "Muskox_(Ovibos_moschatus)_male_Dovrefjell_1.jpg",
     "Charles J. Sharp",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Moschusochse, Rentier",
+    "text": "Moschusochsensafari ab Kongsvoll. Mindestens 200 m Abstand halten.",
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "roros",
@@ -1844,7 +1890,8 @@ DMH.ziel({
     "House_in_the_Maihaugen_Open_Air_Museum_Lillehammer_Norway.jpg",
     "אמא של",
     "CC0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "nidarosdom",
@@ -2088,6 +2135,10 @@ DMH.ziel({
    },
    "schauspiel": {
     "text": "Stärkster Gezeitenstrom der Welt: alle sechs Stunden drücken 400 Millionen m³ Wasser durch eine 150 m schmale Enge, mit Strudeln bis 10 m Durchmesser. Gezeitentabelle beachten."
+   },
+   "tiere": {
+    "arten": "Seeadler, Seehunde",
+    "text": "Seehunde jagen im Strom."
    }
   },
   {
@@ -2148,6 +2199,22 @@ DMH.ziel({
      11,
      12
     ]
+   },
+   "foto": {
+    "zeit": "Morgen",
+    "text": "Vom Parkplatz vor der Brücke auf Reine, im Februar und März mit Schnee."
+   },
+   "nacht": {
+    "text": "Nordlicht über den Bergen von Reine.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -2189,7 +2256,23 @@ DMH.ziel({
     "Hamnøy_LC0164.jpg",
     "Jörg Hempel",
     "CC BY-SA 2.0 de"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Rote Rorbuer mit Berg von der Brücke."
+   },
+   "nacht": {
+    "text": "Nordlicht über den Rorbuer.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "a-lofoten",
@@ -2261,7 +2344,23 @@ DMH.ziel({
     "Kvalvika_-_view.jpg",
     "Raf24",
     "CC BY 4.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Abgelegene Bucht ohne Licht.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "baden": {
+    "typ": "Meer",
+    "text": "Einsame Bucht, nur zu Fuß."
+   }
   },
   {
    "id": "ramberg",
@@ -2277,7 +2376,11 @@ DMH.ziel({
     "Ramberg_beach_Lofoten_2016_09.jpg",
     "FredN",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer",
+    "text": "Langer Sandstrand auf Flakstadøya."
+   }
   },
   {
    "id": "haukland",
@@ -2293,7 +2396,27 @@ DMH.ziel({
     "Haukland_Beach_view.jpg",
     "Michele Agostini",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Mitternachtssonne",
+    "text": "Weißer Strand, Sonne im Norden."
+   },
+   "nacht": {
+    "text": "Nordlicht über dem Strand auf den Lofoten.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "baden": {
+    "typ": "Meer",
+    "text": "Weißer Sandstrand, im Juli bis 15 Grad warm."
+   }
   },
   {
    "id": "uttakleiv",
@@ -2310,7 +2433,19 @@ DMH.ziel({
     "Rocky_shore_at_Uttakleiv_Beach_(Unsplash).jpg",
     "Cem Sagisman",
     "CC0"
-   ]
+   ],
+   "nacht": {
+    "text": "Nordlicht über dem Strand von Uttakleiv, Felsen im Vordergrund.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "unstad",
@@ -2356,7 +2491,8 @@ DMH.ziel({
     "Lofotr_viking_museum_lofoten_foto_brage_aronsen.jpg",
     "Brage Aronsen",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "henningsvaer",
@@ -2462,7 +2598,18 @@ DMH.ziel({
     "Andenes,_Norway_2006.jpg",
     "unbekannt",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Pottwal, Orca, Buckelwal",
+    "text": "Walsafari zur Bleiksdjupet-Schlucht, fast immer Pottwale.",
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "bergsbotn",
@@ -2494,7 +2641,23 @@ DMH.ziel({
     "Okshornan_from_Tungeneset,_2015_September_-_3.jpg",
     "Ximonic (Simo Räsänen)",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Mitternachtssonne",
+    "text": "Die Zacken der Okshornan im Gegenlicht."
+   },
+   "nacht": {
+    "text": "Nordlicht über den Okshornan, kaum Licht auf Senja.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "segla",
@@ -2518,7 +2681,11 @@ DMH.ziel({
     "View_from_a_ridge_between_Segla_and_Hesten,_Senja,_Norway,_2014_August.jpg",
     "Ximonic (Simo Räsänen)",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Mitternachtssonne",
+    "text": "Vom Gipfel Hesten gegenüber auf den Segla."
+   }
   },
   {
    "id": "husoy",
@@ -2551,7 +2718,23 @@ DMH.ziel({
     "Sommarøy_kirke_og_Sommarøyveien.jpg",
     "Harald Groven",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer",
+    "text": "Weiße Strände, Wasser kalt."
+   },
+   "nacht": {
+    "text": "Weiße Strände und Inseln westlich von Tromsø, wenig Licht.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "ersfjordbotn",
@@ -2583,6 +2766,18 @@ DMH.ziel({
    ],
    "schauspiel": {
     "text": "Nordlichter über dem Fjord, oft mit Spiegelung im Wasser. Nur 20 Minuten von Tromsø und weg vom Stadtlicht.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "nacht": {
+    "text": "Fjord mit Bergen, 30 Minuten von Tromsø.",
     "monate": [
      9,
      10,
@@ -2624,7 +2819,19 @@ DMH.ziel({
     "Fjellheisen_starting_point.jpg",
     "Netha Hussain",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Nordlicht über Tromsø von der Bergstation, wenn es keinen Ausflug ins Dunkle gibt.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "polaria",
@@ -2640,7 +2847,8 @@ DMH.ziel({
     "Polaria_01.JPG",
     "Bjoertvedt",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "lyngen",
@@ -2657,7 +2865,19 @@ DMH.ziel({
     "Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight,_2012_March.jpg",
     "Ximonic (Simo Räsänen)",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Nordlicht über den Lyngenalpen.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "alta-felsbilder",
@@ -2682,7 +2902,8 @@ DMH.ziel({
     "Alta_banner_Rock_carvings.jpg",
     "Jensvins",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "nordlichtkathedrale",
@@ -2698,7 +2919,19 @@ DMH.ziel({
     "Nordlyskatedralen,_Alta,_Northeast_view_20150611_1.jpg",
     "DXR",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Kirche in Alta, Finnmark hat stabiles, klares Winterwetter.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "nordkap",
@@ -2735,6 +2968,27 @@ DMH.ziel({
      12,
      1,
      2
+    ]
+   },
+   "nacht": {
+    "text": "Nordlicht über dem Eismeer.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "tiere": {
+    "arten": "Rentier",
+    "text": "Im Sommer weiden Rentiere auf der Hochebene.",
+    "monate": [
+     6,
+     7,
+     8
     ]
    }
   },
@@ -2814,7 +3068,11 @@ DMH.ziel({
     "Kaarasjoki.jpg",
     "Miikael Hellman",
     "Public domain"
-   ]
+   ],
+   "tiere": {
+    "arten": "Rentier",
+    "text": "Rentierherden der Samen in der Finnmarksvidda."
+   }
   },
   {
    "id": "steilneset",
@@ -3294,6 +3552,223 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 3
+  },
+  {
+   "id": "nasjonalmuseet",
+   "name": "Nationalmuseum Oslo",
+   "lat": 59.9115,
+   "lng": 10.729,
+   "kat": "kultur",
+   "region": "Oslo & Südosten",
+   "text": "Größtes Kunstmuseum Nordeuropas, mit Munchs „Schrei“ in einer der Fassungen.",
+   "museum": true,
+   "prio": 2,
+   "std": 2,
+   "bild": [
+    "Nasjonalmuseet_Oslo_2022-08-17_02.jpg",
+    "Leonhard Lenz",
+    "CC0"
+   ]
+  },
+  {
+   "id": "fram",
+   "name": "Frammuseum",
+   "lat": 59.9035,
+   "lng": 10.6993,
+   "kat": "kultur",
+   "region": "Oslo & Südosten",
+   "text": "Das Polarschiff Fram von Nansen und Amundsen, das man betreten kann, auf der Halbinsel Bygdøy.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Fram_Museum_in_Oslo.JPG",
+    "Pudelek (Marcin Szala)",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "kon-tiki",
+   "name": "Kon-Tiki-Museum",
+   "lat": 59.9037,
+   "lng": 10.6981,
+   "kat": "kultur",
+   "region": "Oslo & Südosten",
+   "text": "Thor Heyerdahls Floß Kon-Tiki und das Schilfboot Ra II, direkt neben dem Frammuseum.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "The_Kon-Tiki_Museum,_Oslo.jpg",
+    "Grzegorz Wysocki",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "kode",
+   "name": "KODE Bergen",
+   "lat": 60.3897,
+   "lng": 5.326,
+   "kat": "kultur",
+   "region": "Hardanger & Bergen",
+   "text": "Kunstmuseen am Lille Lungegårdsvann, unter anderem mit Werken von Munch und Komponistenhaus von Grieg in Troldhaugen.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Bergen,_KODE_3.jpg",
+    "Palickap",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "gletschermuseum",
+   "name": "Norwegisches Gletschermuseum",
+   "lat": 61.42335,
+   "lng": 6.7634,
+   "kat": "kultur",
+   "region": "Sognefjord & Jostedal",
+   "text": "Museum in Fjærland über Gletscher und Klimawandel, mit Film über den Jostedalsbreen.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Fjærland,_Norsk_Bremuseum_(8).jpg",
+    "Palickap",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "fjordsenter",
+   "name": "Norwegisches Fjordzentrum Geiranger",
+   "lat": 62.09526,
+   "lng": 7.21085,
+   "kat": "kultur",
+   "region": "Geiranger & Ålesund",
+   "text": "Ausstellung über das Leben an den Fjorden, Lawinen und die Höfe an den Steilhängen.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Norsk_fjordsenter_8140.jpg",
+    "Gerd Fahrenhorst",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "luftfartsmuseum",
+   "name": "Norwegisches Luftfahrtmuseum Bodø",
+   "lat": 67.27608,
+   "lng": 14.4137,
+   "kat": "kultur",
+   "region": "Helgeland & Bodø",
+   "text": "Großes Museum in Form eines Propellers mit einem Spionageflugzeug U-2 und alten Wasserflugzeugen.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Norsk_luftfartsmuseum.jpg",
+    "Lars Røed Hansen",
+    "Public domain"
+   ]
+  },
+  {
+   "id": "hurtigrutemuseet",
+   "name": "Hurtigruten-Museum Stokmarknes",
+   "lat": 68.56931,
+   "lng": 14.91255,
+   "kat": "kultur",
+   "region": "Lofoten & Vesterålen",
+   "text": "Museum der Postschiffe mit dem alten Schiff MS Finnmarken an Land.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Hurtigrutemuseet_1.jpg",
+    "Sandwort",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "polarmuseet",
+   "name": "Polarmuseum Tromsø",
+   "lat": 69.6497,
+   "lng": 18.9634,
+   "kat": "kultur",
+   "region": "Senja & Tromsø",
+   "text": "Museum über Robbenjagd, Überwinterer und Expeditionen in einem Speicher am Hafen.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Polar_Museum_in_Tromsø_(Jul_2019)_1.jpg",
+    "Visem",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "vigeland-mausoleum",
+   "name": "Emanuel Vigeland Museum",
+   "lat": 59.9415,
+   "lng": 10.6996,
+   "kat": "kultur",
+   "region": "Oslo & Südosten",
+   "text": "Dunkles Mausoleum mit Fresken über das Leben, nur wenige Stunden in der Woche geöffnet.",
+   "prio": 3,
+   "std": 1.5,
+   "geheim": true,
+   "museum": true,
+   "bild": [
+    "Emanuel_Vigeland_mausoleum_sept2020.jpg",
+    "Erik den yngre",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "skjervoy-wale",
+   "name": "Wale vor Skjervøy",
+   "lat": 70.033,
+   "lng": 20.973,
+   "kat": "tiere",
+   "region": "Senja & Tromsø",
+   "text": "Im Winter folgen Buckelwale und Orcas den Heringsschwärmen in die Fjorde nördlich von Tromsø.",
+   "tipp": "Walsafaris ab Tromsø oder Skjervøy, warm anziehen, Tageslicht nur wenige Stunden.",
+   "tiere": {
+    "arten": "Buckelwal, Orca",
+    "text": "Wale oft dicht am Boot, dazu Seeadler über den Heringsschwärmen.",
+    "monate": [
+     11,
+     12,
+     1
+    ]
+   },
+   "prio": 3,
+   "std": 6,
+   "bild": [
+    "Port_of_Skjervøy_at_Fiskeneset_in_Skjervøy,_Skjervøy_municipality,_Troms_og_Finnmark,_Norway,_2022_August.jpg",
+    "Ximonic (Simo Räsänen)",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "sorenga",
+   "name": "Sørenga Meerwasserbad",
+   "lat": 59.9027,
+   "lng": 10.75,
+   "kat": "baden",
+   "region": "Oslo & Südosten",
+   "text": "Öffentliches Bad im Oslofjord mitten in der Stadt, mit Sprungturm und Becken.",
+   "baden": {
+    "typ": "Meer",
+    "text": "Eintritt frei, im Sommer bis 20 Grad Wassertemperatur."
+   },
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Sørenga_Sjøbad,_med_Hovedøya_i_bakgrunnen.jpg",
+    "Katrine Lunke",
+    "CC BY-SA 4.0"
+   ]
   }
  ]
 });

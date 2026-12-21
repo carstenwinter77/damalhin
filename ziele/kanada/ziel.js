@@ -50,6 +50,10 @@ DMH.ziel({
   "voegel": {
    "name": "Vögel",
    "c": "#8e5bb5"
+  },
+  "baden": {
+   "name": "Baden",
+   "c": "#0c8fb5"
   }
  },
  "regionen": [
@@ -429,6 +433,20 @@ DMH.ziel({
      9,
      10
     ]
+   },
+   "tiere": {
+    "arten": "Grauwal, Schwarzbär",
+    "text": "Bootstouren zu Grauwalen und Bären an der Küste.",
+    "monate": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
    }
   },
   {
@@ -468,6 +486,10 @@ DMH.ziel({
      2,
      3
     ]
+   },
+   "baden": {
+    "typ": "Meer",
+    "text": "Surfstrand, Wasser kalt."
    }
   },
   {
@@ -494,7 +516,17 @@ DMH.ziel({
     "Telegraph_Cove.jpg",
     "David Stanley",
     "CC BY 2.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Orca, Buckelwal, Grizzly",
+    "text": "Walbeobachtung in der Johnstone Strait, Grizzlytouren im Knight Inlet.",
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "whistler",
@@ -687,6 +719,10 @@ DMH.ziel({
     "monate": [
      9
     ]
+   },
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Vom Rockpile leuchten die Zehn Gipfel rot."
    }
   },
   {
@@ -703,7 +739,11 @@ DMH.ziel({
     "1_lake_louise_pano_2019.jpg",
     "Chensiyuan",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Morgen",
+    "text": "Spiegelung des Victoria-Gletschers vor dem Wind."
+   }
   },
   {
    "id": "plain-of-six-glaciers",
@@ -792,7 +832,15 @@ DMH.ziel({
     "Vermilion_Lakes_2_-_Banff.jpg",
     "Jakub Fryš",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Mount Rundle spiegelt sich im See."
+   },
+   "tiere": {
+    "arten": "Wapiti",
+    "text": "Wapitis am Seeufer."
+   }
   },
   {
    "id": "morants-curve",
@@ -809,7 +857,11 @@ DMH.ziel({
     "1_morants_curve_2019.jpg",
     "Chensiyuan",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Zug",
+    "text": "Güterzug in der Kurve des Bow River, im Herbst mit gelben Lärchen."
+   }
   },
   {
    "id": "emerald-lake",
@@ -920,7 +972,11 @@ DMH.ziel({
     "Radium_Hot_Springs_and_gateway.jpg",
     "Byron Harmon",
     "Public domain"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß",
+    "text": "Heiße Quellen in einer Felsschlucht."
+   }
   },
   {
    "id": "bow-lake",
@@ -970,7 +1026,11 @@ DMH.ziel({
     "Peyto_Lake-Banff_NP-Canada.jpg",
     "Tobias Alt",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Vormittag",
+    "text": "Wolfskopfförmiger See von der Plattform."
+   }
   },
   {
    "id": "athabasca-glacier",
@@ -1055,7 +1115,23 @@ DMH.ziel({
     "Spirit_Island_on_Maligne_Lake.jpg",
     "Serge Cousineau",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Morgen",
+    "text": "Spirit Island, nur mit Bootstour erreichbar."
+   },
+   "nacht": {
+    "text": "Dunkler Himmel im Jasper Dark Sky Preserve.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "maligne-canyon",
@@ -1088,7 +1164,19 @@ DMH.ziel({
     "Pyramid_Mountain_and_Lake_at_dawn.jpg",
     "Florian Fuchs",
     "CC BY 3.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Jasper ist einer der größten Dark Sky Preserves der Welt.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "jasper-skytram",
@@ -1169,7 +1257,8 @@ DMH.ziel({
     "Badlands_outside_Royal_Tyrrell_Museum,_Drumheller,_Alberta,_2025-07-13.jpg",
     "Chris Woodrich",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "hoodoos",
@@ -1218,7 +1307,8 @@ DMH.ziel({
     "Head-Smashed-In_Buffalo_Jump.jpg",
     "Thomas Fuhrmann",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "waterton",
@@ -1235,7 +1325,19 @@ DMH.ziel({
     "Prince_of_Wales_Hotel_-_Waterton_Lakes_National_Park.jpg",
     "Victor Bustamante",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Schwarzbär, Grizzly, Dickhornschaf",
+    "text": "Bären am Red Rock Parkway.",
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
   },
   {
    "id": "elk-island",
@@ -1252,7 +1354,11 @@ DMH.ziel({
     ".Bison_in_Elk_Island_National_Park_03.jpg",
     "Khoshhat",
     "CC BY 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Bison, Wapiti, Elch",
+    "text": "Bisons am Parkway, abends am meisten."
+   }
   },
   {
    "id": "whitehorse",
@@ -1268,7 +1374,19 @@ DMH.ziel({
     "Whitehorse,_Yukon_in_2019.jpg",
     "Louis White",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Nordlicht über dem Yukon.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "miles-canyon",
@@ -1325,6 +1443,10 @@ DMH.ziel({
      2,
      3
     ]
+   },
+   "baden": {
+    "typ": "heiß",
+    "text": "Heiße Quellen bei Whitehorse, im Winter Wettbewerb mit gefrorenen Haaren."
    }
   },
   {
@@ -1384,7 +1506,19 @@ DMH.ziel({
     "Quinta_Avenida,_Dawson_City,_Yukón,_Canadá,_2017-08-27,_DD_30.jpg",
     "Diego Delso",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Nordlicht über dem Klondike.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "tombstone",
@@ -1473,6 +1607,27 @@ DMH.ziel({
    },
    "schauspiel": {
     "text": "Im Oktober und November warten Eisbären an der Küste auf das Zufrieren der Hudson Bay; im Juli und August Belugawale in der Flussmündung; Polarlichter an rund 300 Nächten im Jahr.",
+    "monate": [
+     7,
+     8,
+     10,
+     11
+    ]
+   },
+   "nacht": {
+    "text": "Nordlicht an bis zu 300 Nächten im Jahr, am besten Februar und März.",
+    "monate": [
+     1,
+     2,
+     3,
+     9,
+     10,
+     11
+    ]
+   },
+   "tiere": {
+    "arten": "Eisbär, Belugawal",
+    "text": "Eisbären im Oktober und November, Belugas im Juli und August.",
     "monate": [
      7,
      8,
@@ -1590,6 +1745,10 @@ DMH.ziel({
    ],
    "schauspiel": {
     "text": "2800 m³ Wasser pro Sekunde, nachts farbig beleuchtet; im Winter Eisformationen an den Rändern."
+   },
+   "foto": {
+    "zeit": "Abend",
+    "text": "Beleuchtete Fälle von der kanadischen Seite."
    }
   },
   {
@@ -1646,6 +1805,16 @@ DMH.ziel({
      5,
      6,
      7
+    ]
+   },
+   "tiere": {
+    "arten": "Elch",
+    "text": "Elche entlang des Highway 60, im Mai und Juni am häufigsten.",
+    "monate": [
+     5,
+     6,
+     9,
+     10
     ]
    }
   },
@@ -1765,7 +1934,11 @@ DMH.ziel({
     "Sunset_at_Sandbanks_(8383512809).jpg",
     "Ian Kirk",
     "CC BY 2.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer, See",
+    "text": "Dünen und Sandstrand am Ontariosee."
+   }
   },
   {
    "id": "parliament-hill",
@@ -1894,7 +2067,11 @@ DMH.ziel({
     "Chateau_Frontenac_at_dusk_in_Quebec_City.jpg",
     "Wilfredo Rodríguez",
     "CC0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Blaue Stunde",
+    "text": "Château Frontenac von der Fähre nach Lévis."
+   }
   },
   {
    "id": "petit-champlain",
@@ -2030,6 +2207,17 @@ DMH.ziel({
      9,
      10
     ]
+   },
+   "tiere": {
+    "arten": "Belugawal, Finnwal, Blauwal",
+    "text": "Wale am Zusammenfluss von Saguenay und Sankt-Lorenz-Strom.",
+    "monate": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
    }
   },
   {
@@ -2120,7 +2308,17 @@ DMH.ziel({
     "Forillon_National_Park_Gaspé_Bay_seen_from_the_coast_1.jpg",
     "Ymblanter",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Seehund, Wale",
+    "text": "Wale vor Cap Gaspé.",
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "perce",
@@ -2148,6 +2346,10 @@ DMH.ziel({
      8,
      9
     ]
+   },
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Rocher Percé im ersten Licht."
    }
   },
   {
@@ -2205,6 +2407,10 @@ DMH.ziel({
    ],
    "schauspiel": {
     "text": "Bei Sturm schlagen die Wellen über die Granitfelsen. Hier ertrinken immer wieder Menschen: nicht auf die schwarzen, nassen Felsen gehen."
+   },
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Leuchtturm auf den Granitfelsen."
    }
   },
   {
@@ -2329,7 +2535,11 @@ DMH.ziel({
     "Cavendish_Coast,_Prince_Edward_Island_(471110)_(9447887839).jpg",
     "Robert Linsdell",
     "CC BY 2.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer",
+    "text": "Rote Sandstrände, wärmstes Wasser nördlich der Carolinas."
+   }
   },
   {
    "id": "cabot-trail",
@@ -2361,6 +2571,16 @@ DMH.ziel({
     "greif": true,
     "eule": false,
     "text": "Weißkopfseeadler sitzen an der Küste; im Hochland Fichtenhühner am Skyline Trail.",
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "tiere": {
+    "arten": "Elch, Grindwal",
+    "text": "Elche am Straßenrand im Hochland.",
     "monate": [
      6,
      7,
@@ -2410,7 +2630,11 @@ DMH.ziel({
     "Old_Lighthouse_at_Cape_Spear_June_10,_2026.jpg",
     "GregMcCollum",
     "CC0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Östlichster Punkt Nordamerikas."
+   }
   },
   {
    "id": "witless-bay",
@@ -2679,7 +2903,8 @@ DMH.ziel({
     "Pier_21_2010_1.JPG",
     "Skeezix1000",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "crystal-crescent",
@@ -2705,7 +2930,11 @@ DMH.ziel({
     "2016_Crystal_Crescent_Beach_2.jpg",
     "Ben MacLeod",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer",
+    "text": "Weiße Strände bei Halifax."
+   }
   },
   {
    "id": "mahone-bay",
@@ -2761,7 +2990,18 @@ DMH.ziel({
     "Kejimkujik_NP_Nova_Scotia_3.jpg",
     "Aconcagua",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Dark Sky Preserve mit Sternbeobachtung am Seeufer.",
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
   },
   {
    "id": "kejimkujik-seaside",
@@ -2849,7 +3089,8 @@ DMH.ziel({
     "Nova_Scotia_DGJ_8039_-_Sherbrooke_Village_Blacksmith_Shop_(4901566526).jpg",
     "Dennis G. Jarvis",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "annapolis-royal",
@@ -2913,7 +3154,18 @@ DMH.ziel({
     "Brier_island_pier.jpg",
     "Miki James",
     "CC BY 2.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Buckelwal, Finnwal",
+    "text": "Walbeobachtung in der Bay of Fundy.",
+    "monate": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
   },
   {
    "id": "grand-pre",
@@ -3131,7 +3383,8 @@ DMH.ziel({
      8,
      9
     ]
-   }
+   },
+   "museum": true
   },
   {
    "id": "inverness-beach",
@@ -3150,7 +3403,11 @@ DMH.ziel({
     "text": "Badewetter Juli bis September"
    },
    "prio": 3,
-   "std": 1.5
+   "std": 1.5,
+   "baden": {
+    "typ": "Meer",
+    "text": "Langer Sandstrand in Cape Breton."
+   }
   },
   {
    "id": "cheticamp",
@@ -3188,7 +3445,17 @@ DMH.ziel({
     "text": "Walsaison Juni bis Oktober"
    },
    "prio": 3,
-   "std": 3
+   "std": 3,
+   "tiere": {
+    "arten": "Grindwal, Elch",
+    "text": "Bootstouren zu den Grindwalen.",
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "brackendale",
@@ -3621,7 +3888,14 @@ DMH.ziel({
     "text": "Nur im Oktober"
    },
    "prio": 3,
-   "std": 2
+   "std": 2,
+   "tiere": {
+    "arten": "Rotlachs",
+    "text": "Im Oktober jedes vierten Jahres Millionen Lachse (2026 war ein großes Jahr).",
+    "monate": [
+     10
+    ]
+   }
   },
   {
    "id": "mount-lorette",
@@ -3753,6 +4027,288 @@ DMH.ziel({
     "DSC03071_-_Musquodoboit_Harbour_Lighthouse_(44925326172).jpg",
     "Dennis G. Jarvis",
     "CC BY-SA 2.0"
+   ]
+  },
+  {
+   "id": "royal-bc-museum",
+   "name": "Royal BC Museum",
+   "lat": 48.4196,
+   "lng": -123.3678,
+   "kat": "kultur",
+   "region": "Vancouver Island",
+   "text": "Landesmuseum in Victoria mit Totempfählen und nachgebauten Straßen aus der Goldrauschzeit.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Exterior_of_Royal_British_Columbia_Museum,_Victoria,_British_Columbia_01.jpg",
+    "Michal Klajban",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "moa-ubc",
+   "name": "Museum of Anthropology",
+   "lat": 49.2694,
+   "lng": -123.2593,
+   "kat": "kultur",
+   "region": "Vancouver & Sea to Sky",
+   "text": "Totempfähle und Kunst der Völker der Nordwestküste in einem Glasbau von Arthur Erickson.",
+   "museum": true,
+   "prio": 2,
+   "std": 2,
+   "bild": [
+    "UBC_Museum_of_Anthropology_12.jpg",
+    "Xicotencatl",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "rom",
+   "name": "Royal Ontario Museum",
+   "lat": 43.6677,
+   "lng": -79.3948,
+   "kat": "kultur",
+   "region": "Toronto & Niagara",
+   "text": "Großes Museum für Naturkunde und Kulturen mit Dinosauriern im Kristallanbau.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Royal_Ontario_Museum_in_Fall_2021.jpg",
+    "Maksim Sokolov (Maxergon)",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "ago",
+   "name": "Art Gallery of Ontario",
+   "lat": 43.6536,
+   "lng": -79.3925,
+   "kat": "kultur",
+   "region": "Toronto & Niagara",
+   "text": "Kunstmuseum mit Fassade von Frank Gehry und großer Sammlung der Group of Seven.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Modern_entrance_to_Art_Gallery_of_Ontario.jpg",
+    "LR.127",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "museum-of-history",
+   "name": "Kanadisches Geschichtsmuseum",
+   "lat": 45.43,
+   "lng": -75.7091,
+   "kat": "kultur",
+   "region": "Ottawa & Montréal",
+   "text": "Museum in Gatineau gegenüber dem Parlament mit einer Halle voller Totempfähle.",
+   "museum": true,
+   "prio": 2,
+   "std": 2,
+   "bild": [
+    "Gatineau_-_QC_-_Museum_of_Civilisation.jpg",
+    "Wladyslaw",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "national-gallery-canada",
+   "name": "National Gallery of Canada",
+   "lat": 45.4295,
+   "lng": -75.6989,
+   "kat": "kultur",
+   "region": "Ottawa & Montréal",
+   "text": "Nationalgalerie mit der großen Spinnenskulptur Maman vor dem Eingang.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Nepean_Point_and_National_Gallery_of_Canada.jpg",
+    "Óðinn",
+    "CC BY-SA 2.5 ca"
+   ]
+  },
+  {
+   "id": "pointe-a-calliere",
+   "name": "Pointe-à-Callière",
+   "lat": 45.5025,
+   "lng": -73.5543,
+   "kat": "kultur",
+   "region": "Ottawa & Montréal",
+   "text": "Archäologiemuseum über die Gründung Montréals mit Ausgrabungen unter der Altstadt.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Pointe-à-Callière_Mariners'_House.jpg",
+    "Lumaag",
+    "CC0"
+   ]
+  },
+  {
+   "id": "mcq",
+   "name": "Musée de la civilisation",
+   "lat": 46.81517,
+   "lng": -71.2023,
+   "kat": "kultur",
+   "region": "Québec & Charlevoix",
+   "text": "Museum zur Geschichte Québecs und der First Nations im alten Hafen von Québec.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Musee_de_la_Civilisation.JPG",
+    "Claude Gagnon",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "maritime-museum-atlantic",
+   "name": "Maritime Museum of the Atlantic",
+   "lat": 44.648,
+   "lng": -63.5703,
+   "kat": "kultur",
+   "region": "Halifax & Südküste",
+   "text": "Schifffahrtsmuseum in Halifax mit Funden von der Titanic und zur Explosion von 1917.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "MMAabove.JPG",
+    "Letterofmarque",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "whyte-museum",
+   "name": "Whyte Museum of the Canadian Rockies",
+   "lat": 51.17529,
+   "lng": -115.57334,
+   "kat": "kultur",
+   "region": "Banff, Yoho & Kootenay",
+   "text": "Museum über Bergsteiger, Maler und Pioniere der Rockies in Banff.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Whyte_Museum_of_the_Canadian_Rockies_Banff.jpg",
+    "Adam Bishop",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "ss-klondike",
+   "name": "SS Klondike",
+   "lat": 60.7131,
+   "lng": -135.049,
+   "kat": "kultur",
+   "region": "Yukon",
+   "text": "Raddampfer am Yukon River in Whitehorse, der bis 1955 Erz nach Dawson fuhr.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "SS_Klondike_03.jpg",
+    "Gareth Sloan",
+    "CC BY-SA 2.0"
+   ]
+  },
+  {
+   "id": "the-rooms",
+   "name": "The Rooms",
+   "lat": 47.5661,
+   "lng": -52.71149,
+   "kat": "kultur",
+   "region": "Neufundland",
+   "text": "Museum, Archiv und Galerie Neufundlands über St. John's mit Blick auf den Hafen.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "TheRoomsStJohnsNewfoundland.JPG",
+    "David P Janes",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "banff-upper-hot-springs",
+   "name": "Banff Upper Hot Springs",
+   "lat": 51.15086,
+   "lng": -115.5606,
+   "kat": "baden",
+   "region": "Banff, Yoho & Kootenay",
+   "text": "Heißes Becken am Sulphur Mountain mit Blick auf die Berge, 39 Grad.",
+   "baden": {
+    "typ": "heiß",
+    "text": "Abends nach dem Wandern, im Winter mit Schnee am Beckenrand."
+   },
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Banff-National-Park_AB_Banff-Upper-Hot-Springs_2022-09-25.jpg",
+    "Milan Suvajac",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "miette-hot-springs",
+   "name": "Miette Hot Springs",
+   "lat": 53.12455,
+   "lng": -117.77527,
+   "kat": "baden",
+   "region": "Jasper & Icefields Parkway",
+   "text": "Heißeste Quellen der kanadischen Rockies, 60 km von Jasper.",
+   "baden": {
+    "typ": "heiß",
+    "text": "Becken mit 37 bis 40 Grad und kalte Becken. Im Winter geschlossen."
+   },
+   "reisezeit": {
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Mai bis Oktober geöffnet"
+   },
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Source_of_the_spring_1,_Miette_Hot_Springs,_Jasper_AB.jpg",
+    "Jon Eeuwes",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "mont-megantic",
+   "name": "Mont-Mégantic – Sternenreservat",
+   "lat": 45.4556,
+   "lng": -71.1525,
+   "kat": "natur",
+   "region": "Québec & Charlevoix",
+   "text": "Erstes International Dark Sky Reserve der Welt mit Sternwarte auf dem Berg.",
+   "nacht": {
+    "text": "Astronomiezentrum mit Abendprogrammen, Milchstraße über den Wäldern.",
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "prio": 3,
+   "std": 3,
+   "bild": [
+    "Mont_Mégantic_Observatory_Telescope.jpg",
+    "Z22",
+    "CC BY-SA 3.0"
    ]
   }
  ]
