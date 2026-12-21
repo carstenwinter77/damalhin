@@ -2,7 +2,7 @@
 // App-Dateien und Reiseziele: Netz zuerst, nach 3 Sekunden oder offline aus dem Speicher.
 // Kartenkacheln und Fotos: einmal geladen, danach aus dem Speicher. Wetter, Gezeiten, Kp-Index: Netz zuerst, offline der letzte Stand.
 // Nach Änderungen an App-Dateien VERSION erhöhen.
-const VERSION = "2026-12-21-19";
+const VERSION = "2026-12-21-2125";
 const KERN = "dmh-kern-" + VERSION, KACHELN = "dmh-kacheln", BILDER = "dmh-bilder", EXTRA = "dmh-extra";
 const MAX_KACHELN = 6000, MAX_BILDER = 1500;
 const DATEIEN = [

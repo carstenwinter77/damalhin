@@ -367,3 +367,31 @@ legend{font-size:13.5px}
 .zorte small{color:var(--dh-muted);font-size:13px}
 #ztreffer{padding-top:14px}
 @media (max-width:800px){.kontinent{margin-inline:16px}}
+
+/* ---------- Einklappbare Gruppen und Sortierung ---------- */
+.suchzeile{display:flex;gap:8px;align-items:center}
+.suchzeile .suche{flex:1}
+.sortfeld{width:auto;min-height:46px;border-radius:14px;font-weight:650;font-size:14px;flex:none}
+.listkopf{display:flex;align-items:center;gap:10px;padding:2px 20px 0}
+.sortwahl{display:flex;align-items:center;gap:8px;flex:1;font-size:13.5px;font-weight:700;color:var(--dh-muted)}
+.sortwahl .sortfeld{flex:1;min-height:38px;border-radius:10px;color:var(--dh-text)}
+.listkopf .btn{flex:none}
+/* Kontinente auf der Startseite */
+.kgruppe>summary{list-style:none;cursor:pointer;user-select:none;border-radius:12px;padding:6px 8px;margin:14px 12px 8px;transition:background-color .15s}
+.kgruppe>summary::-webkit-details-marker{display:none}
+.kgruppe>summary:hover{background:var(--hover)}
+.kgruppe>summary::after{content:"";width:8px;height:8px;margin-left:auto;margin-right:4px;border:solid var(--dh-muted);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s var(--ease-out)}
+.kgruppe:not([open])>summary::after{transform:rotate(-45deg)}
+.kgruppe:not([open])>summary{margin-bottom:0}
+.kgruppe>summary .kname{font-weight:800}
+.kgruppe[open]>.ziele{animation:rein .35s var(--ease-out)}
+/* Gruppen in der Ortsliste */
+button.gruppe{display:flex;align-items:center;gap:8px;width:100%;border:0;text-align:left;cursor:pointer;color:var(--dh-muted);font-weight:800;font-family:inherit;transition:color .15s}
+button.gruppe:hover{color:var(--dh-text)}
+button.gruppe small{font-size:11px;font-weight:700;letter-spacing:0;padding:0 7px;border-radius:999px;background:color-mix(in srgb,var(--dh-text) 7%,transparent)}
+button.gruppe::after{content:"";width:7px;height:7px;margin-left:auto;margin-right:2px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s var(--ease-out)}
+button.gruppe[aria-expanded=false]::after{transform:rotate(-45deg)}
+button.gruppe[aria-expanded=false]{border-bottom:1px solid var(--linie)}
+.entf{font-style:normal;font-weight:700;color:var(--dh-primary);margin-right:6px}
+@media (max-width:800px){.listkopf{padding:2px 18px 0}.sortfeld{min-height:44px}}
+.kgruppe>summary.kontinent .kname{font-size:17px;background:none;box-shadow:none;padding:0;border-radius:0;color:var(--dh-text);letter-spacing:-.02em}

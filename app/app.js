@@ -266,7 +266,7 @@ const allesKnopf = L.control({position: "topright"});
 allesKnopf.onAdd = () => { const b = L.DomUtil.create("button", "karte-knopf"); b.type = "button"; b.textContent = "Alles zeigen"; b.title = "Karte auf alle angezeigten Orte zoomen"; L.DomEvent.disableClickPropagation(b); b.onclick = () => grenzenZeigen(); return b; };
 allesKnopf.addTo(map);
 // Eigener Standort (nur auf Knopfdruck, bleibt im Browser)
-let standortPunkt = null;
+let standortPunkt = null, letzterStandort = null;
 const standortKnopf = L.control({position: "topright"});
 standortKnopf.onAdd = () => { const b = L.DomUtil.create("button", "karte-knopf rund"); b.type = "button"; b.title = "Mein Standort"; b.setAttribute("aria-label", "Meinen Standort zeigen");
   b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>`;
@@ -277,6 +277,7 @@ standortKnopf.onAdd = () => { const b = L.DomUtil.create("button", "karte-knopf 
     navigator.geolocation.getCurrentPosition(pos => {
       b.classList.remove("laedt");
       const ll = [pos.coords.latitude, pos.coords.longitude];
+      letzterStandort = {lat: ll[0], lng: ll[1]};
       if (standortPunkt) standortPunkt.remove();
       standortPunkt = L.layerGroup([L.circle(ll, {radius: pos.coords.accuracy, weight: 0, fillColor: "#1a73e8", fillOpacity: .12, interactive: false}),
         L.circleMarker(ll, {radius: 7, weight: 3, color: "#fff", fillColor: "#1a73e8", fillOpacity: 1}).bindTooltip("Du bist hier")]).addTo(map);
@@ -1025,8 +1026,9 @@ function startAnsicht() {
   panel.innerHTML = `
    <div class="titel"><h1>Wohin geht's?</h1><p>Besondere Orte. Geteilte Entdeckungen. Wähle ein Reiseziel, sammle deine Lieblingsorte und plane daraus deine eigene Reise.</p></div>
    <div class="abschnitt">Reiseziele ${tip("Jedes Reiseziel hat eigene Orte, Geheimtipps und einen Reiseplaner. Du kannst es einzeln öffnen.", "rechts")}</div>
-   <div class="block" style="padding-bottom:0"><div class="suche"><input id="zsuche" class="feld" type="search" placeholder="Land oder Ort suchen …" aria-label="Reiseziele und Orte durchsuchen" autocomplete="off"></div></div>
-   <div id="zliste">${gruppen.map(([name, liste]) => `<h2 class="kontinent">${esc(name)} <span>${liste.length}</span></h2><div class="ziele${liste.length > 8 ? " dicht" : ""}">${liste.map(karteHtml).join("")}</div>`).join("")}</div>
+   <div class="block" style="padding-bottom:0"><div class="suchzeile"><div class="suche"><input id="zsuche" class="feld" type="search" placeholder="Land oder Ort suchen …" aria-label="Reiseziele und Orte durchsuchen" autocomplete="off"></div>
+    <select id="zsort" class="feld sortfeld" aria-label="Reiseziele sortieren" title="Reiseziele sortieren">${[["", "Empfohlen"], ["az", "A bis Z"], ["orte", "Meiste Orte"]].map(([v, n]) => `<option value="${v}"${(E.zielSort || "") === v ? " selected" : ""}>${n}</option>`).join("")}</select></div></div>
+   <div id="zliste"></div>
    <div id="ztreffer" hidden></div>
    <p class="neu-ziel">Bald mehr: Weitere Reiseziele werden laufend ergänzt. ${tip("Neue Reiseziele pflegt der Betreiber der Seite ein. Eigene Orte kannst du jederzeit in deinen Reisen anlegen.")}</p>
    ${(() => { const m = Object.values(MO).filter(x => x.m).length, w = Object.values(MO).filter(x => x.w).length, a = new Set(SI.map(s => norm(s.art))).size;
@@ -1037,6 +1039,19 @@ function startAnsicht() {
     <button class="btn" id="neueReise">+ Neue Reise</button></div>
    <p class="klein block" style="margin-top:16px">Karten © OpenStreetMap-Mitwirkende · Fotos: Wikimedia Commons</p>`;
   $("neueReise").onclick = () => { const r = neueReise("Neue Reise"); location.hash = `#/reise/${r.id}`; };
+  // Kontinente: einklappbar (gemerkt), Reiseziele darin sortierbar
+  const zlisteZeichnen = () => {
+    const zu = new Set(E.zuKontinente || []), coll = new Intl.Collator("de");
+    const ordnen = l => E.zielSort === "az" ? [...l].sort((a, b) => coll.compare(a.name, b.name)) : E.zielSort === "orte" ? [...l].sort((a, b) => b.orte.length - a.orte.length) : l;
+    $("zliste").innerHTML = gruppen.map(([name, liste]) => `<details class="kgruppe" data-k="${esc(name)}"${zu.has(name) ? "" : " open"}><summary class="kontinent"><span class="kname">${esc(name)}</span> <span class="kzahl">${liste.length}</span></summary><div class="ziele${liste.length > 8 ? " dicht" : ""}">${ordnen(liste).map(karteHtml).join("")}</div></details>`).join("");
+  };
+  zlisteZeichnen();
+  $("zliste").addEventListener("toggle", e => {
+    const d = e.target.closest && e.target.closest(".kgruppe"); if (!d) return;
+    const zu = new Set(E.zuKontinente || []); d.open ? zu.delete(d.dataset.k) : zu.add(d.dataset.k);
+    E.zuKontinente = [...zu]; einstSpeichern();
+  }, true);
+  $("zsort").onchange = e => { E.zielSort = e.target.value; einstSpeichern(); zlisteZeichnen(); };
   $("zsuche").oninput = e => {   // Länder und Orte aller Reiseziele durchsuchen
     const q = norm(e.target.value.trim()), an = q.length > 1;
     $("zliste").hidden = an; $("ztreffer").hidden = !an; if (!an) return;
@@ -1142,6 +1157,27 @@ function sammelLeisteBinden(z, neuZeichnen) {
     neuZeichnen();
   };
 }
+// Sortierung der Ortsliste: jede Art liefert Gruppen [Titel, Schlüssel, Orte]
+const ORTSORT = [["region", "Nach Region"], ["az", "A bis Z"], ["prio", "Highlights zuerst"], ["kat", "Nach Kategorie"], ["nah", "Entfernung"]];
+const entfText = km => E.einheit === "mi" ? `${Math.round(km / 1.609)} mi` : km < 10 ? `${km.toFixed(1).replace(".", ",")} km` : `${Math.round(km)} km`;
+function ortGruppen(z, sicht, art, bezug) {
+  const coll = new Intl.Collator("de"), az = (a, b) => coll.compare(a.name, b.name);
+  if (art === "az") {
+    const m = new Map();
+    for (const o of [...sicht].sort(az)) { const b = o.name.normalize("NFD").replace(/[^A-Za-z0-9]/g, "").charAt(0).toUpperCase(), k = /[A-Z]/.test(b) ? b : "#"; m.set(k, [...(m.get(k) || []), o]); }
+    return [...m].map(([k, os]) => [k, "az:" + k, os]);
+  }
+  if (art === "prio") return [[1, "Muss man sehen"], [2, "Lohnt sich"], [3, "Wenn Zeit ist"], [0, "Weitere Orte"]].map(([p, t]) => [t, "prio:" + p, sicht.filter(o => (o.prio || 0) === p).sort((a, b) => (b.geheim - a.geheim) || az(a, b))]).filter(g => g[2].length);
+  if (art === "kat") return Object.entries(z.kategorien).map(([k, v]) => [v.name, "kat:" + k, sicht.filter(o => o.kat === k).sort(az)]).filter(g => g[2].length);
+  if (art === "nah" && bezug) {
+    const f = E.einheit === "mi" ? 1.609 : 1, e = E.einheit === "mi" ? "mi" : "km", d = o => kmZw(bezug, o), stufen = [25, 100, 250];
+    const os = [...sicht].sort((a, b) => d(a) - d(b)), name = i => i === 0 ? `Bis ${stufen[0]} ${e}` : i < stufen.length ? `${stufen[i - 1]} bis ${stufen[i]} ${e}` : `Über ${stufen[stufen.length - 1]} ${e}`;
+    const g = stufen.concat(Infinity).map((s, i) => [name(i), "nah:" + i, os.filter(o => { const x = d(o) / f; return x <= s && (i === 0 || x > stufen[i - 1]); })]);
+    return g.filter(x => x[2].length);
+  }
+  const regs = z.regionen.concat([...new Set(sicht.map(o => o.region))].filter(r => !z.regionen.includes(r)));
+  return regs.map(reg => [reg, "region:" + reg, sicht.filter(o => o.region === reg)]).filter(g => g[2].length);
+}
 function zielOrte(z, st) {
   const ziel = $("tabinhalt");
   const eigeneZahl = z.orte.filter(o => o.eigen).length;
@@ -1163,6 +1199,8 @@ function zielOrte(z, st) {
     ${z.orte.some(o => o.vogel || o.schauspiel || o.foto || o.nacht || o.tiere) ? tip("Vögel: gute Orte für Vogelfotografie, Greifvögel und Eulen extra. Naturschauspiele: hohe Wellen, Gezeiten, Strudel, Vulkane und Ähnliches. Fotospots mit bester Tageszeit, Nordlicht & Sterne: dunkle Orte, Wildtiere: Säugetiere, Wale, Reptilien. Mit Reisemonat zusammen zählt dann die beste Zeit für Vögel bzw. das Naturschauspiel.", "links unten") : ""}
     ${Object.entries(z.kategorien).filter(([k]) => z.orte.some(o => o.kat === k)).map(([k, v]) => `<button class="chip" data-k="${esc(k)}" aria-pressed="${st.kat.has(k)}" style="--c:${esc(v.c)}"><i></i>${esc(v.name)} <small>${z.orte.filter(o => o.kat === k).length}</small></button>`).join("")}
    </div>
+   <div class="block listkopf"><label class="sortwahl"><span>Sortieren</span><select id="osort" class="feld sortfeld">${ORTSORT.map(([v, n]) => `<option value="${v}"${(E.ortSort || "region") === v ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+    <button type="button" class="btn sek klein" id="oalle"></button></div>
    <div class="block knoepfe" style="padding:4px 16px 0"><span class="klein" id="ozahl"></span><button class="btn sek klein" id="okml" style="margin-left:auto">Als KML exportieren</button>${tip(kmlHilfe + " Exportiert werden die Orte, die gerade angezeigt werden. Mit den Filtern oben wählst du aus.", "links")}</div>
    <div id="oliste"></div>
    <p class="klein block">${esc(z.quellen || "")}</p>`;
@@ -1174,16 +1212,20 @@ function zielOrte(z, st) {
     && (!st.vogel || o.vogel) && (!st.greif || (o.vogel && o.vogel.greif)) && (!st.eule || (o.vogel && o.vogel.eule)) && (!st.schau || o.schauspiel) && (!st.art || artenVon(o).includes(st.art)) && (!st.museum || o.museum) && (!st.foto || o.foto) && (!st.nacht || o.nacht) && (!st.wild || o.tiere) && (!st.baden || o.baden)
     && (!st.monat || monatOk(o)) && (!st.suche || norm(o.name + " " + o.region + " " + o.text + " " + katName(o) + (o.vogel ? " vogel " + (o.vogel.arten || "") : "") + (o.tiere ? " " + o.tiere.arten : "") + (o.museum ? " museum" : "")).includes(st.suche));
   const zeichnen = () => {
-    const r = aktiveReise(), sicht = z.orte.filter(sichtbar);
-    $("oliste").innerHTML = sicht.length ? z.regionen.map(reg => {
-      const os = sicht.filter(o => o.region === reg); if (!os.length) return "";
-      return `<div class="gruppe">${esc(reg)} · ${os.length}</div>` + os.map(o => { const an = inReise(r, o.ref); return `<div class="ort${o.ref === ortAktuell ? " an" : ""}" data-ref="${esc(o.ref)}">
+    const r = aktiveReise(), sicht = z.orte.filter(sichtbar), art = E.ortSort || "region";
+    const bezug = art === "nah" ? (letzterStandort || map.getCenter()) : null;
+    const zeile = o => { const an = inReise(r, o.ref), weg = bezug ? entfText(kmZw(bezug, o)) : ""; return `<div class="ort${o.ref === ortAktuell ? " an" : ""}" data-ref="${esc(o.ref)}">
         <button class="wahl" data-ref="${esc(o.ref)}"><span class="thumb">${o.bild ? `<img src="${bildUrl(o.bild, 120)}" alt="" loading="lazy" decoding="async">` : ""}<i style="--c:${katFarbe(o)}"></i></span>
-        <span><b>${esc(o.name)}</b>${o.geheim ? `<span class="badge">Geheimtipp</span>` : ""}${o.eigen ? `<span class="badge p">${esc(z.eigenLabel || "Eigen")}</span>` : ""}${o.vogel ? `<span class="badge v" title="${esc(o.vogel.arten || "Vogelfotografie")}">${o.vogel.greif ? "Greifvögel" : o.vogel.eule ? "Eulen" : "Vögel"}</span>` : ""}${o.schauspiel ? `<span class="badge s">Naturschauspiel</span>` : ""}${o.museum ? `<span class="badge l">Museum</span>` : ""}${o.foto ? `<span class="badge l" title="${esc(o.foto.zeit)}">Fotospot</span>` : ""}${o.nacht ? `<span class="badge l">Nachthimmel</span>` : ""}${o.tiere ? `<span class="badge l" title="${esc(o.tiere.arten)}">Wildtiere</span>` : ""}${o.baden ? `<span class="badge l">${o.baden.typ === "heiß" ? "Heiße Quelle" : "Baden"}</span>` : ""}${mo(o.ref).m ? `<span class="badge h" title="Gemerkt">♥</span>` : ""}${mo(o.ref).w ? `<span class="badge p" title="Besucht">✓</span>` : ""}<span class="t">${esc(o.text)}</span></span></button>
-        <button class="stern" data-stern="${esc(o.ref)}" aria-pressed="${an}" aria-label="${esc(o.name)}: ${an ? "aus der Reise entfernen" : "zur Reise hinzufügen"}" title="${an ? "Aus der Reise entfernen" : "Zur Reise hinzufügen"}">${an ? "★" : "☆"}</button></div>`; }).join("");
-    }).join("") : `<p class="leer">Keine Orte für diese Filter.</p>`;
+        <span><b>${esc(o.name)}</b>${o.geheim ? `<span class="badge">Geheimtipp</span>` : ""}${o.eigen ? `<span class="badge p">${esc(z.eigenLabel || "Eigen")}</span>` : ""}${o.vogel ? `<span class="badge v" title="${esc(o.vogel.arten || "Vogelfotografie")}">${o.vogel.greif ? "Greifvögel" : o.vogel.eule ? "Eulen" : "Vögel"}</span>` : ""}${o.schauspiel ? `<span class="badge s">Naturschauspiel</span>` : ""}${o.museum ? `<span class="badge l">Museum</span>` : ""}${o.foto ? `<span class="badge l" title="${esc(o.foto.zeit)}">Fotospot</span>` : ""}${o.nacht ? `<span class="badge l">Nachthimmel</span>` : ""}${o.tiere ? `<span class="badge l" title="${esc(o.tiere.arten)}">Wildtiere</span>` : ""}${o.baden ? `<span class="badge l">${o.baden.typ === "heiß" ? "Heiße Quelle" : "Baden"}</span>` : ""}${mo(o.ref).m ? `<span class="badge h" title="Gemerkt">♥</span>` : ""}${mo(o.ref).w ? `<span class="badge p" title="Besucht">✓</span>` : ""}<span class="t">${weg ? `<em class="entf">${weg}</em>` : ""}${esc(o.text)}</span></span></button>
+        <button class="stern" data-stern="${esc(o.ref)}" aria-pressed="${an}" aria-label="${esc(o.name)}: ${an ? "aus der Reise entfernen" : "zur Reise hinzufügen"}" title="${an ? "Aus der Reise entfernen" : "Zur Reise hinzufügen"}">${an ? "★" : "☆"}</button></div>`; }; 
+    const gruppen = ortGruppen(z, sicht, art, bezug), zu = new Set(((E.zuGruppen || {})[z.id]) || []);
+    $("oliste").innerHTML = sicht.length ? gruppen.map(([titel, key, os]) => { const offen = !zu.has(key);
+      return `<button type="button" class="gruppe" data-gruppe="${esc(key)}" aria-expanded="${offen}"><span>${esc(titel)}</span><small>${os.length}</small></button>` + (offen ? os.map(zeile).join("") : ""); }).join("") : `<p class="leer">Keine Orte für diese Filter.</p>`;
+    const alleZu = gruppen.length && gruppen.every(g => zu.has(g[1]));
+    $("oalle").textContent = alleZu ? "Alle aufklappen" : "Alle zuklappen"; $("oalle").hidden = gruppen.length < 2; zeichnen.gruppen = gruppen;
     for (const o of z.orte) sichtbar(o) ? ortMarker[o.ref].addTo(ebene) : ortMarker[o.ref].remove();
-    $("ozahl").textContent = sicht.length === z.orte.length ? `${sicht.length} Orte` : `${sicht.length} von ${z.orte.length} Orten`; zeichnen.sicht = sicht;
+    $("ozahl").textContent = sicht.length === z.orte.length ? `${sicht.length} Orte` : `${sicht.length} von ${z.orte.length} Orten`
+    if (bezug) $("ozahl").textContent += letzterStandort ? " · Entfernung von dir" : " · Entfernung von der Kartenmitte"; zeichnen.sicht = sicht;
     ansichtGrenzen = sicht.length ? L.latLngBounds(sicht.map(o => [o.lat, o.lng])) : ansichtGrenzen;
   };
   nachSammeln = () => { zeichnen(); const s = $("sammelIn"); if (s) s.outerHTML = sammelLeiste(z).match(/<select[\s\S]*<\/select>/)[0]; sammelLeisteBinden(z, nachSammeln); };
@@ -1207,7 +1249,15 @@ function zielOrte(z, st) {
   $("okml").onclick = () => { const sicht = zeichnen.sicht || [];
     kmlExport(`${z.name} – Da mal hin`, Object.entries(z.kategorien).map(([k, v]) => ({name: v.name, farbe: v.c, orte: sicht.filter(o => o.kat === k).map(o => ({name: o.name + (o.geheim ? " (Geheimtipp)" : ""), lat: o.lat, lng: o.lng, region: o.region, text: kmlText(o)}))}))); };
   monatHinweis();
+  const gruppenSetzen = (keys, zu) => { const alle = E.zuGruppen = E.zuGruppen || {}, m = new Set(alle[z.id] || []); keys.forEach(k => zu ? m.add(k) : m.delete(k)); alle[z.id] = [...m]; einstSpeichern(); zeichnen(); };
+  $("osort").onchange = e => {
+    E.ortSort = e.target.value; einstSpeichern(); zeichnen();
+    if (E.ortSort === "nah" && !letzterStandort && navigator.geolocation)   // Standort einmal fragen, sonst ab Kartenmitte
+      navigator.geolocation.getCurrentPosition(p => { letzterStandort = {lat: p.coords.latitude, lng: p.coords.longitude}; if (E.ortSort === "nah" && $("oliste")) zeichnen(); }, () => toast("Ohne Standort sortiere ich nach Entfernung zur Kartenmitte."), {timeout: 10000, maximumAge: 300000});
+  };
+  $("oalle").onclick = () => { const g = zeichnen.gruppen || [], zu = new Set(((E.zuGruppen || {})[z.id]) || []); gruppenSetzen(g.map(x => x[1]), !g.every(x => zu.has(x[1]))); };
   $("oliste").onclick = e => {
+    const g = e.target.closest("[data-gruppe]"); if (g) return gruppenSetzen([g.dataset.gruppe], g.getAttribute("aria-expanded") === "true");
     const s = e.target.closest("[data-stern]"); if (s) { umschalten(s.dataset.stern); return nachSammeln(); }
     const b = e.target.closest(".wahl"); if (b) ortWaehlen(ORTREF[b.dataset.ref]);
   };
