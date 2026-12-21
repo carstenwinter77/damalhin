@@ -10,6 +10,16 @@ const norm = s => String(s).toLowerCase().replace(/þ/g, "th").replace(/ð/g, "d
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mobil = () => matchMedia("(max-width:800px)").matches;
 const tip = (text, cls = "") => `<span class="tip ${cls}" tabindex="0" role="note" aria-label="Hilfe: ${esc(text)}"><span>${esc(text)}</span></span>`;
+// Offene Hilfe waagerecht so verschieben, dass sie nicht über den Rand ihres Bereichs ragt
+function tipEinpassen(e) {
+  const t = e.target.closest && e.target.closest(".tip"), s = t && t.querySelector("span"); if (!s) return;
+  s.style.setProperty("--dx", "0px");
+  const r = s.getBoundingClientRect(), b = (t.closest("#panel,#detail,dialog") || document.documentElement).getBoundingClientRect(), rand = 8;
+  const dx = r.left < b.left + rand ? b.left + rand - r.left : r.right > b.right - rand ? b.right - rand - r.right : 0;
+  s.style.setProperty("--dx", dx + "px");
+}
+document.addEventListener("pointerover", tipEinpassen);
+document.addEventListener("focusin", tipEinpassen);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const kmZw = (a, b) => { const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r; const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
 const ladeSkript = src => new Promise((ok, fehler) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => fehler(new Error(src)); document.head.appendChild(s); });
