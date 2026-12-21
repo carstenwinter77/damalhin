@@ -88,5 +88,6 @@ Gruppen (`g`) erscheinen in der Reihenfolge ihres ersten Eintrags. Keine Preise 
 - Offline: `sw.js` speichert App und Daten zwischen. Nach Änderungen an App-Dateien `VERSION` in `sw.js` erhöhen.
 - Ort-ids nie ändern: geteilte Links und gespeicherte Reisen verweisen auf `<ziel-id>:<ort-id>`.
 - Texte kurz und konkret, Deutsch, ohne Werbesprache.
+- Nur belegte Fakten (Vorgabe von Carsten, 21.12.2026): jede Aussage zu einem Ort vor dem Veröffentlichen mit einer Quelle vergleichen (Wikipedia, amtliche Seite), Unbelegtes streichen. Tierarten und Monate nur nach Beobachtungsdaten (GBIF, api.gbif.org). Jedes Foto ansehen, es muss den Ort zeigen.
 - Planer-Orte (`prio`) höchstens 200 pro Reiseziel (der Planer fragt OSRM in Gruppen zu 45 Punkten ab, mehr Orte = mehr Anfragen).
 - Farben, Logo und Favicon kommen aus dem Brand-Kit (`brand/`, `icons/`). Die App-Farben stehen als `--dh-*` in `brand/theme.css`.

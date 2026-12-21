@@ -15,7 +15,7 @@ DMH.packliste("tschechien", {
   {
    "g": "Dokumente und Geld",
    "was": "Vorab gebuchte Karten",
-   "warum": "Adersbach und die Villa Tugendhat vergeben feste Zeiten."
+   "warum": "Für die Adersbacher Felsen in der Hauptsaison nötig, für die Villa Tugendhat ratsam."
   },
   {
    "g": "Kleidung",
@@ -25,12 +25,12 @@ DMH.packliste("tschechien", {
   {
    "g": "Kleidung",
    "was": "Warme Schicht",
-   "warum": "In Höhlen ist es auch im Sommer unter 10 Grad kalt."
+   "warum": "In Höhlen ist es auch im Sommer kühl."
   },
   {
    "g": "Kleidung",
    "was": "Mütze und Handschuhe",
-   "warum": "Auf der Schneekoppe liegt oft bis in den April Schnee.",
+   "warum": "Für die Schneekoppe und das Riesengebirge.",
    "monate": [
     10,
     11,
