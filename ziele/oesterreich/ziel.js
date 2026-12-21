@@ -102,7 +102,7 @@ DMH.ziel({
    "url": "https://lawinen.report/"
   }
  ],
- "hotelAnzahl": 0,
+ "hotelAnzahl": 80,
  "waehrung": "EUR",
  "einheit": "km",
  "kategorien": {
@@ -139,7 +139,7 @@ DMH.ziel({
    "c": "#0c8fb5"
   }
  },
- "quellen": "Orte, Texte und Geheimtipps: eigene Recherche. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Orte, Texte und Geheimtipps: eigene Recherche. Koordinaten und Hotels: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {"id":"stephansdom","name":"Stephansdom","lat":48.20849,"lng":16.37313,"kat":"kultur","region":"Wien","text":"Gotischer Dom mit buntem Ziegeldach. 343 Stufen führen in die Türmerstube des Südturms.","prio":1,"std":1.5,"bild":["Exterior_of_St._Stephen's_Cathedral,_Vienna,_August_2021.jpg","Afifa Afrin","CC BY-SA 4.0"]},
   {"id":"schoenbrunn","name":"Schloss Schönbrunn","lat":48.18499,"lng":16.31157,"kat":"kultur","region":"Wien","text":"Sommerresidenz der Habsburger mit 1.441 Räumen, Park und Gloriette. UNESCO-Welterbe.","museum":true,"foto":{"zeit":"Morgens","text":"Von der Gloriette auf Schloss und Stadt"},"prio":1,"std":3,"bild":["Schloss_Schoenbrunn_Gloriette_DSC02028.JPG","David Monniaux","CC BY-SA 3.0"]},

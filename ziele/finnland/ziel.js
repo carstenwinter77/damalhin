@@ -89,7 +89,7 @@ DMH.ziel({
    "url": "https://www.ilmatieteenlaitos.fi/"
   }
  ],
- "hotelAnzahl": 0,
+ "hotelAnzahl": 63,
  "waehrung": "EUR",
  "einheit": "km",
  "kategorien": {
@@ -130,7 +130,7 @@ DMH.ziel({
    "c": "#0c8fb5"
   }
  },
- "quellen": "Orte, Texte und Geheimtipps: eigene Recherche. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Orte, Texte und Geheimtipps: eigene Recherche. Koordinaten und Hotels: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {"id":"suomenlinna","name":"Suomenlinna","lat":60.1454,"lng":24.9881,"kat":"kultur","region":"Helsinki & Südküste","text":"Seefestung auf mehreren Inseln vor Helsinki, 15 Minuten mit der Fähre. UNESCO-Welterbe.","tipp":"Fähre ab dem Marktplatz mit normalem Nahverkehrsticket.","prio":1,"std":3,"bild":["Bridge_view_in_Suomenlinna_In_Helsinki.jpg","John Samuel","CC BY-SA 4.0"]},
   {"id":"dom-helsinki","name":"Dom von Helsinki","lat":60.17042,"lng":24.95218,"kat":"kultur","region":"Helsinki & Südküste","text":"Weiße Kirche von 1852 über dem Senatsplatz, das Wahrzeichen der Stadt.","prio":1,"std":0.5,"bild":["Helsinki_July_2013-27a.jpg","Alvesgaspar","CC BY-SA 3.0"]},
