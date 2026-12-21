@@ -2,7 +2,7 @@
 const fs = require("fs"), vm = require("vm");
 const [src, out] = process.argv.slice(2);
 const ctx = {window: {}}; vm.createContext(ctx);
-for (const f of ["orte.js", "bilder.js", "hotels.js"]) vm.runInContext(fs.readFileSync(src + "/" + f, "utf8"), ctx);
+for (const f of ["orte.js", "bilder.js"]) vm.runInContext(fs.readFileSync(src + "/" + f, "utf8"), ctx);
 const W = ctx.window;
 const html = fs.readFileSync(src + "/index.html", "utf8");
 const planSrc = html.slice(html.indexOf("const PLAN = [") + 13, html.indexOf("].map(([id, zone"));
@@ -20,7 +20,7 @@ const orte = W.ORTE.map(o => {
 const ziel = {
   id: "island", name: "Island", land: "Island", flagge: "🇮🇸",
   untertitel: "Wasserfälle, Hot Pots, Gletscher und Geheimtipps rund um die Ringstraße",
-  zentrum: [64.9, -18.6], zoom: 6, waehrung: "EUR", einheit: "km",
+  zentrum: [64.9, -18.6], zoom: 6, einheit: "km",
   titelbild: "skogafoss",
   eigenLabel: "Unsere Liste 2018",
   kategorien: {
@@ -35,13 +35,11 @@ const ziel = {
   planer: {
     starts: [{id: "kef", name: "Flughafen Keflavík", lat: 63.985, lng: -22.605}],
     minTage: 3, maxTage: 21, standardTage: 7, kmh: 70, umwegFaktor: 1.3,
-    hinweis: "Rundreise ab Flughafen Keflavík mit Mietwagen. Hochlandziele mit F-Straßen plant der Planer nicht ein.",
-    hotelHinweis: "Geschätzte Richtwerte pro Nacht im Doppelzimmer in der Hochsaison (Juni bis August). Im Winter oft 30–40 % günstiger."
+    hinweis: "Rundreise ab Flughafen Keflavík mit Mietwagen. Hochlandziele mit F-Straßen plant der Planer nicht ein."
   },
-  quellen: "Orte: eigene Google-Maps-Liste „2018 – Islandroute“ plus ergänzte Highlights. Hotels: © OpenStreetMap-Mitwirkende (ODbL), Stand Dezember 2026. Fotos: Wikimedia Commons.",
+  quellen: "Orte: eigene Google-Maps-Liste „2018 – Islandroute“ plus ergänzte Highlights. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL), Stand Dezember 2026. Fotos: Wikimedia Commons.",
   orte
 };
 fs.mkdirSync(out, {recursive: true});
 fs.writeFileSync(out + "/ziel.js", "// Reiseziel Island für Da mal hin. Format siehe CLAUDE.md.\nDMH.ziel(" + JSON.stringify(ziel, null, 1) + ");\n");
-fs.writeFileSync(out + "/hotels.js", "// Hotels Island: © OpenStreetMap-Mitwirkende (ODbL), Stand Dezember 2026. Preise = geschätzte Richtwerte, keine Live-Preise.\nDMH.hotels(\"island\", [\n" + W.HOTELS.map(h => JSON.stringify(h)).join(",\n") + "\n]);\n");
-console.log(orte.length, "Orte,", orte.filter(o => o.prio).length, "mit Priorität,", orte.filter(o => o.bild).length, "mit Foto,", W.HOTELS.length, "Hotels");
+console.log(orte.length, "Orte,", orte.filter(o => o.prio).length, "mit Priorität,", orte.filter(o => o.bild).length, "mit Foto,");

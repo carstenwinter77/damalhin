@@ -11,8 +11,7 @@ Statische Reiseführer-App ohne Build-Schritt. Alles läuft im Browser. Sprache 
 DMH.ziel({
   id: "kanada", name: "Kanada", land: "Kanada", flagge: "🇨🇦",
   untertitel: "Ein Satz für die Startseite",
-  zentrum: [56, -100], hotelAnzahl: 0,       // hotelAnzahl nur für die Startseite
-  waehrung: "CAD",                           // ISO-Code für Hotelpreise
+  zentrum: [56, -100],
   titelbild: "<ort-id>",                     // Foto dieses Orts im Kopf
   kontinent: "Nordamerika",                  // Gruppe auf der Startseite, ohne Angabe „Europa“
   zeitzone: "America/Toronto",               // für Sonne, Mond, Gezeiten; nur bei Ländern mit einer Zeitzone
@@ -25,7 +24,7 @@ DMH.ziel({
     starts: [{id: "yvr", name: "Flughafen Vancouver", lat: 49.19, lng: -123.18}],
     minTage: 3, maxTage: 21, standardTage: 10,
     kmh: 80, umwegFaktor: 1.3,               // Schätzung, bis OSRM-Daten geladen sind
-    hinweis: "Text unter dem Planer", hotelHinweis: "Text zu den Hotelpreisen"
+    hinweis: "Text unter dem Planer"
   },
   reisezeit: {                               // beste Reisezeit fürs ganze Ziel (Tab „Reiseinfo“)
     monate: [6, 7, 8],                       // beste Monate 1 bis 12
@@ -54,16 +53,7 @@ DMH.ziel({
 });
 ```
 
-3. Optional `ziele/<id>/hotels.js`:
-
-```js
-DMH.hotels("kanada", [
-  {"id":"…","name":"…","lat":0,"lng":0,"typ":"Hotel","sterne":3,"k":2,"preis":180,"von":150,"bis":220,"region":"Region A","ort":"Banff","web":"https://…"}
-]);
-```
-`k` ist die Preisklasse 1 bis 4 (einfach, Mittelklasse, gehoben, Luxus), Preise in `waehrung` pro Nacht im Doppelzimmer.
-
-4. Optional `ziele/<id>/packliste.js` (Tab „Reiseinfo“): nur Dinge, die man für diese Gegend leicht vergisst.
+3. Optional `ziele/<id>/packliste.js` (Tab „Reiseinfo“): nur Dinge, die man für diese Gegend leicht vergisst.
 
 ```js
 DMH.packliste("kanada", {
@@ -75,10 +65,10 @@ DMH.packliste("kanada", {
 ```
 Gruppen (`g`) erscheinen in der Reihenfolge ihres ersten Eintrags. Keine Preise oder Gebühren nennen, die sich ändern.
 
-5. id in `ziele/ziele.js` eintragen (Reihenfolge = Startseite).
-6. Prüfen: `node tools/pruefen.js` (Pflichtfelder, doppelte ids, Koordinaten, Kategorien, Regionen).
-7. Wetter braucht keine Daten: die App holt es per Koordinaten von Open-Meteo (Vorhersage) und das typische Wetter je Monat aus dem Open-Meteo-Archiv (Mittel der letzten 10 Jahre, im Browser zwischengespeichert).
-8. Koordinaten immer mit OpenStreetMap (Nominatim) abgleichen, Fotos nur von Wikimedia Commons mit Urheber und Lizenz.
+4. id in `ziele/ziele.js` eintragen (Reihenfolge = Startseite).
+5. Prüfen: `node tools/pruefen.js` (Pflichtfelder, doppelte ids, Koordinaten, Kategorien, Regionen).
+6. Wetter braucht keine Daten: die App holt es per Koordinaten von Open-Meteo (Vorhersage) und das typische Wetter je Monat aus dem Open-Meteo-Archiv (Mittel der letzten 10 Jahre, im Browser zwischengespeichert).
+7. Koordinaten immer mit OpenStreetMap (Nominatim) abgleichen, Fotos nur von Wikimedia Commons mit Urheber und Lizenz.
 
 ## Funktionen ohne eigene Daten
 
@@ -90,7 +80,8 @@ Gruppen (`g`) erscheinen in der Reihenfolge ihres ersten Eintrags. Keine Preise 
 
 ## Regeln
 
-- Neues europäisches Land schnell anlegen: Rohdatei schreiben und `node tools/ziel-bauen.js` aufrufen (Format im Kopf des Skripts, Ergebnis ist ziel.js, hotels.js, packliste.js und der Eintrag in ziele.js). Danach nur noch die erzeugten Dateien pflegen, das Skript überschreibt sie.
+- Keine Hotellisten und Hotelpreise in der App: Carsten hat sie am 21.12.2026 entfernen lassen, weil sie nicht aktuell bleiben.
+- Neues europäisches Land schnell anlegen: Rohdatei schreiben und `node tools/ziel-bauen.js` aufrufen (Format im Kopf des Skripts, Ergebnis ist ziel.js, packliste.js und der Eintrag in ziele.js). Danach nur noch die erzeugten Dateien pflegen, das Skript überschreibt sie.
 - Neue Orte an ein bestehendes Ziel hängen: `node tools/orte-ergaenzen.js <ziel-id> neue-orte.json`.
 - Veröffentlichen: Push auf `main`. Falls Cloudflare den Push nicht baut (Git-Verbindung getrennt), den Bereitstellungs-Hook `claude-update` im Cloudflare-Dashboard auslösen.
 - Offline: `sw.js` speichert App und Daten zwischen. Nach Änderungen an App-Dateien `VERSION` in `sw.js` erhöhen.

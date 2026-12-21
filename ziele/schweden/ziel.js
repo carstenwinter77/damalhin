@@ -10,8 +10,6 @@ DMH.ziel({
   16.5
  ],
  "zoom": 5,
- "hotelAnzahl": 208,
- "waehrung": "EUR",
  "einheit": "km",
  "titelbild": "smogen",
  "kategorien": {
@@ -97,8 +95,7 @@ DMH.ziel({
   "standardTage": 14,
   "kmh": 75,
   "umwegFaktor": 1.3,
-  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. Schweden ist groß: Von Skåne bis Abisko sind es rund 1.900 km. Für Lappland besser ab Kiruna starten oder den Nachtzug nehmen.",
-  "hotelHinweis": "Geschätzte Richtwerte pro Nacht im Doppelzimmer im Sommer, umgerechnet in Euro. In Städten sind Hotels im Juli oft günstiger als unter der Woche im Frühjahr und Herbst."
+  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. Schweden ist groß: Von Skåne bis Abisko sind es rund 1.900 km. Für Lappland besser ab Kiruna starten oder den Nachtzug nehmen."
  },
  "reisezeit": {
   "monate": [
@@ -129,7 +126,7 @@ DMH.ziel({
    "url": "https://www.smhi.se/en/weather/warnings-and-advisories"
   }
  ],
- "quellen": "Orte, Texte und Geheimtipps: eigene Recherche, Dezember 2026. Hotels: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Orte, Texte und Geheimtipps: eigene Recherche, Dezember 2026. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {
    "id": "gamla-stan",

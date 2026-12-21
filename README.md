@@ -2,13 +2,12 @@
 
 **Besondere Orte. Geteilte Entdeckungen.**
 
-Reiseführer-App im Browser: Reiseziele wie Island oder Florida mit Orten, Geheimtipps, Hotels und Reiseplaner auf interaktiven OpenStreetMap-Karten. Wer die Seite nutzt, legt eigene Reisen an, mischt Orte aus mehreren Reisezielen mit eigenen Orten, teilt sie per Link mit Freunden und sichert sie als PDF, GPX oder Datei.
+Reiseführer-App im Browser: Reiseziele wie Island oder Florida mit Orten, Geheimtipps und Reiseplaner auf interaktiven OpenStreetMap-Karten. Wer die Seite nutzt, legt eigene Reisen an, mischt Orte aus mehreren Reisezielen mit eigenen Orten, teilt sie per Link mit Freunden und sichert sie als PDF, GPX oder Datei.
 
 ## Funktionen
 
 - **Reiseziele** einzeln aufrufen (`#/ziel/island`): Orte mit Fotos, Filter nach Kategorie, Geheimtipps, Suche
-- **Hotels** mit geschätzten Preisen, Preisklassen, Regionen
-- **Reiseplaner**: Rundreise ab einem Startpunkt, 3 bis 21 Tage, drei Tempi, Straßenrouten über OSRM, Hotelvorschläge pro Nacht
+- **Reiseplaner**: Rundreise ab einem Startpunkt, 3 bis 21 Tage, drei Tempi, Straßenrouten über OSRM
 - **Meine Reisen**: beliebig viele eigene Projekte, Orte per ☆ sammeln, eigene Orte über Suche oder Kartenklick, Notizen, Reihenfolge, Tage
 - **Teilen**: Link mit der ganzen Reise (komprimiert im Link, kein Server nötig)
 - **Export**: PDF (Druckdialog), GPX für Navi-Apps, JSON-Datei, Google Maps
@@ -25,7 +24,6 @@ brand/ icons/ …       Brand-Kit (Logo, Favicon, Farben in brand/theme.css)
 vendor/leaflet/       Leaflet 1.9.4 (Karte)
 ziele/ziele.js        Liste der Reiseziele
 ziele/<id>/ziel.js    Orte, Kategorien, Regionen, Planer-Einstellungen
-ziele/<id>/hotels.js  Hotels (wird erst beim Öffnen des Hotel- oder Planer-Tabs geladen)
 tools/                Hilfsskripte zum Übernehmen und Prüfen von Daten
 ```
 
@@ -44,4 +42,4 @@ Die Seite ist rein statisch und läuft auf Cloudflare Pages oder GitHub Pages oh
 
 ## Quellen und Lizenzen
 
-Karten- und Hoteldaten © OpenStreetMap-Mitwirkende (ODbL). Kartenkacheln: openstreetmap.de und OpenTopoMap. Routen: OSRM. Fotos: Wikimedia Commons, Urheber und Lizenz stehen am jeweiligen Foto. Hotelpreise sind geschätzte Richtwerte, keine Live-Preise.
+Kartendaten © OpenStreetMap-Mitwirkende (ODbL). Kartenkacheln: openstreetmap.de und OpenTopoMap. Routen: OSRM. Fotos: Wikimedia Commons, Urheber und Lizenz stehen am jeweiligen Foto.

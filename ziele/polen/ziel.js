@@ -60,8 +60,7 @@ DMH.ziel({
   "standardTage": 12,
   "kmh": 75,
   "umwegFaktor": 1.3,
-  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. Von der Ostsee bis zur Tatra sind es rund 700 km, für eine Woche besser eine Hälfte des Landes wählen.",
-  "hotelHinweis": "Geschätzte Richtwerte pro Nacht im Doppelzimmer, umgerechnet in Euro. An der Ostsee im Juli und August und in Zakopane zu Silvester teurer."
+  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. Von der Ostsee bis zur Tatra sind es rund 700 km, für eine Woche besser eine Hälfte des Landes wählen."
  },
  "reisezeit": {
   "monate": [
@@ -95,8 +94,6 @@ DMH.ziel({
    "url": "https://lawiny.topr.pl/"
   }
  ],
- "hotelAnzahl": 74,
- "waehrung": "EUR",
  "einheit": "km",
  "kategorien": {
   "kueste": {
@@ -128,7 +125,7 @@ DMH.ziel({
    "c": "#0c8fb5"
   }
  },
- "quellen": "Orte, Texte und Geheimtipps: eigene Recherche. Koordinaten und Hotels: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Orte, Texte und Geheimtipps: eigene Recherche. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {"id":"danzig","name":"Danzig Rechtstadt","lat":54.34855,"lng":18.65323,"kat":"kultur","region":"Ostseeküste & Danzig","text":"Langer Markt mit Neptunbrunnen, Marienkirche und Krantor an der Mottlau, nach 1945 originalgetreu aufgebaut.","foto":{"zeit":"Blaue Stunde","text":"Vom Ufer gegenüber dem Krantor"},"prio":1,"std":4,"bild":["Gdańsk_Długi_Targ_nocą.jpg","Marcin Białek","CC BY-SA 4.0"]},
   {"id":"solidarnosc","name":"Europäisches Zentrum der Solidarność","lat":54.36136,"lng":18.64942,"kat":"kultur","region":"Ostseeküste & Danzig","text":"Museum an der alten Leninwerft über die Gewerkschaft, die 1980 das Ende des Ostblocks einleitete.","museum":true,"prio":1,"std":2,"bild":["Europejskie_Centrum_Solidarności_ECS4.JPG","Justyna Malinowska","CC BY-SA 4.0"]},

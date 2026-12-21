@@ -42,7 +42,7 @@ h4{letter-spacing:-.01em}
 ::selection{background:color-mix(in srgb,var(--dh-accent) 40%,transparent)}
 :focus-visible{outline:2px solid var(--dh-primary);outline-offset:2px}
 #panel,.detail,dialog{scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
-.zahl,.zahlen,.preis,.laden-zahl,.skala,.regler b,.tabs small,.chip small{font-variant-numeric:tabular-nums}
+.zahl,.zahlen,.laden-zahl,.skala,.regler b,.tabs small,.chip small{font-variant-numeric:tabular-nums}
 
 /* ---------- Kopfzeile: Glas ---------- */
 .kopf{background:var(--glas);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--linie);gap:14px}
@@ -191,14 +191,6 @@ input[type=search]::-webkit-search-cancel-button{cursor:pointer}
 .stern[aria-pressed=true]{transform:scale(1.08)}
 .mehr{margin:14px 20px}
 
-/* ---------- Hotels ---------- */
-.kl{border:0;box-shadow:0 0 0 1px var(--linie-stark);background:var(--dh-surface);transition:background-color .2s,box-shadow .2s}
-.kl[aria-pressed=true]{box-shadow:var(--e1)}
-.hotel{border-bottom:1px solid var(--linie);padding:11px 20px;gap:14px;transition:background-color .15s}
-.hotel:hover,.hotel.an{background:var(--hover)}
-.hotel .preis{display:grid}
-.preis{border-radius:10px;padding:5px 2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-
 /* ---------- Planer, Reise ---------- */
 .seg{gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--dh-text) 5.5%,transparent)}
 .seg label,.seg button{min-height:38px;border:0;border-radius:10px;background:transparent;font-weight:650;transition:background-color .2s,color .2s,box-shadow .2s}
@@ -311,7 +303,6 @@ legend{font-size:13.5px}
  .gruppe{padding:14px 18px 6px}
  .ort{margin:0 6px}
  .wahl{padding:10px 0 10px 12px}
- .hotel{padding:12px 18px}
  .karte-knopf,.karte-knopf.rund{min-height:42px;border-radius:14px}
  .karte-knopf.rund{width:42px}
  .leaflet-top.leaflet-right .leaflet-control{margin-top:10px;margin-right:10px}

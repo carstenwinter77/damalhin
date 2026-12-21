@@ -11,8 +11,6 @@ DMH.ziel({
   -95
  ],
  "zoom": 4,
- "hotelAnzahl": 209,
- "waehrung": "EUR",
  "einheit": "km",
  "titelbild": "moraine-lake",
  "kategorien": {
@@ -121,8 +119,7 @@ DMH.ziel({
   "standardTage": 14,
   "kmh": 80,
   "umwegFaktor": 1.3,
-  "hinweis": "Kanada ist riesig: Von Vancouver nach Halifax sind es über 5.000 km. Wähle den Startpunkt in der Region, die du bereisen willst (Westen: Vancouver oder Calgary, Osten: Toronto, Montréal oder Halifax). Fähren nach Vancouver Island und Neufundland vorher buchen.",
-  "hotelHinweis": "Geschätzte Richtwerte pro Nacht im Doppelzimmer im Sommer, umgerechnet in Euro, ohne Steuern. In Banff, Jasper und Tofino im Juli und August deutlich teurer und früh ausgebucht."
+  "hinweis": "Kanada ist riesig: Von Vancouver nach Halifax sind es über 5.000 km. Wähle den Startpunkt in der Region, die du bereisen willst (Westen: Vancouver oder Calgary, Osten: Toronto, Montréal oder Halifax). Fähren nach Vancouver Island und Neufundland vorher buchen."
  },
  "reisezeit": {
   "monate": [
@@ -167,7 +164,7 @@ DMH.ziel({
    "url": "https://weather.gc.ca/"
   }
  ],
- "quellen": "Orte, Texte und Geheimtipps: eigene Recherche, Dezember 2026. Hotels: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Orte, Texte und Geheimtipps: eigene Recherche, Dezember 2026. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {
    "id": "stanley-park",

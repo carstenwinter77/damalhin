@@ -10,8 +10,6 @@ DMH.ziel({
   10.4
  ],
  "zoom": 6,
- "hotelAnzahl": 0,
- "waehrung": "EUR",
  "einheit": "km",
  "titelbild": "falkenhof-rosenburg",
  "kategorien": {

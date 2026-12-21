@@ -10,8 +10,6 @@ DMH.ziel({
   -4.6
  ],
  "zoom": 6,
- "hotelAnzahl": 215,
- "waehrung": "EUR",
  "einheit": "km",
  "titelbild": "glencoe",
  "kategorien": {
@@ -92,8 +90,7 @@ DMH.ziel({
   "standardTage": 10,
   "kmh": 55,
   "umwegFaktor": 1.4,
-  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. In Schottland gilt Linksverkehr. In den Highlands sind viele Straßen einspurig mit Ausweichstellen (passing places), Fähren zu den Inseln vorher buchen.",
-  "hotelHinweis": "Geschätzte Richtwerte pro Nacht im Doppelzimmer in der Hauptsaison (Juni bis August), umgerechnet in Euro. Im August während der Festivals in Edinburgh deutlich teurer."
+  "hinweis": "Rundreise mit dem Auto ab dem gewählten Startpunkt. In Schottland gilt Linksverkehr. In den Highlands sind viele Straßen einspurig mit Ausweichstellen (passing places), Fähren zu den Inseln vorher buchen."
  },
  "reisezeit": {
   "monate": [
@@ -128,7 +125,7 @@ DMH.ziel({
    "url": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings"
   }
  ],
- "quellen": "Orte, Texte und Geheimtipps: eigene Recherche, Dezember 2026. Hotels: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Orte, Texte und Geheimtipps: eigene Recherche, Dezember 2026. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {
    "id": "edinburgh-castle",
