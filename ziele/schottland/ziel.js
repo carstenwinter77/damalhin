@@ -1116,13 +1116,6 @@ DMH.ziel({
    "kat": "natur",
    "region": "Glen Coe & Fort William",
    "text": "Dramatisches Tal mit drei markanten Bergflanken, Schauplatz des Massakers von 1692.",
-   "prio": 1,
-   "std": 0.5,
-   "bild": [
-    "Down_Glen_Coe_towards_the_Three_Sisters_-_geograph.org.uk_-_3637181.jpg",
-    "Alan Reid",
-    "CC BY-SA 2.0"
-   ],
    "schauspiel": {
     "text": "Im Oktober röhren die Rothirsche in der Brunft; am Kingshouse Hotel stehen sie oft direkt am Parkplatz.",
     "monate": [
@@ -1133,7 +1126,24 @@ DMH.ziel({
    "tiere": {
     "arten": "Rothirsch",
     "text": "Rothirsche am Parkplatz Kingshouse."
-   }
+   },
+   "film": [
+    {
+     "titel": "Harry Potter und der Gefangene von Askaban",
+     "text": "Drei Kulissen wurden beim Clachaig Inn aufgebaut."
+    },
+    {
+     "titel": "Indiana Jones und das Rad des Schicksals",
+     "text": "Im Dorf Glencoe wurde eine Motorradverfolgung gedreht."
+    }
+   ],
+   "prio": 1,
+   "std": 0.5,
+   "bild": [
+    "Down_Glen_Coe_towards_the_Three_Sisters_-_geograph.org.uk_-_3637181.jpg",
+    "Alan Reid",
+    "CC BY-SA 2.0"
+   ]
   },
   {
    "id": "buachaille",
@@ -1192,17 +1202,23 @@ DMH.ziel({
    "region": "Glen Coe & Fort William",
    "text": "Bogenbrücke aus „Harry Potter“. Im Sommer fährt der Dampfzug Jacobite zweimal täglich darüber.",
    "tipp": "Fahrplan des Jacobite prüfen und vom Hügel hinter dem Besucherzentrum warten.",
+   "foto": {
+    "zeit": "Vormittag",
+    "text": "Der Dampfzug Jacobite fährt im Sommer gegen 10:45 und 15:00 über das Viadukt."
+   },
+   "film": [
+    {
+     "titel": "Harry Potter (Filmreihe)",
+     "text": "Das Viadukt ist in vier Harry-Potter-Filmen zu sehen, unter anderem mit dem Hogwarts-Express. Im Gefangenen von Askaban steigen hier die Dementoren in den Zug."
+    }
+   ],
    "prio": 1,
    "std": 1,
    "bild": [
     "Jacobite_on_Glenfinnan_Viaduct_2_20211024.jpg",
     "Daniel Kraft",
     "CC BY-SA 3.0"
-   ],
-   "foto": {
-    "zeit": "Vormittag",
-    "text": "Der Dampfzug Jacobite fährt im Sommer gegen 10:45 und 15:00 über das Viadukt."
-   }
+   ]
   },
   {
    "id": "ben-nevis",
@@ -1238,6 +1254,12 @@ DMH.ziel({
    "region": "Glen Coe & Fort William",
    "text": "Zweithöchster Wasserfall Schottlands am Ende von Glen Nevis, über eine Schlucht und eine Seilbrücke erreichbar.",
    "geheim": true,
+   "film": [
+    {
+     "titel": "Harry Potter und der Feuerkelch",
+     "text": "Drehort für die erste Aufgabe des Trimagischen Turniers."
+    }
+   ],
    "prio": 2,
    "std": 2.5,
    "bild": [
@@ -3530,6 +3552,50 @@ DMH.ziel({
     "Cruachan_Dam_(13982486186).jpg",
     "Tom Parnell",
     "CC BY-SA 2.0"
+   ]
+  },
+  {
+   "id": "doune-castle",
+   "name": "Doune Castle",
+   "lat": 56.1852,
+   "lng": -4.0503,
+   "kat": "burg",
+   "region": "Stirling, Fife & Perthshire",
+   "text": "Mittelalterliche Burg beim Dorf Doune auf einer bewaldeten Flussbiegung, wo der Ardoch Burn in den Teith mündet.",
+   "film": [
+    {
+     "titel": "Game of Thrones",
+     "text": "In der 1. Staffel Kulisse für Winterfell."
+    }
+   ],
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Doune_Castle_Scotland.jpg",
+    "Wikifan75",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "leaderfoot-viaduct",
+   "name": "Leaderfoot Viaduct",
+   "lat": 55.6044,
+   "lng": -2.6779,
+   "kat": "kultur",
+   "region": "Borders & Galloway",
+   "text": "Eisenbahnviadukt über den Tweed bei Melrose, eröffnet 1863 für die Berwickshire Railway.",
+   "film": [
+    {
+     "titel": "Indiana Jones und das Rad des Schicksals",
+     "text": "Hier wurde ein Teil des Films gedreht, die Szene spielt angeblich in der Schweiz."
+    }
+   ],
+   "prio": 3,
+   "std": 0.5,
+   "bild": [
+    "Leaderfoot_Viaduct_2.jpg",
+    "Renata",
+    "Public domain"
    ]
   }
  ]

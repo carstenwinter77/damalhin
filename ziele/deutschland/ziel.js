@@ -1934,6 +1934,28 @@ DMH.ziel({
      12
     ]
    }
+  },
+  {
+   "id": "burresheim",
+   "name": "Schloss Bürresheim",
+   "lat": 50.3528,
+   "lng": 7.1797,
+   "kat": "kultur",
+   "region": "Rheinland & Eifel",
+   "text": "Mittelalterliche Burg nordwestlich von Mayen, auf einem Felsen über der Nette in der Eifel.",
+   "film": [
+    {
+     "titel": "Indiana Jones und der letzte Kreuzzug",
+     "text": "Außenaufnahmen für Schloss Brunwald, wo Indianas Vater gefangen gehalten wird."
+    }
+   ],
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Germany_(22),_Rhineland-Palatinate,_Mayen,_Schloss_Bürresheim.JPG",
+    "Vincent van Zeijst",
+    "CC BY-SA 3.0"
+   ]
   }
  ]
 });

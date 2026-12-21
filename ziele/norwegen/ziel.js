@@ -3790,6 +3790,29 @@ DMH.ziel({
     "Keine bekannten Einschränkungen",
     "Historische Aufnahme"
    ]
+  },
+  {
+   "id": "raumabanen",
+   "name": "Raumabanen (Kylling bru)",
+   "lat": 62.3381,
+   "lng": 8.0596,
+   "kat": "kultur",
+   "region": "Romsdal & Atlantikstraße",
+   "text": "Bahnstrecke von 114 km Länge zwischen Åndalsnes und Dombås durch das Romsdal, eröffnet 1921 bis 1924. Die Kylling bru überquert hier die Rauma.",
+   "film": [
+    {
+     "titel": "Harry Potter und der Halbblutprinz",
+     "text": "Auf der Strecke entstanden verschneite Szenen mit dem Hogwarts-Express."
+    }
+   ],
+   "prio": 3,
+   "std": 1,
+   "bild": [
+    "Kylling_bru.JPG",
+    "Ximonic (Simo Räsänen)",
+    "CC BY 2.5",
+    "Kylling bru"
+   ]
   }
  ]
 });

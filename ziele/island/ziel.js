@@ -510,13 +510,6 @@ DMH.ziel({
    "kat": "natur",
    "region": "Golden Circle",
    "text": "Nationalpark in der Grabenzone zwischen den Kontinentalplatten und Ort des ersten Parlaments (930). Spaziergang durch die Almannagjá-Schlucht.",
-   "prio": 1,
-   "std": 1.5,
-   "bild": [
-    "Almannagjá_gorge_at_Þingvellir_National_Park.jpg",
-    "Olga Ernst",
-    "CC BY-SA 4.0"
-   ],
    "nacht": {
     "text": "Dunkle Ebene nur 45 Minuten von Reykjavík, Nordlicht über der Allmännerschlucht.",
     "monate": [
@@ -528,7 +521,20 @@ DMH.ziel({
      2,
      3
     ]
-   }
+   },
+   "film": [
+    {
+     "titel": "Game of Thrones",
+     "text": "Drehort der 4. Staffel: Hier kämpfen Brienne und der Hound."
+    }
+   ],
+   "prio": 1,
+   "std": 1.5,
+   "bild": [
+    "Almannagjá_gorge_at_Þingvellir_National_Park.jpg",
+    "Olga Ernst",
+    "CC BY-SA 4.0"
+   ]
   },
   {
    "id": "silfra",
@@ -1319,6 +1325,12 @@ DMH.ziel({
    "region": "Skaftafell",
    "text": "Gletscherzunge mit zerklüftetem Eis, nah an der Ringstraße. Kurzer Weg zum Aussichtspunkt.",
    "geheim": true,
+   "film": [
+    {
+     "titel": "Game of Thrones",
+     "text": "Im November 2011 entstanden hier Szenen der 2. Staffel, die nördlich der Mauer spielen."
+    }
+   ],
    "prio": 2,
    "std": 0.75,
    "bild": [
@@ -1934,6 +1946,12 @@ DMH.ziel({
    "region": "Mývatn & Nordosten",
    "text": "Kleine Lavahöhle mit heißem, blauem Wasser, bekannt aus „Game of Thrones“. Baden ist verboten, zu heiß.",
    "geheim": true,
+   "film": [
+    {
+     "titel": "Game of Thrones",
+     "text": "Drehort der 3. Staffel, Folge „Kissed by Fire“: die Höhle von Jon und Ygritte."
+    }
+   ],
    "prio": 3,
    "std": 0.3,
    "bild": [
@@ -1966,6 +1984,12 @@ DMH.ziel({
    "kat": "vulkan",
    "region": "Mývatn & Nordosten",
    "text": "Labyrinth aus Lavatürmen und Höhlen. Mehrere markierte Rundwege, von 15 Minuten bis 2 Stunden.",
+   "film": [
+    {
+     "titel": "Game of Thrones",
+     "text": "Drehort der 3. Staffel: das Lager der Wildlinge von Mance Rayder."
+    }
+   ],
    "prio": 2,
    "std": 1,
    "bild": [
@@ -2548,13 +2572,6 @@ DMH.ziel({
    "kat": "wasserfall",
    "region": "Westen & Snæfellsnes",
    "text": "Der wohl meistfotografierte Berg Islands, mit kleinem Wasserfall im Vordergrund.",
-   "prio": 1,
-   "std": 0.75,
-   "bild": [
-    "Kirkjufellsfoss_Kirkjufell_Snæfellsnes_-_panoramio.jpg",
-    "Jon Gretarsson",
-    "CC BY-SA 3.0"
-   ],
    "schauspiel": {
     "text": "Klassisches Nordlicht-Motiv mit Wasserfall im Vordergrund.",
     "monate": [
@@ -2583,7 +2600,20 @@ DMH.ziel({
      2,
      3
     ]
-   }
+   },
+   "film": [
+    {
+     "titel": "Game of Thrones",
+     "text": "In der 6. und 7. Staffel der „Pfeilspitzenberg“ nördlich der Mauer, den der Hound und seine Gruppe bei der Jagd auf einen Wiedergänger sehen."
+    }
+   ],
+   "prio": 1,
+   "std": 0.75,
+   "bild": [
+    "Kirkjufellsfoss_Kirkjufell_Snæfellsnes_-_panoramio.jpg",
+    "Jon Gretarsson",
+    "CC BY-SA 3.0"
+   ]
   },
   {
    "id": "thorufoss",
@@ -2593,10 +2623,16 @@ DMH.ziel({
    "kat": "wasserfall",
    "region": "Golden Circle",
    "geheim": true,
-   "prio": 3,
-   "std": 0.5,
    "text": "Breiter, 18 m hoher Wasserfall an der Straße 48 zwischen Hvalfjörður und Þingvellir. Kaum Busse, obwohl er in Game of Thrones vorkam.",
    "tipp": "Kleiner Parkplatz direkt an der Straße, gut als Abkürzung von Reykjavík zum Golden Circle.",
+   "film": [
+    {
+     "titel": "Game of Thrones",
+     "text": "4. Staffel, 6. Folge: Hier greift der Drache Drogon eine Ziegenherde an."
+    }
+   ],
+   "prio": 3,
+   "std": 0.5,
    "bild": [
     "Þórufoss, Iceland (Unsplash).jpg",
     "Tim Trad",
