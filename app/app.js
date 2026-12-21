@@ -85,12 +85,13 @@ const WQUELLE = `Wetter: <a href="https://open-meteo.com/" target="_blank" rel="
 const KKEY = "dmh-klima", KLIMA = (() => { try { return JSON.parse(localStorage.getItem(KKEY)) || {}; } catch (e) { return {}; } })();
 const KJAHRE = 10;
 const kSchluessel = (p, m) => `${p.lat.toFixed(2)},${p.lng.toFixed(2)},${m}`;
-async function klimaLaden(punkte, m) {
+async function klimaLaden(punkte, m, fortschritt = () => {}) {
   const fehlt = punkte.filter(p => !KLIMA[kSchluessel(p, m)]);
   if (fehlt.length) {
     const bis = new Date().getFullYear() - 1, mm = String(m).padStart(2, "0"), ende = new Date(Date.UTC(2001, m, 0)).getUTCDate();
     const jahre = [...Array(KJAHRE)].map((_, i) => bis - i);
     const roh = fehlt.map(() => ({tx: [], tn: [], pr: [], sn: [], gu: [], dl: [], su: [], jahre: 0}));
+    const gesamt = Math.ceil(fehlt.length / 25) * jahre.length; let fertig = 0; fortschritt(0, gesamt);
     for (let i = 0; i < fehlt.length; i += 25) {
       const teil = fehlt.slice(i, i + 25);
       const antworten = await Promise.all(jahre.map(async y => {
@@ -98,7 +99,9 @@ async function klimaLaden(punkte, m) {
         const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${teil.map(p => p.lat.toFixed(2)).join(",")}&longitude=${teil.map(p => p.lng.toFixed(2)).join(",")}`
           + `&start_date=${y}-${mm}-01&end_date=${y}-${mm}-${letzter}&timezone=auto`
           + "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max,daylight_duration,sunshine_duration";
-        try { const j = await (await fetch(url)).json(); return Array.isArray(j) ? j : j && j.daily ? [j] : null; } catch (e) { return null; }
+        let erg = null;
+        try { const j = await (await fetch(url)).json(); erg = Array.isArray(j) ? j : j && j.daily ? [j] : null; } catch (e) {}
+        fortschritt(++fertig, gesamt); return erg;
       }));
       antworten.forEach(a => { if (a) teil.forEach((p, k) => { const d = a[k] && a[k].daily; if (!d) return; const r = roh[i + k]; r.jahre++;
         const zahl = x => x.filter(v => v !== null && v !== undefined);
@@ -129,6 +132,14 @@ function klimaHtml(k, m, kurz = false) {
     k.sb >= .5 ? `💨 Sturmböen an ${tageFmt(k.sb)}` : ""].filter(Boolean);
   if (kurz) return kopf + `<div class="wtage">${werte.map(w => `<span>${w}</span>`).join("")}</div>`;
   return kopf + `<div class="wtage">${werte.map(w => `<span>${w}</span>`).join("")}</div>`;
+}
+const ladeBalken = text => `<div class="laden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="${esc(text)}">
+  <div class="laden-kopf"><span class="kreisel" aria-hidden="true"></span><span>${esc(text)}</span><b class="laden-zahl"></b></div><div class="balken"><i></i></div></div>`;
+function ladeStand(el, n, g) {
+  const b = el && el.querySelector(".laden"); if (!b) return;
+  const pz = g ? Math.round(n / g * 100) : 0;
+  b.setAttribute("aria-valuenow", pz); b.querySelector(".balken i").style.width = Math.max(4, pz) + "%";
+  b.querySelector(".laden-zahl").textContent = g > 1 ? `${n} von ${g} Jahren` : "";
 }
 const KQUELLE = n => `Typisches Wetter: Mittel der Jahre ${n.bis - n.j + 1} bis ${n.bis} (ERA5 über <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, CC BY 4.0). Einzelne Jahre weichen ab.`;
 
@@ -365,8 +376,8 @@ map.on("popupopen", async e => {
   const w = wurzel && wurzel.querySelector(".wetter[data-wlat]"); if (!w) return;
   const pt = {lat: +w.dataset.wlat, lng: +w.dataset.wlng}, mon = +w.dataset.monat;
   if (mon) {
-    w.innerHTML = `<span class="klein">Typisches Wetter im ${MONATE[mon - 1]} wird geladen …</span>`;
-    const [k] = await klimaLaden([pt], mon);
+    w.innerHTML = ladeBalken(`Typisches Wetter im ${MONATE[mon - 1]} wird berechnet`);
+    const [k] = await klimaLaden([pt], mon, (n, g) => ladeStand(w, n, g));
     w.innerHTML = `<b class="wtitel">Typisch im ${MONATE[mon - 1]}</b>${klimaHtml(k, mon, true)}<span class="klein wq">${k ? KQUELLE(k) : WQUELLE}</span>`;
     return;
   }
@@ -625,9 +636,9 @@ function zielInfo(z) {
   const wetterZeigen = async m => {
     const lauf = ++wLauf;
     $("wmonat").value = String(m); panel.querySelector("[data-wm]").setAttribute("aria-pressed", !m);
-    $("wliste").innerHTML = `<p class="klein">${m ? `Typisches Wetter im ${MONATE[m - 1]} wird berechnet …` : "Wetter wird geladen …"}</p>`;
+    $("wliste").innerHTML = m ? ladeBalken(`Typisches Wetter im ${MONATE[m - 1]} wird berechnet`) : `<p class="klein">Wetter wird geladen …</p>`;
     ebene.clearLayers();
-    const ws = m ? await klimaLaden(punkte, m) : await wetterLaden(punkte);
+    const ws = m ? await klimaLaden(punkte, m, (n, g) => { if (lauf === wLauf) ladeStand($("wliste"), n, g); }) : await wetterLaden(punkte);
     if (lauf !== wLauf || !$("wliste")) return;
     const hinweis = m && rz ? `<p class="mhin">${rz.monate.includes(m) ? "✓ Gute Reisezeit" : "Nebensaison"}${(rz.hinweise || {})[m] ? ": " + esc(rz.hinweise[m]) : ""}</p>` : "";
     $("wliste").innerHTML = hinweis + punkte.map((p, i) => `<div class="wzeile"><b>${esc(p.name)}</b>${m ? klimaHtml(ws[i], m) : wetterHtml(ws[i])}</div>`).join("");

@@ -429,3 +429,14 @@ legend+*{clear:both}
 .wtitel{display:block;font-size:13px;margin-bottom:2px}
 .mhin{margin:4px 0 2px!important;font-size:14px;font-weight:700;color:var(--dh-primary)}
 .monate.gross span[role=button]:hover{filter:brightness(1.1);outline:2px solid var(--dh-primary);outline-offset:-2px}
+
+/* Ladeanzeige (z. B. typisches Wetter) */
+.laden{margin:8px 0;padding:10px 12px;border:1px solid var(--dh-border);border-radius:12px;background:var(--dh-surface);font-size:13.5px}
+.laden-kopf{display:flex;align-items:center;gap:8px;font-weight:700}
+.laden-zahl{margin-left:auto;font-weight:600;color:var(--dh-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.kreisel{width:16px;height:16px;flex:none;border-radius:50%;border:2.5px solid var(--dh-border);border-top-color:var(--dh-primary);animation:dreh .8s linear infinite}
+.balken{position:relative;height:6px;margin-top:8px;border-radius:3px;background:var(--dh-border);overflow:hidden}
+.balken i{position:absolute;inset:0 auto 0 0;width:4%;border-radius:3px;background:var(--dh-primary);transition:width .35s ease;overflow:hidden}
+.balken i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:glanz 1.2s linear infinite;transform:translateX(-100%)}
+@keyframes glanz{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.kreisel,.balken i::after{animation:none}}
