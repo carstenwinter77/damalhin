@@ -74,7 +74,7 @@ DMH.ziel({
    "c": "#a61e4d"
   }
  },
- "quellen": "Texte geprüft anhand der deutsch- und fremdsprachigen Wikipedia, Tierarten und Monate anhand der Beobachtungsdaten von GBIF. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Texte geprüft anhand der deutsch- und fremdsprachigen Wikipedia, Tierarten und Monate anhand der Beobachtungsdaten von GBIF. Koordinaten: Wikipedia und Wikidata, teils © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {"id":"newborn","name":"Pristina: Newborn-Denkmal","lat":42.6605,"lng":21.1582,"kat":"kultur","region":"Pristina & Osten","text":"Schriftzug „Newborn“, enthüllt am 17. Februar 2008, dem Tag der Unabhängigkeitserklärung des Kosovo.","prio":1,"std":0.5,"bild":["NEWBORN_Monument.jpg","Karrota","CC BY-SA 3.0"]},
   {"id":"bibliothek","name":"Pristina: Nationalbibliothek","lat":42.6572,"lng":21.1622,"kat":"kultur","region":"Pristina & Osten","text":"Auffälliger Bau mit 99 Kuppeln, der ganz von einem Metallnetz überzogen ist.","prio":1,"std":0.5,"bild":["Biblioteca_Nacional,_Pristina,_Kosovo,_2014-04-16,_DD_14.JPG","Diego Delso","CC BY-SA 3.0"]},

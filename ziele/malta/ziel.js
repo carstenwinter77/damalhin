@@ -78,7 +78,7 @@ DMH.ziel({
    "c": "#0c8fb5"
   }
  },
- "quellen": "Texte geprüft anhand der deutsch- und fremdsprachigen Wikipedia, Tierarten und Monate anhand der Beobachtungsdaten von GBIF. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Texte geprüft anhand der deutsch- und fremdsprachigen Wikipedia, Tierarten und Monate anhand der Beobachtungsdaten von GBIF. Koordinaten: Wikipedia und Wikidata, teils © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {"id":"valletta","name":"Valletta","lat":35.8983,"lng":14.5125,"kat":"kultur","region":"Valletta & Hafen","text":"Hauptstadt auf einer Halbinsel zwischen zwei Häfen. Die ganze Stadt ist seit 1980 UNESCO-Welterbe.","prio":1,"std":4,"bild":["Valletta_from_Sliema_-_panoramio.jpg","Keith Ruffles","CC BY 3.0"]},
   {"id":"st-johns","name":"Valletta: St. John’s Co-Cathedral","lat":35.8978,"lng":14.5128,"kat":"kultur","region":"Valletta & Hafen","text":"Kirche des Johanniterordens, von 1573 bis 1578 gebaut. Hier hängt „Die Enthauptung Johannes des Täufers“, ein 3,70 mal 5,20 Meter großes Bild, das Caravaggio signierte.","prio":1,"std":1.5,"bild":["St_John's_Co-Cathedral,_Valletta_001.jpg","Matthew Axiak","CC BY-SA 4.0"]},

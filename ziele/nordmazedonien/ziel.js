@@ -85,7 +85,7 @@ DMH.ziel({
    "c": "#a61e4d"
   }
  },
- "quellen": "Texte geprüft anhand der deutsch- und fremdsprachigen Wikipedia, Tierarten und Monate anhand der Beobachtungsdaten von GBIF. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Texte geprüft anhand der deutsch- und fremdsprachigen Wikipedia, Tierarten und Monate anhand der Beobachtungsdaten von GBIF. Koordinaten: Wikipedia und Wikidata, teils © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {"id":"steinbruecke","name":"Skopje: Steinbrücke","lat":41.997,"lng":21.4331,"kat":"kultur","region":"Skopje & Norden","text":"Osmanische Brücke über den Vardar und Wahrzeichen der Stadt.","prio":1,"std":0.5,"bild":["08_Skopje.jpg","Делфина","CC BY-SA 3.0"]},
   {"id":"basar","name":"Skopje: Alter Basar","lat":42.0008,"lng":21.437,"kat":"kultur","region":"Skopje & Norden","text":"Einer der ältesten und größten Märkte des Balkans, seit mindestens dem 12. Jahrhundert Handelsplatz.","prio":1,"std":2,"bild":["Поглед_кон_Сули_Ан_и_Старата_скопска_чаршија.JPG","Stotosenik","CC BY-SA 3.0"]},

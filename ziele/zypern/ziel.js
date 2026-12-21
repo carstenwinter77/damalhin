@@ -101,7 +101,7 @@ DMH.ziel({
    "c": "#0c8fb5"
   }
  },
- "quellen": "Texte geprüft anhand der deutsch- und fremdsprachigen Wikipedia, Tierarten und Monate anhand der Beobachtungsdaten von GBIF. Koordinaten: © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
+ "quellen": "Texte geprüft anhand der deutsch- und fremdsprachigen Wikipedia, Tierarten und Monate anhand der Beobachtungsdaten von GBIF. Koordinaten: Wikipedia und Wikidata, teils © OpenStreetMap-Mitwirkende (ODbL). Fotos: Wikimedia Commons.",
  "orte": [
   {"id":"nea-paphos","name":"Paphos: Archäologischer Park","lat":34.76,"lng":32.407,"kat":"kultur","region":"Paphos & Akamas","text":"Antike Stadt vom Ende des 4. Jahrhunderts vor Christus und lange Hauptstadt der Insel. Berühmt sind die großen Bodenmosaike. UNESCO-Welterbe.","prio":1,"std":3,"bild":["Paphos_panorama_-_Cyprus_-_3_May_2015.jpg","Sergey Galyonkin from Kyiv, Ukraine","CC BY-SA 2.0"]},
   {"id":"koenigsgraeber","name":"Paphos: Königsgräber","lat":34.775,"lng":32.4069,"kat":"kultur","region":"Paphos & Akamas","text":"Unterirdische Gräber, ab dem 4. Jahrhundert vor Christus in den Fels gehauen. Manche haben Säulen wie die Häuser der Lebenden. UNESCO-Welterbe.","prio":1,"std":1.5,"bild":["Tombs_of_the_Kings_(Paphos).jpg","Mgiganteus1 at the English-language Wikipedia","CC BY-SA 3.0"]},
