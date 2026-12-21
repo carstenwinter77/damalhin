@@ -1425,7 +1425,7 @@ async function zielPlaner(z, st, q) {
     const ende = plan.tage.length - 1;
     $("ptageListe").innerHTML = plan.tage.map((t, i) => {
       const letzter = t.stopps[t.stopps.length - 1], von = i === 0 ? s.name : plan.tage[i - 1].stopps.at(-1)?.name || s.name;
-      const nacht = i < ende && letzter ? `<div class="nacht">Übernachten bei <b>${esc(letzter.name)}</b></div>` : "";
+      const nacht = i < ende && letzter ? `<div class="nacht">Übernachten in der Nähe von <b>${esc(letzter.name)}</b></div>` : "";
       return `<section class="tag"><h3>Tag ${i + 1}<small>${esc(von)} → ${esc(t.zurueck ? s.name : letzter ? letzter.name : s.name)} · ca. ${fmtD(t.km)} · ${stdFmt(t.fahrt)} Fahrt</small></h3>
        ${t.stopps.length ? "" : `<p class="hinweis">Rückreisetag.</p>`}<ol>${t.stopps.map(o => `<li><button class="wahl" data-ref="${esc(o.ref)}"><span class="thumb">${o.bild ? `<img src="${bildUrl(o.bild, 80)}" alt="" loading="lazy">` : ""}<i style="--c:${katFarbe(o)}"></i></span><span><b>${esc(o.name)}</b><span class="t">${esc(o.region)} · ${o.std >= 8 ? "ganzer Tag" : "ca. " + stdFmt(o.std) + " vor Ort"}${o.prio === 1 ? " · Highlight" : ""}</span></span></button></li>`).join("")}</ol>
        ${t.zurueck ? `<p class="hinweis">Zurück nach ${esc(s.name)}.</p>` : ""}${nacht}</section>`;
