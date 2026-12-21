@@ -2205,7 +2205,22 @@ DMH.ziel({
     "Å_i_Lofoten_III_(perspective_corrected).jpg",
     "Jules Henze",
     "CC BY 2.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Seeadler, Krähenscharbe",
+    "greif": true,
+    "eule": false,
+    "text": "Seeadler jagen ganzjährig über den Fjorden um Reine und Å. Bootstouren ab Reine.",
+    "monate": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "nusfjord",
@@ -3218,6 +3233,67 @@ DMH.ziel({
     "thohagland",
     "CC BY 3.0"
    ]
+  },
+  {
+   "id": "nordre-oyeren",
+   "name": "Nordre Øyeren",
+   "lat": 59.86051,
+   "lng": 11.1573,
+   "kat": "voegel",
+   "region": "Oslo & Südosten",
+   "text": "Größtes Binnendelta Nordeuropas östlich von Oslo, mit Flussarmen, Inseln und Wiesen.",
+   "tipp": "Gute Aussicht vom Turm in Sørumsneset und vom Damm bei Fetsund Lenser.",
+   "vogel": {
+    "arten": "Fischadler, Seeadler, Rohrweihe, Singschwan, Kranich",
+    "greif": true,
+    "eule": false,
+    "text": "Fischadler jagen im Sommer über den Flussarmen, Seeadler im Frühjahr und Herbst. Mit dem Kanu ab Fetsund kommt man nah heran.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Nordre_Oyeren_Naturreservat_02.jpg",
+    "Bjoertvedt",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "froya-seeadler",
+   "name": "Frøya und Hitra",
+   "lat": 63.7302,
+   "lng": 8.8297,
+   "kat": "voegel",
+   "region": "Trondheim & Trøndelag",
+   "text": "Inselwelt vor Trondheim mit einer der höchsten Seeadlerdichten der Welt.",
+   "tipp": "Von Sistranda fahren Boote zu den Schären hinaus.",
+   "vogel": {
+    "arten": "Seeadler, Steinadler, Krähenscharbe, Eiderente",
+    "greif": true,
+    "eule": false,
+    "text": "Seeadler sitzen auf den Schären und an den Lachsfarmen. Bei Ebbe jagen sie im Flachwasser.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "prio": 3,
+   "std": 3
   }
  ]
 });

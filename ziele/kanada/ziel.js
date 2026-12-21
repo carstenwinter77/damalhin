@@ -413,6 +413,22 @@ DMH.ziel({
      1,
      2
     ]
+   },
+   "vogel": {
+    "arten": "Weißkopfseeadler, Fischadler",
+    "greif": true,
+    "eule": false,
+    "text": "Weißkopfseeadler sitzen ganzjährig an den Buchten und am Hafen, oft auf Augenhöhe.",
+    "monate": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
    }
   },
   {
@@ -2004,7 +2020,17 @@ DMH.ziel({
     "Tadoussac_-_Panorama_01.jpg",
     "Selbymay",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Raufußbussard, Rotschwanzbussard, Steinadler, Weißkopfseeadler, Wanderfalke",
+    "greif": true,
+    "eule": false,
+    "text": "Auf den Dünen bei Tadoussac zählt die Vogelwarte im Herbst zehntausende ziehende Greifvögel, darunter Steinadler.",
+    "monate": [
+     9,
+     10
+    ]
+   }
   },
   {
    "id": "sainte-rose-du-nord",
@@ -3596,6 +3622,138 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2
+  },
+  {
+   "id": "mount-lorette",
+   "name": "Mount Lorette – Steinadlerzug",
+   "lat": 50.9864,
+   "lng": -115.1336,
+   "kat": "voegel",
+   "region": "Calgary & Alberta",
+   "text": "Zählstelle der Rocky Mountain Eagle Research Foundation in Kananaskis. Über diesen Bergrücken ziehen jedes Frühjahr und jeden Herbst tausende Steinadler.",
+   "tipp": "Die Zähler stehen am Parkplatz Mount Lorette Ponds an der Straße 40 und erklären gern.",
+   "vogel": {
+    "arten": "Steinadler, Weißkopfseeadler, Raufußbussard, Habicht",
+    "greif": true,
+    "eule": false,
+    "text": "An guten Tagen hunderte Steinadler entlang des Kamms, meist hoch. Mitte März und Anfang Oktober ist der Höhepunkt.",
+    "monate": [
+     3,
+     4,
+     9,
+     10
+    ]
+   },
+   "prio": 3,
+   "std": 3,
+   "bild": [
+    "Mount_Lorette_02.jpg",
+    "Khoshhat",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "goldstream",
+   "name": "Goldstream Provincial Park",
+   "lat": 48.47703,
+   "lng": -123.54304,
+   "kat": "voegel",
+   "region": "Vancouver Island",
+   "text": "Wald am Goldstream River bei Victoria. Im Herbst laichen hier tausende Lachse.",
+   "vogel": {
+    "arten": "Weißkopfseeadler, Wasseramsel, Kolkrabe",
+    "greif": true,
+    "eule": false,
+    "text": "Im Dezember und Januar sammeln sich die Weißkopfseeadler an den toten Lachsen. Das Besucherzentrum liegt an der Flussmündung.",
+    "monate": [
+     11,
+     12,
+     1
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Goldstream_Provincial_Park,_Canada_01.jpg",
+    "Michal Klajban",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "holiday-beach",
+   "name": "Holiday Beach Hawk Watch",
+   "lat": 42.03624,
+   "lng": -83.04199,
+   "kat": "voegel",
+   "region": "Toronto & Niagara",
+   "text": "Zählturm am Eriesee bei Amherstburg. Eine der wichtigsten Stellen für Greifvogelzug in Nordamerika.",
+   "vogel": {
+    "arten": "Breitflügelbussard, Truthahngeier, Weißkopfseeadler, Rotschwanzbussard, Eckschwanzsperber",
+    "greif": true,
+    "eule": false,
+    "text": "Im September ziehen an Spitzentagen zehntausende Breitflügelbussarde in großen Schwärmen über den Turm.",
+    "monate": [
+     9,
+     10
+    ]
+   },
+   "prio": 3,
+   "std": 3
+  },
+  {
+   "id": "beamer",
+   "name": "Beamer Conservation Area",
+   "lat": 43.1883,
+   "lng": -79.57051,
+   "kat": "voegel",
+   "region": "Toronto & Niagara",
+   "text": "Aussichtspunkt auf der Niagara-Schichtstufe bei Grimsby mit Zählplattform für den Greifvogelzug im Frühjahr.",
+   "vogel": {
+    "arten": "Rotschwanzbussard, Truthahngeier, Breitflügelbussard, Weißkopfseeadler",
+    "greif": true,
+    "eule": false,
+    "text": "Bei Südwind im April ziehen die Greife entlang der Hangkante, oft auf Augenhöhe.",
+    "monate": [
+     3,
+     4,
+     5
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Upper_Beamer_Falls.JPG",
+    "Óðinn",
+    "CC BY-SA 2.5 ca"
+   ]
+  },
+  {
+   "id": "fischadler-ns",
+   "name": "Fischadler an der Eastern Shore",
+   "lat": 44.7876,
+   "lng": -63.14854,
+   "kat": "voegel",
+   "region": "Halifax & Südküste",
+   "text": "Nova Scotia hat Fischadler als Provinzvogel. An der Küste östlich von Halifax brüten sie auf Masten und Bäumen an fast jeder Bucht.",
+   "vogel": {
+    "arten": "Fischadler, Weißkopfseeadler",
+    "greif": true,
+    "eule": false,
+    "text": "Von Musquodoboit Harbour bis Jeddore Fischadlernester auf Masten direkt an der Straße 7. Fischadler stoßen in die Buchten.",
+    "monate": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "DSC03071_-_Musquodoboit_Harbour_Lighthouse_(44925326172).jpg",
+    "Dennis G. Jarvis",
+    "CC BY-SA 2.0"
+   ]
   }
  ]
 });

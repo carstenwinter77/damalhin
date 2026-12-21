@@ -168,6 +168,10 @@ window.DMH = {
 const zielListe = () => (window.DMH_ZIELE || []).map(id => ZIELE[id]).filter(Boolean);
 const katFarbe = o => (o.ziel && o.ziel.kategorien[o.kat] || {}).c || "#246451";
 const katName = o => (o.ziel && o.ziel.kategorien[o.kat] || {}).name || "";
+// Greifvogel- und Eulenarten für den Artfilter (Namen wie in vogel.arten)
+const GREIFARTEN = ["Seeadler", "Weißkopfseeadler", "Fischadler", "Steinadler", "Schreiadler", "Bartgeier", "Gänsegeier", "Gerfalke", "Wanderfalke", "Merlin", "Baumfalke", "Turmfalke", "Rotmilan", "Schwarzmilan", "Kornweihe", "Rohrweihe", "Wiesenweihe", "Mäusebussard", "Raufußbussard", "Wespenbussard", "Habicht", "Sperber", "Rotschulterbussard", "Rotschwanzbussard", "Breitflügelbussard", "Schneckenweih", "Schwalbenweih", "Kammcaracara", "Truthahngeier", "Rabengeier", "Eckschwanzsperber", "Buntfalke", "Präriefalke"];
+const EULENARTEN = ["Uhu", "Virginia-Uhu", "Schneeeule", "Bartkauz", "Habichtskauz", "Sperlingskauz", "Raufußkauz", "Sumpfohreule", "Waldohreule", "Schleiereule", "Waldkauz", "Streifenkauz", "Kaninchenkauz", "Sägekauz", "Sperbereule", "Steinkauz"];
+const artenVon = o => o.vogel ? (o.vogel.arten || "").split(",").map(a => a.replace(/\(.*?\)/g, "").trim()) : [];
 const titelBild = z => { const o = z.byId[z.titelbild] || z.orte.find(x => x.bild); return o && o.bild; };
 async function hotelsLaden(z) {
   if (HOTELS[z.id] || z.ohneHotels) return HOTELS[z.id] || [];
@@ -487,7 +491,7 @@ function reisenAnsicht() {
 const zStatus = {};   // Filter je Reiseziel merken
 function zielAnsicht(z, tab, t, q, gleich) {
   pfad([["Start", "#/"], [z.name]]);
-  const st = zStatus[z.id] = zStatus[z.id] || {kat: new Set(Object.keys(z.kategorien)), geheim: false, eigen: false, fav: false, vogel: false, greif: false, eule: false, schau: false, suche: "", hk: new Set([1, 2, 3, 4]), hregion: "", hsort: "preis", hsuche: "", tage: z.planer ? z.planer.standardTage || 7 : 7, tempo: 8, start: 0, monat: 0};
+  const st = zStatus[z.id] = zStatus[z.id] || {kat: new Set(Object.keys(z.kategorien)), geheim: false, eigen: false, fav: false, vogel: false, greif: false, eule: false, schau: false, art: "", suche: "", hk: new Set([1, 2, 3, 4]), hregion: "", hsort: "preis", hsuche: "", tage: z.planer ? z.planer.standardTage || 7 : 7, tempo: 8, start: 0, monat: 0};
   if (!["orte", "hotels", "planer", "ort", "info"].includes(tab)) tab = "orte";
   const ortId = tab === "ort" ? t[3] : null;
   if (tab === "ort") tab = "orte";
@@ -548,7 +552,9 @@ function zielOrte(z, st) {
    <div class="block" style="padding-bottom:0"><div class="suche"><input id="osuche" class="feld" type="search" placeholder="Ort, Region oder Stichwort …" aria-label="Orte durchsuchen" autocomplete="off" value="${esc(st.suche)}"></div>
     <div class="monatwahl"><label for="omonat">Reisemonat</label><select id="omonat" class="feld"><option value="0">egal</option>${MONATE.map((m, i) => `<option value="${i + 1}"${st.monat === i + 1 ? " selected" : ""}>${m}</option>`).join("")}</select>
      ${tip("Zeigt nur Orte, die in diesem Monat gut zu besuchen sind. Orte ohne Angabe gelten als ganzjährig.", "links unten")}</div>
-    <p id="monathinweis" class="klein"></p></div>
+    <p id="monathinweis" class="klein"></p>
+    ${(() => { const zahl = a => z.orte.filter(o => artenVon(o).includes(a)).length, gruppe = (n, l) => { const vorn = ["Seeadler", "Weißkopfseeadler", "Fischadler"], as = l.filter(zahl).sort((a, b) => (vorn.includes(b) - vorn.includes(a)) || zahl(b) - zahl(a)); return as.length ? `<optgroup label="${n}">${as.map(a => `<option value="${esc(a)}"${st.art === a ? " selected" : ""}>${esc(a)} (${zahl(a)})</option>`).join("")}</optgroup>` : ""; }, g = gruppe("Greifvögel", GREIFARTEN) + gruppe("Eulen", EULENARTEN);
+      return g ? `<div class="monatwahl"><label for="oart">Vogelart</label><select id="oart" class="feld"><option value="">alle</option>${g}</select>${tip("Zeigt nur Orte, an denen diese Greifvogel- oder Eulenart gut zu sehen ist. Die Zahl sagt, an wie vielen Orten.", "links unten")}</div>` : ""; })()}</div>
    <div class="chips" role="group" aria-label="Filter">
     ${z.orte.some(o => o.geheim) ? `<button class="chip flag" data-f="geheim" aria-pressed="${st.geheim}">Geheimtipps <small>${z.orte.filter(o => o.geheim).length}</small></button>` : ""}
     ${eigeneZahl ? `<button class="chip flag" data-f="eigen" aria-pressed="${st.eigen}">${esc(z.eigenLabel || "Eigene")} <small>${eigeneZahl}</small></button>` : ""}
@@ -561,10 +567,10 @@ function zielOrte(z, st) {
    <p class="klein block">${esc(z.quellen || "")}</p>`;
   ortMarker = {}; ortAktuell = null;
   for (const o of z.orte) ortMarker[o.ref] = L.marker([o.lat, o.lng], {icon: pinIcon(o), title: o.name}).bindPopup(() => ortPopup(o), popOpt).on("click", () => ortWaehlen(o, false));
-  const vogelFilter = () => st.vogel || st.greif || st.eule;
+  const vogelFilter = () => st.vogel || st.greif || st.eule || st.art;
   const monatOk = o => { const rz = vogelFilter() && o.vogel && o.vogel.monate ? o.vogel : st.schau && o.schauspiel && o.schauspiel.monate ? o.schauspiel : o.reisezeit; return !rz || rz.monate.includes(st.monat); };
   const sichtbar = o => st.kat.has(o.kat) && (!st.geheim || o.geheim) && (!st.eigen || o.eigen) && (!st.fav || inReise(aktiveReise(), o.ref))
-    && (!st.vogel || o.vogel) && (!st.greif || (o.vogel && o.vogel.greif)) && (!st.eule || (o.vogel && o.vogel.eule)) && (!st.schau || o.schauspiel)
+    && (!st.vogel || o.vogel) && (!st.greif || (o.vogel && o.vogel.greif)) && (!st.eule || (o.vogel && o.vogel.eule)) && (!st.schau || o.schauspiel) && (!st.art || artenVon(o).includes(st.art))
     && (!st.monat || monatOk(o)) && (!st.suche || norm(o.name + " " + o.region + " " + o.text + " " + katName(o) + (o.vogel ? " vogel " + (o.vogel.arten || "") : "")).includes(st.suche));
   const zeichnen = () => {
     const r = aktiveReise(), sicht = z.orte.filter(sichtbar);
@@ -595,6 +601,7 @@ function zielOrte(z, st) {
   $("osuche").oninput = e => { st.suche = norm(e.target.value.trim()); zeichnen(); };
   const monatHinweis = () => { const m = st.monat, rz = z.reisezeit; $("monathinweis").textContent = !m || !rz ? "" : `${MONATE[m - 1]}: ${(rz.hinweise || {})[m] || (rz.monate.includes(m) ? "gute Reisezeit" : "Nebensaison")}${rz.monate.includes(m) ? "" : " (beste Zeit: " + monateText(rz.monate) + ")"}`; };
   $("omonat").onchange = e => { st.monat = +e.target.value; monatHinweis(); zeichnen(); };
+  if ($("oart")) $("oart").onchange = e => { st.art = e.target.value; zeichnen(); };
   monatHinweis();
   $("oliste").onclick = e => {
     const s = e.target.closest("[data-stern]"); if (s) { umschalten(s.dataset.stern); return nachSammeln(); }

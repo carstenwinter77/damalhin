@@ -2377,6 +2377,21 @@ DMH.ziel({
      2,
      3
     ]
+   },
+   "vogel": {
+    "arten": "Fischadler, Braunpelikan",
+    "greif": true,
+    "eule": false,
+    "text": "Fischadler stoßen am Inlet nach Fisch, Pelikane sitzen auf den Molen.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     10,
+     11,
+     12
+    ]
    }
   },
   {
@@ -3518,6 +3533,95 @@ DMH.ziel({
     "Niranjan Arminius",
     "CC BY-SA 4.0"
    ]
+  },
+  {
+   "id": "harns-marsh",
+   "name": "Harns Marsh",
+   "lat": 26.623,
+   "lng": -81.668,
+   "kat": "voegel",
+   "region": "Golfküste Süd",
+   "text": "Sumpfgebiet in Lehigh Acres östlich von Fort Myers, bekannt für Schneckenweihen aus nächster Nähe.",
+   "vogel": {
+    "arten": "Schneckenweih, Fischadler, Weißkopfseeadler, Rotschulterbussard, Schlangenhalsvogel",
+    "greif": true,
+    "eule": false,
+    "text": "Schneckenweihen jagen Apfelschnecken direkt neben dem Damm. Morgens mit Licht von hinten, 400 mm reichen.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     11,
+     12
+    ]
+   },
+   "prio": 2,
+   "std": 2,
+   "bild": [
+    "Limpkin,_harns_marsh_(33723700146).jpg",
+    "Russ",
+    "CC BY 2.0"
+   ]
+  },
+  {
+   "id": "loxahatchee",
+   "name": "Arthur R. Marshall Loxahatchee NWR",
+   "lat": 26.499,
+   "lng": -80.222,
+   "kat": "voegel",
+   "region": "Palm Beach & Fort Lauderdale",
+   "text": "Nördlichster Teil der Everglades westlich von Boynton Beach mit Holzsteg durch den Zypressensumpf und Dammwegen.",
+   "vogel": {
+    "arten": "Schneckenweih, Fischadler, Rotschulterbussard, Weißkopfseeadler",
+    "greif": true,
+    "eule": false,
+    "text": "Schneckenweihen über den Impoundments am Marsh Trail. Rotschulterbussarde auf Ästen am Cypress Swamp Boardwalk.",
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Loxahatchee_sunset.jpg",
+    "Daniel Schwen",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "birds-of-prey-maitland",
+   "name": "Audubon Center for Birds of Prey",
+   "lat": 28.627,
+   "lng": -81.371,
+   "kat": "voegel",
+   "region": "Orlando & Zentralflorida",
+   "text": "Greifvogel-Pflegestation von Audubon Florida in Maitland bei Orlando mit Volieren am See.",
+   "tipp": "Hier werden pro Jahr hunderte verletzte Weißkopfseeadler, Fischadler und Eulen gepflegt.",
+   "vogel": {
+    "arten": "Weißkopfseeadler, Fischadler, Virginia-Uhu, Streifenkauz, Rotschulterbussard",
+    "greif": true,
+    "eule": true,
+    "text": "Greifvögel und Eulen aus der Nähe, gut für Porträts. Ergänzung zu den Wildvögeln draußen.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     10,
+     11,
+     12
+    ]
+   },
+   "prio": 3,
+   "std": 1.5
   }
  ]
 });

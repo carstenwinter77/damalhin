@@ -935,7 +935,22 @@ DMH.ziel({
     "Tobermory_waterfront.jpg",
     "DeFacto",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "vogel": {
+    "arten": "Seeadler, Gryllteiste",
+    "greif": true,
+    "eule": false,
+    "text": "Auch ab Tobermory fahren Seeadler-Boote in den Sound of Mull.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
   },
   {
    "id": "calgary-bay",
@@ -2993,6 +3008,95 @@ DMH.ziel({
     "2011_Schotland_Falls_of_Shin_pan_1-6-2011_18-05-59.jpg",
     "Paul Hermans",
     "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "loch-arkaig",
+   "name": "Loch Arkaig",
+   "lat": 56.96499,
+   "lng": -5.07572,
+   "kat": "voegel",
+   "region": "Glen Coe & Fort William",
+   "text": "Langer, einsamer See nördlich von Fort William. Ein Fischadlerpaar brütet hier vor einer bekannten Webcam.",
+   "vogel": {
+    "arten": "Fischadler, Seeadler, Steinadler",
+    "greif": true,
+    "eule": false,
+    "text": "Fischadler fischen im Sommer im See. Die schmale Straße am Nordufer hat Ausweichbuchten als Ansitz.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Loch_Arkaig_-_geograph.org.uk_-_2429687.jpg",
+    "wfmillar",
+    "CC BY-SA 2.0"
+   ]
+  },
+  {
+   "id": "tweed-valley-osprey",
+   "name": "Tweed Valley – Fischadler",
+   "lat": 55.65694,
+   "lng": -3.18201,
+   "kat": "voegel",
+   "region": "Borders & Galloway",
+   "text": "Fischadlerprojekt im Tweed-Tal mit Beobachtungszentrum in Glentress bei Peebles.",
+   "vogel": {
+    "arten": "Fischadler, Rotmilan, Mäusebussard",
+    "greif": true,
+    "eule": false,
+    "text": "Live-Bilder vom Horst im Zentrum, draußen jagen die Fischadler am Tweed.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Glentress.jpg",
+    "Estrnc",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "skye-seeadler-boot",
+   "name": "Seeadler-Boot ab Portree",
+   "lat": 57.41144,
+   "lng": -6.18998,
+   "kat": "voegel",
+   "region": "Isle of Skye & Kintail",
+   "text": "Bootstouren ab dem Hafen von Portree zu Seeadlern im Sound of Raasay.",
+   "vogel": {
+    "arten": "Seeadler, Krähenscharbe, Gryllteiste",
+    "greif": true,
+    "eule": false,
+    "text": "Die Seeadler holen Fische direkt neben dem Boot. Kurze Verschlusszeiten, 100 bis 400 mm.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Portree_harbour_front_2016.jpg",
+    "DeFacto",
+    "CC BY-SA 4.0"
    ]
   }
  ]

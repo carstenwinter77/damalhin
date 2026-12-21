@@ -3041,6 +3041,66 @@ DMH.ziel({
     "Hornstrandir1",
     "CC BY-SA 4.0"
    ]
+  },
+  {
+   "id": "gilsfjordur",
+   "name": "Gilsfjörður und Króksfjörður",
+   "lat": 65.43539,
+   "lng": -21.79826,
+   "kat": "voegel",
+   "region": "Westfjorde",
+   "text": "Flache Fjorde am Übergang zu den Westfjorden. Hier lebt ein großer Teil der rund 90 isländischen Seeadlerpaare.",
+   "tipp": "Brutplätze nicht aufsuchen: Seeadler sind in Island streng geschützt, Störungen am Horst sind verboten.",
+   "vogel": {
+    "arten": "Seeadler, Gerfalke, Eiderente, Singschwan",
+    "greif": true,
+    "eule": false,
+    "text": "Seeadler sitzen bei Ebbe auf Felsen im Watt und jagen Eiderenten. Von der Straße 60 aus mit 500 bis 800 mm, im Auto als Versteck.",
+    "monate": [
+     3,
+     4,
+     5,
+     8,
+     9,
+     10
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Gilsfjörður-Iceland-20030529.jpg",
+    "JuTa",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "melrakkasletta",
+   "name": "Melrakkaslétta",
+   "lat": 66.38197,
+   "lng": -16.15085,
+   "kat": "voegel",
+   "region": "Mývatn & Nordosten",
+   "text": "Flache, nördlichste Halbinsel Islands mit Seen, Tundra und Küste.",
+   "vogel": {
+    "arten": "Gerfalke, Merlin, Sumpfohreule, Schneehuhn, Odinshühnchen",
+    "greif": true,
+    "eule": true,
+    "text": "Gerfalken jagen hier Schneehühner. Im Frühsommer sind Merline und Sumpfohreulen an der Straße 85 unterwegs.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Melrakkaslétta_Route_85_Panorama_01.jpg",
+    "Spike",
+    "CC BY-SA 4.0"
+   ]
   }
  ]
 });

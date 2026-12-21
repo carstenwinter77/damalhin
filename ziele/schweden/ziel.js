@@ -2315,6 +2315,97 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 1.5
+  },
+  {
+   "id": "store-mosse-orn",
+   "name": "Store Mosse – Adlerversteck",
+   "lat": 57.27981,
+   "lng": 13.9074,
+   "kat": "voegel",
+   "region": "Östergötland & Småland",
+   "text": "Größtes Hochmoor Südschwedens. Im Winter gibt es ein Versteck mit Fütterung für Adler.",
+   "tipp": "Das Versteck muss vorher beim Nationalpark gebucht werden.",
+   "vogel": {
+    "arten": "Seeadler, Steinadler, Kolkrabe, Raufußbussard",
+    "greif": true,
+    "eule": false,
+    "text": "Seeadler und Steinadler am Luder aus 20 bis 40 m. Lange vor Sonnenaufgang einziehen, Wärmesachen mitnehmen.",
+    "monate": [
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "prio": 3,
+   "std": 6,
+   "bild": [
+    "Store_Mosse_nationalpark_(spång).jpg",
+    "Peter Mattiasson",
+    "CC0"
+   ]
+  },
+  {
+   "id": "kvismaren",
+   "name": "Kvismaren",
+   "lat": 59.16956,
+   "lng": 15.40052,
+   "kat": "voegel",
+   "region": "Uppland & Mälartal",
+   "text": "Feuchtgebiet östlich von Örebro mit Türmen und einer Vogelstation.",
+   "vogel": {
+    "arten": "Seeadler, Fischadler, Rohrweihe, Kranich, Raufußbussard",
+    "greif": true,
+    "eule": false,
+    "text": "Seeadler ganzjährig, Fischadler und Rohrweihen im Sommer über den Seen. Vom Turm Rysjön.",
+    "monate": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Kvismare_kanal_1.JPG",
+    "Peterappelros",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "ottenby",
+   "name": "Ottenby (Südspitze Öland)",
+   "lat": 56.19606,
+   "lng": 16.39853,
+   "kat": "voegel",
+   "region": "Gotland & Öland",
+   "text": "Südspitze Ölands mit Leuchtturm Långe Jan und Vogelwarte. Einer der besten Zugvogelplätze der Ostsee.",
+   "vogel": {
+    "arten": "Seeadler, Wanderfalke, Sperber, Merlin, Limikolen",
+    "greif": true,
+    "eule": false,
+    "text": "Im Herbst ziehen Greifvögel über die Spitze, Wanderfalken jagen Watvögel am Ufer.",
+    "monate": [
+     4,
+     5,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "prio": 2,
+   "std": 2,
+   "bild": [
+    "Ottenby_Nature_Reserve_grazing_Gotland_sheep_Öland_Kalmar_County_Sweden_01.jpg",
+    "Sinikka Halme",
+    "CC BY-SA 4.0"
+   ]
   }
  ]
 });
