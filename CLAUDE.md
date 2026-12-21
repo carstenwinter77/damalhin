@@ -14,6 +14,10 @@ DMH.ziel({
   zentrum: [56, -100], hotelAnzahl: 0,       // hotelAnzahl nur für die Startseite
   waehrung: "CAD",                           // ISO-Code für Hotelpreise
   titelbild: "<ort-id>",                     // Foto dieses Orts im Kopf
+  kontinent: "Nordamerika",                  // Gruppe auf der Startseite, ohne Angabe „Europa“
+  zeitzone: "America/Toronto",               // für Sonne, Mond, Gezeiten; nur bei Ländern mit einer Zeitzone
+  gezeiten: ["Name", "https://…"],           // optional: offizielle Gezeitentabelle
+  nordlicht: true,                           // optional: Nordlicht-Vorhersage im Tab „Reiseinfo“
   eigenLabel: "Unsere Liste",                // optional: Name für Orte mit eigen:true
   kategorien: { natur: {name: "Natur", c: "#1b998b"}, voegel: {name: "Vögel", c: "#8e5bb5"}, … },   // c = Markerfarbe; reine Vogelorte bekommen kat "voegel"
   regionen: ["Region A", "Region B"],        // Reihenfolge in der Liste
@@ -78,14 +82,15 @@ Gruppen (`g`) erscheinen in der Reihenfolge ihres ersten Eintrags. Keine Preise 
 
 ## Funktionen ohne eigene Daten
 
-- Fotoplaner (Sonne, goldene/blaue Stunde, Mond) rechnet mit `vendor/suncalc` im Browser. Zeitzone kommt von Open-Meteo, sonst `zoneSchaetzen` in app.js (bei einem neuen Ziel dort eintragen).
-- Gezeiten: Open-Meteo Marine (`sea_level_height_msl`), nur angezeigt, wo Werte kommen und der Hub über 25 cm liegt. Offizielle Tabellen je Ziel in `GEZ_LINKS`.
-- Nordlicht: Kp-Vorhersage von NOAA SWPC, Bewölkung von Open-Meteo. Welche Ziele: `NL_ZIELE` in app.js (oder mittlere Breite ab 58°).
+- Fotoplaner (Sonne, goldene/blaue Stunde, Mond) rechnet mit `vendor/suncalc` im Browser. Zeitzone kommt von Open-Meteo, sonst aus `zeitzone` im Ziel oder `zoneSchaetzen` in app.js.
+- Gezeiten: Open-Meteo Marine (`sea_level_height_msl`), nur angezeigt, wo Werte kommen und der Hub über 25 cm liegt. Offizielle Tabellen je Ziel in `gezeiten` oder `GEZ_LINKS`.
+- Nordlicht: Kp-Vorhersage von NOAA SWPC, Bewölkung von Open-Meteo. Welche Ziele: `nordlicht: true` im Ziel, `NL_ZIELE` in app.js (oder mittlere Breite ab 58°).
 - Merkliste, „War ich schon“, Notizen, Sichtungen und Packlisten-Haken liegen im localStorage, Fotos in IndexedDB. Die Sicherung in den Einstellungen enthält alles samt Fotos.
 - KML-Export (Orte-Tab, Meine Orte, Reisen) für Google My Maps, Google Earth, Organic Maps.
 
 ## Regeln
 
+- Neues europäisches Land schnell anlegen: Rohdatei schreiben und `node tools/ziel-bauen.js` aufrufen (Format im Kopf des Skripts, Ergebnis ist ziel.js, hotels.js, packliste.js und der Eintrag in ziele.js). Danach nur noch die erzeugten Dateien pflegen, das Skript überschreibt sie.
 - Neue Orte an ein bestehendes Ziel hängen: `node tools/orte-ergaenzen.js <ziel-id> neue-orte.json`.
 - Veröffentlichen: Push auf `main`. Falls Cloudflare den Push nicht baut (Git-Verbindung getrennt), den Bereitstellungs-Hook `claude-update` im Cloudflare-Dashboard auslösen.
 - Offline: `sw.js` speichert App und Daten zwischen. Nach Änderungen an App-Dateien `VERSION` in `sw.js` erhöhen.

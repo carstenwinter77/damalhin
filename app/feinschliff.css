@@ -357,3 +357,22 @@ legend{font-size:13.5px}
  .leiste-pin svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 }
 @media print{.leiste-knopf,.leiste-rand,.leiste-pin{display:none!important}}
+
+/* Startseite mit vielen Reisezielen: Kontinente, dichte Karten, Ortstreffer */
+.kontinent{display:flex;align-items:center;gap:8px;margin:20px 20px 10px;font-size:17px;letter-spacing:-.02em}
+.kontinent span{font-size:12.5px;font-weight:700;color:var(--dh-muted);background:var(--dh-surface);border-radius:999px;padding:1px 9px;box-shadow:0 0 0 1px var(--linie)}
+.ziele.dicht{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ziele.dicht .zielkarte .bild{height:92px}
+.ziele.dicht .zielkarte .txt{padding:10px 12px 12px}
+.ziele.dicht .zielkarte h3{font-size:16px;gap:7px}
+.ziele.dicht .zielkarte p{display:none}
+.ziele.dicht .zahlen{margin-top:7px}
+.ziele.dicht .zahlen span:nth-child(n+2){display:none}
+.zorte{display:grid;gap:2px;padding:0 12px}
+.zorte a{display:flex;gap:11px;align-items:center;padding:9px 10px;border-radius:12px;color:inherit;text-decoration:none}
+.zorte a:hover{background:var(--dh-surface)}
+.zorte i{flex:none;width:10px;height:10px;border-radius:50%}
+.zorte b,.zorte small{display:block}
+.zorte small{color:var(--dh-muted);font-size:13px}
+#ztreffer{padding-top:14px}
+@media (max-width:800px){.kontinent{margin-inline:16px}}

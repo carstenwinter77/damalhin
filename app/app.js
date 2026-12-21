@@ -574,6 +574,7 @@ const tzSchluessel = p => `${(+p.lat).toFixed(1)},${(+p.lng).toFixed(1)}`;
 const tzMerken = (p, tz) => { if (!tz || TZC[tzSchluessel(p)] === tz) return; TZC[tzSchluessel(p)] = tz; try { localStorage.setItem(TZKEY, JSON.stringify(TZC)); } catch (e) {} };
 const ZONEN = {island: "Atlantic/Reykjavik", norwegen: "Europe/Oslo", schweden: "Europe/Stockholm", schottland: "Europe/London", deutschland: "Europe/Berlin"};
 function zoneSchaetzen(p, zielId) {
+  if (ZIELE[zielId] && ZIELE[zielId].zeitzone) return ZIELE[zielId].zeitzone;
   if (ZONEN[zielId]) return ZONEN[zielId];
   if (zielId === "florida") return p.lng < -85.05 ? "America/Chicago" : "America/New_York";
   if (zielId === "kanada") {
@@ -733,7 +734,7 @@ async function gezeitenZeigen(pop) {
     const jetztX = datum === heuteIn(g.tz) ? (Date.parse(new Date().toLocaleString("sv-SE", {timeZone: g.tz}).replace(" ", "T") + "Z") - Date.parse(datum + "T00:00Z")) / 36e5 * 10 : -1;
     kurve = `<svg class="gkurve" viewBox="0 0 240 50" role="img" aria-label="Wasserstand im Tagesverlauf"><path d="M${werte.map((v, i) => `${i * 10},${y(v).toFixed(1)}`).join(" L")}" />${jetztX >= 0 ? `<line x1="${jetztX.toFixed(1)}" x2="${jetztX.toFixed(1)}" y1="0" y2="50"/>` : ""}<text x="0" y="50">0 Uhr</text><text x="112" y="50">12</text><text x="222" y="50">24</text></svg>`;
   }
-  const link = GEZ_LINKS[o.ziel.id];
+  const link = o.ziel.gezeiten || GEZ_LINKS[o.ziel.id];
   el.hidden = false;
   el.innerHTML = `<b>🌊 Gezeiten ${datum === heuteIn(g.tz) ? "heute" : "am " + datumDe(datum)}</b>
    ${tag.length ? `<div class="gliste">${tag.map(x => `<span class="${x.hoch ? "hw" : "nw"}">${x.hoch ? "Hochwasser" : "Niedrigwasser"} <b>${x.uhr}</b> ${m(x.wert)}</span>`).join("")}</div>${kurve}`
@@ -743,7 +744,7 @@ async function gezeitenZeigen(pop) {
 
 // ================= Nordlicht-Vorhersage (NOAA SWPC Kp-Index, Bewölkung von Open-Meteo) =================
 const NL_ZIELE = new Set(["island", "norwegen", "schweden", "schottland", "kanada"]);
-const nlZiel = z => !!z && (NL_ZIELE.has(z.id) || z.orte.reduce((a, o) => a + o.lat, 0) / z.orte.length >= 58);
+const nlZiel = z => !!z && (z.nordlicht || NL_ZIELE.has(z.id) || z.orte.reduce((a, o) => a + o.lat, 0) / z.orte.length >= 58);
 const kpFmt = k => String(Math.round(k * 10) / 10).replace(".", ",");
 function kpBedarf(p) {   // Kp, ab dem Nordlicht an diesem Ort meist zu sehen ist (geomagnetische Breite, Dipol-Näherung)
   const r = Math.PI / 180, pl = 80.8 * r, plo = -72.7 * r;
@@ -1014,13 +1015,17 @@ function startAnsicht() {
   pfad([]);
   const ziele = zielListe();
   const reisen = R.reisen.slice(0, 4);
+  const gruppen = [...ziele.reduce((m, z) => { const k = z.kontinent || "Europa"; return m.set(k, [...(m.get(k) || []), z]); }, new Map())];
+  const karteHtml = z => { const b = titelBild(z); return `<a class="zielkarte" href="#/ziel/${esc(z.id)}">
+     <span class="bild" style="background-image:url('${esc(bildUrl(b, 300))}')"></span>
+     <span class="txt"><h3><span aria-hidden="true">${esc(z.flagge || "")}</span>${esc(z.name)}</h3><p>${esc(z.untertitel || "")}</p>
+     <span class="zahlen"><span>${z.orte.length} Orte</span>${z.orte.some(o => o.geheim) ? `<span>${z.orte.filter(o => o.geheim).length} Geheimtipps</span>` : ""}${z.hotelAnzahl ? `<span>${z.hotelAnzahl} Hotels</span>` : ""}</span></span></a>`; };
   panel.innerHTML = `
    <div class="titel"><h1>Wohin geht's?</h1><p>Besondere Orte. Geteilte Entdeckungen. Wähle ein Reiseziel, sammle deine Lieblingsorte und plane daraus deine eigene Reise.</p></div>
    <div class="abschnitt">Reiseziele ${tip("Jedes Reiseziel hat eigene Orte, Geheimtipps, Hotels und einen Reiseplaner. Du kannst es einzeln öffnen.", "rechts")}</div>
-   <div class="ziele">${ziele.map(z => { const b = titelBild(z); return `<a class="zielkarte" href="#/ziel/${esc(z.id)}">
-     <span class="bild" style="background-image:url('${esc(bildUrl(b, 300))}')"></span>
-     <span class="txt"><h3><span aria-hidden="true">${esc(z.flagge || "")}</span>${esc(z.name)}</h3><p>${esc(z.untertitel || "")}</p>
-     <span class="zahlen"><span>${z.orte.length} Orte</span>${z.orte.some(o => o.geheim) ? `<span>${z.orte.filter(o => o.geheim).length} Geheimtipps</span>` : ""}${z.hotelAnzahl ? `<span>${z.hotelAnzahl} Hotels</span>` : ""}</span></span></a>`; }).join("")}</div>
+   <div class="block" style="padding-bottom:0"><div class="suche"><input id="zsuche" class="feld" type="search" placeholder="Land oder Ort suchen …" aria-label="Reiseziele und Orte durchsuchen" autocomplete="off"></div></div>
+   <div id="zliste">${gruppen.map(([name, liste]) => `<h2 class="kontinent">${esc(name)} <span>${liste.length}</span></h2><div class="ziele${liste.length > 8 ? " dicht" : ""}">${liste.map(karteHtml).join("")}</div>`).join("")}</div>
+   <div id="ztreffer" hidden></div>
    <p class="neu-ziel">Bald mehr: Weitere Reiseziele werden laufend ergänzt. ${tip("Neue Reiseziele pflegt der Betreiber der Seite ein. Eigene Orte kannst du jederzeit in deinen Reisen anlegen.")}</p>
    ${(() => { const m = Object.values(MO).filter(x => x.m).length, w = Object.values(MO).filter(x => x.w).length, a = new Set(SI.map(s => norm(s.art))).size;
      return `<div class="abschnitt">Meine Orte ${tip("Merkliste, besuchte Orte und dein Sichtungs-Tagebuch. Merken und „War ich schon“ findest du in jedem Ortsfenster.", "rechts")}</div>
@@ -1030,11 +1035,22 @@ function startAnsicht() {
     <button class="btn" id="neueReise">+ Neue Reise</button></div>
    <p class="klein block" style="margin-top:16px">Karten © OpenStreetMap-Mitwirkende · Fotos: Wikimedia Commons</p>`;
   $("neueReise").onclick = () => { const r = neueReise("Neue Reise"); location.hash = `#/reise/${r.id}`; };
-  // Karte: Reiseziele als Marker
-  const pts = [];
+  $("zsuche").oninput = e => {   // Länder und Orte aller Reiseziele durchsuchen
+    const q = norm(e.target.value.trim()), an = q.length > 1;
+    $("zliste").hidden = an; $("ztreffer").hidden = !an; if (!an) return;
+    const laender = ziele.filter(z => norm(z.name + " " + z.land + " " + z.regionen.join(" ")).includes(q));
+    const orte = ziele.flatMap(z => z.orte).filter(o => norm(o.name + " " + (o.vogel ? o.vogel.arten || "" : "") + " " + (o.tiere ? o.tiere.arten : "")).includes(q));
+    const vorn = o => norm(o.name).startsWith(q) ? 0 : norm(o.name).includes(q) ? 1 : 2;
+    orte.sort((a, b) => vorn(a) - vorn(b));
+    $("ztreffer").innerHTML = (laender.length ? `<div class="ziele${laender.length > 2 ? " dicht" : ""}">${laender.map(karteHtml).join("")}</div>` : "")
+      + (orte.length ? `<h2 class="kontinent">Orte <span>${orte.length}</span></h2><div class="zorte">${orte.slice(0, 30).map(o => `<a href="#/ziel/${esc(o.ziel.id)}/ort/${esc(o.id)}"><i style="background:${katFarbe(o)}"></i><span><b>${esc(o.name)}</b><small>${esc(o.ziel.flagge || "")} ${esc(o.ziel.name)} · ${esc(o.region)}</small></span></a>`).join("")}</div>${orte.length > 30 ? `<p class="klein block">Die ersten 30 von ${orte.length} Orten. Gib mehr ein, um einzugrenzen.</p>` : ""}` : "")
+      || `<p class="leer">Nichts gefunden.</p>`;
+  };
+  // Karte: Reiseziele als Marker, Ausschnitt auf dem Kontinent mit den meisten Zielen
+  const pts = [], haupt = gruppen.reduce((a, g) => g[1].length > a.length ? g[1] : a, []);
   for (const z of ziele) {
     const c = z.zentrum ? {lat: z.zentrum[0], lng: z.zentrum[1]} : {lat: z.orte.reduce((s, o) => s + o.lat, 0) / z.orte.length, lng: z.orte.reduce((s, o) => s + o.lng, 0) / z.orte.length};
-    pts.push(c);
+    if (haupt.includes(z)) pts.push(c);
     L.marker([c.lat, c.lng], {title: z.name, icon: L.divIcon({className: "zpin", iconSize: [44, 44], iconAnchor: [22, 42], html: `<img src="markers/pin-${dunkel() ? "dark" : "light"}.svg" alt=""><span>${esc(z.name)}</span>`})})
       .on("click", () => location.hash = `#/ziel/${z.id}`).addTo(ebene);
     // dezente Vorschau der Orte
