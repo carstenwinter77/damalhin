@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Da mal hin – besondere Orte, geteilte Entdeckungen</title>
 <meta name="description" content="Da mal hin: Reiseführer für Island, Norwegen, Schweden, Schottland, Kanada, Florida und mehr. Orte und Geheimtipps auf interaktiven OpenStreetMap-Karten, Hotels, Reiseplaner, eigene Reisen anlegen, mit Freunden teilen und als PDF sichern.">
 <meta property="og:title" content="Da mal hin">
@@ -39,8 +39,16 @@ try { const t = JSON.parse(localStorage.getItem("dmh-einstellungen") || "{}").th
 </header>
 <section id="druckkopf" aria-hidden="true"></section>
 <main id="haupt">
- <aside id="panel" aria-live="polite"></aside>
+ <aside id="blatt" aria-label="Inhalt">
+  <div class="griff" id="griff" role="button" tabindex="0" aria-label="Bereich größer oder kleiner ziehen"></div>
+  <div id="panel" aria-live="polite"></div>
+ </aside>
  <div id="karte" role="region" aria-label="Interaktive Karte"></div>
+ <section id="detail" class="detail" aria-label="Details" hidden>
+  <div class="griff" id="dgriff" role="button" tabindex="0" aria-label="Details schließen"></div>
+  <button class="knopf-icon dzu" id="dzu" type="button" aria-label="Details schließen">✕</button>
+  <div class="inhalt" id="dinhalt"></div>
+ </section>
 </main>
 <section id="druck" aria-hidden="true"></section>
 

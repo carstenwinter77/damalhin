@@ -139,7 +139,7 @@ function umschalten(ref, r) {
 // ================= Hinweis-Leiste (Toast) =================
 let toastEl, toastT;
 function toast(t, ms = 3200) {
-  if (!toastEl) { toastEl = document.createElement("div"); toastEl.setAttribute("role", "status"); toastEl.style.cssText = "position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3000;background:var(--dh-text);color:var(--dh-bg);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;box-shadow:var(--schatten);max-width:calc(100vw - 32px);transition:opacity .2s"; document.body.appendChild(toastEl); }
+  if (!toastEl) { toastEl = document.createElement("div"); toastEl.setAttribute("role", "status"); toastEl.className = "toast"; document.body.appendChild(toastEl); }
   toastEl.textContent = t; toastEl.style.opacity = 1; toastEl.hidden = false;
   clearTimeout(toastT); toastT = setTimeout(() => { toastEl.style.opacity = 0; setTimeout(() => toastEl.hidden = true, 200); }, ms);
 }
@@ -185,6 +185,27 @@ let ansichtGrenzen = null;
 const allesKnopf = L.control({position: "topright"});
 allesKnopf.onAdd = () => { const b = L.DomUtil.create("button", "karte-knopf"); b.type = "button"; b.textContent = "Alles zeigen"; b.title = "Karte auf alle angezeigten Orte zoomen"; L.DomEvent.disableClickPropagation(b); b.onclick = () => grenzenZeigen(); return b; };
 allesKnopf.addTo(map);
+// Eigener Standort (nur auf Knopfdruck, bleibt im Browser)
+let standortPunkt = null;
+const standortKnopf = L.control({position: "topright"});
+standortKnopf.onAdd = () => { const b = L.DomUtil.create("button", "karte-knopf rund"); b.type = "button"; b.title = "Mein Standort"; b.setAttribute("aria-label", "Meinen Standort zeigen");
+  b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>`;
+  L.DomEvent.disableClickPropagation(b);
+  b.onclick = () => {
+    if (!navigator.geolocation) return toast("Dein Browser kann den Standort nicht bestimmen.");
+    b.classList.add("laedt");
+    navigator.geolocation.getCurrentPosition(pos => {
+      b.classList.remove("laedt");
+      const ll = [pos.coords.latitude, pos.coords.longitude];
+      if (standortPunkt) standortPunkt.remove();
+      standortPunkt = L.layerGroup([L.circle(ll, {radius: pos.coords.accuracy, weight: 0, fillColor: "#1a73e8", fillOpacity: .12, interactive: false}),
+        L.circleMarker(ll, {radius: 7, weight: 3, color: "#fff", fillColor: "#1a73e8", fillOpacity: 1}).bindTooltip("Du bist hier")]).addTo(map);
+      map.flyTo(ll, Math.max(map.getZoom(), 11), {duration: reduce ? 0 : .8});
+      if (mobil()) map.once("moveend", () => inSicht(L.latLng(ll), blattHoehe()));
+    }, () => { b.classList.remove("laedt"); toast("Standort nicht verfügbar. Bitte die Freigabe im Browser erlauben."); }, {enableHighAccuracy: true, timeout: 12000, maximumAge: 60000});
+  };
+  return b; };
+standortKnopf.addTo(map);
 const legende = L.control({position: "bottomleft"});
 legende.onAdd = () => { const d = L.DomUtil.create("div", "legende"); d.id = "legende"; return d; };
 legende.addTo(map);
@@ -193,7 +214,8 @@ function grenzenZeigen(pts, max = 12) {
   if (pts) ansichtGrenzen = pts.length ? L.latLngBounds(pts.map(p => [p.lat, p.lng])) : null;
   if (!ansichtGrenzen) return;
   map.invalidateSize();
-  map.fitBounds(ansichtGrenzen, {padding: [36, 36], maxZoom: max, animate: !reduce});
+  if (mobil()) { const u = Math.min(blattHoehe(), $("haupt").clientHeight * .62); map.fitBounds(ansichtGrenzen, {paddingTopLeft: [28, 28], paddingBottomRight: [28, u + 28], maxZoom: max, animate: !reduce}); }
+  else map.fitBounds(ansichtGrenzen, {padding: [36, 36], maxZoom: max, animate: !reduce});
 }
 const popOpt = {maxWidth: 300, autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [10, 30]};
 const pinIcon = (o, an) => L.divIcon({className: "", iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -10], html: `<div class="pin${o.geheim ? " g" : ""}${an ? " an" : ""}" style="--c:${katFarbe(o)}"></div>`});
@@ -219,14 +241,77 @@ function ortPopup(o) {
    <button data-link="${esc(o.ref)}" title="Link zu diesem Ort kopieren">Link</button>
   </div></div>`;
 }
-$("karte").addEventListener("click", e => {
+function aktionKlick(e) {
   const f = e.target.closest("[data-fav]");
   if (f) { const neu = umschalten(f.dataset.fav); f.setAttribute("aria-pressed", neu); f.textContent = neu ? "★ In der Reise" : "☆ Zur Reise"; nachSammeln(); return; }
   const l = e.target.closest("[data-link]");
   if (l) { const [z, o] = l.dataset.link.split(":"); kopieren(basisUrl() + `#/ziel/${z}/ort/${o}`, "Link zum Ort kopiert."); }
-});
+}
+$("karte").addEventListener("click", aktionKlick);
+$("detail").addEventListener("click", aktionKlick);
+
+// ================= Handy: Blatt unten (Bottom Sheet) und Detailblatt =================
+// Auf dem Handy liegt die Karte bildschirmfüllend hinten, der Inhalt in einem Blatt darüber,
+// das man in drei Stufen ziehen kann. Ort-Details öffnen sich in einem eigenen Blatt statt im Popup.
+const haupt = $("haupt"), blatt = $("blatt"), detail = $("detail");
+let blattStufe = 1;
+const stufenPx = () => { const H = haupt.clientHeight; return [Math.min(150, H * .3), Math.round(H * .5), H - 64]; };
+const blattHoehe = () => mobil() ? (parseFloat(haupt.style.getPropertyValue("--sh")) || stufenPx()[blattStufe]) : 0;
+function blattSetzen(n, sanft = true) {
+  blattStufe = Math.max(0, Math.min(2, n));
+  blatt.classList.toggle("zieht", !sanft);
+  haupt.style.setProperty("--sh", stufenPx()[blattStufe] + "px");
+  blatt.dataset.stufe = blattStufe;
+  $("griff").setAttribute("aria-label", blattStufe === 2 ? "Bereich verkleinern" : "Bereich vergrößern");
+}
+function ziehen(griffEl, imBlatt) {
+  // Ziehen mit Zeiger: folgt dem Finger, rastet dann auf der nächsten Stufe ein (mit Schwung)
+  griffEl.addEventListener("pointerdown", e => {
+    if (!mobil() || e.button > 0 || !e.target.closest(imBlatt ? ".griff,.zielkopf,.titel" : ".griff,figure") || e.target.closest("a,button,input,select,textarea,label,.tip")) return;
+    const y0 = e.clientY, h0 = imBlatt ? blattHoehe() : detail.offsetHeight; let yl = y0, tl = e.timeStamp, v = 0, bewegt = false;
+    const zug = ev => {
+      const dy = ev.clientY - y0; if (!bewegt && Math.abs(dy) < 6) return;
+      if (!bewegt) { bewegt = true; try { griffEl.setPointerCapture(e.pointerId); } catch (x) {} }
+      v = (ev.clientY - yl) / Math.max(1, ev.timeStamp - tl); yl = ev.clientY; tl = ev.timeStamp;
+      if (imBlatt) { blatt.classList.add("zieht"); haupt.style.setProperty("--sh", Math.max(80, Math.min(haupt.clientHeight - 40, h0 - dy)) + "px"); }
+      else detail.style.transform = `translateY(${Math.max(0, dy)}px)`;
+    };
+    const los = ev => {
+      removeEventListener("pointermove", zug); removeEventListener("pointerup", los); removeEventListener("pointercancel", los);
+      if (!imBlatt) { const dy = ev.clientY - y0; detail.style.transform = ""; if (!bewegt) return; if (dy > 80 || v > .5) detailZu(); return; }
+      if (!bewegt) return;
+      const h = blattHoehe() - v * 180, st = stufenPx();
+      let beste = 0; st.forEach((x, i) => { if (Math.abs(x - h) < Math.abs(st[beste] - h)) beste = i; });
+      blattSetzen(beste);
+    };
+    addEventListener("pointermove", zug); addEventListener("pointerup", los); addEventListener("pointercancel", los);
+  });
+}
+ziehen(blatt, true); ziehen(detail, false);
+$("griff").addEventListener("click", () => blattSetzen(blattStufe === 2 ? 0 : blattStufe + 1));
+$("griff").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); blattSetzen(blattStufe === 2 ? 0 : blattStufe + 1); } if (e.key === "ArrowUp") blattSetzen(blattStufe + 1); if (e.key === "ArrowDown") blattSetzen(blattStufe - 1); });
+$("dgriff").addEventListener("click", () => detailZu());
+$("dzu").addEventListener("click", () => detailZu());
+addEventListener("keydown", e => { if (e.key === "Escape" && !detail.hidden) detailZu(); });
+function detailZu() { if (detail.hidden) return; detail.hidden = true; haupt.classList.remove("mit-detail"); map.closePopup(); }
+addEventListener("resize", () => { if (mobil()) blattSetzen(blattStufe, false); else { detail.hidden = true; haupt.classList.remove("mit-detail"); } });
+blattSetzen(1, false);
+// Karte so verschieben, dass ein Punkt im sichtbaren Teil über dem Blatt liegt
+function inSicht(ll, verdeckt) {
+  const H = map.getSize().y, p = map.latLngToContainerPoint(ll), frei = H - verdeckt;
+  if (p.y > 40 && p.y < frei - 40) return;
+  map.panBy([0, p.y - frei * .45], {animate: !reduce});
+}
+map.on("popupclose", () => { if (!detail.hidden) { detail.hidden = true; haupt.classList.remove("mit-detail"); } });
 map.on("popupopen", async e => {
-  const w = e.popup.getElement() && e.popup.getElement().querySelector(".wetter[data-wlat]"); if (!w) return;
+  let wurzel = e.popup.getElement();
+  if (mobil() && wurzel) {
+    $("dinhalt").innerHTML = wurzel.querySelector(".leaflet-popup-content").innerHTML;
+    detail.hidden = false; haupt.classList.add("mit-detail"); detail.scrollTop = 0; $("dinhalt").scrollTop = 0;
+    wurzel = detail;
+    requestAnimationFrame(() => inSicht(e.popup.getLatLng(), detail.offsetHeight));
+  }
+  const w = wurzel && wurzel.querySelector(".wetter[data-wlat]"); if (!w) return;
   const [x] = await wetterLaden([{lat: +w.dataset.wlat, lng: +w.dataset.wlng}]);
   w.innerHTML = wetterHtml(x, true) + `<span class="klein wq">${WQUELLE}</span>`;
 });
@@ -253,7 +338,7 @@ async function route() {
   const q = new URLSearchParams(query);
   const schluessel = t.slice(0, 3).join("/");
   const gleicheAnsicht = schluessel === aktuelleAnsicht;
-  if (!gleicheAnsicht) { zuruecksetzen(); panel.scrollTop = 0; if (mobil()) document.querySelector("main").scrollTop = 0; }
+  if (!gleicheAnsicht) { zuruecksetzen(); panel.scrollTop = 0; detailZu(); }
   aktuelleAnsicht = schluessel;
   if (t[0] === "ziel" && ZIELE[t[1]]) return zielAnsicht(ZIELE[t[1]], t[2] || "orte", t, q, gleicheAnsicht);
   if (t[0] === "reise" && reiseById(t[1])) return reiseAnsicht(reiseById(t[1]));
@@ -361,7 +446,6 @@ function ortWaehlen(o, fliegen = true) {
   if (fliegen) {
     map.flyTo([o.lat, o.lng], Math.max(map.getZoom(), 10), {duration: reduce ? 0 : .8});
     map.once("moveend", () => m.openPopup());
-    if (mobil()) document.querySelector("main").scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"});
   } else m.openPopup();
 }
 function sammelLeiste(z) {
@@ -541,7 +625,7 @@ async function zielHotels(z, st) {
     if (hAkt && hm[hAkt]) hm[hAkt].setIcon(hIcon(hotels.find(x => x.id === hAkt)));
     hAkt = h.id; hm[h.id].setIcon(hIcon(h, true));
     document.querySelectorAll(".hotel").forEach(b => b.classList.toggle("an", b.dataset.h === h.id));
-    if (fliegen) { map.flyTo([h.lat, h.lng], Math.max(map.getZoom(), 12), {duration: reduce ? 0 : .8}); map.once("moveend", () => hm[h.id].openPopup()); if (mobil()) document.querySelector("main").scrollTo({top: 0, behavior: "smooth"}); }
+    if (fliegen) { map.flyTo([h.lat, h.lng], Math.max(map.getZoom(), 12), {duration: reduce ? 0 : .8}); map.once("moveend", () => hm[h.id].openPopup()); }
     else hm[h.id].openPopup();
   }
   const zeile = h => `<button class="hotel${h.id === hAkt ? " an" : ""}" data-h="${esc(h.id)}"><span class="preis k${h.k}"><strong>${KLASSE[h.k]}</strong>${hPreis(z, h)}</span><span><b>${esc(h.name)}</b><span>${esc(h.typ || "")}${h.sterne ? " " + "★".repeat(Math.floor(h.sterne)) : ""} · ${esc(h.ort || h.region || "")}</span></span></button>`;
@@ -722,7 +806,6 @@ async function zielPlaner(z, st, q) {
     const b = e.target.closest("[data-ref]"); if (!b) return; const o = ORTREF[b.dataset.ref];
     map.flyTo([o.lat, o.lng], Math.max(map.getZoom(), 10), {duration: reduce ? 0 : .8});
     map.once("moveend", () => L.popup(popOpt).setLatLng([o.lat, o.lng]).setContent(ortPopup(o)).openOn(map));
-    if (mobil()) document.querySelector("main").scrollTo({top: 0, behavior: "smooth"});
   };
   $("pspeichern").onclick = () => {
     const stopps = []; plan.tage.forEach((t, i) => t.stopps.forEach(o => stopps.push({ref: o.ref, tag: i + 1})));
@@ -823,7 +906,7 @@ function reiseAnsicht(r) {
     if (b.dataset.hoch) { const i = +b.dataset.hoch; [r.stopps[i - 1], r.stopps[i]] = [r.stopps[i], r.stopps[i - 1]]; }
     else if (b.dataset.runter) { const i = +b.dataset.runter; [r.stopps[i + 1], r.stopps[i]] = [r.stopps[i], r.stopps[i + 1]]; }
     else if (b.dataset.weg) { const [s] = r.stopps.splice(+b.dataset.weg, 1); const i = stoppInfo(s); toast(`„${i ? i.name : "Ort"}“ entfernt.`); }
-    else if (b.dataset.zeige) { const x = zeichnen.liste[+b.dataset.zeige]; map.flyTo([x.i.lat, x.i.lng], Math.max(map.getZoom(), 11), {duration: reduce ? 0 : .8}); map.once("moveend", () => x.m.openPopup()); if (mobil()) document.querySelector("main").scrollTo({top: 0, behavior: "smooth"}); return; }
+    else if (b.dataset.zeige) { const x = zeichnen.liste[+b.dataset.zeige]; map.flyTo([x.i.lat, x.i.lng], Math.max(map.getZoom(), 11), {duration: reduce ? 0 : .8}); map.once("moveend", () => x.m.openPopup()); return; }
     else return;
     speichern(); zeichnen();
   };
@@ -879,7 +962,7 @@ function reiseAnsicht(r) {
   };
   map.on("click", klick);
   aufraeumen = () => map.off("click", klick);
-  $("rklick").onclick = () => { klickAn = !klickAn; document.documentElement.classList.toggle("klickmodus", klickAn); $("rklick").textContent = klickAn ? "Jetzt auf die Karte tippen … (abbrechen)" : "Ort auf der Karte antippen"; if (klickAn && mobil()) document.querySelector("main").scrollTo({top: 0, behavior: "smooth"}); };
+  $("rklick").onclick = () => { klickAn = !klickAn; document.documentElement.classList.toggle("klickmodus", klickAn); $("rklick").textContent = klickAn ? "Jetzt auf die Karte tippen … (abbrechen)" : "Ort auf der Karte antippen"; if (klickAn && mobil()) blattSetzen(0); };
   zeichnen(true);
 }
 
