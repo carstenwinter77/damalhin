@@ -438,7 +438,7 @@ function startAnsicht() {
    <div class="ziele">${ziele.map(z => { const b = titelBild(z); return `<a class="zielkarte" href="#/ziel/${esc(z.id)}">
      <span class="bild" style="background-image:url('${esc(bildUrl(b, 300))}')"></span>
      <span class="txt"><h3><span aria-hidden="true">${esc(z.flagge || "")}</span>${esc(z.name)}</h3><p>${esc(z.untertitel || "")}</p>
-     <span class="zahlen"><span>${z.orte.length} Orte</span><span>${z.orte.filter(o => o.geheim).length} Geheimtipps</span>${z.hotelAnzahl ? `<span>${z.hotelAnzahl} Hotels</span>` : ""}</span></span></a>`; }).join("")}</div>
+     <span class="zahlen"><span>${z.orte.length} Orte</span>${z.orte.some(o => o.geheim) ? `<span>${z.orte.filter(o => o.geheim).length} Geheimtipps</span>` : ""}${z.hotelAnzahl ? `<span>${z.hotelAnzahl} Hotels</span>` : ""}</span></span></a>`; }).join("")}</div>
    <p class="neu-ziel">Bald mehr: Weitere Reiseziele werden laufend ergänzt. ${tip("Neue Reiseziele pflegt der Betreiber der Seite ein. Eigene Orte kannst du jederzeit in deinen Reisen anlegen.")}</p>
    <div class="abschnitt">Meine Reisen ${tip("Eine Reise ist deine eigene Sammlung von Orten, auch aus mehreren Reisezielen. Sie bleibt in diesem Browser gespeichert und lässt sich teilen und als PDF sichern.", "rechts")}<a class="rechts btn klein sek" href="#/reisen">Alle</a></div>
    <div class="reisen">${reisen.length ? reisen.map(reiseZeile).join("") : `<p class="leer" style="padding:0 0 4px">Noch keine Reise. Öffne ein Reiseziel und tippe auf ☆, oder leg direkt los.</p>`}
@@ -499,7 +499,7 @@ function zielAnsicht(z, tab, t, q, gleich) {
      <div class="zielkopf" style="background-image:url('${esc(bildUrl(b, 800))}')">${b ? `<span class="credit">${credit(b)}</span>` : ""}<h1>${esc(z.flagge || "")} ${esc(z.name)}</h1><p>${esc(z.untertitel || "")}</p></div>
      <div class="tabs" role="tablist">
       <button role="tab" aria-selected="${tab === "orte"}" data-tab="orte">Orte <small>${z.orte.length}</small></button>
-      <button role="tab" aria-selected="${tab === "hotels"}" data-tab="hotels">Hotels</button>
+      ${z.hotelAnzahl !== 0 ? `<button role="tab" aria-selected="${tab === "hotels"}" data-tab="hotels">Hotels</button>` : ""}
       ${z.planer ? `<button role="tab" aria-selected="${tab === "planer"}" data-tab="planer">Planer</button>` : ""}
       <button role="tab" aria-selected="${tab === "info"}" data-tab="info">Reiseinfo</button>
      </div>
@@ -550,7 +550,7 @@ function zielOrte(z, st) {
      ${tip("Zeigt nur Orte, die in diesem Monat gut zu besuchen sind. Orte ohne Angabe gelten als ganzjährig.", "links unten")}</div>
     <p id="monathinweis" class="klein"></p></div>
    <div class="chips" role="group" aria-label="Filter">
-    <button class="chip flag" data-f="geheim" aria-pressed="${st.geheim}">Geheimtipps <small>${z.orte.filter(o => o.geheim).length}</small></button>
+    ${z.orte.some(o => o.geheim) ? `<button class="chip flag" data-f="geheim" aria-pressed="${st.geheim}">Geheimtipps <small>${z.orte.filter(o => o.geheim).length}</small></button>` : ""}
     ${eigeneZahl ? `<button class="chip flag" data-f="eigen" aria-pressed="${st.eigen}">${esc(z.eigenLabel || "Eigene")} <small>${eigeneZahl}</small></button>` : ""}
     <button class="chip flag" data-f="fav" aria-pressed="${st.fav}">★ In meiner Reise</button>
     ${[["vogel", "Vögel", o => o.vogel], ["greif", "Greifvögel", o => o.vogel && o.vogel.greif], ["eule", "Eulen", o => o.vogel && o.vogel.eule], ["schau", "Naturschauspiele", o => o.schauspiel]].map(([f, n, t]) => { const zahl = z.orte.filter(t).length; return zahl ? `<button class="chip flag" data-f="${f}" aria-pressed="${st[f]}">${n} <small>${zahl}</small></button>` : ""; }).join("")}
