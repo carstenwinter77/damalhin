@@ -541,3 +541,7 @@ legend+*{clear:both}
 .pneu{display:flex;gap:6px;margin-top:8px}
 .pneu .feld{min-height:36px;font-size:14px}
 @media print{html.nurtext #haupt{display:none!important}.druckpack ul{list-style:none;padding:0;margin:0 0 8px}.druckpack li{padding:3px 0;border-bottom:1px solid #ddd}.druckpack h2{font-size:15px;margin:12px 0 4px}}
+.pop .extra.f{border-left-color:#d9822b;background:color-mix(in srgb,#d9822b 12%,transparent)}
+.pop .extra.n{border-left-color:#3b4cc0;background:color-mix(in srgb,#3b4cc0 12%,transparent)}
+.pop .extra.t{border-left-color:#5c940d;background:color-mix(in srgb,#5c940d 12%,transparent)}
+.pop .extra.b{border-left-color:#0c8fb5;background:color-mix(in srgb,#0c8fb5 12%,transparent)}

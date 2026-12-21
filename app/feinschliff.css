@@ -1,0 +1,332 @@
+/* Da mal hin – Feinschliff der Oberfläche.
+   Liegt als eigene Ebene über app.css: Tiefe, Typografie, Bewegung, Bedienelemente.
+   Farben nur aus dem Brand-Kit (--dh-* in brand/theme.css) und Mischungen davon. */
+
+:root{
+ --r:14px;--r-s:10px;--r-l:20px;--r-xl:24px;
+ --ease:cubic-bezier(.2,.8,.2,1);--ease-out:cubic-bezier(.16,1,.3,1);
+ --linie:color-mix(in srgb,var(--dh-text) 9%,transparent);
+ --linie-stark:color-mix(in srgb,var(--dh-text) 16%,transparent);
+ --flaeche-2:color-mix(in srgb,var(--dh-text) 4%,var(--dh-surface));
+ --hover:color-mix(in srgb,var(--dh-primary) 7%,transparent);
+ --ring:0 0 0 4px color-mix(in srgb,var(--dh-primary) 22%,transparent);
+ --glas:color-mix(in srgb,var(--dh-surface) 78%,transparent);
+ --e1:0 1px 2px rgba(17,40,33,.06),0 1px 1px rgba(17,40,33,.04);
+ --e2:0 1px 2px rgba(17,40,33,.05),0 4px 12px -2px rgba(17,40,33,.08),0 12px 28px -8px rgba(17,40,33,.10);
+ --e3:0 2px 4px rgba(17,40,33,.05),0 12px 24px -6px rgba(17,40,33,.14),0 32px 64px -16px rgba(17,40,33,.20);
+ --schatten:var(--e2);
+ --tabh:54px;
+}
+:root[data-theme="dark"]{
+ --e1:0 1px 2px rgba(0,0,0,.35);
+ --e2:0 1px 2px rgba(0,0,0,.3),0 6px 16px -4px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);
+ --e3:0 2px 6px rgba(0,0,0,.35),0 18px 40px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05);
+ --linie:color-mix(in srgb,var(--dh-text) 11%,transparent);
+ --hover:color-mix(in srgb,var(--dh-primary) 10%,transparent);
+ --glas:color-mix(in srgb,var(--dh-surface) 72%,transparent);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --e1:0 1px 2px rgba(0,0,0,.35);
+ --e2:0 1px 2px rgba(0,0,0,.3),0 6px 16px -4px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);
+ --e3:0 2px 6px rgba(0,0,0,.35),0 18px 40px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05);
+ --linie:color-mix(in srgb,var(--dh-text) 11%,transparent);
+ --hover:color-mix(in srgb,var(--dh-primary) 10%,transparent);
+ --glas:color-mix(in srgb,var(--dh-surface) 72%,transparent);
+}}
+
+/* ---------- Grundlagen ---------- */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
+body{font-size:15.5px;font-feature-settings:"tnum" 0}
+h1,h2,h3{letter-spacing:-.022em}
+h4{letter-spacing:-.01em}
+::selection{background:color-mix(in srgb,var(--dh-accent) 40%,transparent)}
+:focus-visible{outline:2px solid var(--dh-primary);outline-offset:2px}
+#panel,.detail,dialog{scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
+.zahl,.zahlen,.preis,.laden-zahl,.skala,.regler b,.tabs small,.chip small{font-variant-numeric:tabular-nums}
+
+/* ---------- Kopfzeile: Glas ---------- */
+.kopf{background:var(--glas);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--linie);gap:14px}
+.marke{border-radius:10px;transition:opacity .2s}
+.marke:hover{opacity:.82}
+.marke .logo{height:28px}
+.pfad{gap:4px;font-size:14.5px;font-weight:600}
+.pfad a{padding:5px 9px;border-radius:999px;transition:background .15s,color .15s}
+.pfad a:hover{background:var(--hover);color:var(--dh-text)}
+.pfad b{padding:5px 2px;font-weight:750;letter-spacing:-.01em}
+.pfad i{opacity:.35;font-size:16px}
+.kopf-rechts{gap:2px}
+.knopf-icon{width:40px;height:40px;transition:background .15s,transform .15s var(--ease)}
+.knopf-icon:hover{background:var(--hover)}
+.knopf-icon:active{transform:scale(.92)}
+.knopf-icon svg{width:21px;height:21px;stroke-width:1.7}
+.knopf-icon .zahl{top:2px;right:0;box-shadow:0 0 0 2px var(--dh-surface)}
+
+/* ---------- Layout Desktop: Karte als schwebende Fläche ---------- */
+@media (min-width:801px){
+ main{grid-template-columns:minmax(340px,420px) minmax(0,1fr);background:var(--dh-bg)}
+ #blatt{border-right:0}
+ #karte{margin:12px 12px 12px 4px;height:calc(100% - 24px);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--e2),0 0 0 1px var(--linie);isolation:isolate}
+}
+
+/* ---------- Typografie im Panel ---------- */
+.titel{padding:26px 20px 10px}
+.titel h1{font-size:31px;letter-spacing:-.03em;font-weight:800}
+.titel p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--dh-muted);max-width:36ch}
+.abschnitt{font-size:11.5px;letter-spacing:.11em;font-weight:800;padding:22px 20px 10px;color:color-mix(in srgb,var(--dh-muted) 85%,var(--dh-text))}
+.block{padding:16px 20px}
+.leer{padding:16px 20px}
+
+/* ---------- Knöpfe ---------- */
+.btn{min-height:42px;padding:0 16px;border-radius:12px;font-weight:700;letter-spacing:-.005em;
+ box-shadow:var(--e1),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .15s var(--ease),box-shadow .2s,background-color .2s,border-color .2s,filter .2s}
+.btn:hover{filter:none;background:color-mix(in srgb,var(--dh-primary) 90%,var(--dh-text));box-shadow:var(--e2)}
+.btn:active{transform:scale(.97);box-shadow:var(--e1)}
+.btn.sek{background:var(--dh-surface);border-color:var(--linie-stark);box-shadow:var(--e1)}
+.btn.sek:hover{background:var(--flaeche-2);border-color:color-mix(in srgb,var(--dh-text) 24%,transparent)}
+.btn.akzent:hover{background:color-mix(in srgb,var(--dh-accent) 88%,#000)}
+.btn.warn{box-shadow:none}
+.btn.warn:hover{background:color-mix(in srgb,var(--warn) 8%,transparent);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.btn.klein{min-height:34px;border-radius:10px;padding:0 12px}
+.abschnitt .btn.klein{min-height:30px;font-size:12.5px;letter-spacing:0}
+
+/* ---------- Eingabefelder ---------- */
+.feld,select,textarea{border-color:var(--linie-stark);border-radius:12px;background-color:var(--dh-surface);box-shadow:var(--e1);transition:border-color .15s,box-shadow .15s}
+.feld:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--dh-text) 26%,transparent)}
+.feld:focus,select:focus,textarea:focus{outline:none;border-color:var(--dh-primary);box-shadow:var(--ring)}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%237d8f88' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 12px center;background-size:11px 8px}
+.suche input{padding-left:40px;height:46px;border-radius:14px}
+.suche::before{left:15px;border-width:1.8px;opacity:.8}
+.suche::after{left:27px;width:1.8px;opacity:.8}
+input[type=search]::-webkit-search-cancel-button{cursor:pointer}
+.schalter input,input[type=checkbox]{accent-color:var(--dh-primary)}
+
+/* ---------- Hilfe-Fragezeichen ---------- */
+.tip{width:17px;height:17px;border-width:1.3px;font-size:10.5px;opacity:.75;transition:opacity .15s,color .15s}
+.tip:hover,.tip:focus{opacity:1;color:var(--dh-primary)}
+.tip>span{border-radius:12px;padding:9px 12px;font-weight:500;box-shadow:var(--e3);transform:translateX(-50%) translateY(4px);transition:opacity .16s,transform .2s var(--ease-out),visibility .16s}
+.tip:hover>span,.tip:focus>span,.tip:focus-within>span{transform:translateX(-50%) translateY(0)}
+.tip.links>span,.tip.rechts>span{transform:translateY(4px)}
+.tip.links:hover>span,.tip.links:focus>span,.tip.rechts:hover>span,.tip.rechts:focus>span{transform:none}
+
+/* ---------- Startseite: Reiseziele als Bildkarten ---------- */
+.ziele{gap:14px;padding:0 20px}
+.zielkarte{display:flex;flex-direction:column;border:0;border-radius:var(--r-l);box-shadow:var(--e2),0 0 0 1px var(--linie);
+ transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out);isolation:isolate}
+.zielkarte .bild{position:relative;display:block;height:148px;min-height:0;overflow:hidden;
+ background-color:color-mix(in srgb,var(--dh-primary) 22%,var(--dh-surface));transition:transform .6s var(--ease-out)}
+.zielkarte .bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,25,20,.28))}
+.zielkarte .txt{padding:14px 16px 15px;background:var(--dh-surface);position:relative}
+.zielkarte h3{font-size:20px;gap:9px;letter-spacing:-.025em}
+.zielkarte h3>span{font-size:18px}
+.zielkarte p{margin:5px 0 10px;font-size:14px;line-height:1.5}
+.zahlen{gap:6px;font-size:12.5px}
+.zahlen>span{padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--dh-primary) 9%,transparent);color:var(--dh-primary);font-weight:700}
+.zielkarte:hover{transform:translateY(-3px);box-shadow:var(--e3),0 0 0 1px var(--linie);border-color:transparent}
+.zielkarte:hover .bild{transform:scale(1.04)}
+.zielkarte:active{transform:translateY(-1px) scale(.99)}
+.zielkarte:focus-visible{outline-offset:3px;border-radius:var(--r-l)}
+.neu-ziel{margin:16px 20px 0;padding:13px 16px;border:1px dashed var(--linie-stark);border-radius:var(--r);background:color-mix(in srgb,var(--dh-surface) 50%,transparent)}
+
+/* ---------- Reisen ---------- */
+.reisen{gap:10px;padding:0 20px}
+.reise{border:0;border-radius:var(--r);padding:11px 14px;box-shadow:var(--e1),0 0 0 1px var(--linie);transition:box-shadow .2s,transform .2s var(--ease)}
+.reise:hover{box-shadow:var(--e2),0 0 0 1px var(--linie-stark);transform:translateY(-1px)}
+.reise .ico{border-radius:12px;background:color-mix(in srgb,var(--dh-primary) 12%,var(--dh-surface));color:var(--dh-text);box-shadow:inset 0 0 0 1px var(--linie)}
+.reise>span:last-child{color:var(--dh-muted);font-size:20px;transition:transform .2s var(--ease)}
+.reise:hover>span:last-child{transform:translateX(3px)}
+.reise.aktiv{box-shadow:var(--e1),0 0 0 2px var(--dh-accent)}
+.badge{border-radius:999px;padding:2px 8px;font-size:10.5px;letter-spacing:.02em}
+
+/* ---------- Reiseziel: Titelbild ---------- */
+.zielkopf{min-height:184px;padding:20px 20px 18px;background-color:var(--dh-primary)}
+.zielkopf::before{background:linear-gradient(180deg,rgba(8,20,16,0) 20%,rgba(8,20,16,.35) 55%,rgba(8,20,16,.82))}
+.zielkopf h1{font-size:33px;letter-spacing:-.03em;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.zielkopf p{margin-top:5px;font-size:14.5px;line-height:1.45;opacity:.95;max-width:42ch}
+.zielkopf .credit{right:10px;top:10px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:10px;opacity:.9}
+.zielkopf .credit a{text-decoration:none;font-weight:600}
+
+/* ---------- Tabs als Segment-Schalter ---------- */
+.tabs{gap:2px;padding:8px 12px;border-bottom:1px solid var(--linie);background:color-mix(in srgb,var(--dh-bg) 86%,transparent);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px)}
+.tabs::before{content:"";position:absolute;inset:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--dh-text) 5.5%,transparent);z-index:-1}
+.tabs button{position:relative;min-height:38px;border:0;border-radius:10px;font-size:13.5px;font-weight:750;letter-spacing:-.005em;transition:color .2s,background-color .2s,box-shadow .25s var(--ease)}
+.tabs button:hover{color:var(--dh-text)}
+.tabs button[aria-selected=true]{background:var(--dh-surface);color:var(--dh-text);box-shadow:var(--e1),0 0 0 1px var(--linie);border-bottom:0}
+.tabs small{font-weight:700;font-size:11px;color:var(--dh-muted);margin-left:2px}
+.gruppe{top:var(--tabh)}
+.tabs{margin-bottom:0}
+
+/* Sammelleiste */
+.sammeln{padding:12px 20px;border-bottom:1px solid var(--linie);background:transparent;font-size:13.5px}
+.sammeln select{min-height:38px;border-radius:10px}
+
+/* ---------- Filter-Chips ---------- */
+.chips{gap:8px;padding:12px 20px 14px}
+.chip{min-height:34px;padding:0 13px;border:0;box-shadow:var(--e1),0 0 0 1px var(--linie-stark);background:var(--dh-surface);font-size:13px;font-weight:650;transition:opacity .2s,background-color .2s,box-shadow .2s,transform .15s var(--ease)}
+.chip:hover{box-shadow:var(--e2),0 0 0 1px color-mix(in srgb,var(--dh-text) 24%,transparent)}
+.chip:active{transform:scale(.96)}
+.chip i{width:9px;height:9px;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 25%,transparent)}
+.chip small{font-weight:700;font-size:11px;opacity:.85}
+.chip[aria-pressed=false]{opacity:1;background:transparent;box-shadow:0 0 0 1px var(--linie);color:var(--dh-muted)}
+.chip[aria-pressed=false] i{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
+.chip.flag[aria-pressed=false]{background:var(--dh-surface);color:var(--dh-text);box-shadow:var(--e1),0 0 0 1px var(--linie-stark)}
+.chip.flag[aria-pressed=true]{box-shadow:var(--e1),inset 0 1px 0 rgba(255,255,255,.14)}
+
+/* ---------- Ortsliste ---------- */
+.gruppe{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:14px 20px 6px;background:color-mix(in srgb,var(--dh-bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ort{margin:0 8px;border-radius:14px;transition:background-color .15s}
+.ort:hover{background:var(--hover)}
+.ort.an{background:var(--dh-surface);box-shadow:var(--e1),0 0 0 1px var(--linie)}
+.wahl{gap:14px;padding:9px 0 9px 12px;border-radius:14px}
+.wahl:hover{background:none}
+.wahl b{font-weight:700;letter-spacing:-.01em}
+.wahl span.t{font-size:13.5px;line-height:1.45;margin-top:1px}
+.thumb{border-radius:12px;box-shadow:inset 0 0 0 1px var(--linie);background:color-mix(in srgb,var(--dh-primary) 14%,var(--dh-surface))}
+.thumb img{transition:transform .4s var(--ease-out)}
+.ort:hover .thumb img{transform:scale(1.06)}
+.thumb i{left:5px;top:5px;width:11px;height:11px;border-width:2px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.stern{transition:background-color .15s,color .15s,transform .2s var(--ease)}
+.stern:hover{background:var(--hover);color:var(--dh-text)}
+.stern[aria-pressed=true]{transform:scale(1.08)}
+.mehr{margin:14px 20px}
+
+/* ---------- Hotels ---------- */
+.kl{border:0;box-shadow:0 0 0 1px var(--linie-stark);background:var(--dh-surface);transition:background-color .2s,box-shadow .2s}
+.kl[aria-pressed=true]{box-shadow:var(--e1)}
+.hotel{border-bottom:1px solid var(--linie);padding:11px 20px;gap:14px;transition:background-color .15s}
+.hotel:hover,.hotel.an{background:var(--hover)}
+.hotel .preis{display:grid}
+.preis{border-radius:10px;padding:5px 2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+
+/* ---------- Planer, Reise ---------- */
+.seg{gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--dh-text) 5.5%,transparent)}
+.seg label,.seg button{min-height:38px;border:0;border-radius:10px;background:transparent;font-weight:650;transition:background-color .2s,color .2s,box-shadow .2s}
+.seg label:hover,.seg button:hover{color:var(--dh-text);background:color-mix(in srgb,var(--dh-surface) 55%,transparent)}
+.seg label:has(input:checked),.seg button[aria-pressed=true]{background:var(--dh-surface);color:var(--dh-text);border-color:transparent;box-shadow:var(--e1),0 0 0 1px var(--linie)}
+.zusammen{border:0;border-radius:var(--r);box-shadow:var(--e1),0 0 0 1px var(--linie);padding:14px 16px}
+input[type=range]{accent-color:var(--dh-primary)}
+.tag{border-bottom:1px solid var(--linie);padding:14px 20px}
+.nacht{border:0;border-radius:12px;box-shadow:0 0 0 1px var(--linie)}
+.reisekopf{border-bottom:1px solid var(--linie);padding:18px 20px}
+.stopp{border-bottom:1px solid var(--linie)}
+.nr{box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.taglabel{border-bottom:1px solid var(--linie)}
+.treffer button{border-radius:10px;box-shadow:0 0 0 1px var(--linie)}
+
+/* ---------- Karte und Bedienelemente ---------- */
+.leaflet-bar{border:0!important;border-radius:14px!important;overflow:hidden;box-shadow:var(--e2)!important}
+.leaflet-bar a{width:38px!important;height:38px!important;line-height:38px!important;font-size:19px!important;font-weight:500;border-bottom-color:var(--linie)!important;background:var(--glas);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background-color .15s}
+.leaflet-bar a:hover{background:var(--dh-surface);color:var(--dh-primary)}
+.leaflet-top.leaflet-right .leaflet-control{margin-top:12px;margin-right:12px}
+.leaflet-right .leaflet-control+.leaflet-control{margin-top:8px}
+.karte-knopf{min-height:38px;padding:0 14px;border:0;border-radius:12px;background:var(--glas);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:var(--e2);font-weight:700;letter-spacing:-.005em;transition:background-color .15s,transform .15s var(--ease)}
+.karte-knopf:hover{background:var(--dh-surface)}
+.karte-knopf:active{transform:scale(.96)}
+.karte-knopf.rund{width:38px;border-radius:12px}
+.legende{border-radius:12px;padding:7px 12px;background:var(--glas);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:var(--e2);font-weight:600}
+.leaflet-bottom.leaflet-left .leaflet-control{margin-left:12px;margin-bottom:12px}
+.leaflet-control-attribution{border-radius:8px 0 0 0;padding:1px 8px!important}
+.leaflet-control-scale-line{border-radius:0 0 4px 4px}
+.pin{transition:transform .2s var(--ease-out);box-shadow:0 1px 2px rgba(0,0,0,.3),0 2px 8px rgba(0,0,0,.25)}
+.leaflet-marker-icon:hover .pin{transform:scale(1.3)}
+.pin.an{transform:scale(1.55);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent),0 2px 8px rgba(0,0,0,.3)}
+.zpin img{transition:transform .25s var(--ease-out);transform-origin:50% 95%}
+.leaflet-marker-icon.zpin:hover img{transform:scale(1.12) translateY(-2px)}
+.zpin span{border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:750;box-shadow:var(--e2);letter-spacing:-.01em}
+.wpin{border:0;box-shadow:var(--e2)}
+
+/* Popups (Desktop) */
+.leaflet-popup-content-wrapper{border-radius:20px;box-shadow:var(--e3)}
+.leaflet-popup-tip{box-shadow:none}
+.leaflet-popup-content{margin:14px 16px}
+.leaflet-container a.leaflet-popup-close-button{top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;text-shadow:none;font:400 20px/29px Manrope,system-ui,sans-serif;text-align:center;transition:background-color .15s}
+.leaflet-container a.leaflet-popup-close-button:hover{background:rgba(0,0,0,.55);color:#fff}
+.pop figure{margin:-14px -16px 12px}
+.pop figure img{height:180px}
+.pop figcaption{padding:4px 16px 0}
+.pop h3{font-size:20px;letter-spacing:-.025em;margin-bottom:3px}
+.pop .tipp{border-radius:0 10px 10px 0;padding:8px 10px}
+.pop .extra{border-radius:0 10px 10px 0;padding:8px 10px}
+.pop .links{gap:8px}
+.pop .links a,.pop .links button{min-height:36px;padding:0 13px;border-radius:10px;border:0;box-shadow:0 0 0 1px var(--linie-stark);background:var(--dh-surface);transition:background-color .15s,box-shadow .15s,transform .15s var(--ease)}
+.pop .links a:hover,.pop .links button:hover{background:var(--flaeche-2)}
+.pop .links a:active,.pop .links button:active{transform:scale(.97)}
+.pop .links .haupt{box-shadow:var(--e1),inset 0 1px 0 rgba(255,255,255,.14)}
+.pop .links .haupt:hover{background:color-mix(in srgb,var(--dh-primary) 90%,var(--dh-text))}
+
+/* ---------- Dialog ---------- */
+dialog{border-radius:var(--r-xl);box-shadow:var(--e3),0 0 0 1px var(--linie)}
+dialog::backdrop{background:rgba(10,22,18,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog[open]{animation:dlg-auf .32s var(--ease-out)}
+@keyframes dlg-auf{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.dlg{padding:8px 24px 22px}
+.dlg-kopf{padding:14px 0 6px}
+.dlg-kopf h2{font-size:22px}
+fieldset{border-top-color:var(--linie);padding:16px 0 10px}
+legend{font-size:13.5px}
+
+/* ---------- Toast, Laden, Monate ---------- */
+.toast{border-radius:14px;padding:12px 18px;box-shadow:var(--e3);animation:toast-auf .35s var(--ease-out)}
+@keyframes toast-auf{from{opacity:0;transform:translate(-50%,8px)}}
+.laden{border:0;box-shadow:0 0 0 1px var(--linie);border-radius:14px}
+.monate span{border-radius:6px}
+.wtage span{border:0;box-shadow:0 0 0 1px var(--linie);border-radius:999px;padding:3px 9px}
+.wwarn{border-radius:10px}
+
+/* ---------- Bewegung beim Wechsel der Ansicht ---------- */
+@keyframes rein{from{opacity:0;transform:translateY(8px)}}
+#panel>.titel,#panel>.zielkopf,#panel>.abschnitt,#panel>.ziele>*,#panel>.reisen>*,#panel>.reisekopf{animation:rein .45s var(--ease-out) both}
+#panel>.ziele>:nth-child(2){animation-delay:.04s}
+#panel>.ziele>:nth-child(3){animation-delay:.08s}
+#panel>.ziele>:nth-child(4){animation-delay:.12s}
+#panel>.ziele>:nth-child(5){animation-delay:.16s}
+#panel>.ziele>:nth-child(n+6){animation-delay:.2s}
+@keyframes bild-rein{from{transform:scale(1.06);filter:saturate(.6)}}
+#panel>.zielkopf{animation:rein .45s var(--ease-out) both}
+
+/* ---------- Handy ---------- */
+@media (max-width:800px){
+ :root{--tabh:58px}
+ .kopf{background:color-mix(in srgb,var(--dh-surface) 86%,transparent)}
+ .pfad b{font-size:16px}
+ #blatt{border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:0 -1px 0 var(--linie),0 -8px 30px rgba(10,25,20,.16)}
+ #panel{scroll-padding-top:var(--tabh)}
+ .griff{height:24px}
+ .griff::before{width:38px;height:5px;background:var(--linie-stark)}
+ .titel{padding:8px 18px 8px}
+ .titel h1{font-size:27px}
+ .abschnitt{padding:18px 18px 10px}
+ .ziele,.reisen{padding:0 16px}
+ .zielkarte .bild{height:116px}
+ .zielkarte:active{transform:scale(.985);background:none}
+ .zielkopf{min-height:150px;padding:16px 18px 14px}
+ .zielkopf h1{font-size:28px}
+ .tabs{padding:8px 12px}
+ .tabs::before{inset:8px 12px}
+ .tabs button{min-height:42px;font-size:14px}
+ .sammeln{padding:12px 18px}
+ .chips{padding:12px 18px 14px}
+ .chip{min-height:38px;padding:0 14px}
+ .gruppe{padding:14px 18px 6px}
+ .ort{margin:0 6px}
+ .wahl{padding:10px 0 10px 12px}
+ .hotel{padding:12px 18px}
+ .karte-knopf,.karte-knopf.rund{min-height:42px;border-radius:14px}
+ .karte-knopf.rund{width:42px}
+ .leaflet-top.leaflet-right .leaflet-control{margin-top:10px;margin-right:10px}
+ .detail{border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:0 -1px 0 var(--linie),0 -10px 40px rgba(10,25,20,.28)}
+ .detail .pop figure img{border-radius:var(--r-xl) var(--r-xl) 0 0;height:min(190px,24dvh)}
+ .detail .pop .links a,.detail .pop .links button{border-radius:14px}
+ .dzu{background:rgba(0,0,0,.32);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:none}
+ dialog{border-radius:var(--r-xl) var(--r-xl) 0 0}
+ dialog[open]{animation:hoch .34s var(--ease-out)}
+ .toast{animation-name:toast-ab}
+ @keyframes toast-ab{from{opacity:0;transform:translate(-50%,-8px)}}
+}
+
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important}
+ .zielkarte:hover,.zielkarte:hover .bild,.ort:hover .thumb img{transform:none}
+}
+@media print{.kopf{-webkit-backdrop-filter:none;backdrop-filter:none}#karte{margin:0!important;border-radius:0!important;box-shadow:none!important;height:auto}}

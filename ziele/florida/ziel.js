@@ -162,6 +162,9 @@ DMH.ziel({
      6
     ],
     "text": "Ruhigste See und beste Sicht meist im Frühjahr; im Winter oft Wind"
+   },
+   "baden": {
+    "typ": "Meer"
    }
   },
   {
@@ -198,7 +201,11 @@ DMH.ziel({
     "User:Ex1le",
     "CC BY-SA 3.0",
     "Islamorada"
-   ]
+   ],
+   "tiere": {
+    "arten": "Tarpune",
+    "text": "Riesige Tarpune schwimmen direkt am Steg."
+   }
   },
   {
    "id": "indian-key",
@@ -231,7 +238,10 @@ DMH.ziel({
     "Dominika Durtan",
     "CC BY-SA 4.0",
     "Lower Matecumbe Key"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "turtle-hospital",
@@ -247,7 +257,11 @@ DMH.ziel({
     "The Turtle Hospital exterior.jpg",
     "Redhead3434",
     "CC BY 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Meeresschildkröten",
+    "text": "Pflegestation mit Führungen."
+   }
   },
   {
    "id": "sombrero-beach",
@@ -263,7 +277,10 @@ DMH.ziel({
     "Sunset at Sombrero Beach - panoramio.jpg",
     "AmberGirl",
     "CC BY 3.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "seven-mile",
@@ -279,7 +296,11 @@ DMH.ziel({
     "Seven mile bridge.jpg",
     "Tinsley Advertising",
     "Attribution"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Von der alten Brücke nach Westen."
+   }
   },
   {
    "id": "bahia-honda",
@@ -295,7 +316,21 @@ DMH.ziel({
     "Bahia Honda State Park (9189349800).jpg",
     "KimonBerlin",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Dunkler Himmel über dem Meer in den Lower Keys.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     11,
+     12
+    ]
+   },
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "looe-key",
@@ -319,6 +354,18 @@ DMH.ziel({
      6
     ],
     "text": "Ruhigste See und beste Sicht meist im Frühjahr; im Winter oft Wind"
+   },
+   "tiere": {
+    "arten": "Riffische, Meeresschildkröten, Rochen",
+    "text": "Schnorchelriff im Meer.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
    }
   },
   {
@@ -336,7 +383,11 @@ DMH.ziel({
     "Odocoileus virginianus clavium - Turner Brockman - 612189582.jpeg",
     "Turner Brockman",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Key-Hirsch",
+    "text": "Kleinste Hirschart Nordamerikas, morgens und abends am Straßenrand."
+   }
   },
   {
    "id": "no-name-pub",
@@ -370,7 +421,10 @@ DMH.ziel({
     "Aerial view of Fort Zachary Taylor State Park.jpg",
     "U.S. Department of Transportation",
     "Public domain"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "hemingway",
@@ -386,7 +440,8 @@ DMH.ziel({
     "Hemingwayhouse.jpg",
     "Andreas Lamecker",
     "CC BY 2.5"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "southernmost",
@@ -435,7 +490,11 @@ DMH.ziel({
     "Mallory Square, Key West, FL.jpg",
     "w_lemay",
     "CC0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Mallory Square, die Sonne geht über dem Golf unter."
+   }
   },
   {
    "id": "dry-tortugas",
@@ -459,6 +518,18 @@ DMH.ziel({
      6
     ],
     "text": "Ruhigste See und beste Sicht meist im Frühjahr; im Winter oft Wind"
+   },
+   "nacht": {
+    "text": "Zelten auf Garden Key, weit und breit kein Licht.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     11,
+     12
+    ]
    }
   },
   {
@@ -560,6 +631,17 @@ DMH.ziel({
      3,
      4
     ]
+   },
+   "tiere": {
+    "arten": "Alligator",
+    "text": "Alligatoren liegen direkt am Weg.",
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
    }
   },
   {
@@ -622,6 +704,18 @@ DMH.ziel({
      4
     ],
     "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   },
+   "tiere": {
+    "arten": "Amerikanisches Krokodil, Manati",
+    "text": "Krokodile und Manatis an der Marina.",
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
    }
   },
   {
@@ -654,6 +748,17 @@ DMH.ziel({
     "greif": true,
     "eule": false,
     "text": "Schneckenweihen jagen über dem Sawgrass entlang der Tram-Straße; mit dem Fahrrad kommt man am besten heran.",
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "tiere": {
+    "arten": "Alligator",
+    "text": "Dutzende Alligatoren entlang der Asphaltstraße.",
     "monate": [
      12,
      1,
@@ -700,6 +805,17 @@ DMH.ziel({
      2,
      3
     ]
+   },
+   "tiere": {
+    "arten": "Alligator",
+    "text": "Alligatoren in den Gräben neben der Schotterstraße.",
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
    }
   },
   {
@@ -728,6 +844,17 @@ DMH.ziel({
      4
     ],
     "text": "Trockenzeit: Tiere sammeln sich am Wasser, kaum Mücken"
+   },
+   "tiere": {
+    "arten": "Alligator",
+    "text": "Holzsteg durch den Sumpf.",
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
    }
   },
   {
@@ -745,7 +872,8 @@ DMH.ziel({
     "Clydephoto.jpg",
     "G3funk",
     "CC BY 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "ochopee",
@@ -805,7 +933,11 @@ DMH.ziel({
     "Everglades_City_FL_old_crths01.jpg",
     "Ebyabe",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Delfine, Manati",
+    "text": "Bootstouren in die Ten Thousand Islands."
+   }
   },
   {
    "id": "smallwood",
@@ -840,7 +972,10 @@ DMH.ziel({
     "Arkyan",
     "CC BY-SA 3.0",
     "Marco Island"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "naples-pier",
@@ -856,7 +991,14 @@ DMH.ziel({
     "Bayside www.florida-infos.com - panoramio (1).jpg",
     "Franz Stellbrink",
     "CC BY 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Pier im Gegenlicht, Pelikane auf den Pfählen."
+   },
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "corkscrew",
@@ -896,6 +1038,10 @@ DMH.ziel({
      5,
      6
     ]
+   },
+   "tiere": {
+    "arten": "Alligator, Waschbär",
+    "text": "Vom Holzsteg aus."
    }
   },
   {
@@ -913,7 +1059,10 @@ DMH.ziel({
     "Bonita Beach.JPG",
     "No machine-readable author provided. Jswfl09 assumed (based on copyright claims)",
     "Public domain"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "koreshan",
@@ -946,7 +1095,10 @@ DMH.ziel({
     "Fort Myers Beach FL Lovers Key SP south05.jpg",
     "Ebyabe",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "ding-darling",
@@ -1001,7 +1153,10 @@ DMH.ziel({
     "Lewis Brian Day",
     "CC BY-SA 4.0",
     "Sanibel"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "edison-ford",
@@ -1017,7 +1172,8 @@ DMH.ziel({
     "Edison_^_Ford_Winter_Estates_2012_-_panoramio_(5).jpg",
     "巫迪文",
     "CC BY 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "cayo-costa",
@@ -1032,7 +1188,10 @@ DMH.ziel({
     "CayoCostaSP Landscape01.jpg",
     "https://www.flickr.com/photos/andrea_pauline/",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "boca-grande",
@@ -1066,7 +1225,10 @@ DMH.ziel({
     "Venice, FL Beachfront.jpg",
     "Yinzer1",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "myakka",
@@ -1104,6 +1266,17 @@ DMH.ziel({
      2,
      3
     ]
+   },
+   "tiere": {
+    "arten": "Alligator",
+    "text": "Hunderte Alligatoren am Deep Hole und am See.",
+    "monate": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
    }
   },
   {
@@ -1120,7 +1293,10 @@ DMH.ziel({
     "Red Lifeguard Stand at Siesta Key Beach.jpg",
     "Mickey Luigi Logitmark",
     "CC0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "ringling",
@@ -1136,7 +1312,8 @@ DMH.ziel({
     "Ringling Museum entrance main facade Sarasota Florida.jpg",
     "This Photo was taken by Wolfgang Moroder. Feel free to use my photos, but please",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "anna-maria",
@@ -1152,7 +1329,10 @@ DMH.ziel({
     "Anna Maria island.jpg",
     "Gzzz",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "fort-de-soto",
@@ -1180,6 +1360,13 @@ DMH.ziel({
      5,
      10
     ]
+   },
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "North Beach mit Blick auf den Golf."
+   },
+   "baden": {
+    "typ": "Meer"
    }
   },
   {
@@ -1197,7 +1384,10 @@ DMH.ziel({
     "St. Pete Beach, Florida City Hall.jpg",
     "Gabriel Classon (gabeclasson on Flickr)",
     "CC BY 2.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "ted-peters",
@@ -1231,7 +1421,8 @@ DMH.ziel({
     "St. Pete Dali Museum03.jpg",
     "Ebyabe",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "ybor",
@@ -1264,7 +1455,10 @@ DMH.ziel({
     "Caladesi trail oak.jpg",
     "No machine-readable author provided. Philipp Michel Reichold assumed (based on c",
     "CC BY-SA 2.5"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "tarpon-springs",
@@ -1297,7 +1491,10 @@ DMH.ziel({
     "Weeki Wachee Springs State Park 001.jpg",
     "Leonard J. DeFrancisci",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Quelle"
+   }
   },
   {
    "id": "homosassa",
@@ -1330,6 +1527,10 @@ DMH.ziel({
      12
     ],
     "text": "Seekühe ganzjährig im Park, im Winter auch wilde im Fluss"
+   },
+   "tiere": {
+    "arten": "Manati",
+    "text": "Manatis im Quelltopf, Unterwasserbeobachtung."
    }
   },
   {
@@ -1365,6 +1566,17 @@ DMH.ziel({
      2,
      3
     ]
+   },
+   "tiere": {
+    "arten": "Manati",
+    "text": "Im Winter hunderte Manatis in der warmen Quelle.",
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -1381,7 +1593,10 @@ DMH.ziel({
     "Rainbow Springs around 1970.jpg",
     "Tupelo the typo fixer",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Quelle"
+   }
   },
   {
    "id": "devils-den",
@@ -1398,7 +1613,14 @@ DMH.ziel({
     "Williston, Florida Welcome Sign.jpg",
     "LittleT889",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Mittag",
+    "text": "Lichtstrahl durch das Loch in der Höhlendecke zwischen 11 und 13 Uhr."
+   },
+   "baden": {
+    "typ": "Quelle"
+   }
   },
   {
    "id": "cedar-key",
@@ -1442,6 +1664,9 @@ DMH.ziel({
      3
     ],
     "text": "Seekühe vor allem November bis März"
+   },
+   "baden": {
+    "typ": "Quelle"
    }
   },
   {
@@ -1489,7 +1714,11 @@ DMH.ziel({
     "WakullaSpgs Jun03.jpg",
     "Tim Ross",
     "Public domain"
-   ]
+   ],
+   "tiere": {
+    "arten": "Manati, Alligator",
+    "text": "Bootstour auf dem Quellfluss."
+   }
   },
   {
    "id": "st-george",
@@ -1516,6 +1745,9 @@ DMH.ziel({
      10
     ],
     "text": "Im Winter kühl, im Hochsommer voll"
+   },
+   "baden": {
+    "typ": "Meer"
    }
   },
   {
@@ -1560,7 +1792,22 @@ DMH.ziel({
     "St_Joseph_Peninsula_FL_SP_beach_north01.jpg",
     "Ebyabe",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Dunkle Halbinsel am Golf.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     10,
+     11,
+     12
+    ]
+   },
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "seaside",
@@ -1613,6 +1860,9 @@ DMH.ziel({
      10
     ],
     "text": "Im Winter kühl, im Hochsommer voll"
+   },
+   "baden": {
+    "typ": "Meer"
    }
   },
   {
@@ -1655,7 +1905,8 @@ DMH.ziel({
     "Grumman YF-14A Tomcat 157984 Museum (NMNA).JPG",
     "Kristian Jones",
     "Public domain"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "falling-waters",
@@ -1725,6 +1976,9 @@ DMH.ziel({
      9
     ],
     "text": "Tubing auf dem ganzen Fluss etwa Ende Mai bis Anfang September"
+   },
+   "baden": {
+    "typ": "Quelle"
    }
   },
   {
@@ -1742,7 +1996,10 @@ DMH.ziel({
     "Ginnie Springs-3.jpg",
     "(WT-de) Mistoffeles",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Quelle"
+   }
   },
   {
    "id": "devils-millhopper",
@@ -1798,6 +2055,18 @@ DMH.ziel({
      1,
      2
     ]
+   },
+   "tiere": {
+    "arten": "Bison, Wildpferde, Alligator",
+    "text": "Bisons und Wildpferde in der Prärie, Alligatoren am La Chua Trail.",
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ]
    }
   },
   {
@@ -1831,7 +2100,10 @@ DMH.ziel({
     "Juniper Springs Ocala National Forest.jpg",
     "No machine-readable author provided. Ianare assumed (based on copyright claims).",
     "Public domain"
-   ]
+   ],
+   "baden": {
+    "typ": "Quelle"
+   }
   },
   {
    "id": "alexander-springs",
@@ -1848,7 +2120,10 @@ DMH.ziel({
     "Farles Prairie, Ocala National Forest.jpg",
     "Sandra Friend",
     "Public domain"
-   ]
+   ],
+   "baden": {
+    "typ": "Quelle"
+   }
   },
   {
    "id": "fernandina",
@@ -1882,7 +2157,14 @@ DMH.ziel({
     "Big Talbot Island SP sign01.jpg",
     "Ebyabe",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Tote Eichen am Strand, Sonne über dem Atlantik."
+   },
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "castillo",
@@ -1930,7 +2212,11 @@ DMH.ziel({
     "St. Augustine Lighthouse 1.jpg",
     "“Jon Zander(digon3)”",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Morgen",
+    "text": "Gestreifter Leuchtturm, Aussicht von oben."
+   }
   },
   {
    "id": "fort-matanzas",
@@ -1980,7 +2266,10 @@ DMH.ziel({
     "DaytonaBeach Collage-2009-26-04.png",
     "DaytonaBeach_Collage.jpg: Gamweb derivative work: AndrewAvitus (talk)",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "ponce-inlet",
@@ -2048,6 +2337,17 @@ DMH.ziel({
      1,
      2
     ]
+   },
+   "tiere": {
+    "arten": "Manati",
+    "text": "Im Winter bis zu 700 Manatis im Quellfluss.",
+    "monate": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -2082,7 +2382,10 @@ DMH.ziel({
     "Apopka City Hall01.jpg",
     "Ebyabe",
     "CC BY 2.5"
-   ]
+   ],
+   "baden": {
+    "typ": "Quelle"
+   }
   },
   {
    "id": "wekiwa",
@@ -2098,7 +2401,10 @@ DMH.ziel({
     "Wekiwa Run.jpg",
     "The original uploader was Mwanner at English Wikipedia.",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Quelle"
+   }
   },
   {
    "id": "winter-park",
@@ -2115,7 +2421,8 @@ DMH.ziel({
     "Winter Park FL Downtown HD01.jpg",
     "Ebyabe",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "mco",
@@ -2207,7 +2514,11 @@ DMH.ziel({
     "Bok Tower at Work.jpg",
     "Milesb1217",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Nachmittag",
+    "text": "Der Turm spiegelt sich im Teich."
+   }
   },
   {
    "id": "kennedy",
@@ -2240,7 +2551,8 @@ DMH.ziel({
      12
     ],
     "text": "Startkalender vorher ansehen, ein Raketenstart ist das Highlight"
-   }
+   },
+   "museum": true
   },
   {
    "id": "merritt-island",
@@ -2270,6 +2582,10 @@ DMH.ziel({
      2,
      3
     ]
+   },
+   "tiere": {
+    "arten": "Alligator, Manati",
+    "text": "Manatis am Aussichtspunkt Haulover Canal."
    }
   },
   {
@@ -2323,7 +2639,14 @@ DMH.ziel({
     "Playalinda Beach sunny.jpg",
     "Michael Slaten",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenaufgang oder Raketenstart",
+    "text": "Raketenstarts von Cape Canaveral sind vom Strand gut zu sehen."
+   },
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "cocoa-beach",
@@ -2348,6 +2671,9 @@ DMH.ziel({
      10,
      11
     ]
+   },
+   "baden": {
+    "typ": "Meer"
    }
   },
   {
@@ -2392,6 +2718,13 @@ DMH.ziel({
      11,
      12
     ]
+   },
+   "tiere": {
+    "arten": "Delfine, Manati",
+    "text": "Delfine im Inlet."
+   },
+   "baden": {
+    "typ": "Meer"
    }
   },
   {
@@ -2438,7 +2771,10 @@ DMH.ziel({
     "StuartHutchinsonIsland-stormoats023.jpg",
     "Daniel Di Palma",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "jonathan-dickinson",
@@ -2494,6 +2830,9 @@ DMH.ziel({
      2,
      3
     ]
+   },
+   "baden": {
+    "typ": "Meer"
    }
   },
   {
@@ -2510,7 +2849,11 @@ DMH.ziel({
     "Jupiter Inlet Lighthouse.jpg",
     "Clinton & Charles Robertson from Del Rio, Texas & College Station, TX, USA",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Spätnachmittag",
+    "text": "Roter Leuchtturm vom Ufer gegenüber."
+   }
   },
   {
    "id": "manatee-lagoon",
@@ -2538,6 +2881,16 @@ DMH.ziel({
      3
     ],
     "text": "Seekühe vor allem November bis März"
+   },
+   "tiere": {
+    "arten": "Manati",
+    "text": "Manatis im warmen Kraftwerkswasser.",
+    "monate": [
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -2553,7 +2906,10 @@ DMH.ziel({
     "Peanut-Island-Web-3822 (49369642561).jpg",
     "Florida Guidebook",
     "CC BY 2.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "palm-beach",
@@ -2616,7 +2972,8 @@ DMH.ziel({
     "MorikamiLakeHouse.jpg",
     "Fragments at en.wikipedia",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "bonnet-house",
@@ -2633,7 +2990,8 @@ DMH.ziel({
     "Bonnet House (Fort Lauderdale, Florida).jpg",
     "Tamanoeconomico",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "fort-lauderdale",
@@ -2665,7 +3023,11 @@ DMH.ziel({
     "SouthBeachMiamiBeach.jpg",
     "Massimo Catarinella",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Pastellfarbene Rettungstürme im Morgenlicht."
+   }
   },
   {
    "id": "joes",
@@ -2729,7 +3091,12 @@ DMH.ziel({
     "Villa Vizcaya 20110228.jpg",
     "Averette",
     "CC BY 3.0"
-   ]
+   ],
+   "museum": true,
+   "foto": {
+    "zeit": "Vormittag",
+    "text": "Garten und Steinbarke in der Bucht, Licht von Osten."
+   }
   },
   {
    "id": "kampong",
@@ -2763,7 +3130,10 @@ DMH.ziel({
     "Coral Gables FL Venetian Pool04.jpg",
     "Ebyabe",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Quelle"
+   }
   },
   {
    "id": "matheson",
@@ -2780,7 +3150,10 @@ DMH.ziel({
     "Matheson Hammock Clouds.jpg",
     "Anish Patel",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Quelle"
+   }
   },
   {
    "id": "fairchild",
@@ -2829,7 +3202,10 @@ DMH.ziel({
     "Bill Baggs Cape Florida State Park.jpg",
     "Tamanoeconomico",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "mia",
@@ -2861,7 +3237,10 @@ DMH.ziel({
     "Honeymoon_Island_State_Park_(Image_2).jpg",
     "Christopher Hollis",
     "Public domain"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "cortez",
@@ -3015,6 +3394,14 @@ DMH.ziel({
      6,
      7
     ]
+   },
+   "tiere": {
+    "arten": "Meeresschildkröten",
+    "text": "Pflegestation, im Sommer Nachtführungen zur Eiablage.",
+    "monate": [
+     6,
+     7
+    ]
    }
   },
   {
@@ -3074,6 +3461,18 @@ DMH.ziel({
      2,
      3,
      4
+    ]
+   },
+   "nacht": {
+    "text": "Erster Dark Sky Park Floridas, Milchstraße über der Prärie. Sternwarte-Plätze auf dem Campingplatz.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     10,
+     11,
+     12
     ]
    }
   },
@@ -3175,6 +3574,9 @@ DMH.ziel({
      3
     ],
     "text": "Seekühe vor allem November bis März"
+   },
+   "baden": {
+    "typ": "Quelle"
    }
   },
   {
@@ -3532,7 +3934,10 @@ DMH.ziel({
     "New_Smyrna_Beach_Inlet_FL_2016.jpg",
     "Niranjan Arminius",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer"
+   }
   },
   {
    "id": "harns-marsh",
@@ -3622,6 +4027,194 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 1.5
+  },
+  {
+   "id": "pamm",
+   "name": "Pérez Art Museum Miami",
+   "lat": 25.7859,
+   "lng": -80.1863,
+   "kat": "kultur",
+   "region": "Miami & Umgebung",
+   "text": "Museum für moderne Kunst an der Biscayne Bay mit hängenden Gärten auf der Terrasse.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Perez_Art_Museum_Miami.jpg",
+    "B137",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "frost-science",
+   "name": "Frost Science Museum",
+   "lat": 25.7852,
+   "lng": -80.1883,
+   "kat": "kultur",
+   "region": "Miami & Umgebung",
+   "text": "Wissenschaftsmuseum mit großem Aquarium, in dem man von unten in ein Haibecken schaut.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Frost_Science_museum_viewed_from_the_MacArthur_Causeway.jpg",
+    "Beanjamin",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "norton",
+   "name": "Norton Museum of Art",
+   "lat": 26.7003,
+   "lng": -80.0522,
+   "kat": "kultur",
+   "region": "Palm Beach & Fort Lauderdale",
+   "text": "Kunstmuseum in West Palm Beach mit amerikanischer, europäischer und chinesischer Sammlung.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Norton_Museum_of_Art_front_at_dusk.jpg",
+    "Nortonedits",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "flagler-museum",
+   "name": "Flagler Museum (Whitehall)",
+   "lat": 26.7148,
+   "lng": -80.0428,
+   "kat": "kultur",
+   "region": "Palm Beach & Fort Lauderdale",
+   "text": "Villa des Eisenbahnmagnaten Henry Flagler aus dem Jahr 1902 mit seinem privaten Eisenbahnwagen.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Whitehall_(Henry_M._Flagler_House).jpg",
+    "Rich Andrews",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "mel-fisher",
+   "name": "Mel Fisher Maritime Museum",
+   "lat": 24.5584,
+   "lng": -81.8063,
+   "kat": "kultur",
+   "region": "Florida Keys",
+   "text": "Gold und Silber aus dem Wrack der spanischen Galeone Atocha, die 1985 vor Key West gefunden wurde.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Mel_Fisher_Maritime_Museum,_Key_West,_FL.jpg",
+    "w_lemay",
+    "CC0"
+   ]
+  },
+  {
+   "id": "henry-plant",
+   "name": "Henry B. Plant Museum",
+   "lat": 27.9459,
+   "lng": -82.4646,
+   "kat": "kultur",
+   "region": "Tampa Bay & Sarasota",
+   "text": "Ehemaliges Luxushotel von 1891 mit silbernen Minaretten, heute Teil der University of Tampa.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "University_of_Tampa_Henry_B._Plant_Museum.jpg",
+    "ARTtography",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "mfa-st-pete",
+   "name": "Museum of Fine Arts St. Petersburg",
+   "lat": 27.7748,
+   "lng": -82.6316,
+   "kat": "kultur",
+   "region": "Tampa Bay & Sarasota",
+   "text": "Kunstmuseum am Hafen von St. Petersburg, fünf Minuten zu Fuß vom Dalí Museum.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Museum_of_Fine_Arts_in_St_Petersburg,_FL.jpg",
+    "Calmuziclover",
+    "CC BY 2.0"
+   ]
+  },
+  {
+   "id": "cummer",
+   "name": "Cummer Museum of Art & Gardens",
+   "lat": 30.314,
+   "lng": -81.6743,
+   "kat": "kultur",
+   "region": "Nordosten",
+   "text": "Kunstmuseum in Jacksonville mit Gärten am St. Johns River.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Cummer_Museum_Italian_Garden_1.jpg",
+    "Mooeena",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "florida-history",
+   "name": "Museum of Florida History",
+   "lat": 30.4381,
+   "lng": -84.2852,
+   "kat": "kultur",
+   "region": "Panhandle",
+   "text": "Landesmuseum in Tallahassee mit einem Mastodon-Skelett und Geschichte von den Seminolen bis zum Raumfahrtzeitalter.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Museum_of_Florida_History_(NE_face).JPG",
+    "Michael Rivera",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "ah-tah-thi-ki",
+   "name": "Ah-Tah-Thi-Ki Museum",
+   "lat": 26.32538,
+   "lng": -80.99983,
+   "kat": "kultur",
+   "region": "Everglades",
+   "text": "Museum der Seminolen im Big-Cypress-Reservat mit Holzsteg durch den Zypressenwald.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "geheim": true,
+   "bild": [
+    "Ah-Tah-Thi-Ki_Museum_(Seminole)_P002_crop.jpg",
+    "Leonard J. DeFrancisci",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "morse",
+   "name": "Charles Hosmer Morse Museum",
+   "lat": 28.60081,
+   "lng": -81.3513,
+   "kat": "kultur",
+   "region": "Orlando & Zentralflorida",
+   "text": "Größte Sammlung von Werken Louis Comfort Tiffanys, mit der Kapelle von der Weltausstellung 1893.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Charles_Hosmer_Morse_Museum_of_American_Art_(Winter_Park,_Florida)_001.jpg",
+    "Leonard J. DeFrancisci",
+    "CC BY-SA 3.0"
+   ]
   }
  ]
 });

@@ -153,7 +153,11 @@ DMH.ziel({
     "Hallgrímskirkja,_Reykjavík,_Iceland,_20230506_1701_5380.jpg",
     "Jakub Hałun",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Blaue Stunde",
+    "text": "Vom Skólavörðustígur mit der Regenbogenstraße."
+   }
   },
   {
    "id": "harpa",
@@ -185,7 +189,10 @@ DMH.ziel({
     "Sky_Lagoon_Exterior.jpg",
     "Laurenmcl",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "hvammsvik",
@@ -203,7 +210,10 @@ DMH.ziel({
     "Sonja Pieper",
     "CC BY-SA 2.0",
     "Hvalfjörður"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "glymur",
@@ -417,7 +427,10 @@ DMH.ziel({
     "Blue_Lagoon_with_Þorbjörn,_Iceland,_20230430_1626_3692.jpg",
     "Jakub Hałun",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "gunnuhver",
@@ -470,7 +483,10 @@ DMH.ziel({
     "VillageHero from Ulm, Germany",
     "CC BY-SA 2.0",
     "Baden im warmen Fluss"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "thingvellir",
@@ -486,7 +502,19 @@ DMH.ziel({
     "Almannagjá_gorge_at_Þingvellir_National_Park.jpg",
     "Olga Ernst",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Dunkle Ebene nur 45 Minuten von Reykjavík, Nordlicht über der Allmännerschlucht.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "silfra",
@@ -604,7 +632,10 @@ DMH.ziel({
     "Christian Bickel (fingalo), bearbeitet von Bff",
     "CC BY-SA 2.0 de",
     "Flúðir"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "hrunalaug",
@@ -622,7 +653,10 @@ DMH.ziel({
     "Christian Bickel (fingalo)",
     "CC BY-SA 2.0 de",
     "Flúðir, in der Nähe"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "fontana",
@@ -639,7 +673,10 @@ DMH.ziel({
     "Holger Uwe Schmitt",
     "CC BY-SA 4.0",
     "Brot backen im heißen Sand"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "faxi",
@@ -745,6 +782,15 @@ DMH.ziel({
      8
     ],
     "text": "F-Straßen meist Ende Juni bis Anfang September offen, nur mit Allrad"
+   },
+   "nacht": {
+    "text": "Im September noch erreichbar, völlig dunkel im Hochland.",
+    "monate": [
+     9
+    ]
+   },
+   "baden": {
+    "typ": "heiß"
    }
   },
   {
@@ -788,6 +834,9 @@ DMH.ziel({
      8
     ],
     "text": "F-Straßen meist Ende Juni bis Anfang September offen, nur mit Allrad"
+   },
+   "baden": {
+    "typ": "heiß"
    }
   },
   {
@@ -861,7 +910,11 @@ DMH.ziel({
     "Seljalandsfoss_Waterfall,_Iceland,_20240720_1500_3096.jpg",
     "Jakub Hałun",
     "CC BY 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Hinter dem Wasserfall nach Westen, im Juni gegen 23 Uhr."
+   }
   },
   {
    "id": "eyjafjallajokull",
@@ -897,7 +950,10 @@ DMH.ziel({
     "Seljavallalaug.JPG",
     "Óðinn",
     "CC BY-SA 2.5 ca"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "skogafoss",
@@ -914,7 +970,11 @@ DMH.ziel({
     "Skógafoss_Waterfall,_Iceland,_20240720_1330_2993.jpg",
     "Jakub Hałun",
     "CC BY 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Nachmittag",
+    "text": "Bei Sonne von Süden steht ein Regenbogen in der Gischt."
+   }
   },
   {
    "id": "gljufrabui",
@@ -1026,6 +1086,10 @@ DMH.ziel({
    },
    "schauspiel": {
     "text": "Eine der gewaltigsten Brandungen Islands. Unberechenbare Sneaker Waves laufen weit den Strand hinauf und haben schon Menschen ins Meer gezogen: mindestens 30 m Abstand zum Wasser."
+   },
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Basaltsäulen und Reynisdrangar. Abstand zu den Wellen halten."
    }
   },
   {
@@ -1135,6 +1199,10 @@ DMH.ziel({
      7,
      8
     ]
+   },
+   "foto": {
+    "zeit": "Vormittag",
+    "text": "Felsbogen und Strand von oben, Sonne von Osten."
    }
   },
   {
@@ -1151,7 +1219,11 @@ DMH.ziel({
     "Fjaðrárgljúfur_01.jpg",
     "Syrio",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Morgen",
+    "text": "Vom Aussichtssteg am oberen Ende in die Schlucht."
+   }
   },
   {
    "id": "skaftafell-camping",
@@ -1275,6 +1347,40 @@ DMH.ziel({
    },
    "schauspiel": {
     "text": "Eisberge treiben mit der Gezeit aus der Lagune ins Meer; Robben schwimmen zwischen ihnen."
+   },
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Eisberge im Gegenlicht vom Ostufer, im Winter steht die Sonne den ganzen Tag tief."
+   },
+   "nacht": {
+    "text": "Nordlicht spiegelt sich zwischen den Eisbergen.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "tiere": {
+    "arten": "Seehunde",
+    "text": "Seehunde schwimmen zwischen den Eisbergen und liegen am Ausfluss.",
+    "monate": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
    }
   },
   {
@@ -1295,6 +1401,10 @@ DMH.ziel({
    ],
    "schauspiel": {
     "text": "Eisbrocken aus der Gletscherlagune liegen auf schwarzem Sand und werden von der Brandung umspült, bei Sonnenaufgang am schönsten."
+   },
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Eis am schwarzen Strand, 0,5 bis 2 Sekunden belichten, damit die Wellen weich werden."
    }
   },
   {
@@ -1331,7 +1441,10 @@ DMH.ziel({
     "Gummao",
     "CC BY-SA 3.0",
     "Gletscher Hoffellsjökull"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "olis-hofn",
@@ -1448,6 +1561,22 @@ DMH.ziel({
      2,
      3
     ]
+   },
+   "foto": {
+    "zeit": "Sonnenaufgang",
+    "text": "Vestrahorn spiegelt sich bei Ebbe in den Pfützen zwischen den Dünen, Blick nach Norden."
+   },
+   "nacht": {
+    "text": "Dunkle Dünen unter dem Vestrahorn, kaum Licht in der Umgebung.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -1491,6 +1620,10 @@ DMH.ziel({
      10
     ],
     "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   },
+   "foto": {
+    "zeit": "Mittag",
+    "text": "Das Wasser leuchtet nur bei Sonne türkis zwischen den Säulen."
    }
   },
   {
@@ -1525,7 +1658,10 @@ DMH.ziel({
     "Steinninn",
     "CC BY 4.0",
     "See Urriðavatn"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "hafnarholmi",
@@ -1603,7 +1739,19 @@ DMH.ziel({
     "Ásbyrgi_6318.JPG",
     "Hedwig Storch",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Dunkle Schlucht im Nordosten, Nordlicht über den Felswänden.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "hljodaklettar",
@@ -1668,6 +1816,19 @@ DMH.ziel({
      7,
      8
     ]
+   },
+   "tiere": {
+    "arten": "Buckelwal, Zwergwal, Blauwal, Delfine",
+    "text": "Walbeobachtung in der Skjálfandi-Bucht, Blauwale meist im Juni und Juli.",
+    "monate": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
    }
   },
   {
@@ -1685,7 +1846,10 @@ DMH.ziel({
     "Theodoreesquires",
     "CC BY-SA 4.0",
     "Skjálfandi-Bucht vor Húsavík"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "hverir",
@@ -1736,7 +1900,10 @@ DMH.ziel({
     "Myvatn_Nature_Baths_by_Bruce_McAdam.jpg",
     "Bruce McAdam",
     "CC BY-SA 2.0"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "grjotagja",
@@ -1828,7 +1995,11 @@ DMH.ziel({
     "Goðafoss_Waterfall,_Iceland,_20240716_0921_1217.jpg",
     "Jakub Hałun",
     "CC BY 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Morgen",
+    "text": "Vom Ostufer mit der Sonne im Rücken."
+   }
   },
   {
    "id": "aldeyjarfoss",
@@ -1869,7 +2040,32 @@ DMH.ziel({
     "Hvítserkur,_a_basalt_stack_in_northwest_Iceland,_20240715_1124_0834.jpg",
     "Jakub Hałun",
     "CC BY 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Mitternachtssonne",
+    "text": "Im Juni steht die Sonne nachts im Norden hinter dem Felsen."
+   },
+   "nacht": {
+    "text": "Abgelegene Küste im Norden ohne Licht.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   },
+   "tiere": {
+    "arten": "Seehunde",
+    "text": "Seehunde liegen bei Ebbe auf den Sandbänken unterhalb des Parkplatzes.",
+    "monate": [
+     6,
+     7,
+     8
+    ]
+   }
   },
   {
    "id": "kolugljufur",
@@ -1913,7 +2109,8 @@ DMH.ziel({
     "Turf_houses_in_Glaumbær_open-air_museum,_Iceland,_20240715_1439_0952.jpg",
     "Jakub Hałun",
     "CC BY 4.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "grettislaug",
@@ -1930,7 +2127,10 @@ DMH.ziel({
     "Grettislaug.JPG",
     "Bromr",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "dynjandi",
@@ -1957,6 +2157,10 @@ DMH.ziel({
      10
     ],
     "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   },
+   "foto": {
+    "zeit": "Nachmittag",
+    "text": "Vom Fjordufer der ganze Fächer, Licht von Westen."
    }
   },
   {
@@ -2048,6 +2252,9 @@ DMH.ziel({
      10
     ],
     "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   },
+   "baden": {
+    "typ": "heiß"
    }
   },
   {
@@ -2077,6 +2284,9 @@ DMH.ziel({
      10
     ],
     "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   },
+   "baden": {
+    "typ": "heiß"
    }
   },
   {
@@ -2105,6 +2315,9 @@ DMH.ziel({
      10
     ],
     "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   },
+   "baden": {
+    "typ": "heiß"
    }
   },
   {
@@ -2131,6 +2344,9 @@ DMH.ziel({
      10
     ],
     "text": "Im Winter Schnee und Glätte, Zufahrt teils gesperrt"
+   },
+   "baden": {
+    "typ": "heiß"
    }
   },
   {
@@ -2198,7 +2414,10 @@ DMH.ziel({
     "JøMa",
     "CC BY-SA 3.0",
     "Gerðuberg, in der Nähe"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "ytri-tunga",
@@ -2215,7 +2434,16 @@ DMH.ziel({
     "Harbor_seals,_Ytri_Tunga_Beach,_Iceland,_20240714_1218_1015.jpg",
     "Jakub Hałun",
     "CC BY 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Seehunde",
+    "text": "Eine Seehundkolonie liegt direkt am Strand.",
+    "monate": [
+     6,
+     7,
+     8
+    ]
+   }
   },
   {
    "id": "budakirkja",
@@ -2319,6 +2547,22 @@ DMH.ziel({
      3,
      4
     ]
+   },
+   "foto": {
+    "zeit": "Sonnenuntergang, im Winter Nordlicht",
+    "text": "Vom Wasserfall Kirkjufellsfoss nach Westen auf den Berg."
+   },
+   "nacht": {
+    "text": "Nordlicht über dem Berg, Wasserfall im Vordergrund.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -2401,6 +2645,18 @@ DMH.ziel({
      11,
      12
     ]
+   },
+   "nacht": {
+    "text": "Leuchtturm am Stadtrand von Reykjavík, wenn es nicht weiter raus geht.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -2419,7 +2675,8 @@ DMH.ziel({
     "Thjóveldisbarinn Stöng02(js).jpg",
     "Jerzy Strzelecki",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "sigoldugljufur",
@@ -2615,7 +2872,8 @@ DMH.ziel({
     "Siglufjörður (2024).jpg",
     "ThibautRe",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "hofsos-laug",
@@ -2633,7 +2891,10 @@ DMH.ziel({
     "Hofsos, swimming pool.JPG",
     "Danapit",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "fosslaug",
@@ -2662,7 +2923,10 @@ DMH.ziel({
     "Fosslaug2016.jpg",
     "Bromr",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "heiß"
+   }
   },
   {
    "id": "kalfshamarsvik",
@@ -2766,7 +3030,8 @@ DMH.ziel({
    },
    "prio": 3,
    "std": 2,
-   "kat": "voegel"
+   "kat": "voegel",
+   "museum": true
   },
   {
    "id": "laxa-myvatn",
@@ -2911,7 +3176,18 @@ DMH.ziel({
     "Vestmannaeyjar_Vulkanasche_1.jpg",
     "Christian Bickel fingalo",
     "CC BY-SA 2.0 de"
-   ]
+   ],
+   "tiere": {
+    "arten": "Belugawale (Schutzgebiet)",
+    "text": "Zwei Belugas leben im Meeresschutzgebiet Klettsvík, Besucherzentrum am Hafen.",
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "skoruvikurbjarg",
@@ -3099,6 +3375,196 @@ DMH.ziel({
    "bild": [
     "Melrakkaslétta_Route_85_Panorama_01.jpg",
     "Spike",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "nationalmuseum-island",
+   "name": "Nationalmuseum Islands",
+   "lat": 64.1416,
+   "lng": -21.9486,
+   "kat": "kultur",
+   "region": "Reykjavík & Südwesten",
+   "text": "Isländische Geschichte von der Besiedlung bis heute, mit der geschnitzten Kirchentür von Valþjófsstaður.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "National_Museum_of_Iceland,_Reykjavík,_20230508_1355_5909.jpg",
+    "Jakub Hałun",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "landnamssyningin",
+   "name": "Siedlungsausstellung Reykjavík 871±2",
+   "lat": 64.1474,
+   "lng": -21.9426,
+   "kat": "kultur",
+   "region": "Reykjavík & Südwesten",
+   "text": "Ausgegrabenes Langhaus aus der Wikingerzeit unter der Altstadt, gut erklärt mit Projektionen.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Reykjavík_871±2_2.jpg",
+    "Léna",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "perlan",
+   "name": "Perlan – Wonders of Iceland",
+   "lat": 64.12853,
+   "lng": -21.9124,
+   "kat": "kultur",
+   "region": "Reykjavík & Südwesten",
+   "text": "Ausstellung über Gletscher, Vulkane und Nordlicht in den alten Warmwassertanks, mit begehbarer Eishöhle und Aussichtsdeck.",
+   "museum": true,
+   "prio": 2,
+   "std": 2,
+   "bild": [
+    "View_of_Reykjavík_from_Perlan,_20230507_1341_5757.jpg",
+    "Jakub Hałun",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "whales-of-iceland",
+   "name": "Whales of Iceland",
+   "lat": 64.15571,
+   "lng": -21.94884,
+   "kat": "kultur",
+   "region": "Reykjavík & Südwesten",
+   "text": "Lebensgroße Modelle von 23 Walarten in einer Halle am Hafen Grandi.",
+   "museum": true,
+   "prio": 3,
+   "std": 2
+  },
+  {
+   "id": "lava-centre",
+   "name": "Lava Centre Hvolsvöllur",
+   "lat": 63.7524,
+   "lng": -20.2272,
+   "kat": "kultur",
+   "region": "Südküste",
+   "text": "Interaktive Ausstellung zu Vulkanen und Erdbeben an der Ringstraße, mit Blick auf Hekla und Eyjafjallajökull.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Hvolsvöllur-02-Vulkanmuseum-2018-gje.jpg",
+    "Gerd Eichmann",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "skogasafn",
+   "name": "Skógar-Museum",
+   "lat": 63.5274,
+   "lng": -19.4927,
+   "kat": "kultur",
+   "region": "Südküste",
+   "text": "Heimatmuseum mit Torfhäusern und Verkehrsmuseum, zehn Minuten von Skógafoss.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Skogasafn_(Skogar_folk_museum),_Iceland.JPG",
+    "Beata May",
+    "CC BY 3.0"
+   ]
+  },
+  {
+   "id": "eldheimar",
+   "name": "Eldheimar (Vestmannaeyjar)",
+   "lat": 63.43499,
+   "lng": -20.26009,
+   "kat": "kultur",
+   "region": "Südküste",
+   "text": "Museum über den Ausbruch auf Heimaey 1973, um ein ausgegrabenes Haus herum gebaut, das unter der Asche lag.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Eldfell_-_museum_of_the_eruption,_house_under_the_tefra.jpg",
+    "Szilas",
+    "Public domain"
+   ]
+  },
+  {
+   "id": "hvalasafn-husavik",
+   "name": "Walmuseum Húsavík",
+   "lat": 66.0446,
+   "lng": -17.3404,
+   "kat": "kultur",
+   "region": "Mývatn & Nordosten",
+   "text": "Walskelette und Ausstellung zum Walschutz in einem alten Schlachthaus am Hafen.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Walmuseum_Húsavík_-_Außenansicht_2.jpg",
+    "Wolfgang Sauber",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "melrakkasetur",
+   "name": "Polarfuchszentrum Súðavík",
+   "lat": 66.0304,
+   "lng": -22.99138,
+   "kat": "kultur",
+   "region": "Westfjorde",
+   "text": "Kleines Museum über den einzigen ursprünglichen Landsäuger Islands, mit verwaisten Füchsen im Gehege.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "tiere": {
+    "arten": "Polarfuchs",
+    "text": "Verwaiste Polarfüchse im Gehege, wilde Füchse in Hornstrandir.",
+    "monate": [
+     6,
+     7,
+     8
+    ]
+   },
+   "bild": [
+    "Sudavik_01.jpg",
+    "Roman Klementschitz",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "snorrastofa",
+   "name": "Reykholt und Snorrastofa",
+   "lat": 64.6647,
+   "lng": -21.2922,
+   "kat": "kultur",
+   "region": "Westen & Snæfellsnes",
+   "text": "Hof des Dichters Snorri Sturluson mit seinem mittelalterlichen Badebecken Snorralaug und Ausstellung zu den Sagas.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "2014_in_Reykholt_04.jpg",
+    "Szilas",
+    "CC BY 4.0"
+   ]
+  },
+  {
+   "id": "skalholt",
+   "name": "Skálholt",
+   "lat": 64.1265,
+   "lng": -20.5249,
+   "kat": "kultur",
+   "region": "Golden Circle",
+   "text": "Jahrhundertelang Bischofssitz Islands. Heute Kirche mit Krypta und dem Steinsarg eines Bischofs.",
+   "prio": 3,
+   "std": 1.5,
+   "bild": [
+    "Paisaje_desde_Skálholt,_Suðurland,_Islandia,_2014-08-16,_DD_137.JPG",
+    "Diego Delso",
     "CC BY-SA 4.0"
    ]
   }

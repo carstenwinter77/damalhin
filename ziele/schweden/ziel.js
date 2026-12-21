@@ -163,7 +163,8 @@ DMH.ziel({
     "The_Vasa_from_the_Bow.jpg",
     "JavierKohen",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "skansen",
@@ -179,7 +180,8 @@ DMH.ziel({
     "Skansen,_Stockholm_(by_Pudelek)_3.JPG",
     "Pudelek",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "stadshuset",
@@ -212,7 +214,11 @@ DMH.ziel({
     "Monteliusvägen_2015.jpg",
     "Esquilo",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Blick über Riddarfjärden auf Gamla Stan und Stadshuset."
+   }
   },
   {
    "id": "fotografiska",
@@ -228,7 +234,8 @@ DMH.ziel({
     "Fotografiska_Stockholm_July_2025_01.jpg",
     "Arild Vågen",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "tunnelbana",
@@ -304,7 +311,11 @@ DMH.ziel({
     "Grinda_Värdshuset.jpg",
     "Brion Vibber",
     "CC BY 2.5"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer",
+    "text": "Felsen und kleine Strände in den Schären."
+   }
   },
   {
    "id": "sandhamn",
@@ -327,7 +338,11 @@ DMH.ziel({
     "Sandhamn_February_2013_04.jpg",
     "Arild Vågen",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer",
+    "text": "Trouville-Strand in den äußeren Schären."
+   }
   },
   {
    "id": "tyresta",
@@ -737,6 +752,10 @@ DMH.ziel({
      6,
      9
     ]
+   },
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Kalksteinsäulen in Langhammars."
    }
   },
   {
@@ -863,6 +882,10 @@ DMH.ziel({
      9,
      10
     ]
+   },
+   "tiere": {
+    "arten": "Kegelrobbe, Seehund",
+    "text": "Robben auf den Steinen an der Südspitze."
    }
   },
   {
@@ -911,7 +934,11 @@ DMH.ziel({
     "Ales_stenar_(by_Pudelek).JPG",
     "Pudelek",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Steinschiff im Gegenlicht über der Ostsee."
+   }
   },
   {
    "id": "ystad",
@@ -1015,6 +1042,10 @@ DMH.ziel({
      9,
      10
     ]
+   },
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Klippen und Leuchtturm."
    }
   },
   {
@@ -1128,7 +1159,11 @@ DMH.ziel({
     "Vrångö_July_2025_02.jpg",
     "Arild Vågen",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer",
+    "text": "Felsen und Strände im Süden der Insel."
+   }
   },
   {
    "id": "marstrand",
@@ -1182,7 +1217,11 @@ DMH.ziel({
     "Smögen_from_Kungshamn.JPG",
     "Marcusroos",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Abend",
+    "text": "Bunte Bootshäuser am Smögenbryggan."
+   }
   },
   {
    "id": "nordens-ark",
@@ -1215,7 +1254,11 @@ DMH.ziel({
     "Fjällbacka_von_oben.jpg",
     "F.A.E.",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Sonnenuntergang",
+    "text": "Vom Vetteberget über die Schären."
+   }
   },
   {
    "id": "tanum",
@@ -1257,6 +1300,17 @@ DMH.ziel({
      8,
      9
     ]
+   },
+   "tiere": {
+    "arten": "Seehund",
+    "text": "Seehundsafaris im Nationalpark.",
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
    }
   },
   {
@@ -1273,7 +1327,11 @@ DMH.ziel({
     "Varbergs_kallbadhus_december_2011.JPG",
     "Wolfgangus Mozart",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "baden": {
+    "typ": "Meer, Kaltbadehaus",
+    "text": "Kallbadhuset im maurischen Stil."
+   }
   },
   {
    "id": "haverud",
@@ -1348,7 +1406,18 @@ DMH.ziel({
     "Glasjöarna.jpg",
     "Jeremy Karlsson",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Elch, Biber",
+    "text": "Abends an den Seen.",
+    "monate": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "marbacka",
@@ -1515,7 +1584,11 @@ DMH.ziel({
     "Orsa-rovdjurspark-leopard.jpg",
     "B jonas",
     "CC BY 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Bär, Wolf, Luchs (Park)",
+    "text": "Großer Raubtierpark in naturnahen Gehegen."
+   }
   },
   {
    "id": "fulufjallet",
@@ -1541,7 +1614,11 @@ DMH.ziel({
     "Njupeskär_waterfall_banner.jpg",
     "Silverkey (Mickaël Delcey)",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Elch, Rentier",
+    "text": "Elche in den Mooren am Abend."
+   }
   },
   {
    "id": "halsingegardar",
@@ -1573,7 +1650,11 @@ DMH.ziel({
     "Högakustenbron_12_juli_2024_Bild_6.jpg",
     "David Castor",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Blaue Stunde",
+    "text": "Brücke von der Rastplatzseite."
+   }
   },
   {
    "id": "skuleberget",
@@ -1613,7 +1694,11 @@ DMH.ziel({
     "Slåttdalsskrevan_10_juli_2024.jpg",
     "David Castor",
     "CC0"
-   ]
+   ],
+   "foto": {
+    "zeit": "Mittag",
+    "text": "Blick aus der Felsspalte."
+   }
   },
   {
    "id": "ulvon",
@@ -1678,6 +1763,10 @@ DMH.ziel({
      1,
      2
     ]
+   },
+   "foto": {
+    "zeit": "Nachmittag",
+    "text": "Regenbogen im Wasserfall."
    }
   },
   {
@@ -1711,7 +1800,8 @@ DMH.ziel({
     "Jamtli-P6102612.JPG",
     "Gunnar1m",
     "CC BY-SA 3.0"
-   ]
+   ],
+   "museum": true
   },
   {
    "id": "flatruet",
@@ -1743,6 +1833,24 @@ DMH.ziel({
     "greif": true,
     "eule": false,
     "text": "Schwedens höchste Passstraße führt durch offenes Fjell, Steinadler kreisen über den Hängen.",
+    "monate": [
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "nacht": {
+    "text": "Höchste Straße Schwedens, ohne Licht.",
+    "monate": [
+     8,
+     9,
+     10
+    ]
+   },
+   "tiere": {
+    "arten": "Rentier, Moschusochse",
+    "text": "Kleine Moschusochsenherde in Härjedalen, Rentiere auf der Hochebene.",
     "monate": [
      6,
      7,
@@ -1798,7 +1906,16 @@ DMH.ziel({
     "Stihkenjohke_in_August_2024.jpg",
     "Sprucecopse",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "tiere": {
+    "arten": "Rentier",
+    "text": "Rentierherden der Samen auf dem Fjäll.",
+    "monate": [
+     7,
+     8,
+     9
+    ]
+   }
   },
   {
    "id": "abisko",
@@ -1824,6 +1941,22 @@ DMH.ziel({
      6,
      7,
      8
+    ]
+   },
+   "foto": {
+    "zeit": "Nordlicht",
+    "text": "Lapporten, das Tor nach Lappland, im Hintergrund."
+   },
+   "nacht": {
+    "text": "Bekannt für klaren Himmel im Regenschatten der Berge.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
     ]
    }
   },
@@ -1865,6 +1998,17 @@ DMH.ziel({
      2,
      3
     ]
+   },
+   "nacht": {
+    "text": "Station auf dem Nuolja für Nordlicht.",
+    "monate": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
    }
   },
   {
@@ -1889,7 +2033,19 @@ DMH.ziel({
     "Storglaciären_with_Kebnekaise_behind_2022-08-25_18.jpg",
     "Leonhard Lenz",
     "CC0"
-   ]
+   ],
+   "nacht": {
+    "text": "Fjällstation ohne Licht weit und breit.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "icehotel",
@@ -1906,7 +2062,19 @@ DMH.ziel({
     "ICEHOTEL_Main_Hall_(2014)_by_Alessandro_Falca_&_AnnaSofia_Mååg.jpg",
     "Lars Thulin",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Nordlicht über dem Torneälv.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "kiruna",
@@ -1923,7 +2091,19 @@ DMH.ziel({
     "Kiruna_kyrka_September_2017_04.jpg",
     "Arild Vågen",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Nordlicht über der Bergbaustadt, dunkler wird es außerhalb.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "jokkmokk",
@@ -1939,7 +2119,20 @@ DMH.ziel({
     "Ájtte,_Svenskt_fjäll_,_Jokkmokk.JPG",
     "Dove SV",
     "CC BY-SA 4.0"
-   ]
+   ],
+   "museum": true,
+   "nacht": {
+    "text": "Nordlicht über Lappland.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "storforsen",
@@ -1988,7 +2181,19 @@ DMH.ziel({
     "The_cabin_(treehotel).jpg",
     "Nicolás Boullosa",
     "CC BY 2.0"
-   ]
+   ],
+   "nacht": {
+    "text": "Dunkle Wälder in Harads.",
+    "monate": [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": "gammelstad",
@@ -2405,6 +2610,174 @@ DMH.ziel({
     "Ottenby_Nature_Reserve_grazing_Gotland_sheep_Öland_Kalmar_County_Sweden_01.jpg",
     "Sinikka Halme",
     "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "nationalmuseum-sthlm",
+   "name": "Nationalmuseum Stockholm",
+   "lat": 59.3285,
+   "lng": 18.0781,
+   "kat": "kultur",
+   "region": "Stockholm & Schären",
+   "text": "Schwedens größtes Kunstmuseum mit Rembrandt, Carl Larsson und Design.",
+   "museum": true,
+   "prio": 2,
+   "std": 2,
+   "bild": [
+    "Blasieholmen_February_2013.jpg",
+    "Arild Vågen",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "moderna-museet",
+   "name": "Moderna Museet",
+   "lat": 59.3262,
+   "lng": 18.0844,
+   "kat": "kultur",
+   "region": "Stockholm & Schären",
+   "text": "Moderne Kunst auf Skeppsholmen mit Werken von Picasso, Dalí und Niki de Saint Phalle im Garten.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Moderna_museet,_2009.jpg",
+    "Holger.Ellgaard",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "abba-museum",
+   "name": "ABBA The Museum",
+   "lat": 59.3249,
+   "lng": 18.0964,
+   "kat": "kultur",
+   "region": "Stockholm & Schären",
+   "text": "Interaktives Museum zu ABBA auf Djurgården, man kann mitsingen und auf der Bühne mit Hologrammen stehen.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Abba_the_Museum_2019.jpg",
+    "Wimvantklooster",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "nobelpreismuseum",
+   "name": "Nobelpreismuseum",
+   "lat": 59.3251,
+   "lng": 18.0709,
+   "kat": "kultur",
+   "region": "Stockholm & Schären",
+   "text": "Museum zum Nobelpreis in der alten Börse in Gamla Stan.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Stockholm_-_Nobel_Prize_Museum_-_April_2019.jpg",
+    "Liridon",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "universeum",
+   "name": "Universeum Göteborg",
+   "lat": 57.6958,
+   "lng": 11.9894,
+   "kat": "kultur",
+   "region": "Göteborg & Westküste",
+   "text": "Wissenschaftszentrum mit Regenwald, Haibecken und Ausstellungen zum Mitmachen.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Universeum_Göteborg.jpg",
+    "Henrik Sendelbach",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "goteborgs-konstmuseum",
+   "name": "Göteborgs Konstmuseum",
+   "lat": 57.6966,
+   "lng": 11.9805,
+   "kat": "kultur",
+   "region": "Göteborg & Westküste",
+   "text": "Kunstmuseum am Götaplatsen mit der größten Sammlung nordischer Kunst um 1900.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Goteborg,_konstmuseum,_sala_degli_autoritratti.jpg",
+    "Francesco Bini",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "kalmar-slott",
+   "name": "Schloss Kalmar",
+   "lat": 56.6588,
+   "lng": 16.357,
+   "kat": "kultur",
+   "region": "Östergötland & Småland",
+   "text": "Renaissanceschloss am Meer, eines der besterhaltenen Schwedens.",
+   "prio": 2,
+   "std": 1.5,
+   "bild": [
+    "Kalmar_castle_(by_Pudelek).JPG",
+    "Pudelek",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "falu-gruva",
+   "name": "Kupferbergwerk Falun",
+   "lat": 60.59879,
+   "lng": 15.61105,
+   "kat": "kultur",
+   "region": "Dalarna",
+   "text": "UNESCO-Welterbe: das große Grubenloch Stora Stöten und Führungen 67 Meter unter Tage.",
+   "prio": 2,
+   "std": 1.5,
+   "bild": [
+    "Falu_gruva_stora_stöten_panorama_2012.jpg",
+    "Holger.Ellgaard",
+    "CC BY-SA 3.0"
+   ]
+  },
+  {
+   "id": "zorngarden",
+   "name": "Zorngården und Zornmuseum",
+   "lat": 61.0076,
+   "lng": 14.53917,
+   "kat": "kultur",
+   "region": "Dalarna",
+   "text": "Wohnhaus und Museum des Malers Anders Zorn in Mora.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Zorngården,_Mora,_2022a.jpg",
+    "Bysmon",
+    "CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "glasriket",
+   "name": "Glasriket – Kosta",
+   "lat": 56.85047,
+   "lng": 15.39523,
+   "kat": "kultur",
+   "region": "Östergötland & Småland",
+   "text": "Glashütte, in der man beim Glasblasen zusehen kann, mit Werksverkauf und Ausstellung.",
+   "museum": true,
+   "prio": 3,
+   "std": 2,
+   "bild": [
+    "Kosta-glasbruk.jpg",
+    "Mogens Engelund",
+    "CC BY-SA 3.0"
    ]
   }
  ]

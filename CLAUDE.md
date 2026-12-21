@@ -39,6 +39,11 @@ DMH.ziel({
      vogel: {arten: "Weißkopfseeadler, Fischadler", greif: true, eule: false,   // optional: Vogelfotografie (Filter Vögel/Greifvögel/Eulen)
              text: "Wo und wie fotografieren", monate: [11, 12, 1]},
      schauspiel: {text: "Was passiert, wann am besten", monate: [10, 11]},   // optional: Naturschauspiel (hohe Wellen, Gezeiten, Vulkan …)
+     museum: true,                           // optional: Museum (Filter „Museen“); Sehenswürdigkeiten bekommen kat "kultur"
+     foto: {zeit: "Sonnenaufgang", text: "Standort und Blickrichtung"},   // optional: Fotospot
+     nacht: {text: "Warum dunkel, was zu sehen", monate: [9, 10, 11, 12, 1, 2, 3]},   // optional: Nordlicht- und Sternenort
+     tiere: {arten: "Buckelwal, Orca", text: "Wo und wie", monate: [6, 7, 8]},   // optional: Wildtiere außer Vögeln
+     baden: {typ: "heiß", text: "optional"},  // optional: heiße Quelle (typ "heiß") oder Badeplatz (typ "Meer", "See", "Quelle")
      prio: 1, std: 1.5,                      // für den Planer: 1 Muss, 2 lohnt sich, 3 wenn Zeit ist; Stunden vor Ort
      bild: ["Datei.jpg", "Urheber", "CC BY-SA 4.0", "optionale Bildunterschrift"]}   // Wikimedia-Commons-Dateiname
   ]
