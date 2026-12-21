@@ -2,6 +2,7 @@
 DMH.ziel({
  "id": "florida",
  "name": "Florida",
+ "kontinent": "Nordamerika",
  "land": "USA",
  "flagge": "🇺🇸",
  "untertitel": "Keys, Everglades, Quellen, Strände und Geheimtipps von Miami bis in den Panhandle",

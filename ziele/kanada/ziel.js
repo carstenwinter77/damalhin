@@ -2,6 +2,7 @@
 DMH.ziel({
  "id": "kanada",
  "name": "Kanada",
+ "kontinent": "Nordamerika",
  "land": "Kanada",
  "flagge": "🇨🇦",
  "untertitel": "Rocky Mountains, Pazifikküste, Wale, Eisbären und Geheimtipps von Vancouver bis Neufundland",
