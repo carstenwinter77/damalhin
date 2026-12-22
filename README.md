@@ -24,6 +24,7 @@ brand/ icons/ …       Brand-Kit (Logo, Favicon, Farben in brand/theme.css)
 vendor/leaflet/       Leaflet 1.9.4 (Karte)
 ziele/ziele.js        Liste der Reiseziele
 ziele/<id>/ziel.js    Orte, Kategorien, Regionen, Planer-Einstellungen
+installieren/         Installationsseite mit Anleitung je Gerät und QR-Code (eigenständig, ohne app.css)
 tools/                Hilfsskripte zum Übernehmen und Prüfen von Daten
 ```
 

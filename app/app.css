@@ -537,3 +537,6 @@ legend+*{clear:both}
 .fp[open]>summary::after{content:"✕";transform:none;font-size:15px;font-weight:800;color:var(--dh-text);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--dh-bg)}
 .fp[open]>summary{position:sticky;top:-1px;z-index:2;background:var(--dh-surface)}
 .fpzu{width:100%;margin-top:8px}
+
+/* Läuft die Seite schon als App, braucht es den Hinweis zum Installieren nicht */
+@media (display-mode: standalone) { #einstellungen .installieren { display: none; } }

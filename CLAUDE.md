@@ -91,4 +91,5 @@ Gruppen (`g`) erscheinen in der Reihenfolge ihres ersten Eintrags. Keine Preise 
 - Texte kurz und konkret, Deutsch, ohne Werbesprache.
 - Nur belegte Fakten (Vorgabe von Carsten, 21.12.2026): jede Aussage zu einem Ort vor dem Veröffentlichen mit einer Quelle vergleichen (Wikipedia, amtliche Seite), Unbelegtes streichen. Tierarten und Monate nur nach Beobachtungsdaten (GBIF, api.gbif.org). Jedes Foto ansehen, es muss den Ort zeigen.
 - Planer-Orte (`prio`) höchstens 200 pro Reiseziel (der Planer fragt OSRM in Gruppen zu 45 Punkten ab, mehr Orte = mehr Anfragen).
+- Installationsseite `installieren/index.html`: eigenständige Seite nach dem Vorbild von Carstens Projekt grundrizz (Stil und Skript stehen in der Datei, Bilder in `installieren/img/`). Zahlen dort sind gerundet („über 50 Reiseziele“), beim Ausbau gelegentlich anpassen. Neue Bildschirmfotos 1448 × 820 (Computer) und 640 × 1090 (Handy).
 - Farben, Logo und Favicon kommen aus dem Brand-Kit (`brand/`, `icons/`). Die App-Farben stehen als `--dh-*` in `brand/theme.css`.
