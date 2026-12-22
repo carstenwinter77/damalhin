@@ -531,3 +531,6 @@ legend+*{clear:both}
 .pop .extra.t{border-left-color:#5c940d;background:color-mix(in srgb,#5c940d 12%,transparent)}
 .pop .extra.b{border-left-color:#0c8fb5;background:color-mix(in srgb,#0c8fb5 12%,transparent)}
 .pop .extra.d{border-left-color:#5f3dc4;background:color-mix(in srgb,#5f3dc4 12%,transparent)}
+.fp[open]>summary::after{content:"✕";transform:none;font-size:15px;font-weight:800;color:var(--dh-text);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--dh-bg)}
+.fp[open]>summary{position:sticky;top:-1px;z-index:2;background:var(--dh-surface)}
+.fpzu{width:100%;margin-top:8px}

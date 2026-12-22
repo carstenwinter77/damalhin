@@ -309,6 +309,7 @@ function ortPopup(o) {
   return `<div class="pop" data-ref="${esc(o.ref)}">${o.bild ? `<figure><img src="${bildUrl(o.bild, 640)}" alt="${esc(o.name)}"><figcaption>${credit(o.bild)}</figcaption></figure>` : ""}
   <h3>${esc(o.name)}</h3>
   <div class="k">${esc(katName(o))} · ${esc(o.region)}${o.geheim ? " · <b>Geheimtipp</b>" : ""}${o.eigen && o.ziel.eigenLabel ? " · " + esc(o.ziel.eigenLabel) : ""}</div>
+  ${bezugZeile(o)}
   <p>${esc(o.text)}</p>${o.tipp ? `<p class="tipp">${esc(o.tipp)}</p>` : ""}
   ${o.vogel ? `<div class="extra v"><b>Vogelfotografie${o.vogel.greif ? " · Greifvögel" : ""}${o.vogel.eule ? " · Eulen" : ""}</b>${o.vogel.arten ? `<span class="klein">${esc(o.vogel.arten)}</span>` : ""}${o.vogel.text ? `<p>${esc(o.vogel.text)}</p>` : ""}${o.vogel.monate ? `<span class="klein">Beste Zeit: ${esc(monateText(o.vogel.monate))}</span>${monatsLeiste(o.vogel.monate)}` : ""}</div>` : ""}
   ${o.schauspiel ? `<div class="extra s"><b>Naturschauspiel</b>${o.schauspiel.text ? `<p>${esc(o.schauspiel.text)}</p>` : ""}${o.schauspiel.monate ? `<span class="klein">Beste Zeit: ${esc(monateText(o.schauspiel.monate))}</span>${monatsLeiste(o.schauspiel.monate)}` : ""}</div>` : ""}
@@ -512,6 +513,8 @@ async function meinKlick(e) {
   if (m) { const ref = m.dataset.merk; moSetzen(ref, "m", mo(ref).m ? null : heute()); m.closest("[data-mk]").innerHTML = meinKnoepfe(ORTREF[ref]); toast(mo(ref).m ? `„${ORTREF[ref].name}“ gemerkt.` : "Von der Merkliste genommen."); ortStatusNeu(ref); return true; }
   const w = t.closest("[data-war]");
   if (w) { const ref = w.dataset.war; moSetzen(ref, "w", mo(ref).w ? null : heute()); w.closest("[data-mk]").innerHTML = meinKnoepfe(ORTREF[ref]); if (mo(ref).w) toast(`„${ORTREF[ref].name}“ als besucht markiert. Datum lässt sich ändern.`); ortStatusNeu(ref); return true; }
+  const zu = t.closest("[data-fpzu]");
+  if (zu) { const d = zu.closest("details"); d.open = false; fotoEbene.clearLayers(); d.querySelector("summary").scrollIntoView({block: "nearest", behavior: reduce ? "auto" : "smooth"}); return true; }
   const v = t.closest("[data-artvor]");
   if (v) { const f = v.closest("form"); f.art.value = v.dataset.artvor; f.n.focus(); return true; }
   const fl = t.closest("[data-fotoweg]");
@@ -557,7 +560,8 @@ async function sichtSpeichern(e) {
   $(id).addEventListener("submit", sichtSpeichern);
 });
 // Fotoplaner öffnen: Inhalt erst beim Aufklappen berechnen
-const aufToggle = e => { const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.open) return; const pop = d.closest(".pop"); if (!pop) return;
+const aufToggle = e => { const d = e.target; if (!(d instanceof HTMLDetailsElement)) return;
+  if (!d.open) { if (d.matches("[data-foto]")) fotoEbene.clearLayers(); return; } const pop = d.closest(".pop"); if (!pop) return;
   if (d.matches("[data-foto]")) fotoplanerZeigen(pop);
   if (d.matches("[data-notizen]")) fotosZeigen(d.querySelector("[data-ofotos]"), mo(d.dataset.notizen).f, "data-fotoweg"); };
 ["karte", "detail"].forEach(id => $(id).addEventListener("toggle", aufToggle, true));
@@ -688,7 +692,8 @@ async function fotoplanerZeigen(pop) {
   const f = fotoplanerHtml(o, datum, tz);
   d.querySelector(".fpinhalt").innerHTML = `<label class="fdatum">Datum <input type="date" class="feld" data-fdatum value="${datum}"></label>${f.html}
    ${nlZiel(o.ziel) ? `<div class="nlzeile" data-nl><span class="klein">Nordlicht-Aussichten werden geladen …</span></div>` : ""}
-   <p class="klein">Auf der Karte: Richtung von Sonnenaufgang (orange), Sonnenuntergang (rot) und Mondaufgang (blau). Zeiten in Ortszeit (${esc(tz.split("/").pop().replace(/_/g, " "))}). Goldene Stunde: Sonne zwischen −4° und 6°, blaue Stunde zwischen −8° und −4°.</p>`;
+   <p class="klein">Auf der Karte: Richtung von Sonnenaufgang (orange), Sonnenuntergang (rot) und Mondaufgang (blau). Zeiten in Ortszeit (${esc(tz.split("/").pop().replace(/_/g, " "))}). Goldene Stunde: Sonne zwischen −4° und 6°, blaue Stunde zwischen −8° und −4°.</p>
+   <button type="button" class="btn sek klein fpzu" data-fpzu>✕ Fotoplaner schließen</button>`;
   if (d.open) richtungsLinien(o, f.linien);
   if (nlZiel(o.ziel)) { const el = d.querySelector("[data-nl]"), [n] = await nordlichtNaechte([o]), nacht = n && n.find(x => x.datum === datum);
     if (el.isConnected) el.innerHTML = nacht ? `<b>Nordlicht in dieser Nacht:</b> ${nlText(nacht, n.bedarf)}` : n ? `<span class="klein">Nordlicht-Vorhersage gibt es nur für die nächsten drei Nächte. Hier reicht meist Kp ${kpFmt(n.bedarf)}.</span>` : `<span class="klein">Nordlicht-Vorhersage gerade nicht abrufbar.</span>`; }
@@ -833,6 +838,65 @@ const naviUrls = (lat, lng) => ({
   waze: `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`
 });
 const naviHaupt = (lat, lng) => naviUrls(lat, lng)[IOS ? "apple" : "google"];
+// ---------- Bezugspunkt für Entfernungen: eigener Standort oder Wunschort (bleibt im Browser) ----------
+const bezugPunkt = () => E.bezug && isFinite(E.bezug.lat) && isFinite(E.bezug.lng) ? E.bezug : null;
+const bezugEbene = L.layerGroup().addTo(map);
+let bezugWarten = false, bezugNeu = () => {};
+function bezugMarker() {
+  bezugEbene.clearLayers(); const b = bezugPunkt(); if (!b) return;
+  L.marker([b.lat, b.lng], {title: b.name, zIndexOffset: 900, icon: L.divIcon({className: "bpin", iconSize: [30, 30], iconAnchor: [15, 15], html: `<span>${b.typ === "standort" ? "●" : "⚑"}</span>`})})
+    .bindTooltip(`${b.typ === "standort" ? "Dein Standort" : "Wunschort: " + esc(b.name)}. Entfernungen werden von hier gemessen.`).addTo(bezugEbene);
+}
+bezugMarker();
+function bezugSetzen(b) { E.bezug = b ? {typ: b.typ, name: String(b.name || "Wunschort").slice(0, 80), lat: +(+b.lat).toFixed(5), lng: +(+b.lng).toFixed(5)} : null; einstSpeichern(); bezugMarker(); bezugNeu(); }
+function bezugStandort(still) {
+  if (!navigator.geolocation) return toast("Dein Browser kann den Standort nicht bestimmen.");
+  if (!still) toast("Standort wird bestimmt …", 2000);
+  navigator.geolocation.getCurrentPosition(p => { letzterStandort = {lat: p.coords.latitude, lng: p.coords.longitude}; bezugSetzen({typ: "standort", name: "Mein Standort", ...letzterStandort}); },
+    () => toast("Standort nicht verfügbar. Bitte die Freigabe im Browser erlauben oder einen Wunschort wählen."), {timeout: 12000, maximumAge: 300000});
+}
+function bezugKarte() {
+  bezugWarten = true; document.documentElement.classList.add("klickmodus"); if (mobil()) blattSetzen(0);
+  toast("Tippe auf die Karte, um deinen Wunschort zu setzen.", 4000);
+  map.once("click", async e => {
+    if (!bezugWarten) return; bezugWarten = false; document.documentElement.classList.remove("klickmodus");
+    const ll = e.latlng.wrap(); bezugSetzen({typ: "wunsch", name: "Gewählter Punkt", lat: ll.lat, lng: ll.lng}); if (mobil()) blattSetzen(1);
+    try { const j = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&accept-language=de&lat=${ll.lat.toFixed(5)}&lon=${ll.lng.toFixed(5)}`)).json();
+      const a = j.address || {}, n = a.village || a.town || a.city || a.hamlet || a.suburb || a.municipality || j.name;
+      if (n && E.bezug && E.bezug.lat === +ll.lat.toFixed(5)) bezugSetzen({...E.bezug, name: n}); } catch (err) {}
+  });
+}
+function bezugHtml() {
+  const b = bezugPunkt();
+  return `<div class="bezug" id="bezug">${b ? `<span class="bz-ico" aria-hidden="true">${b.typ === "standort" ? "●" : "⚑"}</span><span class="bz-text">Entfernung von <b>${b.typ === "standort" ? "deinem Standort" : esc(b.name)}</b></span>
+     <button type="button" class="btn sek klein" data-bz="aendern">Ändern</button><button type="button" class="bz-weg" data-bz="weg" aria-label="Bezugspunkt entfernen" title="Bezugspunkt entfernen">✕</button>`
+   : `<span class="bz-text">Entfernung anzeigen von …</span>`}
+   <div class="bz-wahl"${b ? " hidden" : ""}><button type="button" class="btn sek klein" data-bz="standort">● Mein Standort</button><button type="button" class="btn sek klein" data-bz="karte">⚑ Punkt auf der Karte</button>
+    <form class="suche bz-suche" data-bz-form><input class="feld" type="search" name="q" placeholder="Wunschort suchen, z. B. Hotel oder Stadt" aria-label="Wunschort suchen" autocomplete="off"></form><div class="treffer" data-bz-treffer></div></div></div>`;
+}
+function bezugBinden(wurzel) {
+  const el = wurzel.querySelector("#bezug"); if (!el) return;
+  el.onclick = e => {
+    const k = e.target.closest("[data-bz]"); if (!k) { const t = e.target.closest("[data-bzt]"); if (t) { const x = el._treffer[+t.dataset.bzt]; bezugSetzen({typ: "wunsch", name: x.name || x.display_name.split(",")[0], lat: x.lat, lng: x.lon}); } return; }
+    const a = k.dataset.bz;
+    if (a === "aendern") { el.querySelector(".bz-wahl").hidden = false; el.querySelector("input").focus(); }
+    else if (a === "weg") bezugSetzen(null);
+    else if (a === "standort") bezugStandort();
+    else if (a === "karte") bezugKarte();
+  };
+  el.querySelector("[data-bz-form]").onsubmit = async e => {
+    e.preventDefault(); const q = e.target.q.value.trim(), box = el.querySelector("[data-bz-treffer]"); if (!q) return;
+    box.innerHTML = `<p class="klein">Suche …</p>`;
+    try { const j = await (await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=de&q=${encodeURIComponent(q)}`)).json(); el._treffer = j;
+      box.innerHTML = j.length ? j.map((t, i) => `<button type="button" data-bzt="${i}"><b>${esc(t.name || t.display_name.split(",")[0])}</b><small>${esc(t.display_name)}</small></button>`).join("") : `<p class="klein">Nichts gefunden. Tipp: Punkt auf der Karte wählen.</p>`;
+    } catch (err) { box.innerHTML = `<p class="klein">Die Suche ist gerade nicht erreichbar. Tipp: Punkt auf der Karte wählen.</p>`; }
+  };
+}
+function bezugZeile(o) {
+  const b = bezugPunkt(); if (!b) return "";
+  const route = `https://www.google.com/maps/dir/?api=1&origin=${b.lat},${b.lng}&destination=${o.lat},${o.lng}&travelmode=driving`;
+  return `<div class="bz-zeile"><span aria-hidden="true">${b.typ === "standort" ? "●" : "⚑"}</span><span><b>${entfText(kmZw(b, o))}</b> Luftlinie von ${b.typ === "standort" ? "dir" : esc(b.name)}</span><a href="${route}" target="_blank" rel="noopener">Route von dort</a></div>`;
+}
 function naviMenue(lat, lng) {
   const u = naviUrls(lat, lng), a = (k, n) => `<a href="${u[k]}" target="_blank" rel="noopener">${n}</a>`;
   return `<span class="navi-auch">Navigation mit: ${IOS ? a("apple", "Apple Karten") + a("google", "Google Maps") : a("google", "Google Maps") + a("apple", "Apple Karten")}${a("waze", "Waze")}</span>`;
@@ -991,6 +1055,7 @@ function pfad(teile) {
   document.title = teile.length ? `${teile[teile.length - 1][0]} – Da mal hin` : "Da mal hin – besondere Orte, geteilte Entdeckungen";
 }
 function zuruecksetzen() {
+  bezugWarten = false; bezugNeu = () => {};
   if (aufraeumen) { aufraeumen(); aufraeumen = null; }
   map.closePopup(); ebene.clearLayers(); ebene2.clearLayers(); setLegende(""); ansichtGrenzen = null;
   document.documentElement.classList.remove("klickmodus");
@@ -1200,6 +1265,7 @@ function zielOrte(z, st) {
     ${z.orte.some(o => o.vogel || o.schauspiel || o.foto || o.nacht || o.tiere || o.film) ? tip("Vögel: gute Orte für Vogelfotografie, Greifvögel und Eulen extra. Naturschauspiele: hohe Wellen, Gezeiten, Strudel, Vulkane und Ähnliches. Fotospots mit bester Tageszeit, Nordlicht & Sterne: dunkle Orte, Wildtiere: Säugetiere, Wale, Reptilien. Filmdrehorte: belegte Drehorte, etwa von Star Wars, Game of Thrones, Harry Potter oder Indiana Jones. Mit Reisemonat zusammen zählt dann die beste Zeit für Vögel bzw. das Naturschauspiel.", "links unten") : ""}
     ${Object.entries(z.kategorien).filter(([k]) => z.orte.some(o => o.kat === k)).map(([k, v]) => `<button class="chip" data-k="${esc(k)}" aria-pressed="${st.kat.has(k)}" style="--c:${esc(v.c)}"><i></i>${esc(v.name)} <small>${z.orte.filter(o => o.kat === k).length}</small></button>`).join("")}
    </div>
+   <div class="block" style="padding:4px 20px 0">${bezugHtml()}</div>
    <div class="block listkopf"><label class="sortwahl"><span>Sortieren</span><select id="osort" class="feld sortfeld">${ORTSORT.map(([v, n]) => `<option value="${v}"${(E.ortSort || "region") === v ? " selected" : ""}>${n}</option>`).join("")}</select></label>
     <button type="button" class="btn sek klein" id="oalle"></button></div>
    <div class="block knoepfe" style="padding:4px 16px 0"><span class="klein" id="ozahl"></span><button class="btn sek klein" id="okml" style="margin-left:auto">Als KML exportieren</button>${tip(kmlHilfe + " Exportiert werden die Orte, die gerade angezeigt werden. Mit den Filtern oben wählst du aus.", "links")}</div>
@@ -1214,7 +1280,7 @@ function zielOrte(z, st) {
     && (!st.monat || monatOk(o)) && (!st.suche || norm(o.name + " " + o.region + " " + o.text + " " + katName(o) + (o.vogel ? " vogel " + (o.vogel.arten || "") : "") + (o.tiere ? " " + o.tiere.arten : "") + (o.museum ? " museum" : "") + (o.film ? " drehort film " + o.film.map(f => f.titel).join(" ") : "")).includes(st.suche));
   const zeichnen = () => {
     const r = aktiveReise(), sicht = z.orte.filter(sichtbar), art = E.ortSort || "region";
-    const bezug = art === "nah" ? (letzterStandort || map.getCenter()) : null;
+    const bp = bezugPunkt(), bezug = bp || (art === "nah" ? map.getCenter() : null);
     const zeile = o => { const an = inReise(r, o.ref), weg = bezug ? entfText(kmZw(bezug, o)) : ""; return `<div class="ort${o.ref === ortAktuell ? " an" : ""}" data-ref="${esc(o.ref)}">
         <button class="wahl" data-ref="${esc(o.ref)}"><span class="thumb">${o.bild ? `<img src="${bildUrl(o.bild, 120)}" alt="" loading="lazy" decoding="async">` : ""}<i style="--c:${katFarbe(o)}"></i></span>
         <span><b>${esc(o.name)}</b>${o.geheim ? `<span class="badge">Geheimtipp</span>` : ""}${o.eigen ? `<span class="badge p">${esc(z.eigenLabel || "Eigen")}</span>` : ""}${o.vogel ? `<span class="badge v" title="${esc(o.vogel.arten || "Vogelfotografie")}">${o.vogel.greif ? "Greifvögel" : o.vogel.eule ? "Eulen" : "Vögel"}</span>` : ""}${o.schauspiel ? `<span class="badge s">Naturschauspiel</span>` : ""}${o.museum ? `<span class="badge l">Museum</span>` : ""}${o.foto ? `<span class="badge l" title="${esc(o.foto.zeit)}">Fotospot</span>` : ""}${o.nacht ? `<span class="badge l">Nachthimmel</span>` : ""}${o.tiere ? `<span class="badge l" title="${esc(o.tiere.arten)}">Wildtiere</span>` : ""}${o.baden ? `<span class="badge l">${o.baden.typ === "heiß" ? "Heiße Quelle" : "Baden"}</span>` : ""}${o.film ? `<span class="badge l" title="${esc(o.film.map(f => f.titel).join(", "))}">Drehort</span>` : ""}${mo(o.ref).m ? `<span class="badge h" title="Gemerkt">♥</span>` : ""}${mo(o.ref).w ? `<span class="badge p" title="Besucht">✓</span>` : ""}<span class="t">${weg ? `<em class="entf">${weg}</em>` : ""}${esc(o.text)}</span></span></button>
@@ -1226,7 +1292,7 @@ function zielOrte(z, st) {
     $("oalle").textContent = alleZu ? "Alle aufklappen" : "Alle zuklappen"; $("oalle").hidden = gruppen.length < 2; zeichnen.gruppen = gruppen;
     for (const o of z.orte) sichtbar(o) ? ortMarker[o.ref].addTo(ebene) : ortMarker[o.ref].remove();
     $("ozahl").textContent = sicht.length === z.orte.length ? `${sicht.length} Orte` : `${sicht.length} von ${z.orte.length} Orten`
-    if (bezug) $("ozahl").textContent += letzterStandort ? " · Entfernung von dir" : " · Entfernung von der Kartenmitte"; zeichnen.sicht = sicht;
+    if (bezug) $("ozahl").textContent += bp ? ` · Entfernung von ${bp.typ === "standort" ? "dir" : bp.name}` : " · Entfernung von der Kartenmitte"; zeichnen.sicht = sicht;
     ansichtGrenzen = sicht.length ? L.latLngBounds(sicht.map(o => [o.lat, o.lng])) : ansichtGrenzen;
   };
   nachSammeln = () => { zeichnen(); const s = $("sammelIn"); if (s) s.outerHTML = sammelLeiste(z).match(/<select[\s\S]*<\/select>/)[0]; sammelLeisteBinden(z, nachSammeln); };
@@ -1250,11 +1316,12 @@ function zielOrte(z, st) {
   $("okml").onclick = () => { const sicht = zeichnen.sicht || [];
     kmlExport(`${z.name} – Da mal hin`, Object.entries(z.kategorien).map(([k, v]) => ({name: v.name, farbe: v.c, orte: sicht.filter(o => o.kat === k).map(o => ({name: o.name + (o.geheim ? " (Geheimtipp)" : ""), lat: o.lat, lng: o.lng, region: o.region, text: kmlText(o)}))}))); };
   monatHinweis();
+  bezugBinden(ziel);
+  bezugNeu = () => { const alt = $("bezug"); if (alt) { alt.outerHTML = bezugHtml(); bezugBinden(ziel); } zeichnen(); };
   const gruppenSetzen = (keys, zu) => { const alle = E.zuGruppen = E.zuGruppen || {}, m = new Set(alle[z.id] || []); keys.forEach(k => zu ? m.add(k) : m.delete(k)); alle[z.id] = [...m]; einstSpeichern(); zeichnen(); };
   $("osort").onchange = e => {
     E.ortSort = e.target.value; einstSpeichern(); zeichnen();
-    if (E.ortSort === "nah" && !letzterStandort && navigator.geolocation)   // Standort einmal fragen, sonst ab Kartenmitte
-      navigator.geolocation.getCurrentPosition(p => { letzterStandort = {lat: p.coords.latitude, lng: p.coords.longitude}; if (E.ortSort === "nah" && $("oliste")) zeichnen(); }, () => toast("Ohne Standort sortiere ich nach Entfernung zur Kartenmitte."), {timeout: 10000, maximumAge: 300000});
+    if (E.ortSort === "nah" && !bezugPunkt()) toast("Wähle oben einen Bezugspunkt (Standort oder Wunschort). Bis dahin zählt die Kartenmitte.", 4500);
   };
   $("oalle").onclick = () => { const g = zeichnen.gruppen || [], zu = new Set(((E.zuGruppen || {})[z.id]) || []); gruppenSetzen(g.map(x => x[1]), !g.every(x => zu.has(x[1]))); };
   $("oliste").onclick = e => {
