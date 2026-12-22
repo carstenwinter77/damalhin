@@ -513,6 +513,8 @@ async function meinKlick(e) {
   if (m) { const ref = m.dataset.merk; moSetzen(ref, "m", mo(ref).m ? null : heute()); m.closest("[data-mk]").innerHTML = meinKnoepfe(ORTREF[ref]); toast(mo(ref).m ? `„${ORTREF[ref].name}“ gemerkt.` : "Von der Merkliste genommen."); ortStatusNeu(ref); return true; }
   const w = t.closest("[data-war]");
   if (w) { const ref = w.dataset.war; moSetzen(ref, "w", mo(ref).w ? null : heute()); w.closest("[data-mk]").innerHTML = meinKnoepfe(ORTREF[ref]); if (mo(ref).w) toast(`„${ORTREF[ref].name}“ als besucht markiert. Datum lässt sich ändern.`); ortStatusNeu(ref); return true; }
+  const zu = t.closest("[data-fpzu]");
+  if (zu) { const d = zu.closest("details"); d.open = false; fotoEbene.clearLayers(); d.querySelector("summary").scrollIntoView({block: "nearest", behavior: reduce ? "auto" : "smooth"}); return true; }
   const v = t.closest("[data-artvor]");
   if (v) { const f = v.closest("form"); f.art.value = v.dataset.artvor; f.n.focus(); return true; }
   const fl = t.closest("[data-fotoweg]");
@@ -558,7 +560,8 @@ async function sichtSpeichern(e) {
   $(id).addEventListener("submit", sichtSpeichern);
 });
 // Fotoplaner öffnen: Inhalt erst beim Aufklappen berechnen
-const aufToggle = e => { const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.open) return; const pop = d.closest(".pop"); if (!pop) return;
+const aufToggle = e => { const d = e.target; if (!(d instanceof HTMLDetailsElement)) return;
+  if (!d.open) { if (d.matches("[data-foto]")) fotoEbene.clearLayers(); return; } const pop = d.closest(".pop"); if (!pop) return;
   if (d.matches("[data-foto]")) fotoplanerZeigen(pop);
   if (d.matches("[data-notizen]")) fotosZeigen(d.querySelector("[data-ofotos]"), mo(d.dataset.notizen).f, "data-fotoweg"); };
 ["karte", "detail"].forEach(id => $(id).addEventListener("toggle", aufToggle, true));
@@ -689,7 +692,8 @@ async function fotoplanerZeigen(pop) {
   const f = fotoplanerHtml(o, datum, tz);
   d.querySelector(".fpinhalt").innerHTML = `<label class="fdatum">Datum <input type="date" class="feld" data-fdatum value="${datum}"></label>${f.html}
    ${nlZiel(o.ziel) ? `<div class="nlzeile" data-nl><span class="klein">Nordlicht-Aussichten werden geladen …</span></div>` : ""}
-   <p class="klein">Auf der Karte: Richtung von Sonnenaufgang (orange), Sonnenuntergang (rot) und Mondaufgang (blau). Zeiten in Ortszeit (${esc(tz.split("/").pop().replace(/_/g, " "))}). Goldene Stunde: Sonne zwischen −4° und 6°, blaue Stunde zwischen −8° und −4°.</p>`;
+   <p class="klein">Auf der Karte: Richtung von Sonnenaufgang (orange), Sonnenuntergang (rot) und Mondaufgang (blau). Zeiten in Ortszeit (${esc(tz.split("/").pop().replace(/_/g, " "))}). Goldene Stunde: Sonne zwischen −4° und 6°, blaue Stunde zwischen −8° und −4°.</p>
+   <button type="button" class="btn sek klein fpzu" data-fpzu>✕ Fotoplaner schließen</button>`;
   if (d.open) richtungsLinien(o, f.linien);
   if (nlZiel(o.ziel)) { const el = d.querySelector("[data-nl]"), [n] = await nordlichtNaechte([o]), nacht = n && n.find(x => x.datum === datum);
     if (el.isConnected) el.innerHTML = nacht ? `<b>Nordlicht in dieser Nacht:</b> ${nlText(nacht, n.bedarf)}` : n ? `<span class="klein">Nordlicht-Vorhersage gibt es nur für die nächsten drei Nächte. Hier reicht meist Kp ${kpFmt(n.bedarf)}.</span>` : `<span class="klein">Nordlicht-Vorhersage gerade nicht abrufbar.</span>`; }
