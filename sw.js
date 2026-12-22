@@ -2,7 +2,7 @@
 // App-Dateien und Reiseziele: Netz zuerst, nach 3 Sekunden oder offline aus dem Speicher.
 // Kartenkacheln und Fotos: einmal geladen, danach aus dem Speicher. Wetter, Gezeiten, Kp-Index: Netz zuerst, offline der letzte Stand.
 // Nach Änderungen an App-Dateien VERSION erhöhen.
-const VERSION = "2026-12-22-00020";
+const VERSION = "2026-12-22-00021";
 const KERN = "dmh-kern-" + VERSION, KACHELN = "dmh-kacheln", BILDER = "dmh-bilder", EXTRA = "dmh-extra";
 const MAX_KACHELN = 6000, MAX_BILDER = 1500;
 const DATEIEN = [
@@ -55,7 +55,8 @@ async function speicherZuerst(req, name, max) {
 // Netz zuerst (damit neue Reiseziele und Updates sofort da sind). Antwortet das Netz nicht
 // innerhalb von 3 Sekunden oder gar nicht, kommt der gespeicherte Stand; das Netz aktualisiert ihn im Hintergrund.
 async function netzMitZeitlimit(e, name) {
-  const c = await caches.open(name), p = new URL(e.request.url).pathname, nav = e.request.mode === "navigate" && (p.endsWith("/") || p.endsWith("/index.html"));
+  const c = await caches.open(name), p = new URL(e.request.url).pathname, start = new URL("./", location).pathname,
+    nav = e.request.mode === "navigate" && (p === start || p === start + "index.html");   // nur die App-Startseite, nicht installieren/
   const netz = fetch(e.request).then(res => { if (res.ok) c.put(nav ? "index.html" : e.request, res.clone()); return res; });
   e.waitUntil(netz.catch(() => {}));
   const ausSpeicher = async () => (await c.match(e.request, {ignoreSearch: nav})) || (nav ? await c.match("index.html") : undefined);
