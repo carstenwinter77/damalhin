@@ -395,3 +395,20 @@ button.gruppe[aria-expanded=false]{border-bottom:1px solid var(--linie)}
 .entf{font-style:normal;font-weight:700;color:var(--dh-primary);margin-right:6px}
 @media (max-width:800px){.listkopf{padding:2px 18px 0}.sortfeld{min-height:44px}}
 .kgruppe>summary.kontinent .kname{font-size:17px;background:none;box-shadow:none;padding:0;border-radius:0;color:var(--dh-text);letter-spacing:-.02em}
+
+/* ---------- Bezugspunkt für Entfernungen ---------- */
+.bezug{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:var(--dh-surface);box-shadow:var(--e1),0 0 0 1px var(--linie);font-size:13.5px}
+.bz-ico{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--dh-accent) 22%,transparent);color:color-mix(in srgb,var(--dh-accent) 60%,var(--dh-text));font-size:13px;flex:none}
+.bz-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dh-muted);font-weight:600}
+.bz-text b{color:var(--dh-text)}
+.bz-weg{border:0;background:none;width:30px;height:30px;border-radius:50%;color:var(--dh-muted);font-size:13px}
+.bz-weg:hover{background:var(--hover);color:var(--dh-text)}
+.bz-wahl{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.bz-suche{flex:1 1 100%}
+.bz-suche input{height:40px;border-radius:12px}
+.bezug .treffer{width:100%}
+.bz-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:2px 0 10px;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--dh-accent) 13%,transparent);font-size:13.5px}
+.bz-zeile>span:first-child{color:color-mix(in srgb,var(--dh-accent) 60%,var(--dh-text))}
+.bz-zeile a{margin-left:auto;font-weight:700;font-size:13px;text-decoration:none}
+.bz-zeile a:hover{text-decoration:underline}
+.bpin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--dh-accent);color:#2b1700;font:800 14px/1 Manrope,sans-serif;border:3px solid #fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--dh-accent) 30%,transparent),0 2px 8px rgba(0,0,0,.35)}
