@@ -1171,7 +1171,7 @@ function reisenAnsicht() {
 const zStatus = {};   // Filter je Reiseziel merken
 function zielAnsicht(z, tab, t, q, gleich) {
   pfad([["Start", "#/"], [z.name]]);
-  const st = zStatus[z.id] = zStatus[z.id] || {kat: new Set(Object.keys(z.kategorien)), geheim: false, eigen: false, fav: false, merk: false, war: false, offen: false, vogel: false, greif: false, eule: false, schau: false, art: "", museum: false, foto: false, nacht: false, wild: false, baden: false, film: false, suche: "", tage: z.planer ? z.planer.standardTage || 7 : 7, tempo: 8, start: 0, monat: 0};
+  const st = zStatus[z.id] = zStatus[z.id] || {kat: new Set(Object.keys(z.kategorien)), geheim: false, eigen: false, fav: false, merk: false, war: false, offen: false, vogel: false, greif: false, eule: false, schau: false, art: "", museum: false, foto: false, nacht: false, wild: false, baden: false, film: false, suche: "", tage: z.planer ? z.planer.standardTage || 7 : 7, tempo: 8, start: 0, monat: 0, lohnt: false, ohneZeit: false};
   if (!["orte", "planer", "ort", "info"].includes(tab)) tab = "orte";
   const ortId = tab === "ort" ? t[3] : null;
   if (tab === "ort") tab = "orte";
@@ -1250,7 +1250,11 @@ function zielOrte(z, st) {
   ziel.innerHTML = `${sammelLeiste(z)}
    <div class="block" style="padding-bottom:0"><div class="suche"><input id="osuche" class="feld" type="search" placeholder="Ort, Region oder Stichwort …" aria-label="Orte durchsuchen" autocomplete="off" value="${esc(st.suche)}"></div>
     <div class="monatwahl"><label for="omonat">Reisemonat</label><select id="omonat" class="feld"><option value="0">egal</option>${MONATE.map((m, i) => `<option value="${i + 1}"${st.monat === i + 1 ? " selected" : ""}>${m}</option>`).join("")}</select>
-     ${tip("Zeigt nur Orte, die in diesem Monat gut zu besuchen sind. Orte ohne Angabe gelten als ganzjährig.", "links unten")}</div>
+     ${tip("Blendet Orte aus, die in diesem Monat keine Saison haben. Orte ohne Angabe bleiben stehen. Mit dem Schalter darunter siehst du nur Orte, deren beste Zeit in diesen Monat fällt.", "links unten")}</div>
+    <div id="lohntwahl" hidden>
+     <label class="schalter"><input type="checkbox" id="olohnt"${st.lohnt ? " checked" : ""}><span id="olohntText"></span></label>
+     <label class="schalter" id="oohneZeile"><input type="checkbox" id="oohne"${st.ohneZeit ? " checked" : ""}><span id="oohneText"></span></label>
+    </div>
     <p id="monathinweis" class="klein"></p>
     ${(() => { const zahl = a => z.orte.filter(o => artenVon(o).includes(a)).length, gruppe = (n, l) => { const vorn = ["Seeadler", "Weißkopfseeadler", "Fischadler"], as = l.filter(zahl).sort((a, b) => (vorn.includes(b) - vorn.includes(a)) || zahl(b) - zahl(a)); return as.length ? `<optgroup label="${n}">${as.map(a => `<option value="${esc(a)}"${st.art === a ? " selected" : ""}>${esc(a)} (${zahl(a)})</option>`).join("")}</optgroup>` : ""; }, g = gruppe("Greifvögel", GREIFARTEN) + gruppe("Eulen", EULENARTEN);
       return g ? `<div class="monatwahl"><label for="oart">Vogelart</label><select id="oart" class="feld"><option value="">alle</option>${g}</select>${tip("Zeigt nur Orte, an denen diese Greifvogel- oder Eulenart gut zu sehen ist. Die Zahl sagt, an wie vielen Orten.", "links unten")}</div>` : ""; })()}</div>
@@ -1274,20 +1278,46 @@ function zielOrte(z, st) {
   ortMarker = {}; ortAktuell = null;
   for (const o of z.orte) ortMarker[o.ref] = L.marker([o.lat, o.lng], {icon: pinIcon(o), title: o.name}).bindPopup(() => ortPopup(o), popOpt).on("click", () => ortWaehlen(o, false));
   const vogelFilter = () => st.vogel || st.greif || st.eule || st.art;
-  const monatOk = o => { const rz = vogelFilter() && o.vogel && o.vogel.monate ? o.vogel : st.schau && o.schauspiel && o.schauspiel.monate ? o.schauspiel : st.nacht && o.nacht && o.nacht.monate ? o.nacht : st.wild && o.tiere && o.tiere.monate ? o.tiere : o.reisezeit; return !rz || rz.monate.includes(st.monat); };
-  const sichtbar = o => st.kat.has(o.kat) && (!st.geheim || o.geheim) && (!st.eigen || o.eigen) && (!st.fav || inReise(aktiveReise(), o.ref)) && (!st.merk || mo(o.ref).m) && (!st.war || mo(o.ref).w) && (!st.offen || !mo(o.ref).w)
+  // Beste Monate eines Orts: aktiver Themenfilter vor eigener Reisezeit
+  const themaMonate = o => { const x = vogelFilter() && o.vogel && o.vogel.monate ? o.vogel : st.schau && o.schauspiel && o.schauspiel.monate ? o.schauspiel : st.nacht && o.nacht && o.nacht.monate ? o.nacht : st.wild && o.tiere && o.tiere.monate ? o.tiere : o.reisezeit; return x && x.monate; };
+  const monatOk = o => { const m = themaMonate(o); return !m || m.includes(st.monat); };
+  // „Lohnt sich“: ohne eigene Reisezeit zählen auch Vögel, Naturschauspiel, Nachthimmel und Wildtiere. null = keine Angabe
+  const THEMEN = [["vogel", "Vögel"], ["schauspiel", "Naturschauspiel"], ["nacht", "Nachthimmel"], ["tiere", "Wildtiere"]];
+  const lohntSich = o => {
+    const m = themaMonate(o); if (m) return m.includes(st.monat);
+    if (vogelFilter() || st.schau || st.nacht || st.wild) return null;
+    const mit = THEMEN.filter(([k]) => o[k] && o[k].monate);
+    return mit.length ? mit.some(([k]) => o[k].monate.includes(st.monat)) : null;
+  };
+  const lohntBadge = o => {
+    if (!st.monat || !st.lohnt) return "";
+    if (lohntSich(o) === null) return `<span class="badge l">ohne Zeitangabe</span>`;
+    const w = THEMEN.filter(([k]) => o[k] && o[k].monate && o[k].monate.includes(st.monat)).map(t => t[1]);
+    return `<span class="badge p">${MONATE[st.monat - 1]}${w.length ? ": " + w.join(", ") : ""}</span>`;
+  };
+  const zeitPasst = o => { if (!st.monat) return true; if (!st.lohnt) return monatOk(o); const l = lohntSich(o); return l === null ? st.ohneZeit : l; };
+  const passt = o => st.kat.has(o.kat) && (!st.geheim || o.geheim) && (!st.eigen || o.eigen) && (!st.fav || inReise(aktiveReise(), o.ref)) && (!st.merk || mo(o.ref).m) && (!st.war || mo(o.ref).w) && (!st.offen || !mo(o.ref).w)
     && (!st.vogel || o.vogel) && (!st.greif || (o.vogel && o.vogel.greif)) && (!st.eule || (o.vogel && o.vogel.eule)) && (!st.schau || o.schauspiel) && (!st.art || artenVon(o).includes(st.art)) && (!st.museum || o.museum) && (!st.foto || o.foto) && (!st.nacht || o.nacht) && (!st.wild || o.tiere) && (!st.baden || o.baden) && (!st.film || o.film)
-    && (!st.monat || monatOk(o)) && (!st.suche || norm(o.name + " " + o.region + " " + o.text + " " + katName(o) + (o.vogel ? " vogel " + (o.vogel.arten || "") : "") + (o.tiere ? " " + o.tiere.arten : "") + (o.museum ? " museum" : "") + (o.film ? " drehort film " + o.film.map(f => f.titel).join(" ") : "")).includes(st.suche));
+    && (!st.suche || norm(o.name + " " + o.region + " " + o.text + " " + katName(o) + (o.vogel ? " vogel " + (o.vogel.arten || "") : "") + (o.tiere ? " " + o.tiere.arten : "") + (o.museum ? " museum" : "") + (o.film ? " drehort film " + o.film.map(f => f.titel).join(" ") : "")).includes(st.suche));
+  const sichtbar = o => passt(o) && zeitPasst(o);
+  const lohntZeigen = () => {
+    $("lohntwahl").hidden = !st.monat; if (!st.monat) return;
+    const os = z.orte.filter(passt), ohne = os.filter(o => lohntSich(o) === null).length;
+    $("olohntText").textContent = `Nur was sich im ${MONATE[st.monat - 1]} lohnt (${os.filter(lohntSich).length})`;
+    $("oohneText").textContent = `Auch Orte ohne Zeitangabe (${ohne})`;
+    $("oohneZeile").hidden = !st.lohnt || !ohne;
+  };
   const zeichnen = () => {
+    lohntZeigen();
     const r = aktiveReise(), sicht = z.orte.filter(sichtbar), art = E.ortSort || "region";
     const bp = bezugPunkt(), bezug = bp || (art === "nah" ? map.getCenter() : null);
     const zeile = o => { const an = inReise(r, o.ref), weg = bezug ? entfText(kmZw(bezug, o)) : ""; return `<div class="ort${o.ref === ortAktuell ? " an" : ""}" data-ref="${esc(o.ref)}">
         <button class="wahl" data-ref="${esc(o.ref)}"><span class="thumb">${o.bild ? `<img src="${bildUrl(o.bild, 120)}" alt="" loading="lazy" decoding="async">` : ""}<i style="--c:${katFarbe(o)}"></i></span>
-        <span><b>${esc(o.name)}</b>${o.geheim ? `<span class="badge">Geheimtipp</span>` : ""}${o.eigen ? `<span class="badge p">${esc(z.eigenLabel || "Eigen")}</span>` : ""}${o.vogel ? `<span class="badge v" title="${esc(o.vogel.arten || "Vogelfotografie")}">${o.vogel.greif ? "Greifvögel" : o.vogel.eule ? "Eulen" : "Vögel"}</span>` : ""}${o.schauspiel ? `<span class="badge s">Naturschauspiel</span>` : ""}${o.museum ? `<span class="badge l">Museum</span>` : ""}${o.foto ? `<span class="badge l" title="${esc(o.foto.zeit)}">Fotospot</span>` : ""}${o.nacht ? `<span class="badge l">Nachthimmel</span>` : ""}${o.tiere ? `<span class="badge l" title="${esc(o.tiere.arten)}">Wildtiere</span>` : ""}${o.baden ? `<span class="badge l">${o.baden.typ === "heiß" ? "Heiße Quelle" : "Baden"}</span>` : ""}${o.film ? `<span class="badge l" title="${esc(o.film.map(f => f.titel).join(", "))}">Drehort</span>` : ""}${mo(o.ref).m ? `<span class="badge h" title="Gemerkt">♥</span>` : ""}${mo(o.ref).w ? `<span class="badge p" title="Besucht">✓</span>` : ""}<span class="t">${weg ? `<em class="entf">${weg}</em>` : ""}${esc(o.text)}</span></span></button>
+        <span><b>${esc(o.name)}</b>${lohntBadge(o)}${o.geheim ? `<span class="badge">Geheimtipp</span>` : ""}${o.eigen ? `<span class="badge p">${esc(z.eigenLabel || "Eigen")}</span>` : ""}${o.vogel ? `<span class="badge v" title="${esc(o.vogel.arten || "Vogelfotografie")}">${o.vogel.greif ? "Greifvögel" : o.vogel.eule ? "Eulen" : "Vögel"}</span>` : ""}${o.schauspiel ? `<span class="badge s">Naturschauspiel</span>` : ""}${o.museum ? `<span class="badge l">Museum</span>` : ""}${o.foto ? `<span class="badge l" title="${esc(o.foto.zeit)}">Fotospot</span>` : ""}${o.nacht ? `<span class="badge l">Nachthimmel</span>` : ""}${o.tiere ? `<span class="badge l" title="${esc(o.tiere.arten)}">Wildtiere</span>` : ""}${o.baden ? `<span class="badge l">${o.baden.typ === "heiß" ? "Heiße Quelle" : "Baden"}</span>` : ""}${o.film ? `<span class="badge l" title="${esc(o.film.map(f => f.titel).join(", "))}">Drehort</span>` : ""}${mo(o.ref).m ? `<span class="badge h" title="Gemerkt">♥</span>` : ""}${mo(o.ref).w ? `<span class="badge p" title="Besucht">✓</span>` : ""}<span class="t">${weg ? `<em class="entf">${weg}</em>` : ""}${esc(o.text)}</span></span></button>
         <button class="stern" data-stern="${esc(o.ref)}" aria-pressed="${an}" aria-label="${esc(o.name)}: ${an ? "aus der Reise entfernen" : "zur Reise hinzufügen"}" title="${an ? "Aus der Reise entfernen" : "Zur Reise hinzufügen"}">${an ? "★" : "☆"}</button></div>`; }; 
     const gruppen = ortGruppen(z, sicht, art, bezug), zu = new Set(((E.zuGruppen || {})[z.id]) || []);
     $("oliste").innerHTML = sicht.length ? gruppen.map(([titel, key, os]) => { const offen = !zu.has(key);
-      return `<button type="button" class="gruppe" data-gruppe="${esc(key)}" aria-expanded="${offen}"><span>${esc(titel)}</span><small>${os.length}</small></button>` + (offen ? os.map(zeile).join("") : ""); }).join("") : `<p class="leer">Keine Orte für diese Filter.</p>`;
+      return `<button type="button" class="gruppe" data-gruppe="${esc(key)}" aria-expanded="${offen}"><span>${esc(titel)}</span><small>${os.length}</small></button>` + (offen ? os.map(zeile).join("") : ""); }).join("") : `<p class="leer">${st.monat && st.lohnt ? `Für diese Filter ist bei keinem Ort ${MONATE[st.monat - 1]} als beste Zeit eingetragen.` : "Keine Orte für diese Filter."}</p>`;
     const alleZu = gruppen.length && gruppen.every(g => zu.has(g[1]));
     $("oalle").textContent = alleZu ? "Alle aufklappen" : "Alle zuklappen"; $("oalle").hidden = gruppen.length < 2; zeichnen.gruppen = gruppen;
     for (const o of z.orte) sichtbar(o) ? ortMarker[o.ref].addTo(ebene) : ortMarker[o.ref].remove();
@@ -1312,6 +1342,8 @@ function zielOrte(z, st) {
   $("osuche").oninput = e => { st.suche = norm(e.target.value.trim()); zeichnen(); };
   const monatHinweis = () => { const m = st.monat, rz = z.reisezeit; $("monathinweis").textContent = !m || !rz ? "" : `${MONATE[m - 1]}: ${(rz.hinweise || {})[m] || (rz.monate.includes(m) ? "gute Reisezeit" : "Nebensaison")}${rz.monate.includes(m) ? "" : " (beste Zeit: " + monateText(rz.monate) + ")"}`; };
   $("omonat").onchange = e => { st.monat = +e.target.value; monatHinweis(); zeichnen(); };
+  $("olohnt").onchange = e => { st.lohnt = e.target.checked; zeichnen(); };
+  $("oohne").onchange = e => { st.ohneZeit = e.target.checked; zeichnen(); };
   if ($("oart")) $("oart").onchange = e => { st.art = e.target.value; zeichnen(); };
   $("okml").onclick = () => { const sicht = zeichnen.sicht || [];
     kmlExport(`${z.name} – Da mal hin`, Object.entries(z.kategorien).map(([k, v]) => ({name: v.name, farbe: v.c, orte: sicht.filter(o => o.kat === k).map(o => ({name: o.name + (o.geheim ? " (Geheimtipp)" : ""), lat: o.lat, lng: o.lng, region: o.region, text: kmlText(o)}))}))); };

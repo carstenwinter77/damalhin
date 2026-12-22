@@ -399,6 +399,9 @@ legend+*{clear:both}
 .mhinweise dt{font-weight:700}.mhinweise dd{margin:0;color:var(--dh-muted)}
 .monatwahl{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600}
 .monatwahl select{flex:1;min-height:36px}
+#lohntwahl .schalter{min-height:40px;margin-top:4px}
+#lohntwahl #oohneZeile{margin:0 0 0 30px;font-weight:500}
+#lohntwahl[hidden],#lohntwahl .schalter[hidden]{display:none}
 #monathinweis{margin:6px 0 0}
 #monathinweis:empty{display:none}
 

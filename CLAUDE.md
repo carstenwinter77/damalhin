@@ -77,6 +77,7 @@ Gruppen (`g`) erscheinen in der Reihenfolge ihres ersten Eintrags. Keine Preise 
 - Gezeiten: Open-Meteo Marine (`sea_level_height_msl`), nur angezeigt, wo Werte kommen und der Hub über 25 cm liegt. Offizielle Tabellen je Ziel in `gezeiten` oder `GEZ_LINKS`.
 - Nordlicht: Kp-Vorhersage von NOAA SWPC, Bewölkung von Open-Meteo. Welche Ziele: `nordlicht: true` im Ziel, `NL_ZIELE` in app.js (oder mittlere Breite ab 58°).
 - Merkliste, „War ich schon“, Notizen, Sichtungen und Packlisten-Haken liegen im localStorage, Fotos in IndexedDB. Die Sicherung in den Einstellungen enthält alles samt Fotos.
+- Reisemonat im Orte-Tab: ohne Schalter fallen nur Orte mit anderer `reisezeit` weg. „Nur was sich im … lohnt“ zeigt nur Orte, deren `reisezeit` den Monat enthält, ohne `reisezeit` zählen die `monate` von vogel, schauspiel, nacht, tiere. Orte ohne jede Angabe sind extra zuschaltbar.
 - KML-Export (Orte-Tab, Meine Orte, Reisen) für Google My Maps, Google Earth, Organic Maps.
 
 ## Regeln
