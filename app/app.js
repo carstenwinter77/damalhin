@@ -29,6 +29,42 @@ const bildUrl = (b, w) => b ? (/^https?:/.test(b[0]) ? b[0] : BILDBASIS + encode
 const bildSeite = b => /^https?:/.test(b[0]) ? b[0] : "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(b[0]);
 const credit = b => b ? `${b[3] ? esc(b[3]) + " · " : ""}Foto: <a href="${esc(bildSeite(b))}" target="_blank" rel="noopener">${esc(b[1])}</a>, ${esc(b[2])}` : "";
 
+// ================= Fotos erneut versuchen =================
+// Wikimedia lehnt Fotos bei vielen Abfragen zeitweise ab. Der Service Worker kann das nicht erkennen (Antwort ohne CORS)
+// und merkt sich auch die Ablehnung. Deshalb: Eintrag löschen und das Foto nach einer Pause neu laden.
+const FOTO_PAUSEN = [2000, 6000, 15000];
+const fotoVergessen = async url => { try { await (await caches.open("dmh-bilder")).delete(url); } catch (e) {} };
+const warte = ms => new Promise(ok => setTimeout(ok, ms));
+document.addEventListener("error", async e => {
+  const img = e.target; if (!(img instanceof HTMLImageElement) || !img.src.startsWith(BILDBASIS)) return;
+  const url = img.src, n = +(img.dataset.versuch || 0);
+  await fotoVergessen(url);
+  if (n >= FOTO_PAUSEN.length || !navigator.onLine) return;
+  img.dataset.versuch = n + 1;
+  await warte(FOTO_PAUSEN[n] * (1 + Math.random() / 2));
+  if (!img.isConnected || img.src !== url) return;
+  await fotoVergessen(url);
+  img.src = url;
+}, true);
+// Hintergrundbilder melden keine Fehler: ein verstecktes Bild prüft mit und setzt den Hintergrund neu, wenn es doch noch klappt
+document.addEventListener("load", e => {
+  const img = e.target; if (!(img instanceof HTMLImageElement) || !img.matches(".hgprobe[data-versuch]")) return;
+  const el = img.parentElement, bg = el.style.backgroundImage;
+  el.style.backgroundImage = "none"; requestAnimationFrame(() => { el.style.backgroundImage = bg; });
+}, true);
+const hgProbe = url => url ? `<img class="hgprobe" src="${esc(url)}" alt="" hidden>` : "";
+// Lädt ein Foto in den Offline-Speicher, true nur bei einem echten Bild
+async function fotoSichern(url, speicher) {
+  for (let n = 0; ; n++) {
+    const ok = await new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = url; });
+    if (ok) { if (!(await speicher.match(url))) await speicher.put(url, await fetch(url, {mode: "no-cors"})); return true; }
+    await fotoVergessen(url);
+    if (n >= FOTO_PAUSEN.length || !navigator.onLine) return false;
+    await warte(FOTO_PAUSEN[n] * (1 + Math.random() / 2));
+    await fotoVergessen(url);
+  }
+}
+
 // ================= Einstellungen =================
 const EKEY = "dmh-einstellungen";
 const E = Object.assign({theme: "system", karte: "strasse", karteDunkel: true, einheit: "km", hilfe: true}, (() => { try { return JSON.parse(localStorage.getItem(EKEY)) || {}; } catch (e) { return {}; } })());
@@ -1086,7 +1122,7 @@ function startAnsicht() {
   const reisen = R.reisen.slice(0, 4);
   const gruppen = [...ziele.reduce((m, z) => { const k = z.kontinent || "Europa"; return m.set(k, [...(m.get(k) || []), z]); }, new Map())];
   const karteHtml = z => { const b = titelBild(z); return `<a class="zielkarte" href="#/ziel/${esc(z.id)}">
-     <span class="bild" style="background-image:url('${esc(bildUrl(b, 300))}')"></span>
+     <span class="bild" style="background-image:url('${esc(bildUrl(b, 300))}')">${hgProbe(bildUrl(b, 300))}</span>
      <span class="txt"><h3><span aria-hidden="true">${esc(z.flagge || "")}</span>${esc(z.name)}</h3><p>${esc(z.untertitel || "")}</p>
      <span class="zahlen"><span>${z.orte.length} Orte</span>${z.orte.some(o => o.geheim) ? `<span>${z.orte.filter(o => o.geheim).length} Geheimtipps</span>` : ""}</span></span></a>`; };
   panel.innerHTML = `
@@ -1180,7 +1216,7 @@ function zielAnsicht(z, tab, t, q, gleich) {
     const b = titelBild(z);
     panel.dataset.tab = tab; panel.dataset.ziel = z.id;
     panel.innerHTML = `
-     <div class="zielkopf" style="background-image:url('${esc(bildUrl(b, 800))}')">${b ? `<span class="credit">${credit(b)}</span>` : ""}<h1>${esc(z.flagge || "")} ${esc(z.name)}</h1><p>${esc(z.untertitel || "")}</p></div>
+     <div class="zielkopf" style="background-image:url('${esc(bildUrl(b, 800))}')">${hgProbe(bildUrl(b, 800))}${b ? `<span class="credit">${credit(b)}</span>` : ""}<h1>${esc(z.flagge || "")} ${esc(z.name)}</h1><p>${esc(z.untertitel || "")}</p></div>
      <div class="tabs" role="tablist">
       <button role="tab" aria-selected="${tab === "orte"}" data-tab="orte">Orte <small>${z.orte.length}</small></button>
       ${z.planer ? `<button role="tab" aria-selected="${tab === "planer"}" data-tab="planer">Planer</button>` : ""}
@@ -1451,8 +1487,8 @@ async function offlineSpeichern(z) {
     const bilder = [...new Set(z.orte.filter(o => o.bild).flatMap(o => [bildUrl(o.bild, 120), bildUrl(o.bild, 640), bildUrl(o.bild, 80)]).concat(titelBild(z) ? [bildUrl(titelBild(z), 800)] : []))];
     const bc = await caches.open("dmh-bilder"); let fertig = 0, fehler = 0;
     const naechstes = async () => { while (bilder.length) { const u = bilder.shift();
-      try { if (!(await bc.match(u))) { const r = await fetch(u, {mode: "no-cors"}); await bc.put(u, r); } } catch (e) { fehler++; }
-      fertig++; if (fertig % 10 === 0) st.textContent = `Fotos: ${fertig} gespeichert …`; } };
+      try { if (!(await fotoSichern(u, bc))) fehler++; } catch (e) { fehler++; }
+      fertig++; if (fertig % 10 === 0) st.textContent = `Fotos: ${fertig - fehler} gespeichert …`; } };
     await Promise.all([1, 2, 3, 4].map(naechstes));
     await wetterLaden(regionPunkte(z));
     st.textContent = `Fertig: ${z.name} mit ${z.orte.length} Orten und ${fertig - fehler} Fotos ist offline verfügbar.${fehler ? ` ${fehler} Fotos ließen sich nicht laden.` : ""}`;
