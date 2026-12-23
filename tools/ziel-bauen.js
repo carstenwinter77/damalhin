@@ -38,7 +38,7 @@ const ziel = {...kopf, einheit: "km", kategorien,
 // Ein Ort je Zeile: kleine Dateien und lesbare Diffs
 const kopfText = JSON.stringify({...ziel, orte: 0}, null, 1).replace(/\n "orte": 0\n\}$/, "");
 fs.mkdirSync(ordner, {recursive: true});
-fs.writeFileSync(path.join(ordner, "ziel.js"), `// Reiseziel ${kopf.name} für Da mal hin. Format siehe CLAUDE.md.\nDMH.ziel(${kopfText}\n "orte": [\n${fertig.map(o => "  " + JSON.stringify(o)).join(",\n")}\n ]\n});\n`);
+fs.writeFileSync(path.join(ordner, "ziel.js"), `// Reiseziel ${kopf.name} für damalhin. Format siehe CLAUDE.md.\nDMH.ziel(${kopfText}\n "orte": [\n${fertig.map(o => "  " + JSON.stringify(o)).join(",\n")}\n ]\n});\n`);
 if (pack) fs.writeFileSync(path.join(ordner, "packliste.js"), `// Packliste für ${id}: Dinge, die man für diese Gegend leicht vergisst. Format siehe CLAUDE.md.\nDMH.packliste("${id}", ${JSON.stringify({hinweis: pack[0], dinge: pack[1].map(([g, was, warum, monate]) => mitMonaten({g, was, warum}, monate))}, null, 1)});\n`);
 const zp = path.join(wurzel, "ziele/ziele.js"), zt = fs.readFileSync(zp, "utf8");
 if (!new RegExp(`"${id}"`).test(zt)) fs.writeFileSync(zp, zt.replace(/\];/, `, "${id}"];`));

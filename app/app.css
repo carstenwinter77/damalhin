@@ -1,4 +1,4 @@
-/* Da mal hin – Oberfläche. Farben aus brand/theme.css (--dh-*) */
+/* damalhin – Oberfläche. Farben aus brand/theme.css (--dh-*) */
 :root{--r:12px;--kopf:60px;--schatten:0 1px 3px rgba(0,0,0,.08),0 6px 20px rgba(0,0,0,.06);--gold:#e8a317;--warn:#c2410c}
 :root[data-theme="dark"]{--schatten:0 1px 3px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--schatten:0 1px 3px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}}

@@ -1,4 +1,4 @@
-// Wandelt die Daten der Island-App in das Da-mal-hin-Format um.
+// Wandelt die Daten der Island-App in das damalhin-Format um.
 const fs = require("fs"), vm = require("vm");
 const [src, out] = process.argv.slice(2);
 const ctx = {window: {}}; vm.createContext(ctx);
@@ -41,5 +41,5 @@ const ziel = {
   orte
 };
 fs.mkdirSync(out, {recursive: true});
-fs.writeFileSync(out + "/ziel.js", "// Reiseziel Island für Da mal hin. Format siehe CLAUDE.md.\nDMH.ziel(" + JSON.stringify(ziel, null, 1) + ");\n");
+fs.writeFileSync(out + "/ziel.js", "// Reiseziel Island für damalhin. Format siehe CLAUDE.md.\nDMH.ziel(" + JSON.stringify(ziel, null, 1) + ");\n");
 console.log(orte.length, "Orte,", orte.filter(o => o.prio).length, "mit Priorität,", orte.filter(o => o.bild).length, "mit Foto,");
