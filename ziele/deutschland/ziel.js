@@ -68,7 +68,7 @@ DMH.ziel({
    "url": "https://verkehr.autobahn.de/"
   }
  ],
- "quellen": "Vogelorte: birdingplaces.eu, birding-germany.de, Wikipedia, NABU, Kranichzentrum, Nationalpark Berchtesgaden und Betreiberseiten der Greifvogelparks (Stand Dezember 2026). Vogelarten und Monate nach Beobachtungsdaten von GBIF (2012 bis 2026). Koordinaten: OpenStreetMap, birdingplaces.eu und Wikipedia. Fotos: Wikimedia Commons.",
+ "quellen": "Vogelorte: birdingplaces.eu, birding-germany.de, Wikipedia, NABU, Kranichzentrum, Nationalpark Berchtesgaden und Betreiberseiten der Greifvogelparks (Stand Dezember 2026). Vogelarten und Monate nach Beobachtungsdaten von GBIF (2012 bis 2026). Gleitaar: Krüger et al. 2026 (Vogelwelt 142), HGON, Dachverband Deutscher Avifaunisten und Einzelmeldungen aus GBIF. Koordinaten: OpenStreetMap, birdingplaces.eu und Wikipedia. Fotos: Wikimedia Commons.",
  "orte": [
   {
    "id": "helgoland-lummenfelsen",
@@ -892,16 +892,23 @@ DMH.ziel({
    "region": "Niedersachsen & Westfalen",
    "text": "Feuchtwiesen am Westufer des Steinhuder Meers, des größten Sees in Nordwestdeutschland.",
    "vogel": {
-    "arten": "Seeadler, Fischadler, Rohrweihe, Bekassine",
+    "arten": "Seeadler, Fischadler, Rohrweihe, Bekassine, Gleitaar",
     "greif": true,
     "eule": false,
-    "text": "Im Norden des Schutzgebiets steht ein Beobachtungsturm mit gutem Blick über die Wiesen. Weitere Türme stehen am Rundweg um den See.",
+    "text": "Im Norden des Schutzgebiets steht ein Beobachtungsturm mit gutem Blick über die Wiesen. Weitere Türme stehen am Rundweg um den See. Gleitaar: vom 18. bis 30. Dezember 2025 hielt sich einer in den Meerbruchswiesen auf, Ende Oktober 2026 wurde wieder einer gemeldet.",
     "monate": [
      4,
      5,
      8,
      9
-    ]
+    ],
+    "artMonate": {
+     "Gleitaar": [
+      10,
+      11,
+      12
+     ]
+    }
    },
    "bild": [
     "Naturschutzgebiet_Meerbruchwiesen_am_Steinhuder_Meer_IMG_1616.jpg",
@@ -1221,16 +1228,22 @@ DMH.ziel({
    "region": "Baden-Württemberg & Bodensee",
    "text": "See inmitten des größten zusammenhängenden Moorgebiets Südwestdeutschlands, bei Bad Buchau.",
    "vogel": {
-    "arten": "Rohrweihe, Kornweihe, Silberreiher, Bartmeise",
+    "arten": "Rohrweihe, Kornweihe, Silberreiher, Bartmeise, Gleitaar",
     "greif": true,
     "eule": false,
-    "text": "Zur Zugzeit sind mehrere Tausend Wasservögel zugleich da. Bartmeisen im Schilf, Kornweihen im Winterhalbjahr.",
+    "text": "Zur Zugzeit sind mehrere Tausend Wasservögel zugleich da. Bartmeisen im Schilf, Kornweihen im Winterhalbjahr. Gleitaar: einzelne Vögel im Oktober und November, 2020 und 2026.",
     "monate": [
      4,
      10,
      11,
      12
-    ]
+    ],
+    "artMonate": {
+     "Gleitaar": [
+      10,
+      11
+     ]
+    }
    },
    "bild": [
     "Great_egret_(great_egret_(Ardea_alba)_at_Federsee,_Germany)_at_Federsee.jpg",
@@ -4010,15 +4023,22 @@ DMH.ziel({
    "region": "Hamburg & Holstein",
    "text": "Teiche, Wiesen und Schilf in der Elbmarsch bei Winsen (Luhe). Viele Wege sind nur für Anlieger frei, also auf Schilder achten.",
    "vogel": {
-    "arten": "Seeadler, Fischadler, Baumfalke, Rotmilan, Rohrweihe, Kornweihe, Zwergschwan, Blaukehlchen",
+    "arten": "Seeadler, Fischadler, Baumfalke, Rotmilan, Rohrweihe, Kornweihe, Zwergschwan, Blaukehlchen, Gleitaar",
     "greif": true,
     "eule": false,
-    "text": "Zu fast jeder Jahreszeit lohnend, besonders für Greifvögel. Im Winterhalbjahr rasten Sing- und Zwergschwäne.",
+    "text": "Zu fast jeder Jahreszeit lohnend, besonders für Greifvögel. Im Winterhalbjahr rasten Sing- und Zwergschwäne. Gleitaar: einer der besten Plätze in Deutschland, einzelne Vögel im Winter 2022/23 und von November bis Dezember 2025, zusammen an 32 Tagen gemeldet.",
     "monate": [
      2,
      4,
      5
-    ]
+    ],
+    "artMonate": {
+     "Gleitaar": [
+      11,
+      12,
+      1
+     ]
+    }
    }
   },
   {
@@ -4139,15 +4159,21 @@ DMH.ziel({
    "region": "Hamburg & Holstein",
    "text": "Hoch- und Niedermoor bei Schwabstedt mit Wiesen und offenem Wasser, am besten zu Fuß, etwa 2,7 km je Richtung.",
    "vogel": {
-    "arten": "Kornweihe, Seeadler, Rotmilan, Blaukehlchen",
+    "arten": "Kornweihe, Seeadler, Rotmilan, Blaukehlchen, Gleitaar",
     "greif": true,
     "eule": false,
-    "text": "Interessant vor allem für Weihen und Rotmilane, zur Brutzeit auch Blaukehlchen.",
+    "text": "Interessant vor allem für Weihen und Rotmilane, zur Brutzeit auch Blaukehlchen. Gleitaar: Meldungen vom April 2022 und November 2026.",
     "monate": [
      2,
      3,
      4
-    ]
+    ],
+    "artMonate": {
+     "Gleitaar": [
+      4,
+      11
+     ]
+    }
    },
    "bild": [
     "Wildes Moor bei Schwabstedt.jpg",
@@ -4525,10 +4551,10 @@ DMH.ziel({
    "region": "Brandenburg & Berlin",
    "text": "Weites Grünland am Randowtal zwischen Gramzow und Casekow.",
    "vogel": {
-    "arten": "Seeadler, Rotmilan, Schwarzmilan, Wespenbussard, Wiesenweihe",
+    "arten": "Seeadler, Rotmilan, Schwarzmilan, Wespenbussard, Wiesenweihe, Gleitaar",
     "greif": true,
     "eule": false,
-    "text": "Im Frühjahr und Sommer jagen hier fast alle mitteleuropäischen Greifvogelarten, im Winter Raufußbussard und Kornweihe.",
+    "text": "Im Frühjahr und Sommer jagen hier fast alle mitteleuropäischen Greifvogelarten, im Winter Raufußbussard und Kornweihe. Gleitaar: von Juni bis August 2016 übersommerte hier einer, im Mai 2021 wurde wieder einer gemeldet.",
     "monate": [
      1,
      2,
@@ -4539,7 +4565,15 @@ DMH.ziel({
      7,
      8,
      12
-    ]
+    ],
+    "artMonate": {
+     "Gleitaar": [
+      5,
+      6,
+      7,
+      8
+     ]
+    }
    }
   },
   {
@@ -6026,15 +6060,20 @@ DMH.ziel({
    "region": "Niedersachsen & Westfalen",
    "text": "Mehr als 500 Hektar Wiesen und Schilf im Hochwasserpolder der Leine bei Einbeck.",
    "vogel": {
-    "arten": "Rotmilan, Seeadler, Kornweihe, Uhu, Weißstorch, Kranich",
+    "arten": "Rotmilan, Seeadler, Kornweihe, Uhu, Weißstorch, Kranich, Gleitaar",
     "greif": true,
     "eule": true,
-    "text": "März und April sind am besten: auf den überfluteten Flächen rasten dann große Entenschwärme.",
+    "text": "März und April sind am besten: auf den überfluteten Flächen rasten dann große Entenschwärme. Gleitaar: im September 2022 an vier Tagen in der Umgebung gemeldet.",
     "monate": [
      3,
      4,
      5
-    ]
+    ],
+    "artMonate": {
+     "Gleitaar": [
+      9
+     ]
+    }
    },
    "bild": [
     "Leinepolder bei Salzderhelden - panoramio.jpg",
@@ -6427,17 +6466,25 @@ DMH.ziel({
    "region": "Rheinland & Eifel",
    "text": "Feuchtwiesen südlich von Bocholt, Parkplatz an der Klausenhofstraße.",
    "vogel": {
-    "arten": "Kornweihe, Steinkauz, Waldkauz, Großer Brachvogel, Weißstorch, Raubwürger",
+    "arten": "Kornweihe, Steinkauz, Waldkauz, Großer Brachvogel, Weißstorch, Raubwürger, Gleitaar",
     "greif": true,
     "eule": true,
-    "text": "Zwei Beobachtungshütten. Brachvögel und Störche brüten auf den Wiesen.",
+    "text": "Zwei Beobachtungshütten. Brachvögel und Störche brüten auf den Wiesen. Gleitaar: einzelne Vögel im April und Oktober 2022 sowie im September und November 2026.",
     "monate": [
      2,
      3,
      4,
      5,
      10
-    ]
+    ],
+    "artMonate": {
+     "Gleitaar": [
+      4,
+      9,
+      10,
+      11
+     ]
+    }
    },
    "bild": [
     "NSG Dingdener Heide, Bookermannsweg, 2015 b.jpg",
@@ -7094,17 +7141,23 @@ DMH.ziel({
    "region": "Hessen & Pfalz",
    "text": "Feuchtwiesen und ein See in der Wetterau bei Utphe.",
    "vogel": {
-    "arten": "Rotmilan, Fischadler, Schwarzmilan, Rohrweihe, Weißstorch, Kranich, Grauammer, Zwergsäger",
+    "arten": "Rotmilan, Fischadler, Schwarzmilan, Rohrweihe, Weißstorch, Kranich, Grauammer, Zwergsäger, Gleitaar",
     "greif": true,
     "eule": false,
-    "text": "Störche, Kiebitze und Grauammern brüten hier, zur Zugzeit rasten Kraniche.",
+    "text": "Störche, Kiebitze und Grauammern brüten hier, zur Zugzeit rasten Kraniche. Gleitaar: Meldungen vom November 2015 und Mai 2026.",
     "monate": [
      1,
      3,
      4,
      5,
      8
-    ]
+    ],
+    "artMonate": {
+     "Gleitaar": [
+      5,
+      11
+     ]
+    }
    },
    "bild": [
     "NSG Mittlere Horloffaue (07).JPG",
@@ -7785,17 +7838,23 @@ DMH.ziel({
    "region": "Baden-Württemberg & Bodensee",
    "text": "Größtes Naturschutzgebiet am nördlichen Bodenseeufer, zwischen Friedrichshafen und Langenargen. Bahnhof Eriskirch in der Nähe.",
    "vogel": {
-    "arten": "Schwarzmilan, Rotmilan, Singschwan, Zwergschwan, Kolbenente, Rostgans",
+    "arten": "Schwarzmilan, Rotmilan, Singschwan, Zwergschwan, Kolbenente, Rostgans, Gleitaar",
     "greif": true,
     "eule": false,
-    "text": "Mehrere Plattformen. Im Winter liegen Sing- und Zwergschwäne vor dem Ufer, bei Niedrigwasser rasten Watvögel auf den Schlickflächen.",
+    "text": "Mehrere Plattformen. Im Winter liegen Sing- und Zwergschwäne vor dem Ufer, bei Niedrigwasser rasten Watvögel auf den Schlickflächen. Gleitaar: Meldungen vom März und November 2022.",
     "monate": [
      1,
      2,
      4,
      5,
      12
-    ]
+    ],
+    "artMonate": {
+     "Gleitaar": [
+      3,
+      11
+     ]
+    }
    },
    "bild": [
     "Eriskircher Ried Reeds.jpg",
@@ -8193,16 +8252,21 @@ DMH.ziel({
    "region": "Bayern & Alpen",
    "text": "Feuchtwiesen im Schwäbischen Donaumoos, beweidet von Exmoor-Ponys.",
    "vogel": {
-    "arten": "Fischadler, Rohrweihe, Rotmilan, Kiebitz, Flussseeschwalbe, Kampfläufer",
+    "arten": "Fischadler, Rohrweihe, Rotmilan, Kiebitz, Flussseeschwalbe, Kampfläufer, Gleitaar",
     "greif": true,
     "eule": false,
-    "text": "Vom Parkplatz 1 km zum Beobachtungsturm am Schurrsee, die ganze Runde hat 9 km.",
+    "text": "Vom Parkplatz 1 km zum Beobachtungsturm am Schurrsee, die ganze Runde hat 9 km. Gleitaar: Meldung vom August 2026, 2022 mehrfach im benachbarten Leipheimer Moos.",
     "monate": [
      3,
      4,
      5,
      9
-    ]
+    ],
+    "artMonate": {
+     "Gleitaar": [
+      8
+     ]
+    }
    },
    "bild": [
     "NSG-00174.01 2.jpg",
@@ -8241,10 +8305,10 @@ DMH.ziel({
    "region": "Bayern & Alpen",
    "text": "Wiesen und Moor nördlich von Günzburg, gut zu Fuß oder mit dem Rad. Der alte Bohlenrundweg ist gesperrt.",
    "vogel": {
-    "arten": "Rohrweihe, Rotmilan, Neuntöter, Schwarzkehlchen, Weißstorch",
+    "arten": "Rohrweihe, Rotmilan, Neuntöter, Schwarzkehlchen, Weißstorch, Gleitaar",
     "greif": true,
     "eule": false,
-    "text": "Blau- und Schwarzkehlchen, im Winter Kornweihen über den Wiesen.",
+    "text": "Blau- und Schwarzkehlchen, im Winter Kornweihen über den Wiesen. Gleitaar: einzelne Vögel im August und November 2022.",
     "monate": [
      1,
      2,
@@ -8253,7 +8317,13 @@ DMH.ziel({
      6,
      7,
      12
-    ]
+    ],
+    "artMonate": {
+     "Gleitaar": [
+      8,
+      11
+     ]
+    }
    },
    "bild": [
     "Bohlenweg NSG-Leipheimer-Moos Schwaben Bayern.jpg",
@@ -8683,6 +8753,191 @@ DMH.ziel({
     "Konrad Lackerbeck",
     "CC BY-SA 3.0"
    ]
+  },
+  {
+   "id": "gleitaar-spieka",
+   "name": "Wurster Nordseeküste bei Spieka-Neufeld",
+   "lat": 53.7901,
+   "lng": 8.5596,
+   "kat": "voegel",
+   "region": "Nordsee & Wattenmeer",
+   "text": "Marsch hinter dem Deich zwischen Bremerhaven und Cuxhaven. Spieka-Neufeld hat einen kleinen Kutterhafen.",
+   "tipp": "Nur von Wegen aus beobachten und Abstand halten. Ob gerade einer da ist, zeigen aktuelle Meldungen auf ornitho.de.",
+   "vogel": {
+    "arten": "Gleitaar",
+    "greif": true,
+    "eule": false,
+    "text": "Gleitaar: vom 29. November bis 9. Dezember 2025 jagte hier ein Altvogel, Ende April und Anfang Mai 2026 wurde wieder einer gemeldet.",
+    "monate": [
+     4,
+     5,
+     11,
+     12
+    ]
+   }
+  },
+  {
+   "id": "gleitaar-hodenhagen",
+   "name": "Allerniederung bei Hodenhagen",
+   "lat": 52.7632,
+   "lng": 9.5886,
+   "kat": "voegel",
+   "region": "Niedersachsen & Westfalen",
+   "text": "Flussniederung der Aller im Aller-Leine-Tal.",
+   "tipp": "Nur von Wegen aus beobachten und Abstand halten. Ob gerade einer da ist, zeigen aktuelle Meldungen auf ornitho.de.",
+   "vogel": {
+    "arten": "Gleitaar",
+    "greif": true,
+    "eule": false,
+    "text": "Gleitaar: von Anfang Mai bis Anfang Juni 2025 an neun Tagen gemeldet.",
+    "monate": [
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "id": "gleitaar-fuhse",
+   "name": "Fuhseniederung bei Bröckel",
+   "lat": 52.5183,
+   "lng": 10.2162,
+   "kat": "voegel",
+   "region": "Niedersachsen & Westfalen",
+   "text": "Niederung der Fuhse zwischen Bröckel und Wathlingen, südlich von Celle.",
+   "tipp": "Nur von Wegen aus beobachten und Abstand halten. Ob gerade einer da ist, zeigen aktuelle Meldungen auf ornitho.de.",
+   "vogel": {
+    "arten": "Gleitaar",
+    "greif": true,
+    "eule": false,
+    "text": "Gleitaar: vom 17. November bis 10. Dezember 2019 hielt sich hier einer auf, im April 2021 wurde wieder einer gemeldet.",
+    "monate": [
+     4,
+     11,
+     12
+    ]
+   }
+  },
+  {
+   "id": "gleitaar-groemitz",
+   "name": "Klosterseeniederung bei Grömitz",
+   "lat": 54.1972,
+   "lng": 11.0223,
+   "kat": "voegel",
+   "region": "Ostsee & Mecklenburg",
+   "text": "Niederung an der Ostseeküste bei Grönwohldshorst, einem Ortsteil von Grömitz.",
+   "tipp": "Nur von Wegen aus beobachten und Abstand halten. Ob gerade einer da ist, zeigen aktuelle Meldungen auf ornitho.de.",
+   "vogel": {
+    "arten": "Gleitaar",
+    "greif": true,
+    "eule": false,
+    "text": "Gleitaar: vom 21. bis 26. März 2025 hielt sich hier einer auf.",
+    "monate": [
+     3
+    ]
+   }
+  },
+  {
+   "id": "gleitaar-dommitzsch",
+   "name": "Elbaue bei Dommitzsch",
+   "lat": 51.6372,
+   "lng": 12.8586,
+   "kat": "voegel",
+   "region": "Sachsen & Thüringen",
+   "text": "Dommitzsch ist die nördlichste Stadt Sachsens und liegt einen Kilometer westlich der Elbe. Eine Gierseilfähre fährt nach Prettin.",
+   "tipp": "Nur von Wegen aus beobachten und Abstand halten. Ob gerade einer da ist, zeigen aktuelle Meldungen auf ornitho.de.",
+   "vogel": {
+    "arten": "Gleitaar",
+    "greif": true,
+    "eule": false,
+    "text": "Gleitaar: vom 27. Januar bis 5. Februar 2022 hielt sich einer bei Mahlitzsch auf.",
+    "monate": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "gleitaar-markgroeningen",
+   "name": "Feldflur bei Markgröningen",
+   "lat": 48.8911,
+   "lng": 9.0327,
+   "kat": "voegel",
+   "region": "Baden-Württemberg & Bodensee",
+   "text": "Offene Feldflur um den Weiler Hardt- und Schönbühlhof westlich der Glems.",
+   "tipp": "Nur von Wegen aus beobachten und Abstand halten. Ob gerade einer da ist, zeigen aktuelle Meldungen auf ornitho.de.",
+   "vogel": {
+    "arten": "Gleitaar",
+    "greif": true,
+    "eule": false,
+    "text": "Gleitaar: vom 7. bis 12. September 2025 ein Jungvogel, im April und August 2026 weitere Meldungen.",
+    "monate": [
+     4,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "id": "gleitaar-schneckenhausen",
+   "name": "Hügelland bei Schneckenhausen",
+   "lat": 49.5382,
+   "lng": 7.7462,
+   "kat": "voegel",
+   "region": "Hessen & Pfalz",
+   "text": "Hügelige Landschaft im Nordpfälzer Bergland, elf Kilometer nördlich von Kaiserslautern.",
+   "tipp": "Nur von Wegen aus beobachten und Abstand halten. Ob gerade einer da ist, zeigen aktuelle Meldungen auf ornitho.de.",
+   "vogel": {
+    "arten": "Gleitaar",
+    "greif": true,
+    "eule": false,
+    "text": "Gleitaar: Meldungen vom April 2024 sowie vom April und Mai 2026.",
+    "monate": [
+     4,
+     5
+    ]
+   }
   }
- ]
+ ],
+ "artHinweise": {
+  "Gleitaar": {
+   "text": "Seltener, aber zunehmender Gast: 2025 brütete er erstmals erfolgreich in Deutschland, 2026 waren es rund 30 Paare. Er folgt den Feldmäusen und bleibt oft nur einen Tag. Die Orte hier sind frühere Fundorte, keine Garantie. Vermutete Brutplätze sind bewusst nicht dabei, weil Störungen die Brut gefährden.",
+   "titel": "Erkennen, melden, Abstand halten",
+   "punkte": [
+    [
+     "Merkmale",
+     "Etwa so groß wie ein Turmfalke, hellgrau und weiß mit schwarzen Schultern, kurzem Schwanz und gelben Füßen. Altvögel haben leuchtend rote Augen. Er rüttelt bei der Jagd ähnlich wie ein Turmfalke."
+    ],
+    [
+     "Wo suchen",
+     "Offenes Grünland mit Hecken und freien Ästen als Ansitz. Er lebt vor allem von Feldmäusen."
+    ],
+    [
+     "Brutzeit",
+     "Nicht an das Frühjahr gebunden. In Hessen wurde 2026 ein Jungvogel erst Anfang Dezember flügge."
+    ],
+    [
+     "Abstand",
+     "Auf den Wegen bleiben. Wer Bettelrufe von Jungvögeln hört, sollte nicht näher gehen: Schon eine Annäherung kann die Brut kosten."
+    ],
+    [
+     "Melden",
+     "Sichtungen auf ornitho.de eintragen, möglichst mit Belegfoto. Bei Brutverdacht die Meldung schützen und den Horst nicht öffentlich nennen."
+    ]
+   ],
+   "links": [
+    [
+     "ornitho.de",
+     "https://www.ornitho.de"
+    ],
+    [
+     "Brutvogelatlas ADEBAR 2",
+     "https://adebar.dda-web.de"
+    ],
+    [
+     "HGON: Gleitaar in Hessen",
+     "https://www.hgon.de/entdecken/aktuelles/gleitaar-jungvogel-fluegge"
+    ]
+   ]
+  }
+ }
 });

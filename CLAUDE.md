@@ -32,6 +32,7 @@ DMH.ziel({
     hinweise: {"1": "Polarnacht, Nordlichter", "7": "Mitternachtssonne"}   // optional, Schlüssel = Monat
   },
   strassen: [{name: "Vegvesen – Verkehrsinfo", url: "https://www.vegvesen.no/trafikk"}],   // offizielle Seiten zu Straßenzustand und Warnungen
+  artHinweise: {"Gleitaar": {text: "Kurz", titel: "Erkennen und melden", punkte: [["Merkmale", "Text"]], links: [["ornitho.de", "https://…"]]}},   // optional (punkte, titel, links auch): Hinweis unter dem Feld „Vogelart“, wenn diese Art gewählt ist
   quellen: "Woher die Daten stammen",
   orte: [
     {id: "moraine-lake", name: "Moraine Lake", lat: 51.3217, lng: -116.1860, kat: "natur", region: "Region A",
@@ -40,7 +41,8 @@ DMH.ziel({
      eigen: true,                            // optional: aus der eigenen Liste
      reisezeit: {monate: [6, 7, 8, 9], text: "F-Straße nur im Sommer offen"},   // optional: wann der Ort gut ist; ohne = ganzjährig
      vogel: {arten: "Weißkopfseeadler, Fischadler", greif: true, eule: false,   // optional: Vogelfotografie (Filter Vögel/Greifvögel/Eulen)
-             text: "Wo und wie fotografieren", monate: [11, 12, 1]},
+             text: "Wo und wie fotografieren", monate: [11, 12, 1],
+             artMonate: {"Gleitaar": [11, 12]}},   // optional: abweichende Monate, wenn im Feld „Vogelart“ genau diese Art gewählt ist
      schauspiel: {text: "Was passiert, wann am besten", monate: [10, 11]},   // optional: Naturschauspiel (hohe Wellen, Gezeiten, Vulkan …)
      museum: true,                           // optional: Museum (Filter „Museen“); Sehenswürdigkeiten bekommen kat "kultur"
      foto: {zeit: "Sonnenaufgang", text: "Standort und Blickrichtung"},   // optional: Fotospot
@@ -90,7 +92,7 @@ Gruppen (`g`) erscheinen in der Reihenfolge ihres ersten Eintrags. Keine Preise 
 - Ort-ids nie ändern: geteilte Links und gespeicherte Reisen verweisen auf `<ziel-id>:<ort-id>`.
 - Texte kurz und konkret, Deutsch, ohne Werbesprache.
 - Der Name wird immer zusammen und klein geschrieben, auch am Satzanfang: damalhin (Wunsch von Carsten, 23.12.2026, wie im Logo).
-- Nur belegte Fakten (Vorgabe von Carsten, 21.12.2026): jede Aussage zu einem Ort vor dem Veröffentlichen mit einer Quelle vergleichen (Wikipedia, amtliche Seite), Unbelegtes streichen. Tierarten und Monate nur nach Beobachtungsdaten (GBIF, api.gbif.org). Jedes Foto ansehen, es muss den Ort zeigen.
+- Nur belegte Fakten (Vorgabe von Carsten, 21.12.2026): jede Aussage zu einem Ort vor dem Veröffentlichen mit einer Quelle vergleichen (Wikipedia, amtliche Seite), Unbelegtes streichen. Tierarten und Monate nur nach Beobachtungsdaten (GBIF, api.gbif.org). Vermutete Brutplätze seltener Arten (z. B. Gleitaar) nicht eintragen. Jedes Foto ansehen, es muss den Ort zeigen.
 - Planer-Orte (`prio`) höchstens 200 pro Reiseziel (der Planer fragt OSRM in Gruppen zu 45 Punkten ab, mehr Orte = mehr Anfragen).
 - Installationsseite `installieren/index.html`: eigenständige Seite (Stil und Skript stehen in der Datei, Bilder in `installieren/img/`). Aufbau nach Carstens Projekt grundrizz, aber eigener Stil (Wunsch von Carsten, 23.12.2026): Landkarte mit Meer, Küste und einer Straße, die beim Scrollen von Station zu Station führt, Überschriften in Overpass. Die Straße zeichnet das letzte Skript anhand der `.halt`-Kreise. Zahlen dort sind gerundet („über 50 Reiseziele“), beim Ausbau gelegentlich anpassen. Neue Bildschirmfotos 1448 × 820 (Computer) und 640 × 1090 (Handy).
 - Farben, Logo und Favicon kommen aus dem Brand-Kit (`brand/`, `icons/`). Die App-Farben stehen als `--dh-*` in `brand/theme.css`.
