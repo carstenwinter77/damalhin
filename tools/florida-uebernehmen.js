@@ -1,4 +1,4 @@
-// Wandelt die Daten der Florida-App in das Da-mal-hin-Format um.
+// Wandelt die Daten der Florida-App in das damalhin-Format um.
 // Aufruf: node tools/florida-uebernehmen.js <quellordner> ziele/florida
 // Im Quellordner: orte.js, bilder.js und bilder-aufgeloest.json
 // (die {wiki:[…]}-Fotos aus bilder.js, einmal über Wikipedia/Commons in Dateiname, Urheber, Lizenz aufgelöst).
@@ -41,5 +41,5 @@ const ziel = {
   orte
 };
 fs.mkdirSync(out, {recursive: true});
-fs.writeFileSync(out + "/ziel.js", "// Reiseziel Florida für Da mal hin. Format siehe CLAUDE.md.\nDMH.ziel(" + JSON.stringify(ziel, null, 1) + ");\n");
+fs.writeFileSync(out + "/ziel.js", "// Reiseziel Florida für damalhin. Format siehe CLAUDE.md.\nDMH.ziel(" + JSON.stringify(ziel, null, 1) + ");\n");
 console.log(orte.length, "Orte,", orte.filter(o => o.prio).length, "mit Priorität,", orte.filter(o => o.bild).length, "mit Foto,");

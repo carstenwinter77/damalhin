@@ -1,4 +1,4 @@
-// Da mal hin – Reiseführer-App
+// damalhin – Reiseführer-App
 // Reine Browser-App ohne Server: Reiseziele kommen aus ziele/<id>/ziel.js, eigene Reisen liegen im localStorage.
 (() => {
 "use strict";
@@ -945,7 +945,7 @@ function kmlExport(titel, gruppen) {
   const x = s => esc(s || ""), farbe = c => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c || "") || [, "24", "64", "51"]; return "ff" + m[3] + m[2] + m[1]; };
   gruppen = gruppen.filter(g => g.orte.length);
   const kml = `<?xml version="1.0" encoding="UTF-8"?>
-<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${x(titel)}</name><description>Erstellt mit Da mal hin (damalhin.pages.dev). Karten-Daten © OpenStreetMap-Mitwirkende.</description>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${x(titel)}</name><description>Erstellt mit damalhin (damalhin.pages.dev). Karten-Daten © OpenStreetMap-Mitwirkende.</description>
 ${gruppen.map((g, i) => `<Style id="s${i}"><IconStyle><color>${farbe(g.farbe)}</color><scale>1.1</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle></Style>`).join("\n")}
 ${gruppen.map((g, i) => `<Folder><name>${x(g.name)}</name>
 ${g.orte.map(o => `<Placemark><name>${x(o.name)}</name><description>${x(o.text)}</description><styleUrl>#s${i}</styleUrl><ExtendedData><Data name="Gruppe"><value>${x(g.name)}</value></Data>${o.region ? `<Data name="Region"><value>${x(o.region)}</value></Data>` : ""}</ExtendedData><Point><coordinates>${(+o.lng).toFixed(6)},${(+o.lat).toFixed(6)},0</coordinates></Point></Placemark>`).join("\n")}
@@ -1088,7 +1088,7 @@ const panel = $("panel");
 let aufraeumen = null, aktuelleAnsicht = "";
 function pfad(teile) {
   $("pfad").innerHTML = teile.map((t, i) => i === teile.length - 1 ? `<b>${esc(t[0])}</b>` : `<a href="${t[1]}">${esc(t[0])}</a><i>›</i>`).join("");
-  document.title = teile.length ? `${teile[teile.length - 1][0]} – Da mal hin` : "Da mal hin – besondere Orte, geteilte Entdeckungen";
+  document.title = teile.length ? `${teile[teile.length - 1][0]} – damalhin` : "damalhin – besondere Orte, geteilte Entdeckungen";
 }
 function zuruecksetzen() {
   bezugWarten = false; bezugNeu = () => {};
@@ -1382,7 +1382,7 @@ function zielOrte(z, st) {
   $("oohne").onchange = e => { st.ohneZeit = e.target.checked; zeichnen(); };
   if ($("oart")) $("oart").onchange = e => { st.art = e.target.value; zeichnen(); };
   $("okml").onclick = () => { const sicht = zeichnen.sicht || [];
-    kmlExport(`${z.name} – Da mal hin`, Object.entries(z.kategorien).map(([k, v]) => ({name: v.name, farbe: v.c, orte: sicht.filter(o => o.kat === k).map(o => ({name: o.name + (o.geheim ? " (Geheimtipp)" : ""), lat: o.lat, lng: o.lng, region: o.region, text: kmlText(o)}))}))); };
+    kmlExport(`${z.name} – damalhin`, Object.entries(z.kategorien).map(([k, v]) => ({name: v.name, farbe: v.c, orte: sicht.filter(o => o.kat === k).map(o => ({name: o.name + (o.geheim ? " (Geheimtipp)" : ""), lat: o.lat, lng: o.lng, region: o.region, text: kmlText(o)}))}))); };
   monatHinweis();
   bezugBinden(ziel);
   bezugNeu = () => { const alt = $("bezug"); if (alt) { alt.outerHTML = bezugHtml(); bezugBinden(ziel); } zeichnen(); };
@@ -1440,7 +1440,7 @@ function zielInfo(z) {
    </section>
    <section class="block info">
     <h2>Offline nutzen ${tip("Speichert Orte und alle Fotos dieses Reiseziels auf dem Gerät. Kartenausschnitte, die du dir einmal angesehen hast, bleiben ebenfalls offline verfügbar.")}</h2>
-    <p class="klein">Ohne Netz funktionieren Orte, eigene Reisen, gespeicherte Planer-Routen und bereits angesehene Kartenausschnitte. Zoome vor der Reise in die Gegenden, die du brauchst. Auf dem Handy: im Browser-Menü „Zum Home-Bildschirm“ wählen, dann startet Da mal hin wie eine App.</p>
+    <p class="klein">Ohne Netz funktionieren Orte, eigene Reisen, gespeicherte Planer-Routen und bereits angesehene Kartenausschnitte. Zoome vor der Reise in die Gegenden, die du brauchst. Auf dem Handy: im Browser-Menü „Zum Home-Bildschirm“ wählen, dann startet damalhin wie eine App.</p>
     <button class="btn haupt" id="offlineKnopf" type="button">${esc(z.name)} für offline speichern</button>
     <p id="offlineStatus" class="klein" role="status"></p>
    </section>`;
@@ -1760,7 +1760,7 @@ function reiseAnsicht(r) {
   $("rgmaps").onclick = () => { const pts = zeichnen.liste.map(x => x.i).slice(0, 10); window.open("https://www.google.com/maps/dir/" + pts.map(p => `${p.lat},${p.lng}`).join("/"), "_blank", "noopener"); if (zeichnen.liste.length > 10) toast("Google Maps nimmt nur die ersten 10 Orte."); };
   $("rgpx").onclick = () => {
     const pts = zeichnen.liste.map(x => x.i), x = s => esc(s);
-    const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Da mal hin" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${x(r.name)}</name></metadata>\n` +
+    const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="damalhin" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${x(r.name)}</name></metadata>\n` +
       pts.map(p => `<wpt lat="${p.lat}" lon="${p.lng}"><name>${x(p.name)}</name><desc>${x(p.text || "")}</desc></wpt>`).join("\n") +
       `\n<rte><name>${x(r.name)}</name>\n` + pts.map(p => `<rtept lat="${p.lat}" lon="${p.lng}"><name>${x(p.name)}</name></rtept>`).join("\n") + `\n</rte>\n</gpx>\n`;
     herunterladen(dateiname(r.name) + ".gpx", gpx, "application/gpx+xml");
@@ -1855,7 +1855,7 @@ function druck(titel, unter, gruppen, punkte, notiz) {
   $("druck").innerHTML = `${notiz ? `<p class="notiz">${esc(notiz).replace(/\n/g, "<br>")}</p>` : ""}` +
    gruppen.map(g => `${g.titel ? `<h2>${esc(g.titel)}</h2>` : ""}<ol>${g.stopps.map(s => { const i = s.info; n++; if (i.bild) fotos.push(i.bild);
      return `<li><span class="nr${i.eigen ? " e" : ""}">${n}</span><div><h3>${esc(i.name)}</h3><p class="m">${esc(i.meta)}${i.ziel ? " · " + esc(i.ziel) : ""} · GPS ${i.lat.toFixed(5)}, ${i.lng.toFixed(5)}</p>${i.text ? `<p>${esc(i.text)}</p>` : ""}${i.tipp ? `<p><b>Tipp:</b> ${esc(i.tipp)}</p>` : ""}${s.notiz ? `<p class="notiz">${esc(s.notiz)}</p>` : ""}</div>${i.bild ? `<img src="${bildUrl(i.bild, 400)}" alt="">` : "<span></span>"}</li>`; }).join("")}</ol>`).join("") +
-   `<p class="q">Erstellt mit Da mal hin. Karte © OpenStreetMap-Mitwirkende. Fotos: Wikimedia Commons – ${[...new Set(fotos.map(b => `${b[1]} (${b[2]})`))].map(esc).join(", ")}.</p>`;
+   `<p class="q">Erstellt mit damalhin. Karte © OpenStreetMap-Mitwirkende. Fotos: Wikimedia Commons – ${[...new Set(fotos.map(b => `${b[1]} (${b[2]})`))].map(esc).join(", ")}.</p>`;
   const el = $("karte"); vorDruck = el.style.cssText;
   el.style.cssText = "height:110mm;width:182mm";
   map.invalidateSize();

@@ -1,4 +1,4 @@
-// Da mal hin – einklappbare Seitenleiste (nur Desktop, ab 801px Breite).
+// damalhin – einklappbare Seitenleiste (nur Desktop, ab 801px Breite).
 // Eingeklappt: Karte nutzt die ganze Breite, die Leiste klappt beim Überfahren des linken Rands
 // oder des Knopfs als schwebende Fläche auf. Der Knopf oder Strg/⌘ + \ heftet sie wieder an.
 (() => {
