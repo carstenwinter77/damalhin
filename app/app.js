@@ -215,7 +215,7 @@ const zielListe = () => (window.DMH_ZIELE || []).map(id => ZIELE[id]).filter(Boo
 const katFarbe = o => (o.ziel && o.ziel.kategorien[o.kat] || {}).c || "#246451";
 const katName = o => (o.ziel && o.ziel.kategorien[o.kat] || {}).name || "";
 // Greifvogel- und Eulenarten für den Artfilter (Namen wie in vogel.arten)
-const GREIFARTEN = ["Seeadler", "Weißkopfseeadler", "Fischadler", "Steinadler", "Schreiadler", "Bartgeier", "Gänsegeier", "Gerfalke", "Wanderfalke", "Merlin", "Baumfalke", "Turmfalke", "Rotmilan", "Schwarzmilan", "Kornweihe", "Rohrweihe", "Wiesenweihe", "Mäusebussard", "Raufußbussard", "Wespenbussard", "Habicht", "Sperber", "Rotschulterbussard", "Rotschwanzbussard", "Breitflügelbussard", "Schneckenweih", "Schwalbenweih", "Kammcaracara", "Truthahngeier", "Rabengeier", "Eckschwanzsperber", "Buntfalke", "Präriefalke"];
+const GREIFARTEN = ["Seeadler", "Weißkopfseeadler", "Fischadler", "Steinadler", "Schreiadler", "Bartgeier", "Gänsegeier", "Gerfalke", "Wanderfalke", "Merlin", "Baumfalke", "Turmfalke", "Rotmilan", "Schwarzmilan", "Gleitaar", "Kornweihe", "Rohrweihe", "Wiesenweihe", "Mäusebussard", "Raufußbussard", "Wespenbussard", "Habicht", "Sperber", "Rotschulterbussard", "Rotschwanzbussard", "Breitflügelbussard", "Schneckenweih", "Schwalbenweih", "Kammcaracara", "Truthahngeier", "Rabengeier", "Eckschwanzsperber", "Buntfalke", "Präriefalke"];
 const EULENARTEN = ["Uhu", "Virginia-Uhu", "Schneeeule", "Bartkauz", "Habichtskauz", "Sperlingskauz", "Raufußkauz", "Sumpfohreule", "Waldohreule", "Schleiereule", "Waldkauz", "Streifenkauz", "Kaninchenkauz", "Sägekauz", "Sperbereule", "Steinkauz"];
 const artenVon = o => o.vogel ? (o.vogel.arten || "").split(",").map(a => a.replace(/\(.*?\)/g, "").trim()) : [];
 const titelBild = z => { const o = z.byId[z.titelbild] || z.orte.find(x => x.bild); return o && o.bild; };
@@ -1292,8 +1292,8 @@ function zielOrte(z, st) {
      <label class="schalter" id="oohneZeile"><input type="checkbox" id="oohne"${st.ohneZeit ? " checked" : ""}><span id="oohneText"></span></label>
     </div>
     <p id="monathinweis" class="klein"></p>
-    ${(() => { const zahl = a => z.orte.filter(o => artenVon(o).includes(a)).length, gruppe = (n, l) => { const vorn = ["Seeadler", "Weißkopfseeadler", "Fischadler"], as = l.filter(zahl).sort((a, b) => (vorn.includes(b) - vorn.includes(a)) || zahl(b) - zahl(a)); return as.length ? `<optgroup label="${n}">${as.map(a => `<option value="${esc(a)}"${st.art === a ? " selected" : ""}>${esc(a)} (${zahl(a)})</option>`).join("")}</optgroup>` : ""; }, g = gruppe("Greifvögel", GREIFARTEN) + gruppe("Eulen", EULENARTEN);
-      return g ? `<div class="monatwahl"><label for="oart">Vogelart</label><select id="oart" class="feld"><option value="">alle</option>${g}</select>${tip("Zeigt nur Orte, an denen diese Greifvogel- oder Eulenart gut zu sehen ist. Die Zahl sagt, an wie vielen Orten.", "links unten")}</div>` : ""; })()}</div>
+    ${(() => { const zahl = a => z.orte.filter(o => artenVon(o).includes(a)).length, gruppe = (n, l) => { const vorn = ["Seeadler", "Weißkopfseeadler", "Fischadler", "Gleitaar"], as = l.filter(zahl).sort((a, b) => (vorn.includes(b) - vorn.includes(a)) || zahl(b) - zahl(a)); return as.length ? `<optgroup label="${n}">${as.map(a => `<option value="${esc(a)}"${st.art === a ? " selected" : ""}>${esc(a)} (${zahl(a)})</option>`).join("")}</optgroup>` : ""; }, g = gruppe("Greifvögel", GREIFARTEN) + gruppe("Eulen", EULENARTEN);
+      return g ? `<div class="monatwahl"><label for="oart">Vogelart</label><select id="oart" class="feld"><option value="">alle</option>${g}</select>${tip("Zeigt nur Orte, an denen diese Greifvogel- oder Eulenart zu sehen ist oder schon gesehen wurde. Die Zahl sagt, an wie vielen Orten.", "links unten")}</div><div class="klein arthinweis" id="oarthinweis" hidden></div>` : ""; })()}</div>
    <div class="chips" role="group" aria-label="Filter">
     ${z.orte.some(o => o.geheim) ? `<button class="chip flag" data-f="geheim" aria-pressed="${st.geheim}">Geheimtipps <small>${z.orte.filter(o => o.geheim).length}</small></button>` : ""}
     ${eigeneZahl ? `<button class="chip flag" data-f="eigen" aria-pressed="${st.eigen}">${esc(z.eigenLabel || "Eigene")} <small>${eigeneZahl}</small></button>` : ""}
@@ -1315,7 +1315,7 @@ function zielOrte(z, st) {
   for (const o of z.orte) ortMarker[o.ref] = L.marker([o.lat, o.lng], {icon: pinIcon(o), title: o.name}).bindPopup(() => ortPopup(o), popOpt).on("click", () => ortWaehlen(o, false));
   const vogelFilter = () => st.vogel || st.greif || st.eule || st.art;
   // Beste Monate eines Orts: aktiver Themenfilter vor eigener Reisezeit
-  const themaMonate = o => { const x = vogelFilter() && o.vogel && o.vogel.monate ? o.vogel : st.schau && o.schauspiel && o.schauspiel.monate ? o.schauspiel : st.nacht && o.nacht && o.nacht.monate ? o.nacht : st.wild && o.tiere && o.tiere.monate ? o.tiere : o.reisezeit; return x && x.monate; };
+  const themaMonate = o => { const am = st.art && o.vogel && o.vogel.artMonate && o.vogel.artMonate[st.art]; if (am) return am; const x = vogelFilter() && o.vogel && o.vogel.monate ? o.vogel : st.schau && o.schauspiel && o.schauspiel.monate ? o.schauspiel : st.nacht && o.nacht && o.nacht.monate ? o.nacht : st.wild && o.tiere && o.tiere.monate ? o.tiere : o.reisezeit; return x && x.monate; };
   const monatOk = o => { const m = themaMonate(o); return !m || m.includes(st.monat); };
   // „Lohnt sich“: ohne eigene Reisezeit zählen auch Vögel, Naturschauspiel, Nachthimmel und Wildtiere. null = keine Angabe
   const THEMEN = [["vogel", "Vögel"], ["schauspiel", "Naturschauspiel"], ["nacht", "Nachthimmel"], ["tiere", "Wildtiere"]];
@@ -1380,7 +1380,9 @@ function zielOrte(z, st) {
   $("omonat").onchange = e => { st.monat = +e.target.value; monatHinweis(); zeichnen(); };
   $("olohnt").onchange = e => { st.lohnt = e.target.checked; zeichnen(); };
   $("oohne").onchange = e => { st.ohneZeit = e.target.checked; zeichnen(); };
-  if ($("oart")) $("oart").onchange = e => { st.art = e.target.value; zeichnen(); };
+  const artHinweis = () => { const p = $("oarthinweis"), t = (z.artHinweise || {})[st.art]; if (!p) return; p.hidden = !t; if (!t) return;
+    p.innerHTML = `<p>${esc(t.text)}</p>${t.punkte ? `<details><summary>${esc(t.titel || "Mehr dazu")}</summary>${t.punkte.map(([k, x]) => `<p><b>${esc(k)}:</b> ${esc(x)}</p>`).join("")}${t.links ? `<p>${t.links.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p>` : ""}</details>` : ""}`; };
+  if ($("oart")) { $("oart").onchange = e => { st.art = e.target.value; artHinweis(); zeichnen(); }; artHinweis(); }
   $("okml").onclick = () => { const sicht = zeichnen.sicht || [];
     kmlExport(`${z.name} – damalhin`, Object.entries(z.kategorien).map(([k, v]) => ({name: v.name, farbe: v.c, orte: sicht.filter(o => o.kat === k).map(o => ({name: o.name + (o.geheim ? " (Geheimtipp)" : ""), lat: o.lat, lng: o.lng, region: o.region, text: kmlText(o)}))}))); };
   monatHinweis();
